@@ -31,6 +31,13 @@ const csp = [
   'upgrade-insecure-requests',
 ].join('; ');
 
+// Preloads on the home page become Link headers, which Cloudflare also sends
+// early as 103 Early Hints.
+const home = readFileSync(join(dist, 'index.html'), 'utf8');
+const preloads = [...home.matchAll(/<link rel="preload" href="([^"]+)" as="font" type="([^"]+)"[^>]*>/g)].map(
+  ([, href, type]) => `<${href}>; rel=preload; as=font; type=${type}; crossorigin`,
+);
+
 if (SITE_MODE === 'coming-soon') rmSync(join(dist, 'llms-full.txt'), { force: true });
 
 const headers = `/*
@@ -42,7 +49,7 @@ const headers = `/*
   Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
 
-/_astro/*
+${preloads.length ? `/\n  Link: ${preloads.join(', ')}\n\n` : ''}/_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
 /*.png
