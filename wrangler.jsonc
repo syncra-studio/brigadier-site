@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brigadier-site",
+  "compatibility_date": "2026-10-30",
+  // Static site: no Worker script, Cloudflare serves dist/ directly.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+  // Once brigadier.sh is a zone on this account, attach it with:
+  // "routes": [{ "pattern": "brigadier.sh", "custom_domain": true }]
+}

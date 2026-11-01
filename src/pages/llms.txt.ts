@@ -1,0 +1,32 @@
+// llms.txt (https://llmstxt.org): a plain-markdown summary of the site for AI
+// assistants, built from the same data as the page.
+import type { APIRoute } from 'astro';
+import { site, links, BREW, VERSION, requirements, faq } from '../data/site';
+
+export const GET: APIRoute = () => {
+  const body = `# ${site.name}
+
+> ${site.description}
+
+${site.name} is a desktop app for macOS (public alpha, version ${VERSION}). It runs the official Claude Code and Codex CLIs, unmodified, under your own logins. Every session can bring a brigade of workers, each in its own git worktree, and lands the work in the branch you picked. It is free and open source under the MIT license, with no account, no servers and no telemetry.
+
+- Install: \`${BREW}\`, or download the DMG.
+- Requirements: ${requirements}.
+
+## Links
+
+- [Full page as markdown](${site.url}/llms-full.txt): everything on brigadier.sh in one file
+- [Download the DMG](${links.dmg})
+- [Source code on GitHub](${links.repo})
+- [User docs](${links.docs})
+- [Install guide](${links.install})
+- [Getting started: your first task](${links.gettingStarted})
+- [Privacy](${links.privacy})
+- [Releases](${links.releases})
+
+## FAQ
+
+${faq.map(([q, a]) => `- **${q}** ${a}`).join('\n')}
+`;
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

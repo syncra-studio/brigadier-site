@@ -1,0 +1,11 @@
+---
+// A copy-to-clipboard button. Hidden until JS runs, since it can't work without it.
+interface Props {
+  text: string;
+  label: string;
+  class?: string;
+}
+const { text, label, class: cls } = Astro.props;
+---
+
+<button type="button" class:list={['copy-btn', cls]} data-copy={text} aria-label={label} hidden><slot /></button>

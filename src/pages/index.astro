@@ -1,0 +1,1566 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Mark from '../components/Mark.astro';
+import Visual from '../components/Visual.astro';
+import Copy from '../components/Copy.astro';
+import heroWindow from '../assets/shots/hero-window.png';
+import taskComposer from '../assets/shots/task-composer.png';
+import computerUse from '../assets/shots/computer-use.png';
+import {
+  site,
+  links,
+  BREW,
+  VERSION,
+  VERSION_LABEL,
+  REPO_LABEL,
+  requirements,
+  steps,
+  capabilities,
+  more,
+  trust,
+  bars,
+  roadmap,
+  faq,
+} from '../data/site';
+
+const nav = [
+  ['How it works', '#how-it-works'],
+  ['Privacy', '#privacy'],
+  ['Benchmarks', '#benchmarks'],
+  ['Roadmap', '#roadmap'],
+  ['FAQ', '#faq'],
+] as const;
+
+const tourMobile = [
+  { x: 500, y: 450, w: 900, h: 440 },
+  { x: 420, y: 60, w: 880, h: 450 },
+  { x: 880, y: 60, w: 560, h: 460 },
+  { x: 292, y: 70, w: 808, h: 490 },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.url}/#org`,
+      name: site.publisher,
+      url: site.url,
+      logo: `${site.url}/icon-512.png`,
+      sameAs: ['https://github.com/syncra-studio'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      description: site.description,
+      publisher: { '@id': `${site.url}/#org` },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${site.url}/#app`,
+      name: site.name,
+      description: site.description,
+      url: `${site.url}/`,
+      image: `${site.url}/og.png`,
+      applicationCategory: 'DeveloperApplication',
+      applicationSubCategory: 'AI coding agent orchestration',
+      operatingSystem: 'macOS 14 Sonoma or later',
+      softwareVersion: VERSION,
+      downloadUrl: links.dmg,
+      installUrl: links.install,
+      releaseNotes: links.releases,
+      license: 'https://opensource.org/license/mit',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${site.url}/#org` },
+      sameAs: [links.repo],
+      featureList: [
+        ...steps.map((s) => s.title),
+        capabilities.models.eyebrow,
+        capabilities.computer.eyebrow,
+        capabilities.skills.eyebrow,
+        ...more.map(([, t]) => t),
+      ],
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${site.url}/#source`,
+      name: 'brigadier-ai',
+      codeRepository: links.repo,
+      license: 'https://opensource.org/license/mit',
+      programmingLanguage: ['Rust', 'TypeScript'],
+      targetProduct: { '@id': `${site.url}/#app` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${site.url}/#faq`,
+      mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+  ],
+};
+
+const lines = (t: string) => t.split('\n');
+---
+
+<Base jsonLd={jsonLd}>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="/" aria-label="Brigadier home">
+        <Mark size={26} />
+        <span>Brigadier</span>
+      </a>
+      <ul class="nav-links">
+        {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+        <li><a href={links.docs}>Docs</a></li>
+      </ul>
+      <div class="nav-end">
+        <a class="icon-btn" href={links.repo} aria-label="Brigadier on GitHub">
+          <Icon name="github" size={17} />
+        </a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><Icon name="menu" size={18} /></summary>
+          <ul class="menu-list">
+            {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+            <li><a href={links.docs}>Docs</a></li>
+          </ul>
+        </details>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <a class="announce rise-in" href={links.docs} style="--d:0ms">
+        <strong>Public alpha · {VERSION_LABEL}</strong>
+        <span class="announce-sep" aria-hidden="true">·</span>
+        <span class="announce-link">Read the docs</span>
+        <span class="announce-chip" aria-hidden="true"><Icon name="arrow-up-right" size={12} /></span>
+      </a>
+      <h1 id="hero-title" class="hero-title rise-in" style="--d:60ms">
+        <span>Meet</span>
+        <Mark class="hero-mark" size={82} />
+        <span>Brigadier</span>
+      </h1>
+      <p class="hero-sub rise-in" style="--d:120ms">
+        {site.tagline}<br />Nothing stuck. Nothing lost. Your work, landed.
+      </p>
+      <div class="hero-ctas rise-in" style="--d:180ms">
+        <a class="btn btn-primary" href={links.dmg}>
+          <Icon name="apple-logo" size={17} />Download for macOS
+        </a>
+        <a class="btn btn-secondary" href={links.repo}>View on GitHub</a>
+      </div>
+      <div class="hero-brew brew rise-in" style="--d:240ms">
+        <span class="faint">or</span>
+        <code>{BREW}</code>
+        <Copy text={BREW} class="copy-round" label="Copy the Homebrew command"><Icon name="copy" size={12} /></Copy>
+      </div>
+    </section>
+
+    <div class="hero-shot wrap">
+      <div class="hero-window rise-in-lg" style="--d:200ms">
+        <Picture
+          src={heroWindow}
+          alt="The Brigadier app: a session titled Search results empty state, its workers merged into the session branch, the Edited 4 files card with +96 −4, and the context card listing the branch, two workers, a running dev server and sources."
+          widths={[600, 900, 1200, 1600, 2000, 2400, 2880]}
+          sizes="(min-width: 1440px) 1200px, calc(100vw - 2 * clamp(20px, 8.34vw, 120px))"
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          loading="eager"
+          fetchpriority="high"
+          quality={70}
+        />
+      </div>
+    </div>
+
+    <section class="task wrap" aria-labelledby="task-title">
+      <div class="task-card">
+        <Mark class="task-mark" size="100%" />
+        <div class="task-copy">
+          <h2 id="task-title" class="task-title">Give it a task.<br />Get it back in your branch.</h2>
+          <p class="lede task-text">
+            Describe the task in plain words, the way you'd talk to your CLI, because your CLI runs it. Pick where it
+            works, a new worktree or your local checkout, and the branch it lands in. Each session in its own worktree has
+            its own checkout; if two change the same lines, the conflict shows when the work comes together.
+          </p>
+        </div>
+        <Picture
+          pictureAttributes={{ class: 'task-shot' }}
+          src={taskComposer}
+          alt="The new chat composer with the prompt Fix the redirect loop after sign-in, on the storefront project, and the Work in menu open with New worktree checked over Local checkout."
+          widths={[736, 1104, 1472]}
+          sizes="(min-width: 960px) 736px, calc(100vw - 2 * clamp(20px, 8.34vw, 120px) - 48px)"
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          quality={72}
+        />
+      </div>
+    </section>
+
+    <section id="how-it-works" class="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="sr-only">How Brigadier works</h2>
+      <div class="how-grid">
+        <ol class="how-steps">
+          {
+            steps.map((s, i) => (
+              <li class:list={['step', { 'is-active': i === 0 }]} data-step={i}>
+                <h3 class="step-title">
+                  <Icon name={s.icon} size={26} />
+                  {s.title}
+                </h3>
+                <p class="lede">{s.body}</p>
+                <ul class="checks">
+                  {s.bullets.map((b) => (
+                    <li>
+                      <Icon name="check" size={15} />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+                <Visual
+                  anim={`tour-${i + 1}` as 'tour-1'}
+                  alt={s.alt}
+                  sizes="(max-width: 759px) 230vw, (max-width: 1023px) calc(100vw - 48px), 1px"
+                  mobile={tourMobile[i]}
+                  class="panel panel-inline"
+                />
+              </li>
+            ))
+          }
+        </ol>
+        <div class="how-stage" aria-hidden="true">
+          <div class="how-sticky">
+            {
+              steps.map((s, i) => (
+                <Visual
+                  anim={`tour-${i + 1}` as 'tour-1'}
+                  alt=""
+                  sizes="(min-width: 1440px) 912px, (min-width: 1024px) calc(100vw - 528px), 1px"
+                  trigger="manual"
+                  active={i === 0}
+                  class="panel panel-stage"
+                />
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cap wrap" aria-labelledby="models-title">
+      <div class="cap-top">
+        <div class="cap-head">
+          <p class="eyebrow">{capabilities.models.eyebrow}</p>
+          <h2 id="models-title" class="h-xl">{lines(capabilities.models.title).map((l, i) => (i ? [<br />, l] : l))}</h2>
+        </div>
+        <div class="cap-body lede">{capabilities.models.body.map((p) => <p>{p}</p>)}</div>
+      </div>
+      <div class="cap-visual">
+        <Visual anim="models" alt={capabilities.models.alt} sizes="(min-width: 1440px) 1200px, (min-width: 760px) calc(100vw - 2 * clamp(20px, 8.34vw, 120px)), 180vw" mobile={{ x: 26, y: 20, w: 682, h: 580 }} />
+        <Visual anim="models" alt="" sizes="(max-width: 759px) 270vw, 1px" mobile={{ x: 726, y: 80, w: 456, h: 360 }} class="only-mobile" />
+      </div>
+    </section>
+
+    <section class="cap wrap" aria-labelledby="computer-title">
+      <div class="cap-top">
+        <div class="cap-head">
+          <p class="eyebrow">{capabilities.computer.eyebrow}</p>
+          <h2 id="computer-title" class="h-xl">{lines(capabilities.computer.title).map((l, i) => (i ? [<br />, l] : l))}</h2>
+        </div>
+        <div class="cap-body lede">{capabilities.computer.body.map((p) => <p>{p}</p>)}</div>
+      </div>
+      <div class="cap-visual">
+        <Visual src={computerUse} alt={capabilities.computer.alt} sizes="(min-width: 1440px) 1200px, (min-width: 760px) calc(100vw - 2 * clamp(20px, 8.34vw, 120px)), 160vw" mobile={{ x: 430, y: 0, w: 760, h: 520 }} />
+        <Visual src={computerUse} alt="" sizes="(max-width: 759px) 320vw, 1px" mobile={{ x: 130, y: 40, w: 380, h: 520 }} class="only-mobile" />
+      </div>
+    </section>
+
+    <section class="cap wrap" aria-labelledby="skills-title">
+      <div class="cap-top">
+        <div class="cap-head">
+          <p class="eyebrow">{capabilities.skills.eyebrow}</p>
+          <h2 id="skills-title" class="h-xl">{lines(capabilities.skills.title).map((l, i) => (i ? [<br />, l] : l))}</h2>
+        </div>
+        <div class="cap-body lede">{capabilities.skills.body.map((p) => <p>{p}</p>)}</div>
+      </div>
+      <div class="cap-visual">
+        <Visual anim="skills" alt={capabilities.skills.alt} sizes="(min-width: 1440px) 1200px, (min-width: 760px) calc(100vw - 2 * clamp(20px, 8.34vw, 120px)), 240vw" mobile={{ x: 60, y: 95, w: 505, h: 250 }} />
+        <Visual anim="skills" alt="" sizes="(max-width: 759px) 240vw, 1px" mobile={{ x: 640, y: 50, w: 500, h: 375 }} class="only-mobile" />
+      </div>
+    </section>
+
+    <section class="more wrap" aria-labelledby="more-title">
+      <h2 id="more-title" class="more-title">And much more</h2>
+      <ul class="more-grid">
+        {
+          more.map(([icon, title, body]) => (
+            <li class="more-item">
+              <Icon name={icon} size={20} />
+              <div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <div class="stack wrap">
+      <section id="privacy" class="privacy" aria-labelledby="privacy-title">
+        <div class="privacy-head">
+          <div class="privacy-headline">
+            <p class="eyebrow mono">Privacy and trust</p>
+            <h2 id="privacy-title" class="h-xl privacy-title">Your Mac. Your logins.<br />Nothing else.</h2>
+          </div>
+          <p class="privacy-intro">
+            Brigadier is a desktop app, not a service. It drives the coding CLIs already on your Mac and keeps everything
+            else out of the loop.
+          </p>
+        </div>
+        <ul class="trust">
+          {
+            trust.map(([icon, title, body]) => (
+              <li class="trust-card">
+                <span class="trust-icon">
+                  <Icon name={icon} size={18} />
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="license">
+          <p>
+            <strong>Free and open source.</strong>
+            <span>You pay only for the CLI subscriptions you already have.</span>
+          </p>
+          <a class="pill license-tag" href={links.license}><Icon name="scale" size={14} /><span>MIT license</span></a>
+        </div>
+      </section>
+
+      <section id="benchmarks" class="bench" aria-labelledby="bench-title">
+        <div class="bench-top">
+          <div class="bench-copy">
+            <p class="pill bench-tag"><span class="dot"></span>Coming soon</p>
+            <h2 id="bench-title" class="h-lg">Five bars. Benches coming, then nightly, in the open.</h2>
+            <p class="bench-intro">
+              Each of the five has a bar. Its bench runs against the plain CLI where that applies, and its report links
+              here once it has run. Until then, no numbers.
+            </p>
+          </div>
+          <span class="btn bench-btn" aria-disabled="true">Results will link here<Icon name="arrow-up-right" size={16} /></span>
+        </div>
+        <dl class="bars">
+          {
+            bars.map(([name, claim, bench]) => (
+              <div class="bar">
+                <dt>{name}</dt>
+                <dd class="bar-text">
+                  <span>{claim}</span>
+                  <span class="bar-bench">{bench}</span>
+                </dd>
+                <dd class="bar-slot mono">
+                  <span class="dot"></span>Report links here when it runs
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section id="roadmap" class="roadmap" aria-labelledby="roadmap-title">
+        <div class="roadmap-intro">
+          <p class="eyebrow mono">Roadmap</p>
+          <h2 id="roadmap-title" class="h-lg">What's next.<br />No dates.</h2>
+          <p class="roadmap-text">
+            Brigadier is a public alpha. Expect rough edges. This is what we're working toward, without promising when.
+          </p>
+          <p class="roadmap-pills"><span class="pill">{VERSION_LABEL} · public alpha</span><span class="pill">No dates</span></p>
+        </div>
+        <ol class="roadmap-list">
+          {
+            roadmap.map(([title, body], i) => (
+              <li>
+                <span class="mono roadmap-n">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+
+    <div class="stack stack-end wrap">
+      <section id="faq" class="faq" aria-labelledby="faq-title">
+        <div class="faq-intro">
+          <h2 id="faq-title" class="faq-title">Questions</h2>
+          <p class="lede">The short answers. The long ones live in the <a class="link" href={links.docs}>user docs on GitHub</a>.</p>
+        </div>
+        <div class="faq-list">
+          {
+            faq.map(([q, a], i) => (
+              <details class="faq-item" name="faq" open={i === 0}>
+                <summary>
+                  <h3>{q}</h3>
+                  <Icon name="plus" size={20} class="faq-plus" />
+                  <Icon name="minus" size={20} class="faq-minus" />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <svg class="cta-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#mark"></use></svg>
+        <h2 id="cta-title" class="cta-title">Give it a task tonight.<br />Find it in your branch by morning.</h2>
+        <p class="cta-text">
+          Overnight is the same session with a deadline. It starts workers when it needs them, answers them, waits out a
+          usage limit and keeps going, then lands the work where you picked.
+        </p>
+        <div class="cta-buttons">
+          <a class="btn btn-primary btn-lg" href={links.dmg}><Icon name="apple" size={18} />Download for Mac</a>
+          <a class="btn btn-secondary btn-lg" href={links.repo}><Icon name="github" size={18} />View on GitHub</a>
+        </div>
+        <div class="brew cta-brew">
+          <span class="faint" aria-hidden="true">$</span>
+          <code>{BREW}</code>
+          <Copy text={BREW} class="copy-pill" label="Copy the Homebrew command"><Icon name="copy" size={12} /><span data-copy-label>Copy</span></Copy>
+        </div>
+        <p class="cta-req">{requirements}</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Brigadier home"><Mark size={26} /><span>Brigadier</span></a>
+        <p>Your coding CLIs,<br />working as a brigade.</p>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href={links.dmg}>Download DMG</a></li>
+            <li><a href={links.homebrew}>Homebrew</a></li>
+            <li><a href={links.releases}>Releases</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Docs</h2>
+          <ul>
+            <li><a href={links.docs}>User docs</a></li>
+            <li><a href={links.gettingStarted}>Getting started</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href={links.repo}>Source on GitHub</a></li>
+            <li><a href={links.license}>MIT License</a></li>
+            <li><a href={links.issues}>Report an issue</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>Free and open source · MIT · macOS</p>
+      <a class="mono" href={links.repo}>{REPO_LABEL}</a>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/motion';
+  </script>
+</Base>
+
+<style>
+  .faint {
+    color: var(--faint);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.3);
+    text-underline-offset: 3px;
+  }
+
+  .link:hover {
+    color: var(--fg);
+  }
+
+  /* Nav */
+  .top {
+    position: relative;
+    z-index: 10;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+  }
+
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: 28px;
+    margin-left: auto;
+    margin-right: 28px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .nav-links a:hover,
+  .menu-list a:hover,
+  .footer a:hover {
+    color: var(--fg);
+  }
+
+  .nav-end {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--pill);
+    color: var(--fg);
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .icon-btn:hover {
+    background: #303030;
+  }
+
+  .menu {
+    position: relative;
+  }
+
+  .menu summary {
+    list-style: none;
+  }
+
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu-list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 200px;
+    padding: 8px;
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 20px 40px rgb(0 0 0 / 0.5);
+    color: var(--muted);
+  }
+
+  .menu-list a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  @media (min-width: 900px) {
+    .nav-links {
+      display: flex;
+    }
+    .menu {
+      display: none;
+    }
+  }
+
+  /* Hero */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(56px, 6.7vw, 96px) var(--pad) clamp(48px, 5vw, 72px);
+    text-align: center;
+  }
+
+  .announce {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 6px 5px 14px;
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 13px;
+    line-height: 1.2;
+    transition: background-color 0.2s;
+  }
+
+  .announce:hover {
+    background: #1d1d1d;
+  }
+
+  .announce strong {
+    font-weight: 500;
+  }
+
+  .announce-sep {
+    color: var(--faint);
+  }
+
+  .announce-link {
+    color: var(--muted);
+  }
+
+  .announce-chip {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--card-2);
+  }
+
+  .hero-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 0.26em;
+    padding: 0.38em 0 0.33em;
+    font-size: clamp(48px, 9vw, 84px);
+    line-height: 1.1;
+    letter-spacing: -0.0357em;
+  }
+
+  .hero-title :global(.hero-mark) {
+    width: 0.976em;
+    height: 0.976em;
+  }
+
+  .hero-sub {
+    max-width: 760px;
+    color: var(--muted);
+    font-size: clamp(17px, 2vw, 20px);
+    line-height: 1.5;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 36px 0 20px;
+  }
+
+  .hero-brew {
+    padding: 6px 6px 6px 14px;
+  }
+
+  .hero-brew :global(.copy-round) {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--card);
+  }
+
+  .hero-shot {
+    padding-bottom: clamp(56px, 6.7vw, 96px);
+    border-bottom: 1px solid var(--line);
+    max-width: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-window {
+    width: 100%;
+    max-width: var(--max);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+  }
+
+  .hero-window :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 599px) {
+    .hero-window {
+      border-radius: 6px;
+    }
+    .hero-brew code {
+      font-size: 12px;
+    }
+  }
+
+  /* Task card */
+  .task {
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
+
+  .task-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 674px;
+    padding: 64px;
+    border-radius: 32px;
+    background: var(--card);
+  }
+
+  .task-card :global(.task-mark) {
+    position: absolute;
+    left: calc(700 / 1200 * 100%);
+    top: -70px;
+    width: 760px;
+    height: 760px;
+    color: var(--fg);
+  }
+
+  .task-copy {
+    position: relative;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .task-title {
+    font-size: clamp(34px, 4.4vw, 50px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .task-text {
+    max-width: 500px;
+  }
+
+  /* The export carries 36px of menu shadow above the composer frame. */
+  .task-card :global(.task-shot img) {
+    width: 100%;
+  }
+
+  .task-card :global(.task-shot) {
+    position: relative;
+    width: 736px;
+    max-width: 100%;
+    margin-top: calc(-36 / 736 * min(736px, 100%));
+  }
+
+  @media (max-width: 959px) {
+    .task-card {
+      min-height: 0;
+      padding: 24px;
+      padding-top: min(62vw, 420px);
+      border-radius: 24px;
+    }
+    .task-card :global(.task-mark) {
+      left: auto;
+      right: -12%;
+      top: -10%;
+      width: min(78vw, 540px);
+      height: auto;
+      aspect-ratio: 1;
+    }
+  }
+
+  /* How it works: sticky scroll on wide screens, stacked on phones */
+  .how {
+    width: 100%;
+    max-width: calc(1344px + 96px);
+    margin-inline: auto;
+    padding: 40px var(--pad) clamp(64px, 8.3vw, 120px);
+  }
+
+  .how-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    justify-content: center;
+  }
+
+  .step-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(28px, 3.2vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+  }
+
+  .step-title :global(svg) {
+    flex: none;
+  }
+
+  .checks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 4px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .checks li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .checks :global(svg) {
+    color: var(--faint);
+    flex: none;
+    transform: translateY(2px);
+  }
+
+  .how :global(.panel) {
+    border-radius: 8px;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 23px 60px rgb(0 0 0 / 0.6);
+  }
+
+  .how :global(.panel-inline) {
+    margin-top: 12px;
+  }
+
+  .how-stage {
+    display: none;
+  }
+
+  @media (min-width: 760px) {
+    .how {
+      padding-inline: clamp(24px, 3.3vw, 48px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 392px) 1fr;
+      gap: 40px;
+    }
+
+    .how-steps {
+      gap: 0;
+    }
+
+    .step {
+      min-height: max(380px, 50vh);
+    }
+
+    :global(.js) .step {
+      transition: opacity 0.5s ease;
+    }
+
+    :global(.js) .step:not(.is-active) {
+      opacity: 0.2;
+    }
+
+    .how :global(.panel-inline) {
+      display: none;
+    }
+
+    .how-stage {
+      display: block;
+      container-type: inline-size;
+    }
+
+    .how-sticky {
+      position: sticky;
+      top: max(24px, calc(50svh - 100cqw / 3.2));
+      aspect-ratio: 1440 / 900;
+    }
+
+    .how-sticky :global(.panel-stage) {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 0.4s var(--ease-out),
+        transform 0.4s var(--ease-out);
+    }
+
+    .how-sticky :global(.panel-stage.is-active) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+    :global(.js) .step,
+    .how-sticky :global(.panel-stage) {
+      transition: none;
+      transform: none;
+    }
+  }
+
+  /* Capabilities */
+  .cap {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-block: clamp(64px, 8.3vw, 120px);
+  }
+
+  .cap-top {
+    display: grid;
+    gap: 24px;
+  }
+
+  .cap-head {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cap-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cap-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cap-visual :global(.vis) {
+    border-radius: 28px;
+    background: var(--card);
+  }
+
+  .cap-visual :global(.only-mobile) {
+    display: none;
+  }
+
+  @media (max-width: 759px) {
+    .cap-visual :global(.vis) {
+      border-radius: 20px;
+    }
+    .cap-visual :global(.only-mobile) {
+      display: block;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .cap-top {
+      grid-template-columns: 480px 1fr;
+      gap: 80px;
+    }
+    .cap-body {
+      padding-top: 36px;
+    }
+  }
+
+  /* And much more */
+  .more {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: clamp(88px, 10vw, 144px);
+    padding-bottom: clamp(64px, 8.3vw, 120px);
+  }
+
+  .more-title {
+    font-size: clamp(32px, 3.6vw, 40px);
+    letter-spacing: -1px;
+    line-height: 1.15;
+  }
+
+  .more-grid {
+    display: grid;
+    column-gap: 64px;
+  }
+
+  .more-item {
+    display: flex;
+    gap: 16px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .more-item :global(svg) {
+    flex: none;
+    color: var(--muted);
+  }
+
+  .more-item h3 {
+    font-size: 17px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .more-item p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 900px) {
+    .more-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(5, auto);
+    }
+  }
+
+  /* Privacy, benchmarks, roadmap, FAQ, CTA */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(88px, 8.3vw, 120px);
+    padding-block: clamp(64px, 8.3vw, 120px);
+  }
+
+  .stack-end {
+    padding-bottom: 0;
+  }
+
+  .privacy {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .privacy-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 80px;
+  }
+
+  .privacy-headline {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 680px;
+  }
+
+  .privacy-title {
+    line-height: 1.05;
+  }
+
+  .privacy-intro {
+    max-width: 400px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .trust {
+    display: grid;
+    gap: 16px;
+  }
+
+  .trust-card {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding: 28px;
+    border-radius: 24px;
+    background: var(--card);
+  }
+
+  .trust-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    background: var(--card-2);
+  }
+
+  .trust-card h3 {
+    font-size: 24px;
+    line-height: 1.17;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+
+  .trust-card p {
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  @media (min-width: 640px) {
+    .trust {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .trust {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .trust-card {
+      min-height: 335px;
+    }
+  }
+
+  .license {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding: 28px 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .license p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+  }
+
+  .license strong {
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: -0.4px;
+  }
+
+  .license span {
+    color: var(--muted);
+  }
+
+  .license-tag {
+    padding: 8px 16px;
+    color: var(--fg);
+  }
+
+  .license-tag :global(svg) {
+    color: var(--muted);
+  }
+
+  /* --faint on a card needs a touch more light to keep 4.5:1 */
+  .bench,
+  .cta {
+    --faint: #878787;
+  }
+
+  .bench {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: clamp(24px, 3.9vw, 56px);
+    border-radius: clamp(24px, 2.2vw, 32px);
+    background: var(--card);
+  }
+
+  .bench-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px 64px;
+  }
+
+  .bench-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 640px;
+  }
+
+  .bench-tag {
+    background: var(--card-2);
+  }
+
+  .bench-intro {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .bench-btn {
+    gap: 10px;
+    padding: 14px 22px;
+    background: var(--card-2);
+    color: var(--faint);
+    font-size: 15px;
+    font-weight: 400;
+    cursor: default;
+  }
+
+  .bar {
+    display: grid;
+    gap: 6px 32px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .bar dt {
+    font-size: 17px;
+  }
+
+  .bar-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .bar-bench {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .bar-slot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--faint);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 900px) {
+    .bar {
+      grid-template-columns: 220px 1fr auto;
+      align-items: center;
+    }
+  }
+
+  .roadmap {
+    display: grid;
+    gap: 48px;
+  }
+
+  .roadmap-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .roadmap-text {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .roadmap-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .roadmap-list li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 4px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .roadmap-list li:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .roadmap-n {
+    color: var(--faint);
+    font-size: 13px;
+    line-height: 1.9;
+    grid-row: span 2;
+  }
+
+  .roadmap-list h3 {
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+  }
+
+  .roadmap-list p {
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  @media (min-width: 1000px) {
+    .roadmap {
+      grid-template-columns: 400px 1fr;
+      gap: 80px;
+    }
+    .roadmap-list li {
+      grid-template-columns: 32px 240px 1fr;
+      gap: 32px;
+    }
+    .roadmap-n {
+      grid-row: auto;
+    }
+  }
+
+  .faq {
+    display: grid;
+    gap: 40px;
+  }
+
+  .faq-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .faq-title {
+    font-size: clamp(40px, 4.4vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -1.6px;
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item h3 {
+    flex: 1;
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+  }
+
+  .faq-item summary :global(svg) {
+    flex: none;
+    color: var(--muted);
+  }
+
+  .faq-item :global(.faq-minus),
+  .faq-item[open] :global(.faq-plus) {
+    display: none;
+  }
+
+  .faq-item[open] :global(.faq-minus) {
+    display: block;
+    color: var(--fg);
+  }
+
+  .faq-item p {
+    max-width: 640px;
+    margin-top: -12px;
+    padding-bottom: 28px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 1000px) {
+    .faq {
+      grid-template-columns: 360px 1fr;
+      gap: 80px;
+    }
+  }
+
+  .cta {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: clamp(72px, 8.3vw, 120px) clamp(20px, 2.8vw, 40px) clamp(150px, 16.7vw, 240px);
+    border-radius: clamp(24px, 2.2vw, 32px);
+    background: var(--card);
+    text-align: center;
+  }
+
+  .cta-mark {
+    position: absolute;
+    left: 50%;
+    top: calc(100% - clamp(180px, 21.5vw, 310px));
+    width: max(560px, calc(1100 / 1200 * 100%));
+    height: auto;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    fill: rgb(255 255 255 / 0.03);
+    stroke: rgb(255 255 255 / 0.14);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .cta > :not(.cta-mark) {
+    position: relative;
+  }
+
+  .cta-title {
+    font-size: clamp(36px, 4.45vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.034em;
+  }
+
+  .cta-text {
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 16px;
+  }
+
+  .btn-lg {
+    gap: 10px;
+    padding: 16px 26px;
+    font-size: 15px;
+  }
+
+  .cta-brew {
+    padding: 6px 6px 6px 16px;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .cta-brew :global(.copy-pill) {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--card-2);
+    font-family: var(--font-sans);
+    font-size: 12px;
+  }
+
+  .cta-req {
+    color: var(--faint);
+    font-size: 13px;
+  }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+    padding-top: clamp(64px, 8.3vw, 120px);
+    padding-bottom: 56px;
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-brand p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .footer-cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 96px;
+  }
+
+  .footer-cols div {
+    width: 160px;
+  }
+
+  .footer-cols h2 {
+    margin-bottom: 14px;
+    color: var(--faint);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .footer-cols ul {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 13px;
+  }
+
+  @media (max-width: 599px) {
+    .footer-cols {
+      gap: 32px 24px;
+    }
+    .footer-cols div {
+      width: calc(50% - 12px);
+    }
+  }
+</style>
