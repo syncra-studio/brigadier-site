@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { SITE_MODE } from './site-mode.mjs';
 
 export default defineConfig({
   site: 'https://brigadier.sh',
@@ -11,7 +12,22 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   prefetch: false,
-  integrations: [sitemap()],
+  integrations: [
+    sitemap(),
+    {
+      // The home page is the full landing page or the coming-soon page; only
+      // the one in use is compiled, so its CSS and images stay out of the other.
+      name: 'home-page',
+      hooks: {
+        'astro:config:setup': ({ injectRoute }) =>
+          injectRoute({
+            pattern: '/',
+            prerender: true,
+            entrypoint: SITE_MODE === 'coming-soon' ? './src/components/ComingSoon.astro' : './src/components/Landing.astro',
+          }),
+      },
+    },
+  ],
   fonts: [
     {
       provider: fontProviders.local(),

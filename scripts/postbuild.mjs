@@ -1,8 +1,10 @@
 // Writes dist/_headers after `astro build`: long-lived caching for hashed
 // assets, and a strict CSP whose script-src lists the hashes of the inline
-// scripts Astro emitted (so no 'unsafe-inline' for scripts).
+// scripts Astro emitted (so no 'unsafe-inline' for scripts). Preview builds
+// get noindex; the coming-soon build drops the full-page llms file.
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { IS_PRODUCTION, SITE_MODE } from '../site-mode.mjs';
 import { join } from 'node:path';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
@@ -29,8 +31,10 @@ const csp = [
   'upgrade-insecure-requests',
 ].join('; ');
 
+if (SITE_MODE === 'coming-soon') rmSync(join(dist, 'llms-full.txt'), { force: true });
+
 const headers = `/*
-  Content-Security-Policy: ${csp}
+  Content-Security-Policy: ${csp}${IS_PRODUCTION ? '' : '\n  X-Robots-Tag: noindex'}
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -62,4 +66,4 @@ const headers = `/*
   Content-Type: application/manifest+json
 `;
 writeFileSync(join(dist, '_headers'), headers);
-console.log(`_headers written with ${hashes.size} script hash(es)`);
+console.log(`site mode: ${SITE_MODE}${IS_PRODUCTION ? ' (production)' : ' (preview, noindex)'}; _headers written with ${hashes.size} script hash(es)`);

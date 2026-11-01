@@ -8,8 +8,12 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  // Production (main) serves brigadier.sh; www is redirected to the apex by a
+  // zone redirect rule. Preview builds (other branches) get preview URLs only.
+  "routes": [
+    { "pattern": "brigadier.sh", "custom_domain": true },
+    { "pattern": "www.brigadier.sh", "custom_domain": true }
+  ],
   "workers_dev": true,
   "preview_urls": true
-  // Once brigadier.sh is a zone on this account, attach it with:
-  // "routes": [{ "pattern": "brigadier.sh", "custom_domain": true }]
 }

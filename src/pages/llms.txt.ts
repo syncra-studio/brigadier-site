@@ -2,6 +2,7 @@
 // assistants, built from the same data as the page.
 import type { APIRoute } from 'astro';
 import { site, links, BREW, VERSION, requirements, faq } from '../data/site';
+import { SITE_MODE } from '../../site-mode.mjs';
 
 export const GET: APIRoute = () => {
   const body = `# ${site.name}
@@ -15,8 +16,7 @@ ${site.name} is a desktop app for macOS (public alpha, version ${VERSION}). It r
 
 ## Links
 
-- [Full page as markdown](${site.url}/llms-full.txt): everything on brigadier.sh in one file
-- [Download the DMG](${links.dmg})
+${SITE_MODE === 'full' ? `- [Full page as markdown](${site.url}/llms-full.txt): everything on brigadier.sh in one file\n` : ''}- [Download the DMG](${links.dmg})
 - [Source code on GitHub](${links.repo})
 - [User docs](${links.docs})
 - [Install guide](${links.install})
