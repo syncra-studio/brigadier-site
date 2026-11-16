@@ -71,6 +71,11 @@ ${preloads.length ? `/\n  Link: ${preloads.join(', ')}\n\n` : ''}/_astro/*
 
 /site.webmanifest
   Content-Type: application/manifest+json
+
+/oauth/client.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
 `;
 writeFileSync(join(dist, '_headers'), headers);
 console.log(`site mode: ${SITE_MODE}${IS_PRODUCTION ? ' (production)' : ' (preview, noindex)'}; _headers written with ${hashes.size} script hash(es)`);
