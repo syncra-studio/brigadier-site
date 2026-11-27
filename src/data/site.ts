@@ -3,8 +3,8 @@
 
 export const VERSION = '0.1.0-alpha';
 export const VERSION_LABEL = 'v0.1.0';
-export const REPO = 'https://github.com/syncra-studio/brigadier-ai';
-export const REPO_LABEL = 'github.com/syncra-studio/brigadier-ai';
+export const REPO = 'https://github.com/syncra-studio/brigadier';
+export const REPO_LABEL = 'github.com/syncra-studio/brigadier';
 export const BREW = 'brew install --cask syncra-studio/tap/brigadier';
 
 export const site = {
@@ -22,10 +22,10 @@ export const links = {
   dmg: `${REPO}/releases/download/v${VERSION}/Brigadier-${VERSION}-universal.dmg`,
   releases: `${REPO}/releases`,
   homebrew: 'https://github.com/syncra-studio/homebrew-tap',
-  docs: `${REPO}/tree/main/docs/user`,
-  install: `${REPO}/blob/main/docs/user/install.md`,
-  gettingStarted: `${REPO}/blob/main/docs/user/first-task.md`,
-  privacy: `${REPO}/blob/main/docs/user/privacy.md`,
+  docs: `${REPO}/tree/v${VERSION}/docs/user`,
+  install: `${REPO}/blob/v${VERSION}/docs/user/install.md`,
+  gettingStarted: `${REPO}/blob/v${VERSION}/docs/user/first-task.md`,
+  privacy: `${REPO}/blob/v${VERSION}/docs/user/privacy.md`,
   license: `${REPO}/blob/main/LICENSE`,
   issues: `${REPO}/issues/new/choose`,
   security: `${REPO}/security/advisories/new`,
