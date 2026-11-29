@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
 import { SITE_MODE } from './site-mode.mjs';
 
 export default defineConfig({
@@ -13,6 +14,7 @@ export default defineConfig({
   },
   prefetch: false,
   integrations: [
+    react(),
     sitemap(),
     {
       // The home page is the full landing page or the coming-soon page; only

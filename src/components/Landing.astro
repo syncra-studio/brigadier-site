@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Visual from '../components/Visual.astro';
+import Demo from '../components/Demo.astro';
+import HeroDemo from '../demos/demo-01/island';
 import Copy from '../components/Copy.astro';
 import Download from '../components/Download.astro';
 import {
@@ -116,6 +118,10 @@ const sizes = {
         {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
       </ul>
       <div class="nav-end">
+        <button class="icon-btn pause" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" data-pause>
+          <svg class="if-on" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor" /><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor" /></svg>
+          <svg class="if-off" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.6v8.8a.8.8 0 0 0 1.2.7l7-4.4a.8.8 0 0 0 0-1.4l-7-4.4a.8.8 0 0 0-1.2.7Z" fill="currentColor" /></svg>
+        </button>
         <a class="icon-btn" href={links.repo} aria-label="Brigadier on GitHub">
           <Icon name="github" size={17} />
         </a>
@@ -141,8 +147,9 @@ const sizes = {
     </section>
 
     <div class="stage rise-in-lg" style="--d:200ms">
-      <Visual name={hero.desk.name} alt={hero.desk.alt} sizes="(max-width: 759px) 260vw, 100vw" eager class="stage-desk" />
-      <Visual name={hero.phone.name} alt={hero.phone.alt} sizes="(max-width: 759px) 1px, 22vw" eager class="stage-phone" />
+      <Demo shot={hero.desk.name} alt={hero.demoAlt} sizes="(max-width: 759px) 260vw, 100vw" wide={[1440, 900]} compact={[390, 760]}>
+        <HeroDemo client:load />
+      </Demo>
     </div>
 
     <ul class="proof wrap" aria-label="At a glance">
@@ -383,6 +390,28 @@ const sizes = {
   </footer>
 </Base>
 
+<script>
+  // "Pause animations": stops every demo (the islands unmount to their real shots) and remembers it for the visit.
+  const root = document.documentElement;
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-pause]')) {
+    const show = () => {
+      const paused = root.classList.contains('paused');
+      b.setAttribute('aria-pressed', String(paused));
+      b.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
+      b.title = b.getAttribute('aria-label')!;
+    };
+    show();
+    b.addEventListener('click', () => {
+      const paused = root.classList.toggle('paused');
+      try {
+        sessionStorage.setItem('paused', paused ? '1' : '0');
+      } catch {}
+      show();
+      document.dispatchEvent(new Event('demos:pause'));
+    });
+  }
+</script>
+
 <style>
   .faint {
     color: var(--faint);
@@ -568,42 +597,72 @@ const sizes = {
     padding-top: clamp(16px, 2.4vh, 26px);
   }
 
+  /* The hero's stage: demo-01 from edge to edge under a soft lamp, its foot fading into the ground on a 1px horizon. */
   .stage {
     position: relative;
     width: 100%;
     overflow: hidden;
+    padding-top: 80px;
+    margin-top: -80px;
     padding-bottom: clamp(24px, 5vw, 80px);
-    background: radial-gradient(60% 55% at 50% 40%, rgb(255 255 255 / 0.07), transparent 70%);
   }
 
-  .stage :global(.stage-desk) {
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: -40% 0 auto;
+    height: 60%;
+    background:
+      radial-gradient(50% 60% at 50% 0%, rgb(131 195 255 / 0.1), transparent 70%),
+      radial-gradient(70% 50% at 50% 10%, rgb(255 255 255 / 0.05), transparent 75%);
+    pointer-events: none;
+  }
+
+  .stage::after {
+    content: '';
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: clamp(24px, 5vw, 80px);
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgb(131 195 255 / 0.35), transparent);
+    pointer-events: none;
+  }
+
+  /* The window sits in the lamp's light: a lit top edge and a cool glow just above it. */
+  .stage :global(.demo) {
+    position: relative;
+    box-shadow:
+      0 -1px 0 rgb(255 255 255 / 0.1),
+      0 -60px 140px -30px rgb(131 195 255 / 0.22);
+    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent);
+    mask-image: linear-gradient(to bottom, #000 88%, transparent);
+  }
+
+  .stage :global(.demo-shot) {
     width: max(100vw, 720px);
-    -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent);
-    mask-image: linear-gradient(to bottom, #000 90%, transparent);
   }
 
-  /* On a phone the window is zoomed in on its thread, so it stays readable. */
+  /* With no demo playing on a phone, the real shot is zoomed in on its thread, so it stays readable. */
   @media (max-width: 759px) {
-    .stage :global(.stage-desk) {
+    .stage :global(.demo-shot) {
       width: 260vw;
       margin-left: -48vw;
     }
   }
 
-  /* In front of the window's right edge, below the rail's Workers line (top 26% of the window). */
-  .stage :global(.stage-phone) {
-    position: absolute;
-    top: calc(100vw * 1802 / 2882 * 0.26);
-    right: 4vw;
-    width: 22vw;
-    filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.7));
+  .pause .if-off,
+  .pause[aria-pressed='true'] .if-on {
+    display: none;
   }
 
-  /* On a phone the iPhone would hide the thread; the iPhone chapter shows it instead. */
-  @media (max-width: 759px) {
-    .stage :global(.stage-phone) {
-      display: none;
-    }
+  .pause[aria-pressed='true'] .if-off {
+    display: block;
+  }
+
+  /* Only with script, the only way it works. */
+  :global(html:not(.js)) .pause {
+    display: none;
   }
 
   /* Facts strip: proof right after the hero */

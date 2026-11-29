@@ -1,0 +1,49 @@
+---
+// A demo's slot: the real shot it reproduces is always in the HTML (lazy, so it costs nothing while the demo plays);
+// CSS hides it only while a demo may play (html.js, motion allowed, not paused), and the island in the slot then
+// fills a box of the stage's own shape, wide or compact, so nothing shifts when it mounts (D16, D17).
+import Visual from './Visual.astro';
+
+interface Props {
+  shot: string;
+  alt: string;
+  sizes: string;
+  /** The stage's design sizes, wide and compact (the stage goes compact below 820px of container). */
+  wide: [number, number];
+  compact: [number, number];
+  class?: string;
+}
+
+const { shot, alt, sizes, wide, compact, class: cls } = Astro.props;
+---
+
+<div class:list={['demo', cls]} role="img" aria-label={alt} style={`--ar-wide:${wide[0]}/${wide[1]};--ar-compact:${compact[0]}/${compact[1]}`}>
+  <Visual name={shot} alt={alt} sizes={sizes} class="demo-shot" />
+  <div class="demo-live" aria-hidden="true"><slot /></div>
+</div>
+
+<style>
+  .demo {
+    container-type: inline-size;
+  }
+
+  .demo-live {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js:not(.paused)) .demo :global(.demo-shot) {
+      display: none;
+    }
+    :global(html.js:not(.paused)) .demo-live {
+      display: block;
+      aspect-ratio: var(--ar-wide);
+    }
+    /* shortcut: every stage goes compact below 820px (Stage's compact.below); pass it in if one ever differs. */
+    @container (width < 820px) {
+      :global(html.js:not(.paused)) .demo-live {
+        aspect-ratio: var(--ar-compact);
+      }
+    }
+  }
+</style>

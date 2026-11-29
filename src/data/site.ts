@@ -59,6 +59,8 @@ export const hero = {
     name: 'desk-01',
     alt: 'The Brigadier app mid-task: the session Search results empty state split the job into two workers, Empty state UI on Claude Code and Clear filters on Codex. Its adversarial review finished, and the thread shows the real git merge of the worker’s branch, 2 files changed, Success, then Merged. Waiting on Clear filters. The rail shows the branch with 1 worker working and 2 done.',
   },
+  // demo-01, a replay of the seeded run behind desk-01 (claims.md, demo-01 rows); with animations off, desk-01 shows.
+  demoAlt: 'The Brigadier app at work, replayed: the session Search results empty state plans two workers, Empty state UI on Claude Code and Clear filters on Codex, and starts them. Each worker’s commit gets an adversarial review, the lead merges each branch (the real git merge output, then Success), runs the whole suite, 7 of 7 tests pass, and the turn folds into Worked for 47s. With animations off, a still of the same session after the first merge.',
   phone: {
     name: 'phone-02',
     alt: 'The Brigadier iPhone app on a session like it, Search results empty state: the lead’s plan for its two workers, both done and merging, and one approval to answer, Terminal, Run the tests, node --test, with Deny, Allow for this session and Allow once. The composer is at Ask, on Opus 5.5 High.',
