@@ -169,7 +169,7 @@ export const chapters: readonly Chapter[] = [
       { name: 'phone-01', alt: 'The iPhone app’s sessions list, with a session marked as needing you.' },
       { name: 'phone-04', alt: 'Pairing: the iPhone shows the same six digits as the computer.' },
       { name: 'phone-03', alt: 'The Changes sheet on the iPhone: the files a session changed, with their diff.' },
-      { name: 'phone-06', alt: 'A notification on the iPhone lock screen: a session needs you.' },
+      { name: 'phone-06', alt: 'Paired: the iPhone says You’re connected, MacBook Pro is ready on this iPhone.' },
     ],
   },
   {
