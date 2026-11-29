@@ -1,0 +1,56 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="terminal">
+  <p>A session's terminal tabs run in its own folder, beside the chat. Start a dev server in one and the agent can read what it prints. The session's files sit in the right panel, with a viewer for reading them.</p>
+
+  <Shot name="desk-13" alt="A terminal tab running the project's dev server, and in the chat the agent's row that read that terminal." caption="A dev server in a terminal tab, and the agent's row that read it." />
+
+  <h2>Terminal tabs</h2>
+  <p><kbd>⌘</kbd><kbd>J</kbd> or <kbd>Ctrl</kbd><kbd>`</kbd> opens a terminal tab in the session's folder. Tabs work as the session's other tabs do: <kbd>⌘</kbd><kbd>W</kbd> closes one, <kbd>⌘</kbd><kbd>⇧</kbd><kbd>T</kbd> brings back the last one closed, and <kbd>⌘</kbd><kbd>1</kbd>–<kbd>9</kbd> picks one.</p>
+
+  <h2>What agents can do with them</h2>
+  <p>An agent sees the session's terminals through <code>brigadier terminal</code>:</p>
+  <ul>
+    <li><strong>list</strong>: each terminal tab and each <code>!</code> command you ran in the composer, what runs or ran there, whether it still runs or how it ended, and its line count.</li>
+    <li><strong>read</strong>: a terminal's output as plain text, its last 200 lines unless it pages through more. A tab's text is what it printed, not its screen, so a full-screen program reads poorly.</li>
+    <li><strong>open</strong>: a new terminal tab for you, such as for a dev server you'll watch or keep. A line it types there runs at once only when the session is at Full access; otherwise it waits for your <kbd>Enter</kbd>.</li>
+  </ul>
+  <p>The agent isn't streamed your terminals. With its next message it hears, in a line each, which terminal tabs printed more, and it reads the rest when it needs it.</p>
+  <p>Agents are told to run their own commands in their own shell and to keep your tabs for what you'll watch. See <DocLink to="permissions">Permissions and questions</DocLink> for what an agent may run without asking.</p>
+
+  <h2>Run a command from the message box</h2>
+  <p>Start a message with <code>!</code> and it becomes a shell command. The thread shows it as <strong>Running</strong>, then <strong>Ran</strong>, and opens to its output. While it runs you can:</p>
+  <ul>
+    <li><strong>Stop</strong> it, or press <kbd>Ctrl</kbd><kbd>C</kbd> in an empty message box</li>
+    <li><strong>Run in background</strong>, so your queued messages go on</li>
+    <li><strong>Open in terminal</strong>, which runs it again in a new terminal tab</li>
+  </ul>
+  <p>When it ends, the agent gets it as your message: the command, how it ended and its newest output. <kbd>Esc</kbd>, or <kbd>Backspace</kbd> in an empty box, turns the box back into a message. More in <DocLink to="composer">The message box</DocLink>.</p>
+
+  <h2>Background processes</h2>
+  <p>What the session's turns left running shows under <strong>Background processes</strong> on the session's card beside the chat. Each row has its name, its ports, who started it (<strong>This session</strong> or a worker) and how long it has run, with <strong>Stop</strong>. Processes left by finished workers have their own line with <strong>Stop all</strong>. <strong>Background history</strong> lists everything that ran.</p>
+
+  <h2>The session's files</h2>
+  <p><kbd>⌘</kbd><kbd>⌥</kbd><kbd>B</kbd> shows or hides the right panel, and <kbd>⌘</kbd><kbd>⇧</kbd><kbd>E</kbd> shows or hides the files in it.</p>
+  <ul>
+    <li>The tree lists the session's checkout. Type in <strong>Filter files…</strong> to narrow it by name, and use the arrow keys to move through the matches.</li>
+    <li>A file opens in the viewer, with <strong>Copy path</strong>. A Markdown file opens <strong>Formatted</strong>, with <strong>Source</strong> beside it.</li>
+    <li><kbd>⌘</kbd><kbd>F</kbd> finds text in the file in front. <kbd>Ctrl</kbd><kbd>G</kbd> goes to a line.</li>
+  </ul>
+  <Callout title="A viewer, not an editor">
+    <p>Files open to read. Your agents make the changes; you see them in <DocLink to="review">Changes and review</DocLink>.</p>
+  </Callout>
+
+  <Systems
+    mac="Everything on this page. <kbd>Ctrl</kbd><kbd>`</kbd> and <kbd>Ctrl</kbd><kbd>G</kbd> use the Control key on the Mac too."
+    windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    iphone="The <strong>Terminal</strong> sheet lists the session's terminal tabs and opens a new one. Typing into a tab takes one Face ID, which lasts until you leave it, and needs the phone's <strong>Shell</strong> power. A <code>!</code> command needs the same power and a Face ID. The <strong>Background</strong> sheet shows what's running, with Stop, and <strong>Files</strong> opens files read only."
+  />
+</Docs>

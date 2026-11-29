@@ -1,0 +1,78 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="plugins">
+  <p>Brigadier keeps one library of skills and MCP servers for all your agents. Install one once in Settings › Plugins and every agent gets it, in all your projects or only the ones you pick. Nothing is written into your CLIs' own config: each session gets the library when it starts.</p>
+
+  <Shot name="desk-09" alt="Settings, Plugins, with its Browse, MCP servers and Skills tabs." caption="Settings › Plugins." />
+
+  <h2>The Plugins page</h2>
+  <p>Settings › Plugins has three tabs:</p>
+  <ul>
+    <li><strong>Browse</strong>: MCP servers and skills to install, by category.</li>
+    <li><strong>MCP servers</strong>: the servers in your library, each with where it's on, how it stands and its switch.</li>
+    <li><strong>Skills</strong>: the skills in your library, the same way.</li>
+  </ul>
+  <p><strong>Refresh</strong> looks for skills and MCP servers your agents already have on this computer and brings new ones into the library.</p>
+
+  <h2>Install one</h2>
+  <ol class="steps">
+    <li>
+      <h3>Find it</h3>
+      <p>Pick one from Browse, or search. To add your own, pick <strong>Add</strong> › <strong>MCP server</strong> or <strong>Skill from a folder</strong>. In <strong>Add to your library</strong>, a server takes a <strong>Name</strong> and, by <strong>Where it runs</strong>, an <strong>Address</strong> or a <strong>Command</strong>.</p>
+    </li>
+    <li>
+      <h3>Give its keys</h3>
+      <p>Add the keys a server needs. The library keeps only their names; the values are stored by your system (see below).</p>
+    </li>
+    <li>
+      <h3>Choose where it's on</h3>
+      <p>Installing from Browse asks: <strong>All projects</strong> ("On in every project, and in new ones you add.") or <strong>Only some projects</strong> ("On only in the projects you pick."). You can change it later on its page, under <strong>Projects</strong>.</p>
+    </li>
+  </ol>
+  <p>New sessions pick up changes.</p>
+
+  <h2>Browse the registries</h2>
+  <p>Search in Browse reaches beyond Brigadier's own list, to the MCP Registry and skills.sh. Under those results the page says:</p>
+  <Callout title="Not reviewed" tone="careful">
+    <p>"Results from the MCP Registry and skills.sh aren't reviewed by Brigadier: install only what you trust."</p>
+  </Callout>
+
+  <h2>Sign in once</h2>
+  <p>For a remote MCP server that lets it, Brigadier signs in once itself and serves that sign-in to every session. Only Brigadier's background service holds the grant, and it refreshes it before it expires. Sign in or out on the server's page. Some servers only let each agent sign in on its own; Brigadier doesn't sign in to those.</p>
+
+  <h2>Workers</h2>
+  <p>A worker's CLI loads no skills or MCP servers of its own. It reaches the same library, and your agents' own skills and servers, through two commands:</p>
+  <ul>
+    <li><code>brigadier mcp list</code>, <code>tools</code> and <code>call</code>: the MCP servers, their tools, and a call to one, the same on every agent. A library server uses Brigadier's one sign-in.</li>
+    <li><code>brigadier skill</code>: the skills, or one skill's instructions whole.</li>
+  </ul>
+  <p>Both list the library's items for the project first, then each agent's own. <code>brigadier skill</code> leaves out skills you've removed or switched off for the project in Settings › Plugins. More on workers in <DocLink to="workers">Workers</DocLink>.</p>
+
+  <h2>Your own copy of the same thing</h2>
+  <p>If one of your CLIs already has an MCP server that matches a library server (the same name, or the same address or command), that copy is switched off by name for the session while the library's is used. Your other servers are left as they are. Two kinds keep your copy and leave the library's out: a server that only lets each agent sign in, and one Brigadier found in your CLI's own config. In Codex, a server that came with a Codex plugin stays on beside the library's.</p>
+  <p>A skill with the same name as a library skill depends on the CLI. In Claude Code your own skill wins and the library's isn't added. In Codex and OpenCode the library's is used: Codex switches your own copy off for that session, and OpenCode ranks the library's first.</p>
+
+  <h2>Where keys are kept</h2>
+  <div class="dtable"><table>
+    <thead><tr><th>System</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Mac</td><td>One Keychain item, service <code>Brigadier</code>.</td></tr>
+      <tr><td>Windows</td><td>A file named <code>secrets</code> in Brigadier's data folder, sealed to your Windows account with DPAPI.</td></tr>
+      <tr><td>Linux</td><td>The Secret Service's default collection (GNOME Keyring or KWallet). There's no plain-text fallback: with no keyring running, keys can't be saved.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The data folder for each system is in <a href="/docs/install#data">Where your data lives</a>.</p>
+
+  <Systems
+    mac="Keys in one Keychain item."
+    windows="Keys in a DPAPI-sealed file in the data folder, not in Credential Manager."
+    linux="Keys in GNOME Keyring or KWallet. Start one before you add a server that needs keys."
+    iphone="Settings › Plugins on the phone lists the library's servers and skills, with where each is on, how it stands and its switch. A tap offers View, Sign in or out, and Remove. A sign-in finishes on the phone only where the server gives a one-time code; otherwise it's left to the computer's browser. Browse and Add are on the computer only."
+  />
+</Docs>

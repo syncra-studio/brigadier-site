@@ -1,0 +1,57 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="mockups">
+  <p>Before a big change to a screen, a session can draw a few versions of it first. Each version is a live page built from your project's own components, so you click through real UI, leave notes on it, and pick one before anything goes into the app.</p>
+
+  <Shot name="desk-10" alt="A mockup tab with variants A, B and C side by side as live pages, and the notes tray below them." caption="Three variants side by side, with the notes tray." />
+
+  <h2>How a mockup starts</h2>
+  <ul>
+    <li><strong>You ask for one.</strong> Pick <strong>/mockup</strong>, "Draw 3 looks to pick from before building", from the <code>/</code> or <strong>+</strong> menu of the message box.</li>
+    <li><strong>The agent offers one.</strong> Before a new screen, a redesign or a layout across screens, agents are told to offer a mockup, never for a small fix.</li>
+  </ul>
+  <p>Either way a card asks: <strong>Yes, 3 variants</strong>, <strong>Yes, just 1</strong> or <strong>Skip, build it</strong>. On a yes, a mockup <DocLink to="workers">worker</DocLink> draws the variants, and the chat shows a row such as <strong>Plan card mockup · drawing 3 variants · Open</strong>. <strong>Open</strong> brings its tab to the front.</p>
+
+  <h2>Look at the variants</h2>
+  <p>The tab shows every variant side by side, each with its name and what it tries. Above them:</p>
+  <ul>
+    <li><strong>All</strong> · <strong>A</strong> · <strong>B</strong> · <strong>C</strong> shows them together or one at a time.</li>
+    <li><strong>Point</strong> ("Click anything to comment on it") or <strong>Try</strong> ("Clicks reach the page").</li>
+    <li><strong>Round 1</strong>, <strong>Round 2</strong> and on, one for each time the variants were drawn again.</li>
+    <li>Zoom, with <strong>Fit</strong>.</li>
+  </ul>
+
+  <h2>Leave notes and send them</h2>
+  <ol class="steps">
+    <li>
+      <h3>Pin a comment</h3>
+      <p>In Point, click anything on a variant. A numbered pin drops with <strong>Add a comment…</strong>; <kbd>Enter</kbd> adds it, <kbd>Esc</kbd> drops it.</p>
+    </li>
+    <li>
+      <h3>Add a note for all of them</h3>
+      <p>The tray under the variants lists every unsent note. <strong>Note for all variants…</strong> takes one that applies to each.</p>
+    </li>
+    <li>
+      <h3>Send</h3>
+      <p>The tray's send button (<strong>Send 2 notes</strong>, say), or <kbd>⌘</kbd><kbd>Enter</kbd>, sends them to the mockup's worker, which draws the next round.</p>
+    </li>
+  </ol>
+
+  <h2>Use one</h2>
+  <p>Each variant has <strong>Use A</strong>, <strong>Use B</strong> or <strong>Use C</strong>. The tray then asks <strong>Build A for real?</strong>: it keeps A's code and wires it into the app, the other variants are deleted, and any unsent notes go with it. <strong>Build A</strong>, or <kbd>⌘</kbd><kbd>Enter</kbd>, starts it. You can also name your pick in the chat.</p>
+
+  <h2>Mockup, Compare, Real</h2>
+  <p>Once the pick is built, <strong>Mockup</strong> · <strong>Compare</strong> · <strong>Real</strong> shows the variant as drawn, the real screen, or both side by side. The tray says it's built into the app, with <strong>Open in Review</strong> for the change and <strong>Open the real screen</strong>.</p>
+
+  <Systems
+    mac="Everything on this page."
+    windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    iphone="A mockup opens read only on the phone: each round, newest first, with each variant's name, what it tries and a screenshot, and the notes sent on it. The live pages run on your computer's dev server, so the phone shows screenshots. Notes, Send and Use stay on the computer."
+  />
+</Docs>

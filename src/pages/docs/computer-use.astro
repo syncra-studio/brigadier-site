@@ -1,0 +1,78 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="computer-use">
+  <p>When files, the shell or an app's own command line can't do a job, an agent can use the apps on your Mac instead: read a window, click its buttons, type into its fields, pick from its menus. It does this in the background, beside you, without moving your pointer or taking your keyboard.</p>
+
+  <Callout title="Mac only, and off until you turn it on" tone="system">
+    <p>Computer use is on the Mac only; Settings › Computer use shows only there. It's off by default, and it needs the packaged app: a build without its helper, <strong>Brigadier Computer Use</strong>, can't run it.</p>
+  </Callout>
+
+  <Shot name="desk-11" alt="Settings, Computer use, with its switches and permissions, and in a chat the rows of an agent's brigadier computer steps." caption="Settings › Computer use, and an agent's computer-use rows in the chat." />
+
+  <h2>Turn it on</h2>
+  <ol class="steps">
+    <li>
+      <h3>Open Settings › Computer use</h3>
+      <p>Turn on <strong>Let sessions use apps on this Mac</strong>: "Sessions, Chats and their workers can see and control apps in the background."</p>
+    </li>
+    <li>
+      <h3>Answer macOS</h3>
+      <p>Turning it on raises macOS's own prompts for what's missing. Under <strong>Permissions</strong>, each row shows <strong>Granted</strong> or <strong>Not granted</strong>, with <strong>Grant…</strong> while it isn't granted and <strong>Open System Settings</strong>:</p>
+      <ul>
+        <li><strong>Accessibility</strong>: read what's in app windows and use their controls.</li>
+        <li><strong>Screen Recording</strong>: see app windows, to check what happened.</li>
+      </ul>
+      <p>The grants go to <strong>Brigadier Computer Use</strong>, not to Brigadier or an agent's shell, so that's the name to look for in System Settings.</p>
+    </li>
+    <li>
+      <h3>Test screen access</h3>
+      <p>Once Screen Recording reads Granted, <strong>Test screen access</strong> takes one picture of Brigadier's own window, so macOS's capture alert comes while you're there. If macOS asks, choose <strong>Allow</strong>.</p>
+    </li>
+  </ol>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>An agent reads a window through its accessibility tree: each control as a numbered row with its role, name and value. It's told to take a screenshot only when a window reads empty or is visual, such as a canvas or a chart.</li>
+    <li>Input goes to the app in the background, and apps it opens start behind yours. Your pointer and keyboard stay yours.</li>
+    <li>It's the <code>brigadier computer</code> command, so it works on any of your agents. A session hands the work to a <DocLink to="workers">worker</DocLink>, on the routing job whose line covers computer use.</li>
+    <li>One session uses the computer at a time.</li>
+  </ul>
+
+  <h2>It waits while you use the app</h2>
+  <p>If you're in the app it wants (the app is in front and you used it in the last 2 seconds), the action waits and goes on by itself once you stop. After 50 seconds nothing is done, and the agent hears:</p>
+  <blockquote><p>The user is using &lt;app&gt;; nothing was done. Try again later.</p></blockquote>
+
+  <h2>What it won't do</h2>
+  <ul>
+    <li><strong>Passwords.</strong> It never types into a password field, and won't paste in a window that has one: "This window has a password field, so no pasting: ask the user."</li>
+    <li><strong>Brigadier and security prompts.</strong> Brigadier itself, Brigadier Computer Use, and macOS's security and authentication prompts are off limits at every permission level.</li>
+    <li><strong>Keys in Chromium and Electron apps.</strong> Pressing keys, or <code>--submit</code>, is refused there, because background keys aren't proved in those apps. The agent uses a menu item or a button instead.</li>
+    <li><strong>Web pages.</strong> While <strong>Web pages in Brigadier's browser</strong> is on, as it is by default, actions in your own browser app are refused unless you named that browser in the chat; reading it is still allowed. Web pages go to <DocLink to="browser">Brigadier's browser</DocLink>.</li>
+  </ul>
+
+  <h2>When it asks you</h2>
+  <p>At <strong>Ask</strong>, the first time a chat wants an app, one card asks <strong>Use &lt;app&gt; on your Mac?</strong>: "Reads, clicks and types in it for the rest of this chat." A yes holds for that app in that chat, its workers included. A no is final for that turn. At <strong>Auto</strong> and <strong>Full access</strong> it never asks. See <DocLink to="permissions">Permissions and questions</DocLink>.</p>
+
+  <h2>See it and stop it</h2>
+  <ul>
+    <li><strong>Show cursor</strong>, on by default: "A cursor shows where an agent clicks, types and scrolls. Your own pointer stays yours."</li>
+    <li>The menu bar shows <strong>Using your computer · &lt;chat&gt;</strong> while an agent uses it, with <strong>Stop</strong> and <strong>Open chat</strong>.</li>
+    <li>Turning the setting off ends the helper and forgets every yes.</li>
+  </ul>
+
+  <h2>Updates wait</h2>
+  <p>The helper runs from inside the app, so <strong>Restart to update</strong> waits until no agent is using the computer.</p>
+
+  <Systems
+    mac="Everything on this page."
+    windows="Not available."
+    linux="Not available."
+    iphone="On a paired Mac's Settings › Computer use you can switch <strong>Let sessions use apps on this Mac</strong>, <strong>Show cursor</strong> and <strong>Web pages in Brigadier's browser</strong>, and see whether each permission is granted. macOS's prompts and Test screen access stay on the Mac. You can answer an app's card from the phone."
+  />
+</Docs>

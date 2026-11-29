@@ -1,0 +1,124 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import Cmd from '../../components/docs/Cmd.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="browser">
+  <p>Every session has browser tabs beside its chat. You browse in them yourself, and your agents open their own tabs there to check a page, fill a form or read what your dev server serves. You can watch every step, stop it, or take the tab over.</p>
+
+  <Shot name="desk-06" alt="A browser tab in a session showing the project's storefront, served by its dev server, beside the chat." caption="A browser tab on the dev server, in the session's tabs." />
+
+  <h2>What agents can do in it</h2>
+  <p>An agent works the browser through <code>brigadier browser</code>, in tabs of its own that open behind yours. It can:</p>
+  <ul>
+    <li>open a page, navigate, go back or reload</li>
+    <li>read the page as text, with each control named (a snapshot)</li>
+    <li>click, type into a field, press a key, hover, scroll and wait for text</li>
+    <li>take a screenshot, saved in the session's folder</li>
+    <li>read what happened in the tab: pages, requests, console messages and errors</li>
+    <li>run a script in the page</li>
+  </ul>
+  <p>Your own tabs are read only to an agent: it may read them, not click, type or navigate there. A page's text is treated as data, never as instructions.</p>
+
+  <h2>What it asks you first</h2>
+  <ul>
+    <li><strong>Paying, sending and signing in.</strong> An action that pays, sends something in your name or signs in asks you before it runs.</li>
+    <li><strong>Passwords.</strong> Agents never type into a password field. At a sign-in or a captcha the agent stops and hands the tab to you: the banner says so, and <strong>Done, hand it back</strong> lets it go on.</li>
+    <li><strong>A confirm box.</strong> When a page asks to confirm, as a delete does, you're asked first.</li>
+  </ul>
+  <p>That's at Ask and Auto. At <strong>Full access</strong> these run without asking, but password fields stay closed at every level.</p>
+
+  <h2>Watch, stop or take over</h2>
+  <p>While an agent works a tab, a pill at the top of the page reads <strong>&lt;agent&gt; is working here</strong> with <strong>Stop</strong>. Click the page and the pill adds <strong>Take over</strong>. Once you have the tab, the agent waits: the banner says <strong>You're using this page, so &lt;agent&gt; is waiting.</strong> Press <strong>Continue</strong> to hand it back.</p>
+  <p>From a browser tab's menu you can also <strong>Give to Brigadier</strong>, so the session's agent works in one of your tabs with your sign-ins, or <strong>Take back</strong> a tab the agent has.</p>
+
+  <h2>Profiles</h2>
+  <p>Each profile keeps its own sign-ins. Manage them in Settings › Browser › <strong>Profiles</strong>, where <strong>New sessions start on</strong> picks the default.</p>
+  <ul>
+    <li><kbd>⌘</kbd><kbd>⌥</kbd><kbd>1</kbd>–<kbd>9</kbd> puts the tab in front and new tabs on profile 1 to 9.</li>
+    <li>The profile button in the browser toolbar switches a session's profile.</li>
+    <li>A project's settings have <strong>Browser profile</strong>: its sessions' tabs open signed in as that profile, and a tab can still switch.</li>
+  </ul>
+
+  <h2>DevTools and device sizes</h2>
+  <p>The toolbar's <strong>Developer tools</strong> button opens a menu:</p>
+  <ul>
+    <li><strong>DevTools</strong>, docked beside or below the page (<strong>Dock DevTools below</strong> / <strong>Dock DevTools beside</strong>). While DevTools is open on an agent's tab, the agent waits until you close it.</li>
+    <li><strong>Pick an element</strong>: click part of the page, then <strong>Add to chat</strong> puts it in your message.</li>
+    <li><strong>Device sizes</strong>: a phone, tablet, laptop or desktop size, or your own width and height, with <strong>Turn the device</strong>.</li>
+  </ul>
+
+  <h2>Previews of your dev server</h2>
+  <p>A preview is a browser tab on your dev server. An agent shows you one with <code>brigadier show</code>, which opens the page in a tab of the session, or reuses one already on that page:</p>
+  <Cmd code="brigadier show http://localhost:3000" />
+  <p>It takes only <code>http</code> and <code>https</code> addresses. To see an <code>.html</code> file rendered, the agent serves it and shows its address. The same command opens a file of the checkout in the file viewer at a line.</p>
+
+  <h2>Where links open</h2>
+  <p>Settings › Browser has two rows. Each picks <strong>Brigadier's browser</strong> or <strong>Your default browser</strong>.</p>
+  <div class="dtable"><table>
+    <thead><tr><th>Row</th><th>What it covers</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Open web links in</strong></td><td>Links in answers, search results and pull requests</td><td>Your default browser</td></tr>
+      <tr><td><strong>Open local dev URLs in</strong></td><td>localhost and other local development sites, such as a running preview</td><td>Brigadier's browser</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Clear browsing data</h2>
+  <p>Settings › Browser › <strong>Browsing data</strong> › <strong>Clear browsing data</strong> clears one profile at a time; other profiles aren't touched. Pick a time range, from <strong>Last hour</strong> to <strong>All time</strong>, and what to remove: <strong>Cookies and site data</strong>, which signs you out of most sites, and <strong>Cached images and files</strong>, which goes whole whatever the range.</p>
+
+  <h2>Import Browser Data</h2>
+  <Shot name="desk-14" alt="Settings, Import Browser Data: the Import from your browser row with the browsers found on this computer listed." />
+  <p>Bring your sign-ins from another browser on this computer, so previews and agent tabs open already signed in. Each source profile becomes its own profile here.</p>
+  <ol class="steps">
+    <li>
+      <h3>Quit the source browser</h3>
+      <p>Its cookies can't be read while it runs. If it's open, Brigadier says <strong>Quit &lt;browser&gt; first, so its cookies can be read.</strong> press <strong>I've quit it</strong> once you have.</p>
+    </li>
+    <li>
+      <h3>Open Settings › Import Browser Data</h3>
+      <p>It lists the browsers it finds, with their profiles and when you last imported each.</p>
+    </li>
+    <li>
+      <h3>Pick the profiles</h3>
+      <p>Tick each profile to bring in. Each goes to a <strong>New profile</strong>, or to <strong>Replace &lt;profile&gt;</strong>, which swaps that profile's sign-ins for these.</p>
+    </li>
+    <li>
+      <h3>Restart if asked</h3>
+      <p>Some site data finishes only when Brigadier restarts. The results then show <strong>Restart Brigadier</strong>.</p>
+    </li>
+  </ol>
+
+  <h3>What comes across</h3>
+  <ul>
+    <li>Cookies, from every supported browser.</li>
+    <li>Site storage (Local Storage and IndexedDB), from Chromium browsers.</li>
+  </ul>
+  <p>Passwords, history, bookmarks and passkeys aren't imported. The source browser's files are only read, never written.</p>
+
+  <h3>Browsers per system</h3>
+  <div class="dtable"><table>
+    <thead><tr><th>System</th><th>Browsers it looks for</th></tr></thead>
+    <tbody>
+      <tr><td>Mac</td><td>Safari; Chrome (Beta, Dev, Canary), Chromium, Helium, Arc, Dia, Brave (Beta, Nightly), Edge (Beta, Dev, Canary), Vivaldi, Opera, Thor. Other Chromium browsers are found by their folders.</td></tr>
+      <tr><td>Windows</td><td>Chrome (Beta, Dev, Canary), Chromium, Edge (Beta, Dev, Canary), Brave (Beta, Nightly), Vivaldi, Opera, Opera GX</td></tr>
+      <tr><td>Linux</td><td>Chrome (Beta, Dev), Chromium, Edge (Beta, Dev), Brave (Beta, Nightly), Vivaldi, Opera, including Snap and Flatpak installs</td></tr>
+    </tbody>
+  </table></div>
+
+  <Callout title="Chrome on Windows" tone="system">
+    <p>Current Chrome on Windows locks its cookies to Chrome itself (App-Bound encryption). Brigadier never opens those cookies, so an import from an up-to-date Chrome on Windows brings few or none.</p>
+  </Callout>
+
+  <p>Agents that use your Mac's own apps leave web pages to this browser by default: see <DocLink to="computer-use">Computer use</DocLink>.</p>
+
+  <Systems
+    mac="Imports from Safari and the Chromium browsers above. macOS asks for Keychain access to read a Chromium browser's cookie key: choose <strong>Allow</strong>. Safari needs <strong>Full Disk Access</strong> for Brigadier in System Settings › Privacy &amp; Security; press <strong>I've turned it on</strong> after granting it. You can turn it off again after the import."
+    windows="Imports from Chromium browsers only. Current Chrome's App-Bound cookies can't be read. The browsers' folders are the vendors' usual ones, not yet checked on a real Windows machine, so Brigadier should find a standard install but may miss one."
+    linux="Imports from Chromium browsers only. Where a browser keeps its cookie key in your keyring, Brigadier reads it from there. The folders for Beta, Dev, Snap and Flatpak installs are the vendors' usual ones, not yet checked on a real machine, so Brigadier should find a standard install but may miss one."
+    iphone="No browser tabs and no import on the phone. In the computer's Settings › Browser you can change <strong>Open web links in</strong> and <strong>Open local dev URLs in</strong>."
+  />
+</Docs>

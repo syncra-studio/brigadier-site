@@ -1,0 +1,46 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="notes">
+  <p>A note is a page of Markdown that belongs to a project, not to one session. Write down a spec, a checklist or what you learned, then point any session in that project at it.</p>
+
+  <Shot name="desk-12" alt="A project note open in a tab, and the message box below with an @-mention of that note in the message." caption="A note open, and a message that mentions it." />
+
+  <h2>Write a note</h2>
+  <ul>
+    <li><kbd>⌘</kbd><kbd>⇧</kbd><kbd>N</kbd> writes a new note in the project and opens it in a tab.</li>
+    <li>Under an answer, <strong>Save as note</strong> turns that reply into a new note.</li>
+    <li>A note is named by its first line until you rename it. <strong>Add icon</strong> gives it an emoji.</li>
+    <li>Notes take PNG, JPEG, GIF and WebP images.</li>
+  </ul>
+  <p>The note's menu has <strong>Show notes</strong> (the project's notes in a column beside it, pinned first, then the newest, with <strong>Search notes</strong>), <strong>Rename</strong>, <strong>Copy as Markdown</strong>, <strong>Download</strong> and <strong>Delete</strong>. A note in the column can be pinned from its <strong>More</strong> menu.</p>
+
+  <h2>Let an agent read it</h2>
+  <p>Type <code>@</code> in the message box and pick the note from <strong>Notes</strong>. The agent gets the note and its images as they were when you sent the message, so a later edit doesn't change what was sent.</p>
+  <p>Agents can also list and read the project's notes themselves with <code>brigadier notes</code>. They are told notes are read only, and to change one only when you ask.</p>
+
+  <h2>Chat beside a note</h2>
+  <p><strong>Chat about this note</strong>, at the note's lower corner, opens a chat beside it. That chat can write the note: what it writes shows at once, and if it would overwrite what you're typing, you're asked which to keep.</p>
+  <ul>
+    <li><strong>New chat</strong> starts over; <strong>History</strong> reopens an earlier one.</li>
+    <li><strong>Minimize</strong> folds it to a strip, <strong>Hide chat</strong> puts it away. Drag the divider to resize it.</li>
+  </ul>
+  <Callout title="Only beside a note">
+    <p>This side chat exists only beside a note. For anything else, start a <DocLink to="sessions">session</DocLink>.</p>
+  </Callout>
+
+  <h2>Where notes are kept</h2>
+  <p>Each note is a Markdown file in Brigadier's data folder, under its project, with its images in a folder beside it. See <a href="/docs/install#data">Where your data lives</a> for the folder on each system. Deleting a note removes it with its chat, and can't be undone.</p>
+
+  <Systems
+    mac="Everything on this page."
+    windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    iphone="The <strong>Notes</strong> sheet lists the project's notes, pinned first, and searches their text. Open one to edit its Markdown; the edit is kept when you press Done. A note's ⋯ renames, pins or deletes it. <strong>Chat about this note</strong> opens its chat, starting one with Face ID if it has none."
+  />
+</Docs>
