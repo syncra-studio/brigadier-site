@@ -127,6 +127,7 @@ export const chapters: readonly Chapter[] = [
       'Archive a session and its finished workers go with it',
     ],
     layout: 'wide',
+    under: true,
     shots: [
       { name: 'desk-02', alt: 'A worker opened from its lead, in the session’s Workers tab: Clear filters on Codex, GPT-6.2-Sol at High, with its brief, the job and login it was routed to, and its work open: the edit to search.ts, the new filters.test.ts, its test run with pass 2, fail 0 and Success, its commit, and its own box to message it.' },
       { name: 'desk-18', alt: 'The session’s Workers tab: Active 2, the adversarial review of Clear filters and Clear filters working; Done 2, the adversarial review of Empty state UI and Empty state UI.' },
