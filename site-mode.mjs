@@ -7,7 +7,7 @@
 // - Override locally with SITE_MODE=coming-soon|full and SITE_ENV=production.
 
 /** Flip to true to put the full landing page on brigadier.sh. */
-export const LAUNCHED = false;
+export const LAUNCHED = true;
 
 const branch = process.env.WORKERS_CI_BRANCH;
 export const IS_PRODUCTION = process.env.SITE_ENV ? process.env.SITE_ENV === 'production' : branch === 'main';
