@@ -285,7 +285,7 @@ export const chapters: readonly Chapter[] = [
     layout: 'wide',
     shots: [
       { name: 'desk-15', alt: 'Settings › Routing: the Write code job’s ordered list, Opus 5.5 at High, GPT-6.2-Sol at High, Sonnet 5.5 at Medium, each with its 5-hour usage, and the other jobs: Look into the codebase, Research the web, Plan and orchestrate, Quick actions, Review.' },
-      { name: 'desk-19', alt: 'Routing’s Rules, Never go above High effort, and Your results: per job, how much of each model’s work was merged and kept.' },
+      { name: 'desk-27', alt: 'Routing’s Rules, Never go above High effort, and Your results: per job, how much of each model’s work was merged and kept.' },
     ],
   },
   {
