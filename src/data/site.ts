@@ -96,7 +96,8 @@ export const steps = [
   },
 ] as const;
 
-type Shot = { name: string; alt: string };
+/** `small`: a sparse phone screen, shown small beside the others (a field, a tick). */
+type Shot = { name: string; alt: string; small?: boolean };
 type Chapter = {
   id: string;
   eyebrow: string;
@@ -153,7 +154,7 @@ export const chapters: readonly Chapter[] = [
     eyebrow: 'iPhone',
     title: 'Your computer,\nin your pocket.',
     body: [
-      'Pair your iPhone with a QR code and your sessions come with you. Read them as they work, answer approvals, start a new chat, check the changes. On your Wi-Fi it connects directly; away from home, through the free relay or Tailscale.',
+      'Pair your iPhone by scanning a QR code or typing the code your computer shows, and your sessions come with you. Read them as they work, answer approvals, start a new chat, check the changes. On your Wi-Fi it connects directly; away from home, through the free relay or Tailscale.',
     ],
     bullets: [
       'End-to-end encrypted: the relay passes sealed traffic and holds no session keys',
@@ -166,10 +167,11 @@ export const chapters: readonly Chapter[] = [
     note: 'The iPhone app is coming to the App Store',
     layout: 'phones',
     shots: [
-      { name: 'phone-01', alt: 'The iPhone app’s sessions list, with a session marked as needing you.' },
-      { name: 'phone-04', alt: 'Pairing: the iPhone shows the same six digits as the computer.' },
-      { name: 'phone-03', alt: 'The Changes sheet on the iPhone: the files a session changed, with their diff.' },
-      { name: 'phone-06', alt: 'Paired: the iPhone says You’re connected, MacBook Pro is ready on this iPhone.' },
+      { name: 'phone-01', alt: 'The iPhone app’s sessions list on MacBook Pro: in storefront, Search results empty state marked as needing you, Product page image zoom working, Checkout totals rounding, and two chats.' },
+      { name: 'phone-03', alt: 'The Changes sheet on the iPhone over the session: on its branch, the last turn’s four files, results.ts, its test, search.ts and filters.test.ts, 34 lines added.' },
+      { name: 'phone-07', alt: 'Face ID before a risky step: over the session, Turn on Full Access? Agents can use all of these without asking, Files, Commands, Internet, with Cancel and Confirm with Face ID.' },
+      { name: 'phone-04', alt: 'Pairing by code: Enter code manually, with the 16 characters the computer shows typed in, and Connect.', small: true },
+      { name: 'phone-06', alt: 'Paired: the iPhone says You’re connected, MacBook Pro is ready on this iPhone.', small: true },
     ],
   },
   {
@@ -369,7 +371,7 @@ export const faq = [
   ['Do I need an account?', 'No. There is no Brigadier account and no telemetry.'],
   ['Does Brigadier see my code or tokens?', "No. Brigadier runs locally on your computer and runs the official CLIs under your logins; your code and logins never go to Brigadier. The optional relay that lets the iPhone app reach your computer passes your sessions on end-to-end encrypted and can't read them."],
   ['Does it push or merge on its own?', "Brigadier itself doesn't push: the one push in the app is the checkbox when you create a pull request. Your session runs git and gh as plain commands when the task calls for it, at the permission level you picked."],
-  ['Can I use it from my phone?', "Yes, with the iPhone app, which is coming to the App Store. Pair it with a QR code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free, with 0.15 GB per computer a month."],
+  ['Can I use it from my phone?', "Yes, with the iPhone app, which is coming to the App Store. Pair it with a QR code or by typing a code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free, with 0.15 GB per computer a month."],
   ['Does it work on Windows and Linux?', "Yes: a Windows x64 installer, and an AppImage, .deb and .rpm for Linux x64. The Windows installer isn't code-signed yet, so SmartScreen may ask: choose More info, then Run anyway. Computer use is Mac only."],
   ['Will it run other CLIs?', 'Claude Code, Codex and OpenCode today, and OpenCode can run local models through ollama, LM Studio or vLLM with no sign-in. More are coming. Each runs as itself, under your login, and can work in a brigade.'],
 ] as const;

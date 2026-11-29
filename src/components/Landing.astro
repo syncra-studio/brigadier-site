@@ -201,7 +201,7 @@ const sizes = {
                 name={s.name}
                 alt={s.alt}
                 sizes={c.layout === 'phones' ? sizes.phone : i ? sizes.inset : c.layout === 'wide' ? sizes.wide : sizes.side}
-                class={c.layout === 'phones' ? 'ch-phone' : i ? (c.under ? 'ch-inset ch-under' : 'ch-inset') : 'ch-main'}
+                class={c.layout === 'phones' ? (s.small ? 'ch-phone ch-phone-small' : 'ch-phone') : i ? (c.under ? 'ch-inset ch-under' : 'ch-inset') : 'ch-main'}
               />
             ))}
           </div>
@@ -802,6 +802,10 @@ const sizes = {
     justify-items: center;
   }
 
+  .ch-phones .ch-note {
+    align-self: center;
+  }
+
   .ch-phones .ch-body {
     align-items: center;
     max-width: 760px;
@@ -822,7 +826,16 @@ const sizes = {
   }
 
   .ch-phones .ch-shots :global(.ch-phone) {
+    grid-row: span 2;
     filter: drop-shadow(0 24px 48px rgb(0 0 0 / 0.6));
+  }
+
+  /* Sparse screens (a field, a tick) stack small in one column, in order, beside the full-size phones. */
+  .ch-phones .ch-shots :global(.ch-phone-small) {
+    grid-row: auto;
+    width: 47%;
+    justify-self: center;
+    align-self: center;
   }
 
   @media (min-width: 760px) {
@@ -831,10 +844,13 @@ const sizes = {
       column-gap: 40px;
     }
     .ch-phones .ch-shots {
-      grid-template-columns: repeat(4, minmax(0, 280px));
+      grid-template-columns: repeat(3, minmax(0, 280px)) minmax(0, 132px);
     }
-    .ch-phones .ch-shots :global(.ch-phone:nth-child(even)) {
+    .ch-phones .ch-shots :global(.ch-phone:nth-child(2)) {
       transform: translateY(40px);
+    }
+    .ch-phones .ch-shots :global(.ch-phone-small) {
+      width: 100%;
     }
   }
 
