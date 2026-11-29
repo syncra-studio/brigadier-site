@@ -147,7 +147,7 @@ export const chapters: readonly Chapter[] = [
       'Every command shows as a row with its real output',
     ],
     layout: 'right',
-    shots: [{ name: 'desk-03', alt: 'Review on the Last turn scope: the turn’s exact diff, with a comment on a selected line.' }],
+    shots: [{ name: 'desk-03', alt: 'Review on Last turn: the turn’s exact diff, 2 files, 22 lines added, the note No test or build run this session, and your comment on line 7 of shipping.ts: Should £100 exactly ship free? This is > so a £100 basket still pays £4.95.' }],
   },
   {
     id: 'iphone',
