@@ -118,7 +118,10 @@ async function tick(a: Act<S>, ms: number, every = 400) {
     })
   }
 }
-const push = (a: Act<S>, name: string) => a.set({ focus: a.rect(name, { layout: true }) })
+// shortcut: below 760px the page shows a slice of the wide stage zoomed on the thread (Landing.astro .stage-desk), so a
+// push centred on the whole stage would slide the thread out of it; no pushes there. Pass the slice in if that changes.
+const crop = () => matchMedia('(max-width: 759px)').matches
+const push = (a: Act<S>, name: string, layout = true) => (crop() ? Promise.resolve() : a.set({ focus: a.rect(name, { layout }) }))
 
 async function script(a: Act<S>) {
   const wide = a.layout === 'wide'
@@ -193,7 +196,7 @@ async function script(a: Act<S>) {
   await a.set({ folded: true })
   // Measured where it lands on screen once the fold and the column have settled: the fold moves it by transform.
   await a.wait(900)
-  await a.set({ focus: a.rect('answer') })
+  await push(a, 'answer', false)
   await a.wait(2000)
   await a.set({ focus: null })
   await a.wait(600)
@@ -509,9 +512,9 @@ export default function Hero() {
       cursor={{ at: { wide: { x: 1500, y: 980 }, compact: { x: 420, y: 800 } }, style: 'real', idle: 1200 }}
       className="demo-01"
     >
-      {/* The first screen shows the stage's top 55-60% (D15): each push lands there. */}
+      {/* The first screen shows about the stage's top 45% (under the hero's words): each push lands there. */}
       {(s, _rect, layout) => (
-        <Camera focus={s.focus} pad={40} max={1.9} view={0.56}>
+        <Camera focus={s.focus} pad={40} max={1.9} view={0.45}>
           <Scene s={s} layout={layout} />
         </Camera>
       )}

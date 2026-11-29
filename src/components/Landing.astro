@@ -137,25 +137,20 @@ const sizes = {
   </header>
 
   <main id="main">
-    <div class="first">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-head">
-        <p class="pill hero-pill rise-in">{hero.pill}</p>
-        <h1 id="hero-title" class="hero-title rise-in" style="--d:60ms">{lines(hero.title).map((l) => <span class="ln">{l}</span>)}</h1>
-      </div>
-      <div class="hero-side">
-        <p class="hero-sub rise-in" style="--d:120ms">{hero.sub}</p>
-        <div class="hero-ctas rise-in" style="--d:180ms">
-          <Download><a class="btn btn-secondary hero-gh" href={links.repo}><Icon name="github" size={17} />View on GitHub</a></Download>
-        </div>
+      <p class="pill hero-pill rise-in">{hero.pill}</p>
+      <h1 id="hero-title" class="hero-title rise-in" style="--d:60ms">{lines(hero.title).map((l) => <span class="ln">{l}</span>)}</h1>
+      <p class="hero-sub rise-in" style="--d:120ms">{hero.sub}</p>
+      <div class="hero-ctas rise-in" style="--d:180ms">
+        <Download><a class="btn btn-secondary" href={links.repo}><Icon name="github" size={17} />View on GitHub</a></Download>
       </div>
     </section>
 
-    <div class="stage">
-      <Demo shot={hero.desk.name} alt={hero.demoAlt} sizes="(max-width: 819px) 1100px, 100vw" wide={[1440, 900]} compact={[390, 760]} focus="33% 0" eager>
+    <div class="stage rise-in-lg" style="--d:200ms">
+      <Demo shot={hero.desk.name} alt={hero.demoAlt} sizes="(max-width: 759px) 260vw, 100vw" wide={[1440, 900]} compact={[390, 760]} focus="33% 0" eager class="stage-desk">
         <HeroDemo client:load />
       </Demo>
-    </div>
+      <Visual name={hero.phone.name} alt={hero.phone.alt} sizes="(max-width: 759px) 1px, 22vw" eager class="stage-phone" />
     </div>
 
     <ul class="proof wrap" aria-label="At a glance">
@@ -566,196 +561,79 @@ const sizes = {
     font-size: 14px;
   }
 
-  /* The first screen is the app at work (D15): the words set tight above it, H1 left and the sub and download beside
-     it, so the window's top sits near 40% of the screen and the run plays above the fold. */
-  .first {
-    position: relative;
-    /* The dusk lamp: cool light from above, pooled where the window's top edge meets it. */
-    background:
-      radial-gradient(ellipse 55% 42% at 50% 42%, rgb(131 195 255 / 0.17), transparent 72%),
-      radial-gradient(ellipse 90% 60% at 50% 0%, rgb(255 255 255 / 0.04), transparent 70%);
-  }
-
+  /* Hero: the words, then one real desktop shot from edge to edge with the iPhone in front */
   .hero {
-    /* Above the stage's halo, which spills up behind the words. */
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
-    align-items: end;
-    gap: 24px clamp(32px, 4vw, 72px);
-    max-width: 1680px;
-    margin: 0 auto;
-    padding: clamp(20px, 4.4vh, 56px) var(--pad) clamp(24px, 4vh, 44px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(18px, min(2.6vw, 2.8vh), 48px) var(--pad) clamp(16px, min(2vw, 2.4vh), 32px);
+    text-align: center;
   }
 
   .hero-pill {
-    margin-bottom: 18px;
+    margin-bottom: clamp(12px, 1.6vh, 20px);
     font-size: 12px;
   }
 
   .hero-title {
-    font-size: clamp(34px, 4vw, 80px);
-    line-height: 1;
-    letter-spacing: -0.045em;
-    font-weight: 540;
+    font-size: clamp(33px, min(6.1vw, 8.4vh), 88px);
+    line-height: 1.02;
+    letter-spacing: -0.042em;
+    font-weight: 500;
   }
 
   .hero-sub {
+    max-width: 1020px;
+    padding-top: clamp(12px, 1.8vh, 20px);
     color: var(--muted);
-    font-size: clamp(15px, 1.05vw, 17px);
+    font-size: clamp(16px, 1.3vw, 18px);
     line-height: 1.5;
   }
 
   .hero-ctas {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    padding-top: 18px;
+    justify-content: center;
+    gap: 12px;
+    padding-top: clamp(16px, 2.4vh, 26px);
   }
 
-  .hero-ctas :global(.dl-more) {
-    margin: 0;
-    text-align: left;
-  }
-
-  /* Side by side, the words line up just inside the window's edge, not on the page's wider column. */
-  @media (min-width: 1100px) {
-    .hero {
-      padding-inline: calc(clamp(16px, 2.2vw, 44px) + 24px);
-    }
-  }
-
-  @media (max-width: 1099px) {
-    .hero {
-      grid-template-columns: minmax(0, 1fr);
-      max-width: 720px;
-    }
-  }
-
-  /* A phone: one download and GitHub as a line, no pill, so the window's first rows are on the first screen. */
-  @media (max-width: 599px) {
-    .hero {
-      gap: 12px;
-      padding-top: 16px;
-      padding-bottom: 22px;
-    }
-    /* The Intel choice goes only while the Apple silicon one shows: an Intel Mac that was detected keeps its button. */
-    .hero-pill,
-    .hero-ctas :global([data-arch='arm']:not([hidden]) ~ [data-arch='x86']) {
-      display: none;
-    }
-    .hero-ctas {
-      padding-top: 6px;
-    }
-    .hero-gh {
-      height: auto;
-      padding: 0;
-      background: none;
-      color: var(--muted);
-      font-size: 13px;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .hero-gh :global(svg) {
-      display: none;
-    }
-  }
-
-  /* The hero's stage: demo-01 from edge to edge, a lit object on the ground, its foot fading on a 1px horizon. */
   .stage {
     position: relative;
     width: 100%;
-    /* The halo spills above the window, so only the sides clip. */
-    overflow-x: clip;
+    overflow: hidden;
     padding-bottom: clamp(24px, 5vw, 80px);
-    perspective: 2000px;
-    isolation: isolate;
+    background: radial-gradient(60% 55% at 50% 40%, rgb(255 255 255 / 0.07), transparent 70%);
   }
 
-  /* From 1100px the window is an object on the ground: a slim gutter, its own rounded edge, the halo around it. */
-  @media (min-width: 1100px) {
-    .stage {
-      padding-inline: clamp(16px, 2.2vw, 44px);
-    }
-    .stage :global(.demo-box) {
-      border: 1px solid rgb(255 255 255 / 0.1);
-      border-radius: 14px 14px 0 0;
-    }
+  /* At least 820px, so the demo always plays its wide cut, as the shot showed (the stage goes compact below 820). */
+  .stage :global(.stage-desk) {
+    width: max(100vw, 820px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent);
+    mask-image: linear-gradient(to bottom, #000 90%, transparent);
   }
 
-  .stage::after {
-    content: '';
-    position: absolute;
-    left: 10%;
-    right: 10%;
-    bottom: clamp(24px, 5vw, 80px);
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgb(131 195 255 / 0.35), transparent);
-    pointer-events: none;
-  }
-
-  .stage :global(.demo) {
-    position: relative;
-  }
-
-  .stage :global(.demo-box) {
-    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent);
-    mask-image: linear-gradient(to bottom, #000 88%, transparent);
-  }
-
-  /* The lamp on the window: its top edge catches the light, and a soft cool wash falls across its top. */
-  .stage :global(.demo)::before,
-  .stage :global(.demo)::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    width: min(100%, 2880px);
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-
-  /* The lit top edge, brightest under the lamp. */
-  .stage :global(.demo)::before {
-    z-index: 1;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.3) 22%, rgb(210 235 255 / 0.85) 50%, rgb(255 255 255 / 0.3) 78%, transparent);
-  }
-
-  /* The lamp's halo behind the window: it pools above the top edge and rims the sides. */
-  .stage :global(.demo)::after {
-    z-index: -1;
-    top: -220px;
-    height: 620px;
-    background:
-      radial-gradient(ellipse 46% 42% at 50% 220px, rgb(131 195 255 / 0.3), transparent 70%),
-      radial-gradient(ellipse 80% 60% at 50% 220px, rgb(131 195 255 / 0.1), transparent 75%);
-  }
-
-  /* And a soft cool wash across the window's top, as if the lamp hangs over it. */
-  .stage :global(.demo-box)::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    background: radial-gradient(ellipse 55% 34% at 50% 0%, rgb(160 210 255 / 0.13), transparent 72%);
-    mix-blend-mode: screen;
-    pointer-events: none;
-  }
-
-  /* The entrance, once: the window rises out of a slight tilt and settles flat as the run starts. */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html.js:not(.paused)) .stage :global(.demo) {
-      transform-origin: 50% 0;
-      animation: window-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  /* On a phone the window is zoomed in on its thread, so it stays readable. */
+  @media (max-width: 759px) {
+    .stage :global(.stage-desk) {
+      width: 260vw;
+      margin-left: -48vw;
     }
   }
 
-  @keyframes window-in {
-    from {
-      opacity: 0;
-      transform: translateY(48px) rotateX(16deg) scale(0.94);
+  /* In front of the window's right edge, below the rail's Workers line (top 26% of the window). */
+  .stage :global(.stage-phone) {
+    position: absolute;
+    top: calc(100vw * 1802 / 2882 * 0.26);
+    right: 4vw;
+    width: 22vw;
+    filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.7));
+  }
+
+  /* On a phone the iPhone would hide the thread; the iPhone chapter shows it instead. */
+  @media (max-width: 759px) {
+    .stage :global(.stage-phone) {
+      display: none;
     }
   }
 

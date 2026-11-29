@@ -13,6 +13,8 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   prefetch: false,
+  // astro dev: pre-bundle React, or react-dom/client is served as CommonJS and the islands fail to hydrate.
+  vite: { optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime'] } },
   integrations: [
     react(),
     sitemap(),
