@@ -97,7 +97,7 @@ const lines = (t: string) => t.split('\n');
 // Shots beside text bleed to the viewport's edge on wide screens; full-width ones span it.
 const sizes = {
   wide: '(min-width: 1680px) 1600px, calc(100vw - 32px)',
-  side: '(min-width: 1024px) 60vw, 100vw',
+  side: '(min-width: 1280px) 60vw, 100vw',
   inset: '(max-width: 759px) 100vw, (min-width: 1024px) 34vw, 50vw',
   phone: '(min-width: 1024px) 280px, 44vw',
 };
@@ -870,13 +870,16 @@ const sizes = {
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1280px) {
     .ch-left,
     .ch-right {
       display: grid;
       grid-template-columns: minmax(340px, 5fr) 7fr;
       align-items: center;
       column-gap: 64px;
+    }
+    .ch-right {
+      grid-template-columns: 7fr minmax(340px, 5fr);
     }
     .ch-right .ch-text {
       order: 2;
