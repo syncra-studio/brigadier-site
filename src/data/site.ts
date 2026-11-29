@@ -207,7 +207,7 @@ export const chapters: readonly Chapter[] = [
       'Keep it working with the lid closed, on Mac and Linux, if you turn that on; a Mac sleeps again at 10% battery',
     ],
     layout: 'right',
-    shots: [{ name: 'desk-05', alt: 'The Good morning card: what was done, each with its proof, what is left, and what it decided.' }],
+    shots: [{ name: 'desk-05', alt: 'The Good morning card after an Overnight session, Search tag links: 4 of 4 tests pass, reviewed by Codex with no findings, 1 commit on the branch; Done, with its proof; Not done, the last tag kept, with why and what would do it; and Decided for you, plain links over a select that needs JavaScript.' }],
   },
   {
     id: 'browser',
@@ -272,7 +272,7 @@ export const chapters: readonly Chapter[] = [
       'Off until you turn it on in Settings › Computer use. Mac only',
     ],
     layout: 'right',
-    shots: [{ name: 'desk-11', alt: 'Settings › Computer use beside a thread whose rows are brigadier computer commands.' }],
+    shots: [{ name: 'desk-11', alt: 'Settings › Computer use, Enable: Let sessions use apps on this Mac, off until you turn it on; Show cursor, on; Web pages in Brigadier’s browser, on.' }],
   },
   {
     id: 'models',
