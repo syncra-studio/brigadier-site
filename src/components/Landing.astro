@@ -141,7 +141,7 @@ const sizes = {
 
     <div class="stage rise-in-lg" style="--d:200ms">
       <Visual name={hero.desk.name} alt={hero.desk.alt} sizes="(max-width: 759px) 260vw, 100vw" eager class="stage-desk" />
-      <Visual name={hero.phone.name} alt={hero.phone.alt} sizes="(max-width: 759px) 36vw, (min-width: 1900px) 360px, 17vw" eager class="stage-phone" />
+      <Visual name={hero.phone.name} alt={hero.phone.alt} sizes="(max-width: 759px) 1px, 22vw" eager class="stage-phone" />
     </div>
 
     <ul class="proof wrap" aria-label="At a glance">
@@ -584,19 +584,22 @@ const sizes = {
       width: 260vw;
       margin-left: -48vw;
     }
-    .stage :global(.stage-phone) {
-      right: 4vw;
-      width: 36vw;
-    }
   }
 
+  /* In front of the window's right edge, below the rail's Workers line (top 26% of the window). */
   .stage :global(.stage-phone) {
     position: absolute;
-    top: clamp(20px, 3vw, 56px);
-    right: 6vw;
-    width: 17vw;
-    max-width: 360px;
+    top: calc(100vw * 1802 / 2882 * 0.26);
+    right: 4vw;
+    width: 22vw;
     filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.7));
+  }
+
+  /* On a phone the iPhone would hide the thread; the iPhone chapter shows it instead. */
+  @media (max-width: 759px) {
+    .stage :global(.stage-phone) {
+      display: none;
+    }
   }
 
   /* Facts strip: proof right after the hero */
