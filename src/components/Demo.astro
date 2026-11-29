@@ -1,7 +1,7 @@
 ---
-// A demo's slot: the real shot it reproduces is always in the HTML (lazy, so it costs nothing while the demo plays);
-// CSS hides it only while a demo may play (html.js, motion allowed, not paused), and the island in the slot then
-// fills a box of the stage's own shape, wide or compact, so nothing shifts when it mounts (D16, D17).
+// A demo's slot. Its frame always has the stage's own shape, wide or compact, so nothing on the page moves when the
+// demo mounts, pauses or resumes. The real shot it reproduces fills that frame until the island has mounted, and again
+// under reduced motion, with no script, or with Pause animations on (D16, D17); the island marks the frame data-live.
 import Visual from './Visual.astro';
 
 interface Props {
@@ -11,15 +11,20 @@ interface Props {
   /** The stage's design sizes, wide and compact (the stage goes compact below 820px of container). */
   wide: [number, number];
   compact: [number, number];
+  /** Where the shot is cropped in the compact frame (object-position), e.g. on the thread. */
+  focus?: string;
+  eager?: boolean;
   class?: string;
 }
 
-const { shot, alt, sizes, wide, compact, class: cls } = Astro.props;
+const { shot, alt, sizes, wide, compact, focus = '50% 0', eager = false, class: cls } = Astro.props;
 ---
 
-<div class:list={['demo', cls]} role="img" aria-label={alt} style={`--ar-wide:${wide[0]}/${wide[1]};--ar-compact:${compact[0]}/${compact[1]}`}>
-  <Visual name={shot} alt={alt} sizes={sizes} class="demo-shot" />
-  <div class="demo-live" aria-hidden="true"><slot /></div>
+<div class:list={['demo', cls]}>
+  <div class="demo-box" role="img" aria-label={alt} style={`--ar-wide:${wide[0]}/${wide[1]};--ar-compact:${compact[0]}/${compact[1]};--focus:${focus}`}>
+    <Visual name={shot} alt="" sizes={sizes} eager={eager} class="demo-shot" />
+    <div class="demo-live" aria-hidden="true"><slot /></div>
+  </div>
 </div>
 
 <style>
@@ -27,23 +32,41 @@ const { shot, alt, sizes, wide, compact, class: cls } = Astro.props;
     container-type: inline-size;
   }
 
-  .demo-live {
-    display: none;
+  .demo-box {
+    position: relative;
+    overflow: hidden;
+    margin-inline: auto;
+    aspect-ratio: var(--ar-wide);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html.js:not(.paused)) .demo :global(.demo-shot) {
-      display: none;
+  /* shortcut: every stage goes compact below 820px (Stage's compact.below); pass it in if one ever differs.
+     The compact stage stops growing at 440px, so a tablet doesn't get a phone cut at twice its size. */
+  @container (width < 820px) {
+    .demo-box {
+      max-width: 440px;
+      aspect-ratio: var(--ar-compact);
     }
-    :global(html.js:not(.paused)) .demo-live {
-      display: block;
-      aspect-ratio: var(--ar-wide);
-    }
-    /* shortcut: every stage goes compact below 820px (Stage's compact.below); pass it in if one ever differs. */
-    @container (width < 820px) {
-      :global(html.js:not(.paused)) .demo-live {
-        aspect-ratio: var(--ar-compact);
-      }
-    }
+  }
+
+  .demo-box :global(.demo-shot),
+  .demo-live {
+    position: absolute;
+    inset: 0;
+    /* The shot's own aspect-ratio would win over the insets. */
+    height: 100%;
+  }
+
+  .demo-box :global(.demo-shot picture) {
+    display: block;
+    height: 100%;
+  }
+
+  .demo-box :global(.demo-shot img) {
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+
+  .demo-box[data-live] :global(.demo-shot) {
+    visibility: hidden;
   }
 </style>

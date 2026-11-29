@@ -16,14 +16,15 @@
 .demo-01 .bx[data-layout='compact'] .bx-dock { left: 12px; width: 366px; }
 .demo-01 .bx[data-layout='compact'] .bx-top .bx-ib { display: none; }
 .demo-01 .bx[data-layout='compact'] .bx-bubble { max-width: 85%; }
-.demo-01 .bx[data-layout='compact'] .bx-strip { margin: 0 14px; }
+.demo-01 .bx[data-layout='compact'] .bx-strip { margin: 0 6px; padding: 0 10px 0 14px; gap: 6px; }
+.demo-01 .bx[data-layout='compact'] .face { gap: 6px; }
 .demo-01 .bx[data-layout='compact'] .bx-shell pre { font-size: 11px; }
 
 .demo-01 .gl { display: inline-flex; margin-right: -4px; }
 .demo-01 .gs { display: inline-flex; width: 16px; margin-right: 4px; transition: width 300ms ease, margin 300ms ease, opacity 250ms ease; }
 .demo-01 .gs[data-off] { width: 0; margin-right: 0; opacity: 0; }
-.demo-01 .faces { flex: 1; display: grid; }
-.demo-01 .face { grid-area: 1 / 1; display: flex; align-items: center; gap: 8px; }
+.demo-01 .faces { flex: 1; display: grid; min-width: 0; }
+.demo-01 .face { grid-area: 1 / 1; display: flex; align-items: center; gap: 8px; white-space: nowrap; min-width: 0; }
 .demo-01 .face[data-off] { pointer-events: none; }
 
 .demo-01 .bx-work { transition: opacity 400ms ease; }

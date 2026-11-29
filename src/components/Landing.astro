@@ -147,7 +147,7 @@ const sizes = {
     </section>
 
     <div class="stage rise-in-lg" style="--d:200ms">
-      <Demo shot={hero.desk.name} alt={hero.demoAlt} sizes="(max-width: 759px) 260vw, 100vw" wide={[1440, 900]} compact={[390, 760]}>
+      <Demo shot={hero.desk.name} alt={hero.demoAlt} sizes="(max-width: 819px) 1100px, 100vw" wide={[1440, 900]} compact={[390, 760]} focus="33% 0" eager>
         <HeroDemo client:load />
       </Demo>
     </div>
@@ -639,17 +639,6 @@ const sizes = {
     mask-image: linear-gradient(to bottom, #000 88%, transparent);
   }
 
-  .stage :global(.demo-shot) {
-    width: max(100vw, 720px);
-  }
-
-  /* With no demo playing on a phone, the real shot is zoomed in on its thread, so it stays readable. */
-  @media (max-width: 759px) {
-    .stage :global(.demo-shot) {
-      width: 260vw;
-      margin-left: -48vw;
-    }
-  }
 
   .pause .if-off,
   .pause[aria-pressed='true'] .if-on {
