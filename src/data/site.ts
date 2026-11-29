@@ -3,7 +3,7 @@
 
 export const VERSION = '0.2.0';
 export const VERSION_LABEL = 'v0.2.0';
-// The user docs and the universal DMG exist only on the alpha's tag.
+// The universal DMG exists only on the alpha's tag.
 const ALPHA = 'v0.1.0-alpha';
 export const REPO = 'https://github.com/syncra-studio/brigadier';
 export const REPO_LABEL = 'github.com/syncra-studio/brigadier';
@@ -24,7 +24,9 @@ export const links = {
   dmg: `${REPO}/releases/download/${ALPHA}/Brigadier-0.1.0-alpha-universal.dmg`,
   releases: `${REPO}/releases`,
   homebrew: 'https://github.com/syncra-studio/homebrew-tap',
-  privacy: `${REPO}/blob/${ALPHA}/docs/user/privacy.md`,
+  docs: `${site.url}/docs`,
+  install: `${site.url}/docs/install`,
+  privacy: `${site.url}/docs/privacy`,
   license: `${REPO}/blob/main/LICENSE`,
   issues: `${REPO}/issues/new/choose`,
   security: `${REPO}/security/advisories/new`,

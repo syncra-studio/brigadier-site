@@ -33,6 +33,7 @@ const nav = [
   ['Benchmarks', '#benchmarks'],
   ['Roadmap', '#roadmap'],
   ['FAQ', '#faq'],
+  ['Docs', '/docs'],
 ] as const;
 
 const tourMobile = [
@@ -74,6 +75,7 @@ const jsonLd = {
       operatingSystem: 'macOS 14 Sonoma or later, Windows, Linux',
       softwareVersion: VERSION,
       downloadUrl: downloads.all,
+      installUrl: links.install,
       releaseNotes: links.releases,
       license: 'https://opensource.org/license/mit',
       isAccessibleForFree: true,
@@ -396,7 +398,7 @@ const lines = (t: string) => t.split('\n');
       <section id="faq" class="faq" aria-labelledby="faq-title">
         <div class="faq-intro">
           <h2 id="faq-title" class="faq-title">Questions</h2>
-          <p class="lede">The short answers.</p>
+          <p class="lede">The short answers. The long ones are in the <a class="link" href="/docs">docs</a>.</p>
         </div>
         <div class="faq-list">
           {
@@ -445,6 +447,7 @@ const lines = (t: string) => t.split('\n');
           <h2>Product</h2>
           <ul>
             <li><a href={downloads.all}>All downloads</a></li>
+            <li><a href="/docs">Docs</a></li>
             <li><a href={links.homebrew}>Homebrew</a></li>
             <li><a href={links.releases}>Releases</a></li>
             <li><a href="/relay">Brigadier Relay</a></li>

@@ -1,0 +1,45 @@
+---
+import Doc from '../../layouts/Doc.astro';
+import { BREW, downloads, links } from '../../data/site';
+---
+
+<Doc title="Install" description="Install Brigadier on Mac, Windows or Linux, check the download, update and uninstall." path="/docs/install">
+  <h1>Install</h1>
+  <p>You also need at least one supported coding CLI. Brigadier's setup can install it and sign you in.</p>
+
+  <h2>Mac</h2>
+  <p>macOS 14 Sonoma or later. Download for <a href={downloads.macArm}>Apple silicon</a> or <a href={downloads.macIntel}>Intel</a>, open the dmg and drag Brigadier to Applications. It is signed and notarized.</p>
+  <p>Or with Homebrew: <code>{BREW}</code></p>
+
+  <h2>Windows</h2>
+  <p>Windows on x64. Run <a href={downloads.windows}>Brigadier-Setup.exe</a>; it installs for your account. It isn't code-signed yet: if SmartScreen stops it, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+
+  <h2>Linux</h2>
+  <p>x64. Pick one:</p>
+  <ul>
+    <li><a href={downloads.appImage}>AppImage</a>: <code>chmod +x Brigadier.AppImage</code>, then run it.</li>
+    <li><a href={downloads.deb}>.deb</a>: <code>sudo apt install ./brigadier_amd64.deb</code></li>
+    <li><a href={downloads.rpm}>.rpm</a>: <code>sudo dnf install ./brigadier.x86_64.rpm</code></li>
+  </ul>
+
+  <h2>Check a download</h2>
+  <p>Each release's <code>SHA256SUMS</code> is signed with our key. The steps are in <a href={links.verify}>Verify a download</a>.</p>
+
+  <h2>Updating</h2>
+  <p>Brigadier checks for a new version a minute after it opens, then every six hours, and downloads it in the background. Choose <strong>Restart to update</strong> when you're ready; your sessions keep running through the restart.</p>
+  <p>On Linux the AppImage, .deb and .rpm all update this way; a .deb or .rpm update asks for your password. A Homebrew install updates itself too; <code>brew upgrade --cask --greedy brigadier</code> updates it from Homebrew.</p>
+
+  <h2 id="uninstall">Uninstall</h2>
+  <ul>
+    <li>Mac: quit Brigadier and drag it from Applications to the Trash. With Homebrew: <code>brew uninstall --cask brigadier</code>, which also stops Brigadier's background service.</li>
+    <li>Windows: uninstall Brigadier in Settings › Apps.</li>
+    <li>Linux: delete the AppImage, or <code>sudo apt remove brigadier</code> or <code>sudo dnf remove brigadier</code>.</li>
+  </ul>
+  <p>If Brigadier's background service is still running afterwards, restarting the computer stops it.</p>
+  <p>Your sessions, chats and settings stay in Brigadier's data folder, so a later install picks them up. To remove them too, delete it:</p>
+  <ul>
+    <li>Mac: <code>~/Library/Application Support/Brigadier</code></li>
+    <li>Windows: <code>%LOCALAPPDATA%\Brigadier</code></li>
+    <li>Linux: <code>~/.local/share/Brigadier</code></li>
+  </ul>
+</Doc>

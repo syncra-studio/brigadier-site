@@ -1,0 +1,17 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { links } from '../data/site';
+---
+
+<Doc title="Docs" description="Short guides to Brigadier 0.2.0 on Mac, Windows and Linux." path="/docs">
+  <h1>Docs</h1>
+  <p>Short guides to Brigadier 0.2.0 on Mac, Windows and Linux.</p>
+  <ul>
+    <li><a href="/docs/install">Install</a>: download, verify, update and uninstall.</li>
+    <li><a href="/docs/get-started">Get started</a>: setup and your first session.</li>
+    <li><a href="/docs/features">Features</a>: what Brigadier does, and on which systems.</li>
+    <li><a href="/docs/privacy">Privacy on your computer</a>: what stays local and what Brigadier contacts.</li>
+    <li><a href="/docs/troubleshooting">Troubleshooting</a>: when something doesn't work.</li>
+  </ul>
+  <p>Found a bug or missing something? Use <strong>Send Feedback</strong> in the app, or <a href={links.issues}>open an issue</a>.</p>
+</Doc>

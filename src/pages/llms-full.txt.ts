@@ -21,6 +21,7 @@ Version ${VERSION}. Free and open source (MIT). Mac, Windows and Linux; computer
 - Download for Linux: ${downloads.appImage}, ${downloads.deb}, ${downloads.rpm}
 - All downloads: ${downloads.all}
 - Homebrew (Mac): \`${BREW}\`
+- Docs: ${links.docs}
 - Source: ${links.repo}
 - Requirements: ${requirements}
 

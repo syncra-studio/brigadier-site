@@ -25,7 +25,8 @@ ${site.name} is a desktop app for Mac, Windows and Linux (version ${VERSION}). I
 
 ${SITE_MODE === 'full' ? `- [Full page as markdown](${site.url}/llms-full.txt): everything on brigadier.sh in one file\n` : ''}${SITE_MODE === 'full' ? dl : `- [Download the DMG](${links.dmg})`}
 - [Source code on GitHub](${links.repo})
-- [Privacy](${links.privacy})
+- [Docs](${links.docs}): install, get started, features, privacy, troubleshooting
+- [Privacy on your computer](${links.privacy})
 - [Releases](${links.releases})
 
 ## FAQ

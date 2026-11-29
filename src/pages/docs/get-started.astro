@@ -1,0 +1,30 @@
+---
+import Doc from '../../layouts/Doc.astro';
+---
+
+<Doc title="Get started" description="Brigadier's setup screens and your first session." path="/docs/get-started">
+  <h1>Get started</h1>
+
+  <h2>Setup</h2>
+  <p>The first time Brigadier opens, it walks you through four short screens:</p>
+  <ol>
+    <li><strong>Name</strong>: what Brigadier calls you.</li>
+    <li><strong>Connect your agents</strong>: each supported coding CLI shows what it needs next. <strong>Install</strong> runs the CLI's own installer; <strong>Sign in</strong> runs its own sign-in, in your browser. You need one ready to continue.</li>
+    <li><strong>Connect GitHub or GitLab</strong>: to push and open pull or merge requests from your sessions. <strong>Skip for now</strong> if you don't use them.</li>
+    <li><strong>What should we work on?</strong> Pick folders on your computer, repositories from your GitHub accounts, or start a new one. You can also continue without a project.</li>
+  </ol>
+
+  <h2>Add a project</h2>
+  <p>Press <strong>+</strong> (Add project) beside Projects in the sidebar. Until you turn on <strong>Trust this folder</strong> for a project, its sessions start at Ask.</p>
+
+  <h2>Your first session</h2>
+  <p>Type the task in plain words and send it. Pick the agent and model in the message box, and how much it may do on its own:</p>
+  <ul>
+    <li><strong>Ask</strong>: asks before edits and commands.</li>
+    <li><strong>Auto</strong>: works on its own, asks before risky actions.</li>
+    <li><strong>Full access</strong>: unrestricted access to the internet and all your files.</li>
+  </ul>
+  <p>In a git project a session works in its own worktree, a separate copy of the files on its own branch, unless you choose otherwise. A bigger task can start <strong>workers</strong>, each on any of your agents in its own worktree; you can open and message each one.</p>
+  <p>Each session runs in a process of its own, so quitting or restarting the app leaves your agents working.</p>
+  <p>Next: <a href="/docs/features">Features</a>.</p>
+</Doc>

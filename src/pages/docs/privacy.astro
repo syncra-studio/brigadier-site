@@ -1,0 +1,28 @@
+---
+import Doc from '../../layouts/Doc.astro';
+---
+
+<Doc title="Privacy on your computer" description="What the Brigadier app keeps on your computer and what it contacts." path="/docs/privacy">
+  <h1>Privacy on your computer</h1>
+  <p>There is no Brigadier account and no telemetry. The app runs on your computer.</p>
+
+  <h2>Your agents</h2>
+  <p>Brigadier runs the coding CLIs you install, unmodified, with their own sign-ins, and holds no API key of its own. What you send an agent goes to its provider as it would from your terminal, under that provider's terms.</p>
+
+  <h2>What stays on your computer</h2>
+  <ul>
+    <li>Your sessions, chats and settings, in Brigadier's data folder (see <a href="/docs/install#uninstall">Uninstall</a> for where it is).</li>
+    <li>The secret values of your plugins: in the macOS Keychain, in the Secret Service on Linux (GNOME Keyring or KWallet), and on Windows in a file only your Windows account can open.</li>
+  </ul>
+
+  <h2>What Brigadier contacts</h2>
+  <ul>
+    <li>GitHub, for its own updates.</li>
+    <li>An agent's official installer, only when you press Install.</li>
+    <li>GitHub or GitLab, when you connect them, for your repositories and pull requests.</li>
+    <li>The sites of plugins you browse or add, and the MCP servers you sign in to.</li>
+    <li>The pages you or your agents open in the built-in browser.</li>
+    <li>Send Feedback files your note as an issue under your own GitHub account.</li>
+  </ul>
+  <p>Reaching your computer from the iPhone app goes through Brigadier Relay; the <a href="/privacy">privacy policy</a> covers it.</p>
+</Doc>

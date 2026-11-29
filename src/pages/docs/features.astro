@@ -1,0 +1,41 @@
+---
+import Doc from '../../layouts/Doc.astro';
+---
+
+<Doc title="Features" description="What Brigadier does, and which systems each feature runs on." path="/docs/features">
+  <h1>Features</h1>
+  <p>Everything here works on Mac, Windows and Linux unless it says otherwise.</p>
+
+  <h2>Sessions and workers</h2>
+  <ul>
+    <li><strong>Workers.</strong> A session hands parts of its task to workers on any of your agents. Open and message each one; its agent merges its branch with git.</li>
+    <li><strong>A second agent checks.</strong> With two agents set up, turn it on in Settings › Routing: a worker that ends with commits is reviewed by a different agent, which gets one turn to fix the findings.</li>
+    <li><strong>Queue or steer.</strong> A message sent while an agent works waits in a list you can edit and reorder, or goes into the turn now.</li>
+    <li><strong>Fork and rewind.</strong> Branch a chat from an earlier answer, even on another agent, or edit an earlier message and undo the file changes since, where Brigadier recorded them.</li>
+    <li><strong>Switch agents.</strong> Move a chat to another agent mid-way; it starts from a hand-off of the chat so far.</li>
+    <li><strong>Sessions talk.</strong> Agents can message other sessions and search past ones.</li>
+    <li><strong>Overnight.</strong> Agree on a list and start the night, at Full access. In the morning a card says what was done, decided and left out.</li>
+  </ul>
+
+  <h2>Your work</h2>
+  <ul>
+    <li><strong>Pull requests.</strong> Read diffs and comment on them, open a pull request, and review and merge GitHub pull requests from one inbox.</li>
+    <li><strong>Mockups.</strong> Before a big UI change, have variants drawn as live pages, pin notes on them and pick one to build.</li>
+    <li><strong>Notes.</strong> Markdown notes per project that you can mention in a chat.</li>
+    <li><strong>History search.</strong> Search everything said in any session, archived ones too.</li>
+    <li><strong>Built-in browser.</strong> Agents read and use web pages in it.</li>
+  </ul>
+
+  <h2>Agents and setup</h2>
+  <ul>
+    <li><strong>Routing.</strong> In Settings › Routing, list which agent, model and effort each kind of work gets.</li>
+    <li><strong>Accounts and usage.</strong> Some agents can have several accounts; see what each one has left.</li>
+    <li><strong>One plugin setup.</strong> Add a skill or MCP server once and every agent has it.</li>
+  </ul>
+
+  <h2>Only on some systems</h2>
+  <ul>
+    <li><strong>Computer use</strong>, Mac only. Off until you turn it on. Agents can then use other Mac apps while your mouse and keyboard stay yours; Stop is in the menu bar.</li>
+    <li><strong>Keep working with the lid closed</strong>, Mac and Linux, not Windows. Turn it on in Settings › General; on Linux it shows only where the system allows it.</li>
+  </ul>
+</Doc>

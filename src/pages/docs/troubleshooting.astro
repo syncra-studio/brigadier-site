@@ -1,0 +1,26 @@
+---
+import Doc from '../../layouts/Doc.astro';
+import { links } from '../../data/site';
+---
+
+<Doc title="Troubleshooting" description="What to do when Brigadier or an agent doesn't work." path="/docs/troubleshooting">
+  <h1>Troubleshooting</h1>
+
+  <h2>An agent isn't there or isn't signed in</h2>
+  <p>Open Settings › Providers. It shows how each agent stands; one that isn't set up has <strong>Set up</strong>, and Accounts has <strong>Sign in</strong>.</p>
+
+  <h2>"Brigadier isn't running"</h2>
+  <p>The app can't reach its background service. Quit Brigadier and open it again; your sessions run in processes of their own and keep their work.</p>
+
+  <h2>Windows stops the installer</h2>
+  <p>The installer isn't code-signed yet. In the SmartScreen window choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+
+  <h2>A setting is missing</h2>
+  <p>Computer use is Mac-only, and keeping working with the lid closed isn't on Windows. See <a href="/docs/features">Features</a>.</p>
+
+  <h2>Logs</h2>
+  <p>The background service writes <code>daemon.log</code> in Brigadier's data folder (see <a href="/docs/install#uninstall">Uninstall</a> for where it is).</p>
+
+  <h2>Still stuck</h2>
+  <p>Use <strong>Send Feedback</strong> in the sidebar, or <a href={links.issues}>open an issue</a>.</p>
+</Doc>
