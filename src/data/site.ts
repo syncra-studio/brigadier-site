@@ -14,8 +14,8 @@ export const site = {
   name: 'Brigadier',
   title: 'Brigadier: your coding agents, working as a brigade',
   description:
-    'Brigadier is a free, open-source app for Mac, Windows and Linux that runs Claude Code, Codex and OpenCode, the official CLIs under your own logins, with a brigade of workers behind every session, each in its own git worktree.',
-  tagline: 'Claude Code, Codex and OpenCode, under your own logins. A brigade behind every session, and your iPhone in your pocket.',
+    'Brigadier is a free, open-source app for Mac, Windows and Linux that runs your coding CLIs, the official ones under your own logins, with a brigade of workers behind every session, each in its own git worktree.',
+  tagline: 'Your coding CLIs, under your own logins. A brigade behind every session.',
   publisher: 'Syncra Studio',
 };
 
@@ -54,7 +54,7 @@ export const requirements =
 export const hero = {
   pill: `${VERSION_LABEL} · Mac, Windows and Linux · iPhone app coming to the App Store`,
   title: 'Your coding agents,\nworking as a brigade.',
-  sub: 'Claude Code, Codex and OpenCode, the official CLIs under your own logins. A session splits big jobs across workers in their own git worktrees, has another company’s model check the risky work, and brings it all back to your branch.',
+  sub: 'The official coding CLIs you already use, under your own logins. A session splits big jobs across workers in their own git worktrees, has another company’s model check the risky work, and brings it all back to your branch.',
   desk: {
     name: 'desk-01',
     alt: 'The Brigadier app mid-task: the session Search results empty state split the job into two workers, Empty state UI on Claude Code and Clear filters on Codex. Its adversarial review finished, and the thread shows the real git merge of the worker’s branch, 2 files changed, Success, then Merged. Waiting on Clear filters. The rail shows the branch with 1 worker working and 2 done.',
@@ -72,8 +72,8 @@ export const proof = [
   ['user-x', 'No account'],
   ['eye-off', 'No telemetry'],
   ['monitor', 'Mac · Windows · Linux'],
-  ['terminal', 'Claude Code · Codex · OpenCode'],
-  ['cpu', 'Local models through OpenCode'],
+  ['terminal', 'The official CLIs, your logins'],
+  ['cpu', 'Local models, no sign-in'],
   ['smartphone', 'iPhone, end-to-end encrypted'],
 ] as const;
 
@@ -114,7 +114,7 @@ export const chapters: readonly Chapter[] = [
     eyebrow: 'The brigade',
     title: 'One session.\nA whole brigade.',
     body: [
-      'Big jobs split into workers on Claude Code, Codex or OpenCode, each in its own git worktree, so they never step on each other. The lead does small jobs itself and hands out the long or parallel parts.',
+      'Big jobs split into workers on any of your CLIs, each in its own git worktree, so they never step on each other. The lead does small jobs itself and hands out the long or parallel parts.',
     ],
     bullets: [
       'Open any worker, read it live, and message it',
@@ -177,7 +177,6 @@ export const chapters: readonly Chapter[] = [
       'Every session runs in its own process, outside the app, so quitting it, updating it or a crash leaves your agents working. And a long chat is never compacted by the CLI: past 250k tokens, or 75% of a smaller window, Brigadier carries the session on in a fresh conversation of the same agent, account, model and effort, started from a hand-off. In the thread, that’s one line: Context optimized.',
     ],
     bullets: [
-      'Claude Code and Codex alike',
       'If a task keeps filling its context without progress, it stops and says so',
       'Fork a chat from any answer, onto the same CLI or another one',
       'Rewind to an earlier message, edit it, and undo the file changes Brigadier recorded',
@@ -239,7 +238,7 @@ export const chapters: readonly Chapter[] = [
     eyebrow: 'Computer use',
     title: "Your Mac's apps,\nnot your focus.",
     body: [
-      "Agents can see and use the apps on your Mac, from Claude Code, Codex or OpenCode. They work in the background through each app's accessibility tree: your pointer never moves, the window you're in keeps focus, and while you're using an app, the agent waits for you.",
+      "Agents can see and use the apps on your Mac, from any of your CLIs. They work in the background through each app's accessibility tree: your pointer never moves, the window you're in keeps focus, and while you're using an app, the agent waits for you.",
     ],
     bullets: [
       'The menu bar shows Using your computer, with the chat and Stop',
@@ -350,7 +349,7 @@ export const trust = [
 export const roadmap = [
   ['The iPhone app on the App Store', 'Your sessions on your phone, end-to-end encrypted.'],
   ['Bring in existing work', 'Open an existing CLI session as a Brigadier session.'],
-  ['More agents and hosts', 'More CLIs beyond Claude Code, Codex and OpenCode, and merge requests on GitLab.'],
+  ['More agents and hosts', 'More CLIs and agents, and merge requests on GitLab.'],
   ['A code-signed Windows installer', 'So SmartScreen stops asking.'],
   ['Published benchmarks', 'Bench reports, linked from this page.'],
 ] as const;
