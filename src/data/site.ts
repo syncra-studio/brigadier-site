@@ -128,7 +128,7 @@ export const chapters: readonly Chapter[] = [
     ],
     layout: 'wide',
     shots: [
-      { name: 'desk-02', alt: 'A session with a Codex worker open beside the thread: the worker’s own chat, live, with a box to message it.' },
+      { name: 'desk-02', alt: 'A worker opened from its lead: Clear filters on Codex, GPT-6.2-Sol at High, with its brief, the job and login it was routed to, the work it did, its result, 2 of 2 tests passing and committed, and its own box to message it.' },
       { name: 'desk-18', alt: 'The session’s Workers tab: Active 2, the adversarial review of Clear filters and Clear filters working; Done 2, the adversarial review of Empty state UI and Empty state UI.' },
     ],
   },
@@ -223,7 +223,7 @@ export const chapters: readonly Chapter[] = [
     ],
     layout: 'wide',
     shots: [
-      { name: 'desk-06', alt: 'The session’s browser tab on the storefront running on localhost, driven by the agent.' },
+      { name: 'desk-06', alt: 'A browser tab in the session Check the search page, opened by the agent on the storefront’s dev server, localhost:5173/?q=linen: the search for linen lists the Linen shirt at £68 and the Linen trousers at £92.' },
       { name: 'desk-14', alt: 'Settings › Import Browser Data: import from Safari, Chrome, Arc and other browsers, each profile kept separate.' },
     ],
   },
@@ -236,7 +236,7 @@ export const chapters: readonly Chapter[] = [
     ],
     bullets: ['Live pages, not pictures', 'Pin a comment where it belongs', 'Mockup vs Real, side by side'],
     layout: 'wide',
-    shots: [{ name: 'desk-10', alt: 'Three mockup variants, A, B and C, as live pages side by side.' }],
+    shots: [{ name: 'desk-10', alt: 'The Product page mockup, round 1: three live variants side by side, A Photo first, B Side by side and C Story, each with its Use button, and a box for notes on all variants.' }],
   },
   {
     id: 'git',
@@ -255,7 +255,7 @@ export const chapters: readonly Chapter[] = [
     under: true,
     shots: [
       { name: 'desk-07', alt: 'The Pull Requests page with storefront #41, Search results: empty state with a Clear filters button, open: opened by Brigadier from a worker, a reviewer’s comment that the test job is red, and the failing test check with its Fix button.' },
-      { name: 'desk-16', alt: 'A project’s settings with its GitHub account picked from several signed-in accounts.' },
+      { name: 'desk-30', alt: 'storefront’s settings, GitHub account: the picker open on two signed-in accounts, @alex-rivera, which can’t see this repository, and @alex-linenloom, which can and is picked.' },
     ],
   },
   {
@@ -307,16 +307,16 @@ export const chapters: readonly Chapter[] = [
       'brigadier mcp works the same on every agent',
     ],
     layout: 'left',
-    shots: [{ name: 'desk-09', alt: 'Plugins: the Browse, MCP servers and Skills tabs, with servers and skills available to every agent.' }],
+    shots: [{ name: 'desk-09', alt: 'Settings › Plugins, Browse: the catalogue built into Brigadier, with Notion, Linear, Atlassian, Figma, Slack and more, and the MCP servers and Skills tabs, 2 each.' }],
   },
 ];
 
 export const workspace = [
   {
-    name: 'desk-13',
+    name: 'desk-29',
     title: 'Terminal',
     body: 'Terminal tabs in every session. Agents can list them, read them and open one, so a dev server’s output is something they can check.',
-    alt: 'A terminal tab running the storefront’s dev server, and a row in the thread where the agent read it.',
+    alt: 'A session’s chat beside its Terminal tab: the agent read the dev server’s terminal with brigadier terminal read, opened a search for linen, and answered quoting the server’s log, GET /?q=linen 200.',
   },
   {
     name: 'desk-12',
