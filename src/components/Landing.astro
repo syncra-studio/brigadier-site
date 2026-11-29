@@ -640,8 +640,9 @@ const sizes = {
       padding-top: 16px;
       padding-bottom: 22px;
     }
+    /* The Intel choice goes only while the Apple silicon one shows: an Intel Mac that was detected keeps its button. */
     .hero-pill,
-    .hero-ctas :global([data-arch='x86']) {
+    .hero-ctas :global([data-arch='arm']:not([hidden]) ~ [data-arch='x86']) {
       display: none;
     }
     .hero-ctas {
