@@ -101,7 +101,7 @@ export const capabilities = {
     eyebrow: 'Models and accounts',
     title: 'Every account.\nOne place.',
     body: [
-      "Add several Claude Code and Codex accounts and see each one's 5-hour and weekly usage, with its reset time, right in the sidebar. Routing gives each kind of job its own ordered list of agent, model and effort, with rules like never above an effort you set.",
+      "Add several Claude Code and Codex accounts. The sidebar shows the tightest limit of the one in use, with its reset time; Settings › Providers shows every account's 5-hour and weekly usage. Routing gives each kind of job its own ordered list of agent, model and effort, with rules like never above an effort you set.",
       'When a usage limit gives a reset time, a chat stopped there carries on by itself a minute after it, unless you turn that off. Or turn on automatic switching, and the chat moves on to your next signed-in account with room, in the same conversation; Brigadier tells you first that this may breach the vendor’s terms.',
     ],
     alt: 'A session thread where a divider shows the chat moving from the Work account to Personal at a usage limit, beside the Accounts list and a card with the time it resumes.',
@@ -127,7 +127,7 @@ export const capabilities = {
 } as const;
 
 export const more = [
-  ['git-fork', 'Fork and rewind', 'Fork a chat from any answer, onto the same CLI or another. Rewind to an earlier message and undo the file changes since.'],
+  ['git-fork', 'Fork and rewind', 'Fork a chat from any answer, onto the same CLI or another. Rewind to an earlier message and undo the file changes Brigadier recorded since.'],
   ['message-square-code', 'Code review view', 'Comment on the diff and send your comments to the session.'],
   ['sliders-horizontal', 'Your setup respected', 'Sessions load your CLAUDE.md and AGENTS.md, settings, skills, MCP servers, plugins and hooks, as the plain CLI does.'],
   ['terminal', 'Official CLIs', 'The official CLIs, unmodified, under your own logins.'],
