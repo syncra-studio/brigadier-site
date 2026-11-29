@@ -5,7 +5,7 @@ import { links } from '../data/site';
 
 <Doc
   title="Privacy policy"
-  description="What Brigadier's relay, its notifications, the iPhone app and the payments for Brigadier Relay see and keep."
+  description="What Brigadier's relay, its notifications and the iPhone app see and keep."
   path="/privacy"
 >
   <h1>Privacy policy</h1>
@@ -18,8 +18,8 @@ import { links } from '../data/site';
     MD-2003, Republic of Moldova. Contact: <a href="mailto:hello@syncra.studio">hello@syncra.studio</a>.
   </p>
   <p>
-    This policy covers Brigadier's relay and notifications, the Brigadier iPhone app, the payment for Brigadier Relay and
-    this website. The Brigadier app on your computer runs on your computer; its own
+    This policy covers Brigadier's relay and notifications, the Brigadier iPhone app and this website. The Brigadier app
+    on your computer runs on your computer; its own
     <a href={links.privacy}>privacy notes</a> say what it does.
   </p>
 
@@ -54,11 +54,6 @@ import { links } from '../data/site';
       While a pairing code is open (at most 10 minutes): its lookup entry (the room, the computer's public key and a pass
       to reach it) and the pending pairing. Each is deleted when the code expires, or earlier when the computer removes it.
     </li>
-    <li>
-      Brigadier Relay's licence on a computer: a hash of its key (never the key itself), its state, when it ends, which of
-      up to 3 computers use it, the payments company's id for each of those, and when it was last checked; and how many
-      times a new licence key was tried on the computer in the last hour it tried one (up to 5 an hour).
-    </li>
   </ul>
   <p>
     The relay keeps no copy of what it carries and writes no logs of it. A computer's room is not deleted on its own
@@ -76,19 +71,6 @@ import { links } from '../data/site';
     counts each computer's notifications per day (up to 500 a day).
   </p>
 
-  <h2>Payment and the licence key</h2>
-  <p>
-    Brigadier Relay is sold by our payments company, Creem, as merchant of record. Creem takes the payment and handles
-    your billing details under its own <a href="https://www.creem.io/privacy">privacy notice</a>; Brigadier never sees
-    your card details.
-  </p>
-  <p>
-    You enter the licence key on your computer. Your computer sends it to the relay each time it connects to it and once
-    a day, and the relay checks it with Creem normally once a day (a check that fails may be tried again), sending the key and the computer's room or Creem's id for
-    it. From Creem's notices about your subscription the relay keeps only the subscription's id, its state, when that last
-    changed, and its licence keys' hashes.
-  </p>
-
   <h2>This website</h2>
   <p>brigadier.sh is served by Cloudflare. It sets no cookies and runs no analytics.</p>
 
@@ -96,15 +78,13 @@ import { links } from '../data/site';
   <ul>
     <li>Cloudflare runs the relay and serves this website.</li>
     <li>Apple delivers notifications to your iPhone.</li>
-    <li>Creem takes payments for Brigadier Relay.</li>
   </ul>
 
   <h2>Your choices</h2>
   <p>
     The relay and notifications are each off until you turn them on, on your computer. With the relay off, your iPhone's
     traffic with your computer does not go through it; notifications, if on, still do, and a typed code that no computer
-    on your Wi-Fi answers is looked up at the relay. Removing the licence key on your
-    computer takes it off that computer at the relay.
+    on your Wi-Fi answers is looked up at the relay.
     To see or delete what the relay holds about your computer, email
     <a href="mailto:hello@syncra.studio">hello@syncra.studio</a> and we will answer.
   </p>
