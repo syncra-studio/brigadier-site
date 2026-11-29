@@ -224,7 +224,7 @@ export const chapters: readonly Chapter[] = [
     layout: 'wide',
     shots: [
       { name: 'desk-06', alt: 'The agent’s own browser tab, in its Brigadier tab group, in the session Check the search page: the storefront’s dev server at localhost:5173, Linen & Loom’s Autumn edit, 8 pieces, free shipping over £100, a search field and a grid of products from the Linen shirt at £68 to Merino socks at £14.' },
-      { name: 'desk-31', alt: 'Import from Google Chrome, in Settings › Import Browser Data: each profile you tick stays separate in Brigadier; Work and Personal, both ticked, each to a new profile; agents working in a profile use its sign-ins; and Import 2 profiles.' },
+      { name: 'desk-31', alt: 'Importing profiles from Google Chrome: each profile you tick stays separate in Brigadier; Work and Personal, both ticked, each to a new profile; agents working in a profile use its sign-ins; close Google Chrome first; and Import 2 profiles.' },
       { name: 'desk-06-chat', alt: 'The same session’s chat: It’s up on :5173. I’ll check the page in the browser. Then the agent’s commands, brigadier browser open, snapshot, navigate to the search for linen, wait for the text Linen trousers, navigate back, show, and a read of the dev server’s terminal.', under: true },
     ],
   },
