@@ -36,6 +36,8 @@ const { shot, alt, sizes, wide, compact, focus = '50% 0', eager = false, class: 
     position: relative;
     overflow: hidden;
     margin-inline: auto;
+    /* Stage grows to 2x at most. */
+    max-width: 2880px;
     aspect-ratio: var(--ar-wide);
   }
 

@@ -21,15 +21,17 @@ export function Mark({ size = 24 }: { size?: number }) {
   )
 }
 
-/** Worker glyphs, icons/worker-glyphs.tsx: the ones the seeded run drew (Empty state UI, Clear filters, the reviews). */
+/** Worker glyphs, icons/worker-glyphs.tsx, each in its shape's colour (COLORS[index % 8]). A glyph is hashed from the
+ * worker's id, so it differs run to run: the demo draws the hero-b run's (desk-01b, its poster, and desk-01b-workers):
+ * Empty state UI the anchor, Clear filters the cog, both reviews the sabres. */
 export const GLYPHS = {
   anchor: { base: 'M1.5 8.5H4.25A3.75 3.75 0 0 0 11.75 8.5H14.5A6.5 6.5 0 0 1 1.5 8.5Z', mark: 'M6.75 1.5L9.25 1.5L9.25 13.5L6.75 13.5ZM4 3.5L12 3.5L12 5.75L4 5.75Z', color: 'var(--glyph-7)' },
-  spear: { base: 'M6.75 8L9.25 8L9.25 15L6.75 15Z', mark: 'M8 1L12 6.5H9.25V8H6.75V6.5H4Z', color: 'var(--glyph-7)' },
-  rocker: {
-    base: 'M2 10.5Q8 15.5 14 10.5V13.3Q8 18 2 13.3Z',
-    mark: 'M2.8 0.54L8.8 5.54L7.2 7.46L1.2 2.46ZM7.2 5.54L13.2 0.54L14.8 2.46L8.8 7.46ZM8.8 7.46L8 8.13L7.2 7.46L8 6.5ZM2.8 4.54L8.8 9.54L7.2 11.46L1.2 6.46ZM7.2 9.54L13.2 4.54L14.8 6.46L8.8 11.46ZM8.8 11.46L8 12.13L7.2 11.46L8 10.5Z',
-    color: 'var(--glyph-4)',
+  cog: {
+    base: 'M15.16 6.58L15.16 9.42L13.1 9.01L12.32 10.89L14.07 12.06L12.06 14.07L10.89 12.32L9.01 13.1L9.42 15.16L6.58 15.16L6.99 13.1L5.11 12.32L3.94 14.07L1.93 12.06L3.68 10.89L2.9 9.01L0.84 9.42L0.84 6.58L2.9 6.99L3.68 5.11L1.93 3.94L3.94 1.93L5.11 3.68L6.99 2.9L6.58 0.84L9.42 0.84L9.01 2.9L10.89 3.68L12.06 1.93L14.07 3.94L12.32 5.11L13.1 6.99ZM8 5.4a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 1 0 0-5.2Z',
+    mark: 'M8 5.4a2.6 2.6 0 1 1 0 5.2a2.6 2.6 0 1 1 0-5.2Z',
+    color: 'var(--glyph-6)',
   },
+  sabres: { base: 'M2.88 1.12L14.88 13.12L13.12 14.88L1.12 2.88Z', mark: 'M1.12 13.12L13.12 1.12L14.88 2.88L2.88 14.88Z', color: 'var(--glyph-8)' },
 } as const
 export type GlyphName = keyof typeof GLYPHS
 export function Glyph({ name, className = '' }: { name: GlyphName; className?: string }) {
@@ -51,7 +53,7 @@ export const Spin = ({ className = 'i16' }: { className?: string }) => (
 
 type SideRow = { title: string; on?: boolean; mark?: 'dot' | 'working' | 'stopped' | null }
 /** The sidebar: header, New chat, Plugins, Pull Requests, storefront's sessions, the chats, the foot. */
-export function Sidebar({ sessions, chats }: { sessions: SideRow[]; chats: SideRow[] }) {
+export function Sidebar({ sessions, chats, awake = false }: { sessions: SideRow[]; chats: SideRow[]; awake?: boolean }) {
   const row = (r: SideRow, sub = false) => (
     <div key={r.title} className="bx-navrow" data-on={r.on || undefined}>
       <span className={`grow${sub ? ' sub' : ''}`}>{r.title}</span>
@@ -92,7 +94,8 @@ export function Sidebar({ sessions, chats }: { sessions: SideRow[]; chats: SideR
       <div style={{ position: 'absolute', bottom: 12, left: 12, display: 'flex', gap: 10, color: 'var(--toolbar-foreground)' }}>
         <span className="bx-ib"><I.Settings /></span>
         <span className="bx-ib"><I.ThumbMixed /></span>
-        <span className="bx-ib"><I.Lightbulb /></span>
+        {/* Keep awake (sidebar/foot.tsx): the bulb is lit, with a dot, while an agent works. */}
+        <span className="bx-ib bx-awake" data-on={awake || undefined}><I.Lightbulb /><span className="dot" /></span>
         <span className="bx-ib"><I.BarChart /></span>
       </div>
     </aside>

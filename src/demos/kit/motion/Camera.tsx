@@ -16,9 +16,10 @@ import './Camera.css'
  * Everything inside moves with the zoom, and `a.rect()` of a target inside
  * reports where it is on screen now; give the cursor's rest point in stage
  * pixels, outside the Camera, or it lands somewhere else once zoomed.
- * `ease` takes a named curve from kit/ease.ts ('house' for a video-paced move).
+ * `view` is the share of the stage's height, from its top, the shot fits and centres in (a stage whose foot sits
+ * below the page's fold). `ease` takes a named curve from kit/ease.ts ('house' for a video-paced move).
  */
-export function Camera({ focus, pad = 32, max = 2, duration = 1100, feather = 28, ease: curve = 'camera', children, className }: { focus: Rect | null; pad?: number; max?: number; duration?: number; feather?: number; ease?: EaseName | Bezier; children: ReactNode; className?: string }) {
+export function Camera({ focus, pad = 32, max = 2, duration = 1100, feather = 28, ease: curve = 'camera', view = 1, children, className }: { focus: Rect | null; view?: number; pad?: number; max?: number; duration?: number; feather?: number; ease?: EaseName | Bezier; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 0, h: 0 })
   const reduced = useReducedMotion()
@@ -35,10 +36,11 @@ export function Camera({ focus, pad = 32, max = 2, duration = 1100, feather = 28
   }, [])
   let transform = 'none'
   if (focus && size.w) {
-    const s = Math.max(1, Math.min(max, size.w / (focus.width + pad * 2), size.h / (focus.height + pad * 2)))
+    const s = Math.max(1, Math.min(max, size.w / (focus.width + pad * 2), (size.h * view) / (focus.height + pad * 2)))
     const tx = Math.min(0, Math.max(size.w - size.w * s, size.w / 2 - (focus.x + focus.width / 2) * s))
-    const ty = Math.min(0, Math.max(size.h - size.h * s, size.h / 2 - (focus.y + focus.height / 2) * s))
-    transform = `translate(${tx}px, ${ty}px) scale(${s})`
+    const ty = Math.min(0, Math.max(size.h - size.h * s, (size.h * view) / 2 - (focus.y + focus.height / 2) * s))
+    // A target as wide as the frame can't be pushed in on: no move, so no feathered edge either.
+    if (s > 1.01) transform = `translate(${tx}px, ${ty}px) scale(${s})`
   }
   const ease = `${reduced ? 0 : duration}ms ${css(curve)}`
   return (

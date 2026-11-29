@@ -27,7 +27,9 @@
   --tile-pink: #ff8fd8;
   --tile-ink: #161616;
   --glyph-4: oklch(0.76 0.16 145);
+  --glyph-6: oklch(0.7 0.15 250);
   --glyph-7: oklch(0.72 0.16 30);
+  --glyph-8: oklch(0.82 0.15 115);
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, "Ubuntu", "Cantarell", "Noto Sans", sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace;
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
@@ -191,5 +193,15 @@
 .bx .stack { display: inline-grid; white-space: nowrap; }
 .bx .stack > * { grid-area: 1 / 1; }
 .bx .enter { animation: bx-enter 300ms ease backwards; }
+/* The sidebar's spinner fades in and spins: both animations, or the later rule drops one. */
+.bx .row-spin.enter { animation: bx-spin 2s steps(60, end) infinite, bx-enter 300ms ease backwards; }
 @keyframes bx-enter { from { opacity: 0; } }
 .bx-row .stack .chev { display: inline-block; vertical-align: -1px; margin-left: 4px; }
+
+.bx-awake { position: relative; }
+/* Lit, not pressed: no fill behind it (TooltipIconButton's dot only). */
+.bx-awake[data-on] { background: none; }
+.bx-awake svg { transition: color 300ms ease; }
+.bx-awake[data-on] svg { color: var(--foreground); }
+.bx-awake .dot { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--foreground); opacity: 0; transition: opacity 300ms ease; }
+.bx-awake[data-on] .dot { opacity: 1; }

@@ -89,7 +89,7 @@ const active = (s: S) => [s.ui, s.cf, s.rUi, s.rCf].filter((w) => w === 'working
 const done = (s: S) => [s.ui, s.cf, s.rUi, s.rCf].filter((w) => w === 'done').length
 /** Which of the four workers' glyphs show, in start order: the active ones, else everyone's (workers/live.tsx TeamLine). */
 const slots = (s: S): [GlyphName, boolean, boolean][] => {
-  const all: [W, GlyphName][] = [[s.ui, 'anchor'], [s.cf, 'spear'], [s.rUi, 'rocker'], [s.rCf, 'rocker']]
+  const all: [W, GlyphName][] = [[s.ui, 'anchor'], [s.cf, 'cog'], [s.rUi, 'sabres'], [s.rCf, 'sabres']]
   const any = all.some(([w]) => w === 'working')
   return all.map(([w, g]) => [g, any ? w === 'working' : w !== 'off', w !== 'off'])
 }
@@ -187,14 +187,16 @@ async function script(a: Act<S>) {
     await a.wait(40)
   }
   a.put({ answer: ANSWER_WORDS, secs: 47 })
-  await a.wait(300)
-  await push(a, 'answer')
-  await a.wait(1800)
-  // The turn ends: its work folds into Worked for 47s and the answer stays.
-  await a.set({ focus: null })
   await a.wait(500)
+  // The turn ends: its work folds into Worked for 47s and the answer rises under it; then the camera pushes in on it
+  // (the answer sits at the stage's foot before the fold, below the first screen's fold).
   await a.set({ folded: true })
-  await a.wait(1600)
+  // Measured where it lands on screen once the fold and the column have settled: the fold moves it by transform.
+  await a.wait(900)
+  await a.set({ focus: a.rect('answer') })
+  await a.wait(2000)
+  await a.set({ focus: null })
+  await a.wait(600)
   // The cursor leaves the way it came, so the loop's seam is clean.
   await a.move(wide ? { x: 1500, y: 980 } : { x: 420, y: 800 }, { duration: 900 })
   await a.wait(1300)
@@ -223,6 +225,29 @@ function Follow({ children, room, less }: { children: ReactNode; room: number; l
     <div ref={ref} className="bx-col" style={{ transform: `translateY(${y}px)` }}>
       {children}
     </div>
+  )
+}
+
+/** The header's worker count (" · 2 workers running"): it opens and shuts in width, so the chevron after it glides
+ * instead of jumping 130px in one frame. While it shuts it keeps its last words. */
+function Grow({ text }: { text: string }) {
+  const inner = useRef<HTMLSpanElement>(null)
+  const last = useRef(text)
+  if (text) last.current = text
+  const [w, setW] = useState(0)
+  useLayoutEffect(() => {
+    const el = inner.current
+    if (!el) return
+    const read = () => setW(el.offsetWidth)
+    read()
+    const ro = new ResizeObserver(read)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return (
+    <span className="grow-w" style={{ width: text ? w : 0 }}>
+      <span ref={inner}>{last.current}</span>
+    </span>
   )
 }
 
@@ -283,7 +308,8 @@ function Scene({ s, layout }: { s: S; layout: 'wide' | 'compact' }) {
   }, [s.folded])
   const working = s.sent && !s.folded
   const act = active(s)
-  const header = s.folded ? 'Worked for 47s' : `Working for ${Math.floor(s.secs)}s${act ? ` · ${act} ${act === 1 ? 'worker' : 'workers'} running` : ''}`
+  const header = s.folded ? 'Worked for 47s' : `Working for ${Math.floor(s.secs)}s`
+  const running = act ? ` · ${act} ${act === 1 ? 'worker' : 'workers'} running` : ''
   const strip = !s.folded && act > 0
   const one = act === 1 && s.cf === 'working'
   const shell = (
@@ -312,7 +338,10 @@ function Scene({ s, layout }: { s: S; layout: 'wide' | 'compact' }) {
       </Collapse>
       <Item on={s.sent}>
         <div className="bx-row" style={{ color: 'var(--row-foreground)' }}>
-          <span className={s.folded ? undefined : 'live'}>{header}</span>
+          <span className={s.folded ? undefined : 'live'}>
+            {header}
+            <Grow text={s.folded ? '' : running} />
+          </span>
           <I.ChevronDown className="chev" />
         </div>
       </Item>
@@ -348,13 +377,13 @@ function Scene({ s, layout }: { s: S; layout: 'wide' | 'compact' }) {
             </div>
           </Item>
           <Item on={s.n >= 6}>
-            <WorkerLine glyphs={['anchor', 'spear']} who="Empty state UI and Clear filters" finished={s.ui === 'done' && s.cf === 'done'} />
+            <WorkerLine glyphs={['anchor', 'cog']} who="Empty state UI and Clear filters" finished={s.ui === 'done' && s.cf === 'done'} />
           </Item>
           <Item on={s.n >= 7}>
             <div className="bx-prose">Both workers are on it. I'll merge each branch as it reports back, then run the whole suite.</div>
           </Item>
           <Item on={s.n >= 8}>
-            <WorkerLine glyphs={['rocker']} who="Adversarial review of Empty state UI" finished={s.rUi === 'done'} />
+            <WorkerLine glyphs={['sabres']} who="Adversarial review of Empty state UI" finished={s.rUi === 'done'} />
           </Item>
           <Item on={s.n >= 9}>
             <div className="bx-prose">The empty state is in. Merging its branch.</div>
@@ -369,7 +398,7 @@ function Scene({ s, layout }: { s: S; layout: 'wide' | 'compact' }) {
             <div className="bx-prose">Merged. Waiting on Clear filters.</div>
           </Item>
           <Item on={s.n >= 12}>
-            <WorkerLine glyphs={['rocker']} who="Adversarial review of Clear filters" finished={s.rCf === 'done'} />
+            <WorkerLine glyphs={['sabres']} who="Adversarial review of Clear filters" finished={s.rCf === 'done'} />
           </Item>
           <Item on={s.n >= 13}>
             <div className="bx-prose">Clear filters is done. Merging, then the full suite.</div>
@@ -402,6 +431,7 @@ function Scene({ s, layout }: { s: S; layout: 'wide' | 'compact' }) {
     <div className="bx" data-layout={layout} data-fade={s.fade || undefined}>
       {wide && (
         <Sidebar
+          awake={working}
           sessions={[
             { title: 'Product page image zoom', mark: 'dot' },
             { title: 'Search results empty state', on: true, mark: working ? 'working' : s.sent ? 'stopped' : null },
@@ -416,7 +446,7 @@ function Scene({ s, layout }: { s: S; layout: 'wide' | 'compact' }) {
       <div className="bx-main">
         <TopBar title="Search results empty state" working={working} />
         <div className="bx-thread">
-          <Follow room={wide ? (strip ? 666 : 708) : strip ? 600 : 642} less={s.folded ? h : 0}>
+          <Follow room={wide ? (strip ? 666 : 708) : strip ? 540 : 580} less={s.folded ? h : 0}>
             {thread}
           </Follow>
         </div>
@@ -479,8 +509,9 @@ export default function Hero() {
       cursor={{ at: { wide: { x: 1500, y: 980 }, compact: { x: 420, y: 800 } }, style: 'real', idle: 1200 }}
       className="demo-01"
     >
+      {/* The first screen shows the stage's top 55-60% (D15): each push lands there. */}
       {(s, _rect, layout) => (
-        <Camera focus={s.focus} pad={56} max={1.45}>
+        <Camera focus={s.focus} pad={40} max={1.9} view={0.56}>
           <Scene s={s} layout={layout} />
         </Camera>
       )}
