@@ -9,3 +9,24 @@ const { text, label, class: cls } = Astro.props;
 ---
 
 <button type="button" class:list={['copy-btn', cls]} data-copy={text} aria-label={label} hidden><slot /></button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    if (!navigator.clipboard) return;
+    btn.hidden = false;
+    const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        btn.dataset.copied = '';
+        if (label) label.textContent = 'Copied';
+        setTimeout(() => {
+          delete btn.dataset.copied;
+          if (label) label.textContent = 'Copy';
+        }, 1600);
+      } catch {
+        /* clipboard refused; nothing to undo */
+      }
+    });
+  });
+</script>
