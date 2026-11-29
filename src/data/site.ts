@@ -235,7 +235,7 @@ export const chapters: readonly Chapter[] = [
       'Ask for a design and get variants as live pages, A, B and C side by side. Pin comments on them, use the one you like, then compare Mockup with Real once it’s built.',
     ],
     bullets: ['Live pages, not pictures', 'Pin a comment where it belongs', 'Mockup vs Real, side by side'],
-    layout: 'left',
+    layout: 'wide',
     shots: [{ name: 'desk-10', alt: 'Three mockup variants, A, B and C, as live pages side by side.' }],
   },
   {
