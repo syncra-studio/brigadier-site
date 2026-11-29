@@ -9,7 +9,7 @@ import { join } from 'node:path';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
 const hashes = new Set();
-for (const file of readdirSync(dist).filter((f) => f.endsWith('.html'))) {
+for (const file of readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html'))) {
   const html = readFileSync(join(dist, file), 'utf8');
   for (const [, attrs, body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
     if (/type="application\/ld\+json"/.test(attrs) || /\ssrc=/.test(attrs)) continue;

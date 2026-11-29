@@ -1,0 +1,193 @@
+---
+// A docs page: top bar, the docs map on the left, the article, "On this page" on the right, previous / next.
+// The map and the page list come from src/data/docs.ts. "On this page" is read from the article's h2s,
+// which get ids here if they have none. Search and the copy buttons need JS; without it they stay hidden
+// and the map is the way around.
+import Base from './Base.astro';
+import Mark from '../components/Mark.astro';
+import Icon from '../components/Icon.astro';
+import { docGroups, docHref, docPage, docPages } from '../data/docs';
+import { links } from '../data/site';
+import '../styles/docs.css';
+
+interface Props {
+  /** The page's slug in src/data/docs.ts ('' is the docs home). Title and lead come from there. */
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const page = docPage(slug);
+const path = docHref(slug);
+const i = docPages.indexOf(page);
+const prev = docPages[i - 1];
+const next = docPages[i + 1];
+const group = docGroups.find((g) => g.pages.includes(page))!;
+
+const strip = (html: string) => html.replace(/<[^>]+>/g, '').trim();
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/&[a-z#0-9]+;/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const toc: { id: string; text: string }[] = [];
+const used = new Set<string>();
+const body = (await Astro.slots.render('default')).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_, attrs: string, inner: string) => {
+  let id = /\sid="([^"]+)"/.exec(attrs)?.[1];
+  if (!id) {
+    const base = slugify(strip(inner)) || 'section';
+    id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    attrs += ` id="${id}"`;
+  }
+  used.add(id);
+  toc.push({ id, text: strip(inner) });
+  return `<h2${attrs}>${inner}</h2>`;
+});
+const title = slug ? `${page.title} · Brigadier Docs` : 'Brigadier Docs';
+---
+
+<Base title={title} description={page.lead} path={path}>
+  <a class="skip" href="#doc">Skip to the page</a>
+  <header class="dbar">
+    <a class="dbrand" href="/docs" aria-label="Brigadier Docs home"><Mark size={22} /><span>Brigadier</span><span class="dbrand-docs">Docs</span></a>
+    <div class="dbar-end">
+      <button type="button" class="dsearch-open" data-search-open hidden aria-haspopup="dialog">
+        <Icon name="search" size={14} /><span>Search</span><kbd data-search-key>Ctrl K</kbd>
+      </button>
+      <a class="dbar-link" href="/">Home</a>
+      <a class="dbar-icon" href={links.repo} aria-label="Brigadier on GitHub"><Icon name="github" size={18} /></a>
+      <a class="btn btn-primary dbar-dl" href="/docs/install">Download</a>
+    </div>
+  </header>
+
+  <details class="dnav-m">
+    <summary><Icon name="menu" size={16} /><span>{group.title}</span><span class="dnav-m-page">{page.title}</span></summary>
+    <nav aria-label="Docs">
+      {
+        docGroups.map((g) => (
+          <div class="dnav-g">
+            <p class="dnav-t">{g.title}</p>
+            <ul>
+              {g.pages.map((p) => (
+                <li>
+                  <a href={docHref(p.slug)} aria-current={p === page ? 'page' : undefined}>
+                    {p.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </details>
+
+  <div class="dgrid">
+    <nav class="dnav" aria-label="Docs">
+      {
+        docGroups.map((g) => (
+          <div class="dnav-g">
+            <p class="dnav-t">{g.title}</p>
+            <ul>
+              {g.pages.map((p) => (
+                <li>
+                  <a href={docHref(p.slug)} aria-current={p === page ? 'page' : undefined}>
+                    {p.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+
+    <main id="doc" class="dmain" tabindex="-1">
+      <article data-index>
+        <p class="deyebrow">{group.title}</p>
+        <h1>{page.title}</h1>
+        <p class="dlead">{page.lead}</p>
+        {
+          toc.length > 2 && (
+            <details class="dtoc-m">
+              <summary>On this page</summary>
+              <ul>
+                {toc.map((h) => (
+                  <li>
+                    <a href={`#${h.id}`} set:html={h.text} />
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        }
+        <div class="dbody" set:html={body} />
+      </article>
+
+      <nav class="dpager" aria-label="Previous and next page">
+        {
+          prev ? (
+            <a class="dpager-prev" href={docHref(prev.slug)}>
+              <span>Previous</span>
+              {prev.title}
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a class="dpager-next" href={docHref(next.slug)}>
+              <span>Next</span>
+              {next.title}
+            </a>
+          )
+        }
+      </nav>
+
+      <footer class="dfoot">
+        <p>
+          Something wrong or missing? Use <strong>Send Feedback</strong> in the app, or <a href={links.issues}>open an issue</a>.
+        </p>
+        <p class="dfoot-links">
+          <a href="/">brigadier.sh</a>
+          <a href="/relay">Relay</a>
+          <a href="/privacy">Privacy policy</a>
+          <a href="/terms">Terms</a>
+          <a href={links.repo}>GitHub</a>
+        </p>
+      </footer>
+    </main>
+
+    {
+      toc.length > 2 && (
+        <nav class="dtoc" aria-label="On this page">
+          <p class="dnav-t">On this page</p>
+          <ul>
+            {toc.map((h) => (
+              <li>
+                <a href={`#${h.id}`} set:html={h.text} />
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+
+  <dialog class="dsearch" aria-label="Search the docs" data-search>
+    <form method="dialog" class="dsearch-box" role="search">
+      <Icon name="search" size={16} />
+      <input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" data-search-input />
+      <button type="submit" class="dsearch-esc" aria-label="Close search">Esc</button>
+    </form>
+    <ul class="dsearch-list" data-search-list aria-label="Results"></ul>
+    <p class="dsearch-none" data-search-none hidden>Nothing found. Try fewer words.</p>
+  </dialog>
+</Base>
+
+<script>
+  import '../scripts/docs';
+</script>

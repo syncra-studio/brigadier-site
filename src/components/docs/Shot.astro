@@ -1,0 +1,37 @@
+---
+// A real shot of the app from src/assets/shots/<name>.png. A page can name a shot before its master
+// exists: until the file is there, nothing is drawn (never a placeholder or a stand-in).
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: string;
+  alt: string;
+  caption?: string;
+  /** A phone shot is drawn narrower. */
+  phone?: boolean;
+  eager?: boolean;
+}
+const { name, alt, caption, phone = false, eager = false } = Astro.props;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/shots/*.png', { eager: true });
+const src = shots[`../../assets/shots/${name}.png`]?.default;
+const widths = (phone ? [400, 800] : [720, 1440, 2160]).filter((w) => src && w <= src.width);
+---
+
+{
+  src && (
+    <figure class:list={['shot', { 'shot-phone': phone }]}>
+      <Picture
+        src={src}
+        alt={alt}
+        formats={['avif', 'webp']}
+        fallbackFormat="png"
+        widths={widths}
+        sizes={phone ? '(max-width: 600px) 70vw, 320px' : '(max-width: 900px) 100vw, 760px'}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  )
+}

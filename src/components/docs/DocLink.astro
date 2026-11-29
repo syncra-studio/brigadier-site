@@ -1,0 +1,12 @@
+---
+// A link to another docs page once it's written; plain text until then, so no page links to nothing.
+import { docLink } from '../../data/docs';
+interface Props {
+  to: string;
+  hash?: string;
+}
+const { to, hash } = Astro.props;
+const href = docLink(to);
+---
+
+{href ? <a href={hash ? `${href}#${hash}` : href}><slot /></a> : <slot />}

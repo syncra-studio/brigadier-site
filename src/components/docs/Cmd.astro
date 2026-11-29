@@ -1,0 +1,14 @@
+---
+// A command to copy. The Copy button shows only with JS (src/scripts/docs.ts); the text is selectable either way.
+interface Props {
+  code: string;
+  /** What the command is for, read out with the Copy button. */
+  label?: string;
+}
+const { code, label = 'Copy the command' } = Astro.props;
+---
+
+<div class="cmd">
+  <pre><code>{code}</code></pre>
+  <button type="button" class="cmd-copy" data-copy={code} aria-label={label} hidden>Copy</button>
+</div>

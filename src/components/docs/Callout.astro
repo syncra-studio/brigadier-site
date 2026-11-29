@@ -1,0 +1,14 @@
+---
+// A titled note in a docs page. "careful" is for what can cost you (Full access, a vendor's terms);
+// "system" is for what only some systems do.
+interface Props {
+  title: string;
+  tone?: 'note' | 'careful' | 'system';
+}
+const { title, tone = 'note' } = Astro.props;
+---
+
+<aside class="callout" data-tone={tone}>
+  <p class="callout-t">{title}</p>
+  <slot />
+</aside>

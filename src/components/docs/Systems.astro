@@ -1,0 +1,27 @@
+---
+// The closing "On each system" section: what differs on Mac, Windows, Linux and the iPhone app.
+// Leave a system out when there is nothing to say about it.
+interface Props {
+  mac?: string;
+  windows?: string;
+  linux?: string;
+  iphone?: string;
+  title?: string;
+}
+const { title = 'On each system', ...rows } = Astro.props;
+const names = { mac: 'Mac', windows: 'Windows', linux: 'Linux', iphone: 'iPhone' } as const;
+---
+
+<h2>{title}</h2>
+<dl class="systems">
+  {
+    (Object.keys(names) as (keyof typeof names)[])
+      .filter((k) => rows[k])
+      .map((k) => (
+        <div>
+          <dt>{names[k]}</dt>
+          <dd set:html={rows[k]} />
+        </div>
+      ))
+  }
+</dl>
