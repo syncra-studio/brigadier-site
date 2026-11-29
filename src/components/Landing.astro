@@ -1273,6 +1273,10 @@ const sizes = {
       grid-template-columns: 400px 1fr;
       gap: 80px;
     }
+  }
+
+  /* Title and text side by side only where the text column gets real width. */
+  @media (min-width: 1280px) {
     .roadmap-list li {
       grid-template-columns: 32px 240px 1fr;
       gap: 32px;
@@ -1502,6 +1506,7 @@ const sizes = {
 
   @media (max-width: 599px) {
     .footer-cols {
+      width: 100%;
       gap: 32px 24px;
     }
     .footer-cols div {
