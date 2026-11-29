@@ -1,14 +1,10 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Visual from '../components/Visual.astro';
 import Copy from '../components/Copy.astro';
 import Download from '../components/Download.astro';
-import heroWindow from '../assets/shots/hero-window.png';
-import taskComposer from '../assets/shots/task-composer.png';
-import computerUse from '../assets/shots/computer-use.png';
 import {
   site,
   links,
@@ -18,28 +14,25 @@ import {
   VERSION_LABEL,
   REPO_LABEL,
   requirements,
+  hero,
+  proof,
   steps,
-  capabilities,
+  chapters,
+  workspace,
   more,
   trust,
   roadmap,
   faq,
+  cta,
 } from '../data/site';
 
 const nav = [
-  ['How it works', '#how-it-works'],
+  ['Features', '#features'],
+  ['iPhone', '#iphone'],
   ['Privacy', '#privacy'],
-  ['Roadmap', '#roadmap'],
   ['FAQ', '#faq'],
   ['Docs', '/docs'],
 ] as const;
-
-const tourMobile = [
-  { x: 500, y: 450, w: 900, h: 440 },
-  { x: 420, y: 60, w: 880, h: 450 },
-  { x: 880, y: 60, w: 560, h: 460 },
-  { x: 292, y: 70, w: 808, h: 490 },
-];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -80,13 +73,7 @@ const jsonLd = {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@id': `${site.url}/#org` },
       sameAs: [links.repo],
-      featureList: [
-        ...steps.map((s) => s.title),
-        capabilities.models.eyebrow,
-        capabilities.computer.eyebrow,
-        capabilities.skills.eyebrow,
-        ...more.map(([, t]) => t),
-      ],
+      featureList: [...chapters.map((c) => c.eyebrow), ...workspace.map((w) => w.title), ...more.map(([, t]) => t)],
     },
     {
       '@type': 'SoftwareSourceCode',
@@ -106,6 +93,13 @@ const jsonLd = {
 };
 
 const lines = (t: string) => t.split('\n');
+// Shots beside text bleed to the viewport's edge on wide screens; full-width ones span it.
+const sizes = {
+  wide: '(min-width: 1680px) 1600px, calc(100vw - 32px)',
+  side: '(min-width: 1024px) 60vw, 100vw',
+  inset: '(min-width: 1024px) 26vw, 48vw',
+  phone: '(min-width: 1024px) 280px, 44vw',
+};
 ---
 
 <Base jsonLd={jsonLd}>
@@ -114,7 +108,7 @@ const lines = (t: string) => t.split('\n');
   <header class="top">
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="Brigadier home">
-        <Mark size={26} />
+        <Mark size={24} />
         <span>Brigadier</span>
       </a>
       <ul class="nav-links">
@@ -124,6 +118,7 @@ const lines = (t: string) => t.split('\n');
         <a class="icon-btn" href={links.repo} aria-label="Brigadier on GitHub">
           <Icon name="github" size={17} />
         </a>
+        <a class="btn btn-primary btn-sm" href="#download">Download</a>
         <details class="menu">
           <summary class="icon-btn" aria-label="Menu"><Icon name="menu" size={18} /></summary>
           <ul class="menu-list">
@@ -136,16 +131,11 @@ const lines = (t: string) => t.split('\n');
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title" class="hero-title rise-in" style="--d:60ms">
-        <span>Meet</span>
-        <Mark class="hero-mark" size={82} />
-        <span>Brigadier</span>
-      </h1>
-      <p class="hero-sub rise-in" style="--d:120ms">
-        {site.tagline}<br />Every change in git, ready for your review.
-      </p>
+      <p class="pill hero-pill rise-in">{hero.pill}</p>
+      <h1 id="hero-title" class="hero-title rise-in" style="--d:60ms">{lines(hero.title).map((l, i) => (i ? [<br />, l] : l))}</h1>
+      <p class="hero-sub rise-in" style="--d:120ms">{hero.sub}</p>
       <div class="hero-ctas rise-in" style="--d:180ms">
-        <Download><a class="btn btn-secondary" href={links.repo}>View on GitHub</a></Download>
+        <Download><a class="btn btn-secondary" href={links.repo}><Icon name="github" size={17} />View on GitHub</a></Download>
       </div>
       <div class="hero-brew brew rise-in" style="--d:240ms" data-os="mac">
         <span class="faint">or</span>
@@ -154,149 +144,104 @@ const lines = (t: string) => t.split('\n');
       </div>
     </section>
 
-    <div class="hero-shot wrap">
-      <div class="hero-window rise-in-lg" style="--d:200ms">
-        <Picture
-          src={heroWindow}
-          alt="The Brigadier app: a session titled Search results empty state, its workers merged into the session branch, the Edited 4 files card with +96 −4, and the context card listing the branch, two workers, a running dev server and sources."
-          widths={[600, 900, 1200, 1600, 2000, 2400, 2880]}
-          sizes="(min-width: 1440px) 1200px, calc(100vw - 2 * clamp(20px, 8.34vw, 120px))"
-          formats={['avif', 'webp']}
-          fallbackFormat="webp"
-          loading="eager"
-          fetchpriority="high"
-          quality={70}
-        />
-      </div>
+    <div class="stage rise-in-lg" style="--d:200ms">
+      <Visual name={hero.desk.name} alt={hero.desk.alt} sizes="max(100vw, 720px)" eager class="stage-desk" />
+      <Visual name={hero.phone.name} alt={hero.phone.alt} sizes="(min-width: 1900px) 360px, max(19vw, 132px)" eager class="stage-phone" />
     </div>
 
-    <section class="task wrap" aria-labelledby="task-title">
-      <div class="task-card">
-        <Mark class="task-mark" size="100%" />
-        <div class="task-copy">
-          <h2 id="task-title" class="task-title">Give it a task.<br />Get it back in your branch.</h2>
-          <p class="lede task-text">
-            Describe the task in plain words, the way you'd talk to your CLI, because your CLI runs it. Pick where it
-            works, a new worktree, your local checkout or an existing worktree, and the branch it starts from. Each session
-            in its own worktree has its own checkout, so sessions running side by side don't step on each other.
-          </p>
-        </div>
-        <Picture
-          pictureAttributes={{ class: 'task-shot' }}
-          src={taskComposer}
-          alt="The new chat composer with the prompt Fix the redirect loop after sign-in, on the storefront project, and the Work in menu open with New worktree checked over Local checkout."
-          widths={[736, 1104, 1472]}
-          sizes="(min-width: 960px) 736px, calc(100vw - 2 * clamp(20px, 8.34vw, 120px) - 48px)"
-          formats={['avif', 'webp']}
-          fallbackFormat="webp"
-          quality={72}
-        />
+    <ul class="proof wrap" aria-label="At a glance">
+      {proof.map(([icon, text]) => <li><Icon name={icon} size={16} />{text}</li>)}
+    </ul>
+
+    <section id="how-it-works" class="how wrap" aria-labelledby="how-title">
+      <div class="sec-head">
+        <p class="eyebrow mono">How it works</p>
+        <h2 id="how-title" class="h-xl">{lines(hero.howTitle).map((l, i) => (i ? [<br />, l] : l))}</h2>
       </div>
+      <ol class="how-steps">
+        {
+          steps.map((s, i) => (
+            <li class="how-step">
+              <span class="mono how-n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
     </section>
 
-    <section id="how-it-works" class="how" aria-labelledby="how-title">
-      <h2 id="how-title" class="sr-only">How Brigadier works</h2>
-      <div class="how-grid">
-        <ol class="how-steps">
-          {
-            steps.map((s, i) => (
-              <li class:list={['step', { 'is-active': i === 0 }]} data-step={i}>
-                <h3 class="step-title">
-                  <Icon name={s.icon} size={26} />
-                  {s.title}
-                </h3>
-                <p class="lede">{s.body}</p>
-                <ul class="checks">
-                  {s.bullets.map((b) => (
-                    <li>
-                      <Icon name="check" size={15} />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                <Visual
-                  anim={`tour-${i + 1}` as 'tour-1'}
-                  alt={s.alt}
-                  sizes="(max-width: 759px) 230vw, (max-width: 1023px) calc(100vw - 48px), 1px"
-                  mobile={tourMobile[i]}
-                  class="panel panel-inline"
-                />
-              </li>
-            ))
-          }
-        </ol>
-        <div class="how-stage" aria-hidden="true">
-          <div class="how-sticky">
-            {
-              steps.map((s, i) => (
-                <Visual
-                  anim={`tour-${i + 1}` as 'tour-1'}
-                  alt=""
-                  sizes="(min-width: 1440px) 912px, (min-width: 1024px) calc(100vw - 528px), 1px"
-                  trigger="manual"
-                  active={i === 0}
-                  class="panel panel-stage"
-                />
-              ))
-            }
+    <nav id="features" class="index wrap" aria-label="Features">
+      <p class="eyebrow mono">Everything in the box</p>
+      <ul>
+        {chapters.map((c) => <li><a class="pill" href={`#${c.id}`}>{c.eyebrow}</a></li>)}
+        <li><a class="pill" href="#workspace">Terminal and notes</a></li>
+        <li><a class="pill" href="#more">And much more</a></li>
+      </ul>
+    </nav>
+
+    {
+      chapters.map((c) => (
+        <section id={c.id} class:list={['chapter', `ch-${c.layout}`]} aria-labelledby={`${c.id}-title`}>
+          <div class="ch-text">
+            <p class="eyebrow mono">{c.eyebrow}</p>
+            <h2 id={`${c.id}-title`} class="h-xl">{lines(c.title).map((l, i) => (i ? [<br />, l] : l))}</h2>
+            <div class="ch-body">
+              {c.body.map((p) => <p class="lede">{p}</p>)}
+              <ul class="checks">
+                {c.bullets.map((b) => (
+                  <li>
+                    <Icon name="check" size={15} />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+              {c.note && <p class="ch-note mono">{c.note}</p>}
+            </div>
           </div>
-        </div>
+          <div class="ch-shots">
+            {c.shots.map((s, i) => (
+              <Visual
+                name={s.name}
+                alt={s.alt}
+                sizes={c.layout === 'phones' ? sizes.phone : i ? sizes.inset : c.layout === 'wide' ? sizes.wide : sizes.side}
+                class={c.layout === 'phones' ? 'ch-phone' : i ? 'ch-inset' : 'ch-main'}
+              />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <section id="workspace" class="workspace wrap" aria-labelledby="workspace-title">
+      <div class="sec-head">
+        <p class="eyebrow mono">Workspace</p>
+        <h2 id="workspace-title" class="h-xl">{lines(hero.workspaceTitle).map((l, i) => (i ? [<br />, l] : l))}</h2>
       </div>
+      <ul class="ws-grid">
+        {
+          workspace.map((w) => (
+            <li class="ws-card">
+              <Visual name={w.name} alt={w.alt} sizes="(min-width: 960px) 600px, calc(100vw - 40px)" class="ws-shot" />
+              <div class="ws-text">
+                <h3>{w.title}</h3>
+                <p>{w.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
-    <section class="cap wrap" aria-labelledby="models-title">
-      <div class="cap-top">
-        <div class="cap-head">
-          <p class="eyebrow">{capabilities.models.eyebrow}</p>
-          <h2 id="models-title" class="h-xl">{lines(capabilities.models.title).map((l, i) => (i ? [<br />, l] : l))}</h2>
-        </div>
-        <div class="cap-body lede">{capabilities.models.body.map((p) => <p>{p}</p>)}</div>
-      </div>
-      <div class="cap-visual">
-        <Visual anim="models" alt={capabilities.models.alt} sizes="(min-width: 1440px) 1200px, (min-width: 760px) calc(100vw - 2 * clamp(20px, 8.34vw, 120px)), 180vw" mobile={{ x: 26, y: 20, w: 682, h: 580 }} />
-        <Visual anim="models" alt="" sizes="(max-width: 759px) 270vw, 1px" mobile={{ x: 726, y: 80, w: 456, h: 360 }} class="only-mobile" />
-      </div>
-    </section>
-
-    <section class="cap wrap" aria-labelledby="computer-title">
-      <div class="cap-top">
-        <div class="cap-head">
-          <p class="eyebrow">{capabilities.computer.eyebrow}</p>
-          <h2 id="computer-title" class="h-xl">{lines(capabilities.computer.title).map((l, i) => (i ? [<br />, l] : l))}</h2>
-        </div>
-        <div class="cap-body lede">{capabilities.computer.body.map((p) => <p>{p}</p>)}</div>
-      </div>
-      <div class="cap-visual">
-        <Visual src={computerUse} alt={capabilities.computer.alt} sizes="(min-width: 1440px) 1200px, (min-width: 760px) calc(100vw - 2 * clamp(20px, 8.34vw, 120px)), 160vw" mobile={{ x: 430, y: 0, w: 760, h: 520 }} />
-        <Visual src={computerUse} alt="" sizes="(max-width: 759px) 320vw, 1px" mobile={{ x: 130, y: 40, w: 380, h: 520 }} class="only-mobile" />
-      </div>
-    </section>
-
-    <section class="cap wrap" aria-labelledby="skills-title">
-      <div class="cap-top">
-        <div class="cap-head">
-          <p class="eyebrow">{capabilities.skills.eyebrow}</p>
-          <h2 id="skills-title" class="h-xl">{lines(capabilities.skills.title).map((l, i) => (i ? [<br />, l] : l))}</h2>
-        </div>
-        <div class="cap-body lede">{capabilities.skills.body.map((p) => <p>{p}</p>)}</div>
-      </div>
-      <div class="cap-visual">
-        <Visual anim="skills" alt={capabilities.skills.alt} sizes="(min-width: 1440px) 1200px, (min-width: 760px) calc(100vw - 2 * clamp(20px, 8.34vw, 120px)), 240vw" mobile={{ x: 60, y: 95, w: 505, h: 250 }} />
-        <Visual anim="skills" alt="" sizes="(max-width: 759px) 240vw, 1px" mobile={{ x: 640, y: 50, w: 500, h: 375 }} class="only-mobile" />
-      </div>
-    </section>
-
-    <section class="more wrap" aria-labelledby="more-title">
-      <h2 id="more-title" class="more-title">And much more</h2>
+    <section id="more" class="more wrap" aria-labelledby="more-title">
+      <h2 id="more-title" class="h-lg">And much more</h2>
       <ul class="more-grid">
         {
           more.map(([icon, title, body]) => (
             <li class="more-item">
               <Icon name={icon} size={20} />
-              <div>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </div>
+              <h3>{title}</h3>
+              <p>{body}</p>
             </li>
           ))
         }
@@ -338,7 +283,6 @@ const lines = (t: string) => t.split('\n');
           <a class="pill license-tag" href={links.license}><Icon name="scale" size={14} /><span>MIT license</span></a>
         </div>
       </section>
-
 
       <section id="roadmap" class="roadmap" aria-labelledby="roadmap-title">
         <div class="roadmap-intro">
@@ -385,13 +329,10 @@ const lines = (t: string) => t.split('\n');
         </div>
       </section>
 
-      <section class="cta" aria-labelledby="cta-title">
+      <section id="download" class="cta" aria-labelledby="cta-title">
         <svg class="cta-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#mark"></use></svg>
-        <h2 id="cta-title" class="cta-title">Give it a task tonight.<br />Find it in your branch by morning.</h2>
-        <p class="cta-text">
-          Overnight, the session asks everything up front, then works on at Full access: it starts workers when it needs
-          them, answers them and waits out a usage limit. In the morning a card shows what's done, with proof, what isn't, and what it decided for you.
-        </p>
+        <h2 id="cta-title" class="cta-title">{lines(cta.title).map((l, i) => (i ? [<br />, l] : l))}</h2>
+        <p class="cta-text">{cta.body}</p>
         <div class="cta-buttons">
           <Download lg><a class="btn btn-secondary btn-lg" href={links.repo}><Icon name="github" size={18} />View on GitHub</a></Download>
         </div>
@@ -400,6 +341,7 @@ const lines = (t: string) => t.split('\n');
           <code>{BREW}</code>
           <Copy text={BREW} class="copy-pill" label="Copy the Homebrew command"><Icon name="copy" size={12} /><span data-copy-label>Copy</span></Copy>
         </div>
+        <p class="cta-next">{cta.next} <a class="link" href="/docs/get-started">Get started</a></p>
         <p class="cta-req">{requirements}</p>
       </section>
     </div>
@@ -409,7 +351,7 @@ const lines = (t: string) => t.split('\n');
     <div class="footer-top">
       <div class="footer-brand">
         <a class="brand" href="/" aria-label="Brigadier home"><Mark size={26} /><span>Brigadier</span></a>
-        <p>Your coding CLIs,<br />working as a brigade.</p>
+        <p>Your coding agents,<br />working as a brigade.</p>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div>
@@ -440,13 +382,23 @@ const lines = (t: string) => t.split('\n');
       <a class="mono" href={links.repo}>{REPO_LABEL}</a>
     </div>
   </footer>
-
-  <script>
-    import '../scripts/motion';
-  </script>
 </Base>
 
 <style>
+  .faint {
+    color: var(--faint);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.3);
+    text-underline-offset: 3px;
+  }
+
+  .link:hover {
+    color: var(--fg);
+  }
+
   .faint {
     color: var(--faint);
   }
@@ -562,36 +514,49 @@ const lines = (t: string) => t.split('\n');
     }
   }
 
-  /* Hero */
+  .top {
+    position: sticky;
+    top: 0;
+    background: rgb(10 10 10 / 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    padding-block: 12px;
+  }
+
+  .btn-sm {
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+
+  /* Hero: the words, then one real desktop shot from edge to edge with the iPhone in front */
   .hero {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: clamp(56px, 6.7vw, 96px) var(--pad) clamp(48px, 5vw, 72px);
+    padding: clamp(48px, 6.4vw, 96px) var(--pad) clamp(36px, 4vw, 56px);
     text-align: center;
   }
 
-  .hero-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0 0.26em;
-    padding: 0.38em 0 0.33em;
-    font-size: clamp(48px, 9vw, 84px);
-    line-height: 1.1;
-    letter-spacing: -0.0357em;
+  .hero-pill {
+    margin-bottom: 28px;
   }
 
-  .hero-title :global(.hero-mark) {
-    width: 0.976em;
-    height: 0.976em;
+  .hero-title {
+    font-size: clamp(42px, 7vw, 100px);
+    line-height: 1.02;
+    letter-spacing: -0.042em;
+    font-weight: 500;
   }
 
   .hero-sub {
-    max-width: 760px;
+    max-width: 780px;
+    padding-top: 26px;
     color: var(--muted);
-    font-size: clamp(17px, 2vw, 20px);
+    font-size: clamp(17px, 1.7vw, 21px);
     line-height: 1.5;
   }
 
@@ -600,7 +565,7 @@ const lines = (t: string) => t.split('\n');
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
-    padding: 36px 0 20px;
+    padding: 34px 0 18px;
   }
 
   .hero-brew {
@@ -614,143 +579,153 @@ const lines = (t: string) => t.split('\n');
     background: var(--card);
   }
 
-  .hero-shot {
-    padding-bottom: clamp(56px, 6.7vw, 96px);
-    border-bottom: 1px solid var(--line);
-    max-width: none;
-    display: flex;
-    justify-content: center;
-  }
-
-  .hero-window {
-    width: 100%;
-    max-width: var(--max);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
-  }
-
-  .hero-window :global(img) {
-    width: 100%;
-    height: auto;
-  }
-
-  @media (max-width: 599px) {
-    .hero-window {
-      border-radius: 6px;
-    }
-    .hero-brew code {
-      font-size: 12px;
-    }
-  }
-
-  /* Task card */
-  .task {
-    padding-top: 64px;
-    padding-bottom: 40px;
-  }
-
-  .task-card {
+  .stage {
     position: relative;
+    width: 100%;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-    min-height: 674px;
-    padding: 64px;
-    border-radius: 32px;
-    background: var(--card);
+    padding-bottom: clamp(24px, 5vw, 80px);
+    background: radial-gradient(60% 55% at 50% 40%, rgb(255 255 255 / 0.07), transparent 70%);
   }
 
-  .task-card :global(.task-mark) {
+  .stage :global(.stage-desk) {
+    width: max(100vw, 720px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  }
+
+  .stage :global(.stage-phone) {
     position: absolute;
-    left: calc(700 / 1200 * 100%);
-    top: -70px;
-    width: 760px;
-    height: 760px;
-    color: var(--fg);
+    right: 5vw;
+    bottom: 0;
+    width: max(19vw, 132px);
+    max-width: 360px;
+    filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.7));
   }
 
-  .task-copy {
-    position: relative;
-    max-width: 640px;
+  /* Facts strip: proof right after the hero */
+  .proof {
     display: flex;
-    flex-direction: column;
-    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 28px;
+    padding-block: 28px clamp(56px, 7vw, 104px);
+    color: var(--muted);
+    font-size: 15px;
   }
 
-  .task-title {
-    font-size: clamp(34px, 4.4vw, 50px);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
+  .proof li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  .task-text {
-    max-width: 500px;
+  .proof :global(svg) {
+    color: var(--faint);
   }
 
-  /* The export carries 36px of menu shadow above the composer frame. */
-  .task-card :global(.task-shot img) {
-    width: 100%;
-  }
-
-  .task-card :global(.task-shot) {
-    position: relative;
-    width: 736px;
-    max-width: 100%;
-    margin-top: calc(-36 / 736 * min(736px, 100%));
-  }
-
-  @media (max-width: 959px) {
-    .task-card {
-      min-height: 0;
-      padding: 24px;
-      padding-top: min(62vw, 420px);
-      border-radius: 24px;
-    }
-    .task-card :global(.task-mark) {
-      left: auto;
-      right: -12%;
-      top: -10%;
-      width: min(78vw, 540px);
-      height: auto;
-      aspect-ratio: 1;
-    }
-  }
-
-  /* How it works: sticky scroll on wide screens, stacked on phones */
-  .how {
-    width: 100%;
-    max-width: calc(1344px + 96px);
-    margin-inline: auto;
-    padding: 40px var(--pad) clamp(64px, 8.3vw, 120px);
-  }
-
-  .how-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 72px;
-  }
-
-  .step {
+  .sec-head {
     display: flex;
     flex-direction: column;
     gap: 18px;
-    justify-content: center;
+    max-width: 820px;
   }
 
-  .step-title {
+  /* How it works */
+  .how {
     display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: clamp(28px, 3.2vw, 34px);
-    line-height: 1.15;
-    letter-spacing: -0.8px;
+    flex-direction: column;
+    gap: 48px;
+    padding-bottom: clamp(56px, 7vw, 104px);
   }
 
-  .step-title :global(svg) {
-    flex: none;
+  .how-steps {
+    display: grid;
+    gap: 16px;
+  }
+
+  .how-step {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    border-radius: 24px;
+    background: var(--card);
+  }
+
+  .how-n {
+    color: var(--faint);
+    font-size: 13px;
+  }
+
+  .how-step h3 {
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+  }
+
+  .how-step p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 700px) {
+    .how-steps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .how-steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* Index of chapters */
+  .index {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: clamp(24px, 3vw, 40px);
+  }
+
+  .index ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .index a.pill {
+    color: var(--fg);
+    transition: background-color 0.2s;
+  }
+
+  .index a.pill:hover {
+    background: #303030;
+  }
+
+  /* Chapters: one feature, one real shot. wide = shot under the words, as wide as the screen
+     allows; left/right = the shot beside the words, bleeding to the screen's edge; phones = a row. */
+  .chapter {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4vw, 56px);
+    width: 100%;
+    max-width: calc(var(--max) + 2 * var(--pad));
+    margin-inline: auto;
+    padding: clamp(64px, 8.3vw, 128px) var(--pad) 0;
+    scroll-margin-top: 64px;
+  }
+
+  .ch-text {
+    display: grid;
+    gap: 20px;
+  }
+
+  .ch-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
   .checks {
@@ -760,7 +735,7 @@ const lines = (t: string) => t.split('\n');
     padding-top: 4px;
     color: var(--muted);
     font-size: 15px;
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .checks li {
@@ -770,203 +745,264 @@ const lines = (t: string) => t.split('\n');
   }
 
   .checks :global(svg) {
-    color: var(--faint);
+    color: var(--fg);
     flex: none;
     transform: translateY(2px);
   }
 
-  .how :global(.panel) {
-    border-radius: 8px;
+  .ch-note {
+    align-self: flex-start;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--pill);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .ch-shots {
+    position: relative;
+  }
+
+  .ch-shots :global(.ch-main) {
+    border-radius: 14px;
+    overflow: hidden;
     box-shadow:
       0 0 0 1px rgb(255 255 255 / 0.1),
-      0 23px 60px rgb(0 0 0 / 0.6);
+      0 30px 80px rgb(0 0 0 / 0.6);
   }
 
-  .how :global(.panel-inline) {
-    margin-top: 12px;
+  .ch-shots :global(.ch-inset) {
+    position: absolute;
+    right: -2%;
+    bottom: -8%;
+    width: 44%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.14),
+      0 24px 60px rgb(0 0 0 / 0.75);
   }
 
-  .how-stage {
-    display: none;
+  .ch-wide .ch-shots {
+    width: min(100vw - 32px, 1600px);
+    align-self: center;
+  }
+
+  .ch-phones .ch-text,
+  .ch-phones .sec-head {
+    text-align: center;
+    justify-items: center;
+  }
+
+  .ch-phones .ch-body {
+    align-items: center;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .ch-phones .checks {
+    display: grid;
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .ch-phones .ch-shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(14px, 2.4vw, 32px);
+    justify-content: center;
+  }
+
+  .ch-phones .ch-shots :global(.ch-phone) {
+    filter: drop-shadow(0 24px 48px rgb(0 0 0 / 0.6));
   }
 
   @media (min-width: 760px) {
-    .how {
-      padding-inline: clamp(24px, 3.3vw, 48px);
+    .ch-phones .checks {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 40px;
     }
-  }
-
-  @media (min-width: 1024px) {
-
-    .how-grid {
-      display: grid;
-      grid-template-columns: minmax(300px, 392px) 1fr;
-      gap: 40px;
+    .ch-phones .ch-shots {
+      grid-template-columns: repeat(4, minmax(0, 280px));
     }
-
-    .how-steps {
-      gap: 0;
-    }
-
-    .step {
-      min-height: max(380px, 50vh);
-    }
-
-    :global(.js) .step {
-      transition: opacity 0.5s ease;
-    }
-
-    :global(.js) .step:not(.is-active) {
-      opacity: 0.2;
-    }
-
-    .how :global(.panel-inline) {
-      display: none;
-    }
-
-    .how-stage {
-      display: block;
-      container-type: inline-size;
-    }
-
-    .how-sticky {
-      position: sticky;
-      top: max(24px, calc(50svh - 100cqw / 3.2));
-      aspect-ratio: 1440 / 900;
-    }
-
-    .how-sticky :global(.panel-stage) {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transform: translateY(12px);
-      transition:
-        opacity 0.4s var(--ease-out),
-        transform 0.4s var(--ease-out);
-    }
-
-    .how-sticky :global(.panel-stage.is-active) {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
-    :global(.js) .step,
-    .how-sticky :global(.panel-stage) {
-      transition: none;
-      transform: none;
-    }
-  }
-
-  /* Capabilities */
-  .cap {
-    display: flex;
-    flex-direction: column;
-    gap: 56px;
-    padding-block: clamp(64px, 8.3vw, 120px);
-  }
-
-  .cap-top {
-    display: grid;
-    gap: 24px;
-  }
-
-  .cap-head {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .cap-body {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .cap-visual {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .cap-visual :global(.vis) {
-    border-radius: 28px;
-    background: var(--card);
-  }
-
-  .cap-visual :global(.only-mobile) {
-    display: none;
-  }
-
-  @media (max-width: 759px) {
-    .cap-visual :global(.vis) {
-      border-radius: 20px;
-    }
-    .cap-visual :global(.only-mobile) {
-      display: block;
+    .ch-phones .ch-shots :global(.ch-phone:nth-child(even)) {
+      transform: translateY(40px);
     }
   }
 
   @media (min-width: 960px) {
-    .cap-top {
-      grid-template-columns: 480px 1fr;
-      gap: 80px;
+    .ch-wide .ch-text {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 80px;
     }
-    .cap-body {
-      padding-top: 36px;
+    .ch-wide .ch-text .eyebrow,
+    .ch-wide .ch-text h2 {
+      grid-column: 1;
+    }
+    .ch-wide .ch-body {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      padding-top: 40px;
     }
   }
 
-  /* And much more */
+  @media (min-width: 1024px) {
+    .ch-left,
+    .ch-right {
+      display: grid;
+      grid-template-columns: minmax(340px, 5fr) 7fr;
+      align-items: center;
+      column-gap: 64px;
+    }
+    .ch-right .ch-text {
+      order: 2;
+    }
+    /* The shot runs off the screen's edge on its side. */
+    .ch-left .ch-shots {
+      margin-right: calc(-1 * max(var(--pad), (100vw - var(--max)) / 2));
+    }
+    .ch-right .ch-shots {
+      margin-left: calc(-1 * max(var(--pad), (100vw - var(--max)) / 2));
+    }
+    .ch-left .ch-shots :global(.ch-main) {
+      border-radius: 14px 0 0 14px;
+    }
+    .ch-right .ch-shots :global(.ch-main) {
+      border-radius: 0 14px 14px 0;
+    }
+    .ch-right .ch-shots :global(.ch-inset) {
+      right: auto;
+      left: -2%;
+    }
+  }
+
+  /* Workspace: terminal and notes */
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding-top: clamp(96px, 11vw, 160px);
+  }
+
+  .ws-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .ws-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--card);
+  }
+
+  .ws-card :global(.ws-shot) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ws-text {
+    padding: 24px 28px 28px;
+  }
+
+  .ws-text h3 {
+    font-size: 22px;
+    letter-spacing: -0.4px;
+    margin-bottom: 8px;
+  }
+
+  .ws-text p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 960px) {
+    .ws-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* And much more: a dense grid of named cards */
   .more {
     display: flex;
     flex-direction: column;
     gap: 40px;
-    padding-top: clamp(88px, 10vw, 144px);
-    padding-bottom: clamp(64px, 8.3vw, 120px);
-  }
-
-  .more-title {
-    font-size: clamp(32px, 3.6vw, 40px);
-    letter-spacing: -1px;
-    line-height: 1.15;
+    padding-block: clamp(88px, 10vw, 144px) clamp(32px, 4vw, 56px);
   }
 
   .more-grid {
     display: grid;
-    column-gap: 64px;
+    gap: 12px;
   }
 
   .more-item {
     display: flex;
-    gap: 16px;
-    padding: 24px 0;
-    border-top: 1px solid var(--line);
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    border-radius: 18px;
+    background: var(--card);
   }
 
   .more-item :global(svg) {
-    flex: none;
     color: var(--muted);
+    margin-bottom: 4px;
   }
 
   .more-item h3 {
     font-size: 17px;
-    line-height: 1.2;
-    margin-bottom: 6px;
+    line-height: 1.25;
   }
 
   .more-item p {
     color: var(--muted);
-    font-size: 15px;
+    font-size: 14.5px;
     line-height: 1.5;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 640px) {
     .more-grid {
       grid-template-columns: 1fr 1fr;
-      grid-auto-flow: column;
-      grid-template-rows: repeat(5, auto);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .more-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .more-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .cta-next {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* Chapters rise in as they scroll into view: CSS only, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ch-shots,
+      .ws-card,
+      .how-step {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+    }
+  }
+
+  @media (max-width: 599px) {
+    .hero-brew code {
+      font-size: 12px;
+    }
+    .nav-end .btn-sm {
+      display: none;
     }
   }
 

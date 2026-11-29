@@ -1,140 +1,55 @@
 ---
-// A product shot rendered from the design. Animated shots are a base image plus
-// layers cut from the finished frame (see tools/design-export), positioned in
-// design pixels so they line up at any size. Without JS, or with reduced
-// motion, every layer shows: the base plus its layers is the final frame.
+// A real shot of the app: src/assets/shots/<name>.png (w01's masters: desk-NN at 2880×1800,
+// phone-NN), served as AVIF and WebP srcsets. A shot that isn't there yet is an empty frame of
+// the same shape, and only when ALLOW_EMPTY_SHOTS=1: no build without it ships an empty frame.
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import manifest from '../data/visuals.json';
-
-type Focus = { x: number; y: number; w: number; h: number };
-type Layer = {
-  name: string;
-  kind: string;
-  at: number;
-  dur: number;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  rise?: number;
-  radius?: number;
-  hover?: boolean;
-  file?: string;
-  msPerChar?: number;
-  lines?: { x: number; y: number; w: number; h: number; chars: number }[];
-};
 
 interface Props {
-  /** Key in visuals.json for an animated shot. */
-  anim?: keyof typeof manifest;
-  /** A static image instead. */
-  src?: ImageMetadata;
+  name: string;
   alt: string;
   sizes: string;
-  /** Crop shown below 760px wide, in design pixels. */
-  mobile?: Focus;
-  trigger?: 'view' | 'manual';
   eager?: boolean;
   class?: string;
-  active?: boolean;
 }
 
-const { anim, src, alt, sizes, mobile, trigger = 'view', eager = false, class: cls, active } = Astro.props;
+const { name, alt, sizes, eager = false, class: cls } = Astro.props;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.png', { eager: true });
+const img = shots[`../assets/shots/${name}.png`]?.default;
+if (!img && process.env.ALLOW_EMPTY_SHOTS !== '1') throw new Error(`Missing shot src/assets/shots/${name}.png`);
 
-const pngs = import.meta.glob<{ default: ImageMetadata }>('../assets/visuals/*/*.png', { eager: true });
-const asset = (file: string) => {
-  const mod = pngs[`../assets/visuals/${anim}/${file}`];
-  if (!mod) throw new Error(`Missing visual asset ${anim}/${file}`);
-  return mod.default;
-};
-
-const base = anim ? asset('base.png') : src!;
-const spec = anim ? (manifest[anim] as { w: number; h: number; layers: Layer[] }) : { w: base.width / 2, h: base.height / 2, layers: [] as Layer[] };
-const W = spec.w;
-const H = spec.h;
-
-const widths = [480, 720, 960, 1280, 1600, 2000, 2400, base.width].filter((w, i, a) => w <= base.width && a.indexOf(w) === i);
-const [avif, webp] = await Promise.all(
-  (['avif', 'webp'] as const).map((format) =>
-    getImage({ src: base, format, widths, sizes, quality: format === 'avif' ? 68 : 82 }),
-  ),
-);
-
-const layers = await Promise.all(
-  spec.layers.map(async (l) => {
-    if (!l.file) return { l, avif: null, webp: null };
-    const img = asset(l.file);
-    const [a, w] = await Promise.all(
-      (['avif', 'webp'] as const).map((format) => getImage({ src: img, format, quality: format === 'avif' ? 70 : 85 })),
-    );
-    return { l, avif: a.src, webp: w.src };
-  }),
-);
-
-const pct = (v: number, of: number) => `${+((v / of) * 100).toFixed(4)}%`;
-const box = (l: Layer) => `left:${pct(l.x, W)};top:${pct(l.y, H)};width:${pct(l.w, W)};height:${pct(l.h, H)}`;
-const vars = [`--W:${W}`, `--H:${H}`];
-if (mobile) vars.push(`--mfx:${mobile.x}`, `--mfy:${mobile.y}`, `--mfw:${mobile.w}`, `--mfh:${mobile.h}`);
+const phone = name.startsWith('phone');
+const [W, H] = img ? [img.width, img.height] : phone ? [1206, 2622] : [2880, 1800];
+const widths = img ? [360, 480, 720, 960, 1280, 1600, 2000, 2400, 2880].filter((w) => w < img.width).concat(img.width) : [];
+const [avif, webp] = img
+  ? await Promise.all(
+      (['avif', 'webp'] as const).map((format) =>
+        getImage({ src: img, format, widths, sizes, quality: format === 'avif' ? 66 : 80 }),
+      ),
+    )
+  : [];
 ---
 
-<div
-  class:list={['vis', cls, { 'is-active': active }]}
-  style={vars.join(';')}
-  data-vis={anim ? '' : undefined}
-  data-trigger={anim ? trigger : undefined}
-  data-mobile={mobile ? '' : undefined}
->
-  <div class="vis-inner">
-    <picture>
-      <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
-      <source type="image/webp" srcset={webp.srcSet.attribute} sizes={sizes} />
-      <img
-        class="vis-base"
-        src={webp.src}
-        width={W}
-        height={H}
-        alt={alt}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding={eager ? 'sync' : 'async'}
-        fetchpriority={eager ? 'high' : undefined}
-      />
-    </picture>
-    {
-      layers.map(({ l, avif: a, webp: w }) => {
-        if (l.kind === 'box')
-          return (
-            <span
-              class="vl vl-box"
-              data-k="box"
-              data-at={l.at}
-              data-dur={l.dur}
-              data-hover={l.hover ? '' : undefined}
-              style={`${box(l)};border-radius:calc(${l.radius ?? 0} * var(--u))`}
-            />
-          );
-        const pic = (extra: Record<string, string | number | undefined>, clip?: string) => (
-          <picture class="vl" style={`${box(l)}${clip ? `;clip-path:${clip}` : ''}`} {...extra}>
-            <source type="image/avif" srcset={a!} />
-            <img src={w!} alt="" width={l.w} height={l.h} loading="lazy" decoding="async" />
-          </picture>
-        );
-        if (l.kind === 'type') {
-          let t = l.at;
-          return l.lines!.map((line) => {
-            const top = pct(Math.max(0, line.y - 1), l.h);
-            const bottom = pct(Math.max(0, l.h - line.y - line.h - 1), l.h);
-            const start = t;
-            const dur = (line.chars * (l.msPerChar ?? 12)) / 1000;
-            t += dur;
-            return pic(
-              { 'data-k': 'type', 'data-at': +start.toFixed(3), 'data-dur': +dur.toFixed(3), 'data-chars': line.chars, 'data-t': top, 'data-b': bottom },
-              `inset(${top} 0 ${bottom} 0)`,
-            );
-          });
-        }
-        return pic({ 'data-k': l.kind, 'data-at': l.at, 'data-dur': l.dur, 'data-rise': l.rise });
-      })
-    }
-  </div>
+<div class:list={['shot', phone ? 'shot-phone' : 'shot-desk', cls]} style={`aspect-ratio:${W}/${H}`}>
+  {
+    img ? (
+      <picture>
+        <source type="image/avif" srcset={avif!.srcSet.attribute} sizes={sizes} />
+        <source type="image/webp" srcset={webp!.srcSet.attribute} sizes={sizes} />
+        <img
+          src={webp!.src}
+          width={W / 2}
+          height={H / 2}
+          alt={alt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding={eager ? 'sync' : 'async'}
+          fetchpriority={eager ? 'high' : undefined}
+        />
+      </picture>
+    ) : (
+      <div class="shot-empty" role="img" aria-label={alt}>
+        <span>{name}</span>
+      </div>
+    )
+  }
 </div>

@@ -12,10 +12,10 @@ export const BREW = 'brew install --cask syncra-studio/tap/brigadier';
 export const site = {
   url: 'https://brigadier.sh',
   name: 'Brigadier',
-  title: 'Brigadier: your coding CLIs, working as a brigade',
+  title: 'Brigadier: your coding agents, working as a brigade',
   description:
     'Brigadier is a free, open-source app for Mac, Windows and Linux that runs Claude Code, Codex and OpenCode, the official CLIs under your own logins, with a brigade of workers behind every session, each in its own git worktree.',
-  tagline: 'The official CLIs, under your logins. A brigade behind every session.',
+  tagline: 'Claude Code, Codex and OpenCode, under your own logins. A brigade behind every session, and your iPhone in your pocket.',
   publisher: 'Syncra Studio',
 };
 
@@ -49,94 +49,292 @@ export const downloads = {
 export const requirements =
   'macOS 14 Sonoma or later, Apple silicon or Intel, signed and notarized · Windows or Linux, x64 · Computer use on Mac only · Needs a supported coding CLI, signed in';
 
+// Every sentence below is traced to brigadier's origin/main in the run's claims list.
+
+export const hero = {
+  pill: `${VERSION_LABEL} · Mac, Windows and Linux · iPhone app coming to the App Store`,
+  title: 'Your coding agents,\nworking as a brigade.',
+  sub: 'Claude Code, Codex and OpenCode, the official CLIs under your own logins. A session splits big jobs across workers in their own git worktrees, has another company’s model check the risky work, and brings it all back to your branch.',
+  desk: {
+    name: 'desk-01',
+    alt: 'The Brigadier app: a session thread with its workers in the rail, Claude Code and Codex workers among them, and the Changes card with the diff of the session’s branch.',
+  },
+  phone: {
+    name: 'phone-02',
+    alt: 'The Brigadier iPhone app showing the same session, with an approval card to answer.',
+  },
+  howTitle: 'Say it. Watch it work.\nGet it back in your branch.',
+  workspaceTitle: 'A terminal and notes\nyour agents can read.',
+};
+
+export const proof = [
+  ['scale', 'Free and MIT'],
+  ['user-x', 'No account'],
+  ['eye-off', 'No telemetry'],
+  ['monitor', 'Mac · Windows · Linux'],
+  ['terminal', 'Claude Code · Codex · OpenCode'],
+  ['cpu', 'Local models through OpenCode'],
+  ['smartphone', 'iPhone, end-to-end encrypted'],
+] as const;
+
 export const steps = [
   {
-    icon: 'message-square',
-    title: 'Say it in plain words',
-    body: 'Type the task like you would in your terminal. It runs on the CLI you pick, with your instructions, MCP servers and skills.',
-    bullets: [
-      'Pick the project, where it works, and the branch',
-      'Your CLAUDE.md or AGENTS.md load as usual',
-      'Start more sessions in parallel, or in the background',
-    ],
-    alt: 'A new Brigadier chat: the prompt goes into the composer on the storefront project, in a new worktree on main, and the model menu is open on Claude Opus 5.5 at High effort.',
+    title: 'Say it',
+    body: 'Type the task in plain words. Pick the CLI, the project and where it works: a new worktree, your local checkout or an existing worktree, from the branch you choose.',
   },
   {
-    icon: 'users',
-    title: 'The session does the work',
-    body: 'It reads, edits and runs real commands: your tests, codex review, git. Each shows as a row with its real output and whether it succeeded.',
-    bullets: [
-      'Checks, reviews and merges are plain commands',
-      "Permissions map to your CLI's own modes",
-      'Small jobs stay in one session, with no setup',
-    ],
-    alt: "The session's Browser tab on localhost:5173 shows the storefront search page with its new empty state: No results for linen jacket, with a Clear filters button.",
+    title: 'It works in the open',
+    body: 'Real commands with their real output, as rows in the chat: your tests, git, the CLI’s own tools. Its questions and approvals show up as cards.',
   },
   {
-    icon: 'scan-eye',
-    title: 'Big job? It brings a brigade',
-    body: "When the job calls for it, the session starts workers on any of your CLIs, each in its own worktree from the session's branch. They show in its rail, never in your sidebar.",
-    bullets: [
-      "A worker's question goes to the session, which answers it or asks you",
-      'Open any worker and read it as it works',
-      'Archive the session and its workers go with it',
-    ],
-    alt: 'A session with two workers in its rail. The Clear-filters tests worker, on Codex, is open beside the thread and receives the answer: Yes, you can add msw.',
+    title: 'Big job? A brigade',
+    body: 'The session starts workers on any of your CLIs, each in its own worktree off the session’s branch. They sit in its rail, never in your sidebar.',
   },
   {
-    icon: 'git-merge',
-    title: 'Then it comes back to your branch',
-    body: "Workers merge into the session's branch with plain git. In your local checkout, that's the branch you picked; in a new worktree, it's the session's own branch, ready to review and, if you like, to open as a pull request.",
-    bullets: [
-      "A conflict is git's own, right in the thread",
-      'Review the whole branch, or just the last turn',
-      'Open a pull request from the Changes card',
-    ],
-    alt: "The Changes tab shows the whole turn's diff from git, +96 −4 across four files, with SearchResults.tsx and EmptyState.tsx open.",
+    title: 'Back to your branch',
+    body: 'Workers merge into the session’s branch with plain git. Review the diff, comment on lines, and open a pull request from the Changes card.',
   },
 ] as const;
 
-export const capabilities = {
-  models: {
-    eyebrow: 'Models and accounts',
-    title: 'Every account.\nOne place.',
+type Shot = { name: string; alt: string };
+type Chapter = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  body: readonly string[];
+  bullets: readonly string[];
+  note?: string;
+  layout: 'wide' | 'left' | 'right' | 'phones';
+  shots: readonly Shot[];
+};
+
+export const chapters: readonly Chapter[] = [
+  {
+    id: 'brigade',
+    eyebrow: 'The brigade',
+    title: 'One session.\nA whole brigade.',
     body: [
-      "Add several Claude Code and Codex accounts. The sidebar shows the tightest limit of the one in use, with its reset time; Settings › Providers shows every account's 5-hour and weekly usage. Routing gives each kind of job its own ordered list of agent, model and effort, with rules like never above an effort you set.",
-      'When a usage limit gives a reset time, a chat stopped there carries on by itself a minute after it, unless you turn that off. Or turn on automatic switching, and the chat moves on to your next signed-in account with room, in the same conversation; Brigadier tells you first that this may breach the vendor’s terms.',
+      'Big jobs split into workers on Claude Code, Codex or OpenCode, each in its own git worktree, so they never step on each other. The lead does small jobs itself and hands out the long or parallel parts.',
     ],
-    alt: 'A session thread where a divider shows the chat moving from the Work account to Personal at a usage limit, beside the Accounts list and a card with the time it resumes.',
+    bullets: [
+      'Open any worker, read it live, and message it',
+      'A worker’s question goes to the lead, which answers it or asks you',
+      'Workers can start workers, four levels deep',
+      'Sessions message each other, across CLIs',
+      'Archive a session and its finished workers go with it',
+    ],
+    layout: 'wide',
+    shots: [{ name: 'desk-02', alt: 'A session with a Codex worker open beside the thread: the worker’s own chat, live, with a box to message it.' }],
   },
-  computer: {
+  {
+    id: 'proof',
+    eyebrow: 'Proof, not claims',
+    title: 'It doesn’t take\nan agent’s word for it.',
+    body: [
+      'Agents can sound sure and be wrong, so Brigadier checks. A worker’s result is read from git, its branch, commits and diff, not from what the worker says. Risky work goes to a reviewer on another company’s model, told to break it with a command and its output, or an input and the wrong result. Overnight, nothing counts as done until that reviewer has checked the commit your branch is at and found nothing.',
+    ],
+    bullets: [
+      'Adversarial review is on by default, for risky work: build or dependency files, removed tests, large changes, many tries',
+      'One review and one fix pass, never a loop',
+      'Review a turn’s exact diff with Last turn, comment on lines, and send the comments back',
+      'Every command shows as a row with its real output',
+    ],
+    layout: 'right',
+    shots: [{ name: 'desk-03', alt: 'Review on the Last turn scope: the turn’s exact diff, with a comment on a selected line.' }],
+  },
+  {
+    id: 'iphone',
+    eyebrow: 'iPhone',
+    title: 'Your computer,\nin your pocket.',
+    body: [
+      'Pair your iPhone with a QR code and your sessions come with you. Read them as they work, answer approvals, start a new chat, check the changes. On your Wi-Fi it connects directly; away from home, through the free relay or Tailscale.',
+    ],
+    bullets: [
+      'End-to-end encrypted: the relay passes sealed traffic and holds no session keys',
+      'Notifications when a session needs you, is done, or stopped with an error; Apple and the relay see only “Your computer needs you”',
+      'Changes, files, notes, terminal, pull requests, fork and rewind',
+      'Face ID before the risky steps',
+      'Each phone has its own switches on the computer, for the shell, Full access, overnight, settings and paths outside projects, and every use is logged',
+      'The relay is free, with 0.15 GB per computer a month; Wi-Fi and Tailscale don’t count',
+    ],
+    note: 'The iPhone app is coming to the App Store',
+    layout: 'phones',
+    shots: [
+      { name: 'phone-01', alt: 'The iPhone app’s sessions list, with a session marked as needing you.' },
+      { name: 'phone-04', alt: 'Pairing: the iPhone shows the same six digits as the computer.' },
+      { name: 'phone-03', alt: 'The Changes sheet on the iPhone: the files a session changed, with their diff.' },
+      { name: 'phone-06', alt: 'A notification on the iPhone lock screen: a session needs you.' },
+    ],
+  },
+  {
+    id: 'endless',
+    eyebrow: 'Never-ending sessions',
+    title: 'Sessions that\nnever end.',
+    body: [
+      'Every session runs in its own process, outside the app, so quitting it, updating it or a crash leaves your agents working. And a long chat is never compacted by the CLI: past 250k tokens, or 75% of a smaller window, Brigadier carries the session on in a fresh conversation of the same agent, account, model and effort, started from a hand-off. In the thread, that’s one line: Context optimized.',
+    ],
+    bullets: [
+      'Claude Code and Codex alike',
+      'If a task keeps filling its context without progress, it stops and says so',
+      'Fork a chat from any answer, onto the same CLI or another one',
+      'Rewind to an earlier message, edit it, and undo the file changes Brigadier recorded',
+      'Move a chat to another CLI mid-way; it carries on from a hand-off',
+      'Stopped at a usage limit with a reset time? It carries on by itself a minute after the reset, unless you turn that off',
+    ],
+    layout: 'left',
+    shots: [
+      { name: 'desk-08', alt: 'The menu on an answer in a thread: Fork from here, onto the same CLI or another, and Rewind.' },
+      { name: 'desk-17', alt: 'A long session’s thread with the line Context optimized, where it carried on in a fresh conversation.' },
+    ],
+  },
+  {
+    id: 'overnight',
+    eyebrow: 'Overnight',
+    title: 'Give it the night.',
+    body: [
+      'Turn on Overnight and the session asks every question up front. Press Start night and walk away: it works on at Full access, answers its own workers and waits out usage limits. In the morning a Good morning card shows what’s done, each with its proof, what’s left and why, and what it decided for you, which you can change.',
+    ],
+    bullets: [
+      'It won’t run a night in a folder you haven’t trusted',
+      'Review the night’s changes in one click',
+      'Keep it working with the lid closed, on Mac and Linux, if you turn that on; it sleeps again at 10% battery',
+    ],
+    layout: 'right',
+    shots: [{ name: 'desk-05', alt: 'The Good morning card: what was done, each with its proof, what is left, and what it decided.' }],
+  },
+  {
+    id: 'browser',
+    eyebrow: 'Browser use',
+    title: 'A browser your\nagents drive.',
+    body: [
+      'Every session has a built-in browser. Agents open your dev server, click, type, read the console and the network requests, while you watch or take over. Import your profiles from Safari, Chrome, Arc, Dia, Brave, Edge and other Chromium browsers, and agent tabs open already signed in.',
+    ],
+    bullets: [
+      'Paying, sending and signing in ask you first',
+      'Each imported profile stays its own profile, with DevTools and device sizes',
+      'Agents open a page for you to see with brigadier show',
+    ],
+    layout: 'wide',
+    shots: [
+      { name: 'desk-06', alt: 'The session’s browser tab on the storefront running on localhost, driven by the agent.' },
+      { name: 'desk-14', alt: 'Settings › Import Browser Data: import from Safari, Chrome, Arc and other browsers, each profile kept separate.' },
+    ],
+  },
+  {
+    id: 'mockups',
+    eyebrow: 'Mockups',
+    title: 'Mockups you can\nclick through.',
+    body: [
+      'Ask for a design and get variants as live pages, A, B and C side by side. Pin comments on them, use the one you like, then compare Mockup with Real once it’s built.',
+    ],
+    bullets: ['Live pages, not pictures', 'Pin a comment where it belongs', 'Mockup vs Real, side by side'],
+    layout: 'left',
+    shots: [{ name: 'desk-10', alt: 'Three mockup variants, A, B and C, as live pages side by side.' }],
+  },
+  {
+    id: 'computer',
     eyebrow: 'Computer use',
     title: "Your Mac's apps,\nnot your focus.",
     body: [
-      "Sessions, Chats and their workers can see and use the apps on your Mac, from Claude Code, Codex or OpenCode. They work in the background, through each app's accessibility tree: your pointer never moves, the window you're in keeps focus, and while you're using an app, the agent waits for you.",
-      'While an agent uses your computer, the menu bar says so, with the chat and Stop. Brigadier itself and macOS security and sign-in prompts are off limits, and pasting into a window with a password field is refused. It stays off until you turn it on in Settings › Computer use. macOS only for now.',
+      "Agents can see and use the apps on your Mac, from Claude Code, Codex or OpenCode. They work in the background through each app's accessibility tree: your pointer never moves, the window you're in keeps focus, and while you're using an app, the agent waits for you.",
     ],
-    alt: 'In the background an agent taps Clear filters in the iPhone Simulator while you keep typing release notes in Notes; the menu bar shows the session and Stop.',
+    bullets: [
+      'The menu bar shows Using your computer, with the chat and Stop',
+      'Brigadier itself and macOS security and sign-in prompts are off limits',
+      'Pasting into a window with a password field is refused',
+      'Off until you turn it on in Settings › Computer use. Mac only',
+    ],
+    layout: 'right',
+    shots: [{ name: 'desk-11', alt: 'Settings › Computer use beside a thread whose rows are brigadier computer commands.' }],
   },
-  skills: {
-    eyebrow: 'Skills and MCP',
+  {
+    id: 'git',
+    eyebrow: 'Pull requests and git accounts',
+    title: 'Pull requests,\nfrom one inbox.',
+    body: [
+      'Open a pull request from the Changes card, with commit and push behind a checkbox. Review and merge GitHub pull requests from the inbox, and press Fix to hand comments, failed checks or conflicts to an agent. Sign in to as many GitHub accounts as you have through gh, and pick the one each project uses.',
+    ],
+    bullets: [
+      'A GitHub account per project: its pull requests and sessions use it, and a signed-out pick is refused, never swapped',
+      'Open, Merged and Closed; Review requested and Authored; merge, squash or rebase',
+      'Attach a pull request to a session',
+      'Branches you’ve published are fetched in the background',
+    ],
+    layout: 'wide',
+    shots: [
+      { name: 'desk-07', alt: 'The pull request inbox: open pull requests, one open with its checks and a Fix button.' },
+      { name: 'desk-16', alt: 'A project’s settings with its GitHub account picked from several signed-in accounts.' },
+    ],
+  },
+  {
+    id: 'models',
+    eyebrow: 'Models, accounts and routing',
+    title: 'Every account.\nThe right model per job.',
+    body: [
+      "Add several Claude Code and Codex accounts; the sidebar shows the tightest limit of the one in use, and Settings › Providers shows every account's 5-hour and weekly usage. Routing gives each kind of job its own ordered list of agent, model and effort, with rules like never above an effort you set, and Your results shows how much of each model's work you kept.",
+    ],
+    bullets: [
+      'Turn on automatic switching and a chat at its limit moves to your next account with room, in the same conversation; Brigadier tells you first this may breach the vendor’s terms',
+      'Image work goes to an image model',
+      'Offers suggest newer models from your results and change nothing without your yes',
+      'A model picker with search, favourites, efforts and the Fast tier',
+    ],
+    layout: 'left',
+    shots: [
+      { name: 'desk-04', alt: 'The sidebar’s usage foot with the 5-hour limit and its reset, and a divider in the thread: Switched automatically to Personal (Claude Code).' },
+      { name: 'desk-15', alt: 'Settings › Routing: a job’s ordered list of agent, model and effort, a rule, and Your results.' },
+    ],
+  },
+  {
+    id: 'plugins',
+    eyebrow: 'Plugins',
     title: 'Add it once.\nEvery agent has it.',
     body: [
-      'One Library for skills and MCP servers. Install one once and every agent gets it in new sessions, in all your projects or the ones you choose, with no app restart. Browse the MCP Registry and skills.sh right from the app.',
-      "A server that needs a sign-in signs in once, in Brigadier, and every session uses it. Keys are kept by your system's secret store; the Library keeps only their names.",
+      'Plugins are your skills and MCP servers, in one place for every agent. Install one once and every agent gets it in new sessions, in all your projects or the ones you choose. Browse the MCP Registry and skills.sh right from the app.',
     ],
-    alt: 'The Library lists release-notes, playwright and linear, each marked for Claude Code and Codex; linear waits for Sign in.',
+    bullets: [
+      'A server that needs a sign-in signs in once, in Brigadier, and every session uses it',
+      "Keys stay in your system's secret store; Brigadier keeps only their names",
+      'It brings in the skills and MCP servers your agents already have',
+      'brigadier mcp works the same on every agent',
+    ],
+    layout: 'right',
+    shots: [{ name: 'desk-09', alt: 'Plugins: the Browse, MCP servers and Skills tabs, with servers and skills available to every agent.' }],
   },
-} as const;
+];
+
+export const workspace = [
+  {
+    name: 'desk-13',
+    title: 'Terminal',
+    body: 'Terminal tabs in every session. Agents can list them, read them and open one, so a dev server’s output is something they can check.',
+    alt: 'A terminal tab running the storefront’s dev server, and a row in the thread where the agent read it.',
+  },
+  {
+    name: 'desk-12',
+    title: 'Notes',
+    body: 'Markdown notes per project. @-mention a note in a message and the agent reads it. Start a side chat beside a note.',
+    alt: 'A project note open beside the composer, where the message @-mentions it.',
+  },
+] as const;
 
 export const more = [
-  ['git-fork', 'Fork and rewind', 'Fork a chat from any answer, onto the same CLI or another. Rewind to an earlier message and undo the file changes Brigadier recorded since.'],
-  ['message-square-code', 'Code review view', 'Comment on the diff and send your comments to the session.'],
-  ['sliders-horizontal', 'Your setup respected', 'Sessions load your CLAUDE.md and AGENTS.md, settings, skills, MCP servers, plugins and hooks, as the plain CLI does.'],
-  ['terminal', 'Official CLIs', 'The official CLIs, unmodified, under your own logins.'],
-  ['play', 'Ready to run', 'New worktrees get the env files you pick and can run your setup script.'],
-  ['layout-panel-left', 'A workspace per session', 'Terminal, a built-in browser your agents can drive, notes and pull requests, in tabs.'],
-  ['search', 'Search every session', '⌘K searches the titles and messages of every session, archived ones too.'],
-  ['layers', 'Background sessions', 'Start a task in the background and keep working where you are.'],
-  ['shield-check', "The CLI's own permissions", "Ask, Auto or Full access, mapped to the CLI's own modes. Its prompts show up as cards."],
-  ['git-pull-request', 'Pull requests', 'Open a pull request from the Changes card, and review and merge GitHub pull requests from one inbox.'],
+  ['bell', 'Notifications', 'A question for you, an approval, a mockup to pick, done, an error or a usage limit, with a badge counting the sessions that need you. Click one to open its session.'],
+  ['search', 'Search every session', '⌘K searches the titles and messages of every session, archived ones too, plus commands.'],
+  ['list-ordered', 'Queue and Steer', 'Queue messages while it works: edit, drag to reorder, delete, or Steer one into the running turn.'],
+  ['at-sign', '@mentions', 'Files, folders, sessions, workers, tabs, notes and plugins.'],
+  ['slash', 'The / menu', 'Commands, skills, MCP prompts and tools.'],
+  ['square-terminal', '! runs a command', 'Start a message with ! to run it in the shell.'],
+  ['paperclip', 'Attachments', 'Images, files and long pastes.'],
+  ['layers', 'Background sessions', 'Start a task in the background with ⌘⌥Enter and stay where you are.'],
+  ['pin', 'Pin, archive, restore', 'Pin the sessions you need, archive the rest, and undo an archive.'],
+  ['folder-git-2', 'Ready to run', 'New worktrees get the env files you pick, and your setup script runs before the first turn.'],
+  ['shield-check', 'Ask, Auto or Full access', "Per session, mapped to the CLI's own modes. A project you haven't trusted stays at Ask."],
+  ['download', 'Sets up your CLIs', "Setup installs a missing CLI with the vendor's own installer and signs it in with the CLI's own login."],
+  ['refresh-cw', 'Auto-update', 'It checks for a new release and offers Restart to update; sessions keep running.'],
+  ['file-check-2', 'Verifiable downloads', 'Every release ships GPG-signed SHA256SUMS.'],
+  ['message-circle-warning', 'Feedback in one place', 'Send feedback as a GitHub issue, under your own account.'],
+  ['sliders-horizontal', 'Your setup respected', 'Sessions load your CLAUDE.md or AGENTS.md, settings, skills, MCP servers and hooks, as the plain CLI does.'],
 ] as const;
 
 export const trust = [
@@ -147,9 +345,10 @@ export const trust = [
 ] as const;
 
 export const roadmap = [
-  ['The iPhone app on the App Store', 'Reach your sessions from your phone, end-to-end encrypted.'],
-  ['More agents', 'More CLIs beyond Claude Code, Codex and OpenCode.'],
+  ['The iPhone app on the App Store', 'Your sessions on your phone, end-to-end encrypted.'],
   ['Bring in existing work', 'Open an existing CLI session as a Brigadier session.'],
+  ['More agents and hosts', 'More CLIs beyond Claude Code, Codex and OpenCode, and merge requests on GitLab.'],
+  ['A code-signed Windows installer', 'So SmartScreen stops asking.'],
   ['Published benchmarks', 'Bench reports, linked from this page.'],
 ] as const;
 
@@ -159,5 +358,13 @@ export const faq = [
   ['Do I need an account?', 'No. There is no Brigadier account and no telemetry.'],
   ['Does Brigadier see my code or tokens?', "No. Brigadier runs locally on your computer and runs the official CLIs under your logins; your code and logins never go to Brigadier. The optional relay that lets the iPhone app reach your computer passes your sessions on end-to-end encrypted and can't read them."],
   ['Does it push or merge on its own?', "Brigadier itself doesn't push: the one push in the app is the checkbox when you create a pull request. Your session runs git and gh as plain commands when the task calls for it, at the permission level you picked."],
+  ['Can I use it from my phone?', "Yes, with the iPhone app, which is coming to the App Store. Pair it with a QR code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free, with 0.15 GB per computer a month."],
+  ['Does it work on Windows and Linux?', "Yes: a Windows x64 installer, and an AppImage, .deb and .rpm for Linux x64. The Windows installer isn't code-signed yet, so SmartScreen may ask: choose More info, then Run anyway. Computer use is Mac only."],
   ['Will it run other CLIs?', 'Claude Code, Codex and OpenCode today, and OpenCode can run local models through ollama, LM Studio or vLLM with no sign-in. More are coming. Each runs as itself, under your login, and can work in a brigade.'],
 ] as const;
+
+export const cta = {
+  title: 'Give it a task tonight.\nFind it in your branch by morning.',
+  body: "Overnight, the session asks everything up front, then works on at Full access: it starts workers when it needs them, answers them and waits out a usage limit. In the morning a card shows what's done, with proof, what isn't, and what it decided for you.",
+  next: 'Then open Brigadier: it finds your CLIs, or installs and signs one in, and you give it a task.',
+};

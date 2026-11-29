@@ -1,20 +1,17 @@
 // The whole landing page as markdown, for AI assistants and agents.
 import type { APIRoute } from 'astro';
 import {
-  site, links, downloads, BREW, VERSION, requirements, steps, capabilities, more, trust, roadmap, faq,
+  site, links, downloads, BREW, VERSION, requirements, hero, proof, steps, chapters, workspace, more, trust, roadmap, faq, cta,
 } from '../data/site';
 
 const oneLine = (t: string) => t.replace(/\n/g, ' ');
 
 export const GET: APIRoute = () => {
-  const cap = (c: { eyebrow: string; title: string; body: readonly string[] }) =>
-    `## ${c.eyebrow}: ${oneLine(c.title)}\n\n${c.body.join('\n\n')}`;
+  const body = `# ${site.name}: ${oneLine(hero.title)}
 
-  const body = `# ${site.name}: Meet Brigadier
+> ${hero.sub}
 
-> ${site.tagline} Every change in git, ready for your review.
-
-Version ${VERSION}. Free and open source (MIT). Mac, Windows and Linux; computer use on Mac only.
+Version ${VERSION}. ${proof.map(([, t]) => t).join(' · ')}.
 
 - Download for Mac: ${downloads.macArm} (Apple silicon), ${downloads.macIntel} (Intel)
 - Download for Windows: ${downloads.windows}
@@ -25,19 +22,17 @@ Version ${VERSION}. Free and open source (MIT). Mac, Windows and Linux; computer
 - Source: ${links.repo}
 - Requirements: ${requirements}
 
-## Give it a task. Get it back in your branch.
+## How it works: ${oneLine(hero.howTitle)}
 
-Describe the task in plain words, the way you'd talk to your CLI, because your CLI runs it. Pick where it works, a new worktree, your local checkout or an existing worktree, and the branch it starts from. Each session in its own worktree has its own checkout, so sessions running side by side don't step on each other.
+${steps.map((s, i) => `${i + 1}. **${s.title}**: ${s.body}`).join('\n')}
 
-## How it works
+${chapters
+  .map((c) => `## ${c.eyebrow}: ${oneLine(c.title)}\n\n${c.body.join('\n\n')}\n\n${c.bullets.map((b) => `- ${b}`).join('\n')}${c.note ? `\n\n${c.note}.` : ''}`)
+  .join('\n\n')}
 
-${steps.map((s, i) => `### ${i + 1}. ${s.title}\n\n${s.body}\n\n${s.bullets.map((b) => `- ${b}`).join('\n')}`).join('\n\n')}
+## Workspace: ${oneLine(hero.workspaceTitle)}
 
-${cap(capabilities.models)}
-
-${cap(capabilities.computer)}
-
-${cap(capabilities.skills)}
+${workspace.map((w) => `- **${w.title}**: ${w.body}`).join('\n')}
 
 ## And much more
 
@@ -61,9 +56,11 @@ ${roadmap.map(([t, b], i) => `${i + 1}. **${t}**: ${b}`).join('\n')}
 
 ${faq.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
 
-## Give it a task tonight. Find it in your branch by morning.
+## ${oneLine(cta.title)}
 
-Overnight, the session asks everything up front, then works on at Full access: it starts workers when it needs them, answers them and waits out a usage limit. In the morning a card shows what's done, with proof, what isn't, and what it decided for you.
+${cta.body}
+
+${cta.next} Get started: ${links.docs}/get-started
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

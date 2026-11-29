@@ -281,61 +281,28 @@ button {
   color: var(--fg);
 }
 
-/* Product shots (Visual.astro). A .vis is a window onto a design-sized canvas:
-   desktop shows all of it, phones can show a crop (data-mobile). */
+/* Product shots (Visual.astro) */
 
-.vis {
-  --fx: 0;
-  --fy: 0;
-  --fw: var(--W);
-  --fh: var(--H);
+.shot {
   position: relative;
-  container-type: inline-size;
-  aspect-ratio: var(--fw) / var(--fh);
-  overflow: hidden;
+  width: 100%;
 }
 
-.vis-inner {
-  --u: calc(100cqw / var(--fw));
-  position: absolute;
-  left: calc(var(--fx) * -1 * var(--u));
-  top: calc(var(--fy) * -1 * var(--u));
-  width: calc(var(--W) * var(--u));
-  aspect-ratio: var(--W) / var(--H);
-}
-
-.vis-base {
+.shot img {
   width: 100%;
   height: 100%;
 }
 
-.vl {
-  position: absolute;
-  display: block;
-  pointer-events: none;
-}
-
-.vl img {
-  width: 100%;
+.shot-empty {
+  display: grid;
+  place-items: center;
   height: 100%;
-}
-
-.vl-box {
-  background: rgb(255 255 255 / 0.09);
-  opacity: 0;
-}
-
-.motion .vis[data-vis] .vl {
-  opacity: 0;
-}
-
-@media (max-width: 759px) {
-  .vis[data-mobile] {
-    --fx: var(--mfx);
-    --fy: var(--mfy);
-    --fw: var(--mfw);
-    --fh: var(--mfh);
-  }
+  border: 1px dashed rgb(255 255 255 / 0.2);
+  border-radius: inherit;
+  background: var(--card);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 13px;
 }
 
 /* Entrance on load (hero). CSS only, so it runs before any script. */

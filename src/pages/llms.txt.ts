@@ -1,7 +1,7 @@
 // llms.txt (https://llmstxt.org): a plain-markdown summary of the site for AI
 // assistants, built from the same data as the page.
 import type { APIRoute } from 'astro';
-import { site, links, downloads, BREW, VERSION, requirements, faq } from '../data/site';
+import { site, links, downloads, BREW, VERSION, requirements, faq, chapters, workspace, more } from '../data/site';
 import { SITE_MODE } from '../../site-mode.mjs';
 import { docHref, docPages } from '../data/docs';
 
@@ -17,7 +17,9 @@ export const GET: APIRoute = () => {
 
 > ${site.description}
 
-${site.name} is a desktop app for Mac, Windows and Linux (version ${VERSION}). It runs the official Claude Code, Codex and OpenCode CLIs, unmodified, under your own logins. Every session can bring a brigade of workers, each in its own git worktree, which merge back into the session's branch. It is free and open source under the MIT license, with no account and no telemetry; an optional relay, end-to-end encrypted, lets the iPhone app reach your computer.
+${site.name} is a desktop app for Mac, Windows and Linux (version ${VERSION}). It runs the official Claude Code, Codex and OpenCode CLIs under your own logins. Every session can bring a brigade of workers, each in its own git worktree, which merge back into the session's branch, and another company's model reviews the risky work. It is free and open source under the MIT license, with no account and no telemetry; an optional relay, end-to-end encrypted, lets the iPhone app (coming to the App Store) reach your computer.
+
+Features: ${chapters.map((c) => c.eyebrow).join(', ')}, ${workspace.map((w) => w.title).join(', ')}, ${more.map(([, t]) => t).join(', ')}. Details in llms-full.txt.
 
 - Install on a Mac: \`${BREW}\`, or a download below.
 - Requirements: ${requirements}.
