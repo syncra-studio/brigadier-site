@@ -1,7 +1,7 @@
 // The whole landing page as markdown, for AI assistants and agents.
 import type { APIRoute } from 'astro';
 import {
-  site, links, downloads, BREW, VERSION, requirements, steps, capabilities, more, trust, bars, roadmap, faq,
+  site, links, downloads, BREW, VERSION, requirements, steps, capabilities, more, trust, roadmap, faq,
 } from '../data/site';
 
 const oneLine = (t: string) => t.replace(/\n/g, ' ');
@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
 
   const body = `# ${site.name}: Meet Brigadier
 
-> ${site.tagline} Nothing stuck. Nothing lost. Your work, landed.
+> ${site.tagline} Every change in git, ready for your review.
 
 Version ${VERSION}. Free and open source (MIT). Mac, Windows and Linux; computer use on Mac only.
 
@@ -27,7 +27,7 @@ Version ${VERSION}. Free and open source (MIT). Mac, Windows and Linux; computer
 
 ## Give it a task. Get it back in your branch.
 
-Describe the task in plain words, the way you'd talk to your CLI, because your CLI runs it. Pick where it works, a new worktree or your local checkout, and the branch it lands in. Each session in its own worktree has its own checkout; if two change the same lines, the conflict shows when the work comes together.
+Describe the task in plain words, the way you'd talk to your CLI, because your CLI runs it. Pick where it works, a new worktree, your local checkout or an existing worktree, and the branch it starts from. Each session in its own worktree has its own checkout, so sessions running side by side don't step on each other.
 
 ## How it works
 
@@ -51,12 +51,6 @@ ${trust.map(([, t, b]) => `- **${t}**: ${b}`).join('\n')}
 
 Free and open source. You pay only for the CLI subscriptions you already have. MIT license.
 
-## Benchmarks (coming soon)
-
-Five bars. Benches coming, then nightly, in the open. Each of the five has a bar. Its bench runs against the plain CLI where that applies, and its report links here once it has run. Until then, no numbers.
-
-${bars.map(([n, c, b]) => `- **${n}**: ${c} (${b})`).join('\n')}
-
 ## Roadmap: What's next. No dates.
 
 Brigadier is young. Expect rough edges. This is what we're working toward, without promising when.
@@ -69,7 +63,7 @@ ${faq.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
 
 ## Give it a task tonight. Find it in your branch by morning.
 
-Overnight is the same session with a deadline. It starts workers when it needs them, answers them, waits out a usage limit and keeps going, then lands the work where you picked.
+Overnight, the session asks everything up front, then works on at Full access: it starts workers when it needs them, answers them and waits out a usage limit. In the morning a card shows what's done, with proof, what isn't, and what it decided for you.
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

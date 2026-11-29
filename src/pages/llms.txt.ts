@@ -16,7 +16,7 @@ export const GET: APIRoute = () => {
 
 > ${site.description}
 
-${site.name} is a desktop app for Mac, Windows and Linux (version ${VERSION}). It runs the official Claude Code and Codex CLIs, unmodified, under your own logins. Every session can bring a brigade of workers, each in its own git worktree, and lands the work in the branch you picked. It is free and open source under the MIT license, with no account, no servers and no telemetry.
+${site.name} is a desktop app for Mac, Windows and Linux (version ${VERSION}). It runs the official Claude Code, Codex and OpenCode CLIs, unmodified, under your own logins. Every session can bring a brigade of workers, each in its own git worktree, which merge back into the session's branch. It is free and open source under the MIT license, with no account and no telemetry; an optional relay, end-to-end encrypted, lets the iPhone app reach your computer.
 
 - Install on a Mac: \`${BREW}\`, or a download below.
 - Requirements: ${requirements}.

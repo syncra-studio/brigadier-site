@@ -22,7 +22,6 @@ import {
   capabilities,
   more,
   trust,
-  bars,
   roadmap,
   faq,
 } from '../data/site';
@@ -30,7 +29,6 @@ import {
 const nav = [
   ['How it works', '#how-it-works'],
   ['Privacy', '#privacy'],
-  ['Benchmarks', '#benchmarks'],
   ['Roadmap', '#roadmap'],
   ['FAQ', '#faq'],
   ['Docs', '/docs'],
@@ -144,7 +142,7 @@ const lines = (t: string) => t.split('\n');
         <span>Brigadier</span>
       </h1>
       <p class="hero-sub rise-in" style="--d:120ms">
-        {site.tagline}<br />Nothing stuck. Nothing lost. Your work, landed.
+        {site.tagline}<br />Every change in git, ready for your review.
       </p>
       <div class="hero-ctas rise-in" style="--d:180ms">
         <Download><a class="btn btn-secondary" href={links.repo}>View on GitHub</a></Download>
@@ -179,8 +177,8 @@ const lines = (t: string) => t.split('\n');
           <h2 id="task-title" class="task-title">Give it a task.<br />Get it back in your branch.</h2>
           <p class="lede task-text">
             Describe the task in plain words, the way you'd talk to your CLI, because your CLI runs it. Pick where it
-            works, a new worktree or your local checkout, and the branch it lands in. Each session in its own worktree has
-            its own checkout; if two change the same lines, the conflict shows when the work comes together.
+            works, a new worktree, your local checkout or an existing worktree, and the branch it starts from. Each session
+            in its own worktree has its own checkout, so sessions running side by side don't step on each other.
           </p>
         </div>
         <Picture
@@ -341,35 +339,6 @@ const lines = (t: string) => t.split('\n');
         </div>
       </section>
 
-      <section id="benchmarks" class="bench" aria-labelledby="bench-title">
-        <div class="bench-top">
-          <div class="bench-copy">
-            <p class="pill bench-tag"><span class="dot"></span>Coming soon</p>
-            <h2 id="bench-title" class="h-lg">Five bars. Benches coming, then nightly, in the open.</h2>
-            <p class="bench-intro">
-              Each of the five has a bar. Its bench runs against the plain CLI where that applies, and its report links
-              here once it has run. Until then, no numbers.
-            </p>
-          </div>
-          <span class="btn bench-btn" aria-disabled="true">Results will link here<Icon name="arrow-up-right" size={16} /></span>
-        </div>
-        <dl class="bars">
-          {
-            bars.map(([name, claim, bench]) => (
-              <div class="bar">
-                <dt>{name}</dt>
-                <dd class="bar-text">
-                  <span>{claim}</span>
-                  <span class="bar-bench">{bench}</span>
-                </dd>
-                <dd class="bar-slot mono">
-                  <span class="dot"></span>Report links here when it runs
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-      </section>
 
       <section id="roadmap" class="roadmap" aria-labelledby="roadmap-title">
         <div class="roadmap-intro">
@@ -420,8 +389,8 @@ const lines = (t: string) => t.split('\n');
         <svg class="cta-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#mark"></use></svg>
         <h2 id="cta-title" class="cta-title">Give it a task tonight.<br />Find it in your branch by morning.</h2>
         <p class="cta-text">
-          Overnight is the same session with a deadline. It starts workers when it needs them, answers them, waits out a
-          usage limit and keeps going, then lands the work where you picked.
+          Overnight, the session asks everything up front, then works on at Full access: it starts workers when it needs
+          them, answers them and waits out a usage limit. In the morning a card shows what's done, with proof, what isn't, and what it decided for you.
         </p>
         <div class="cta-buttons">
           <Download lg><a class="btn btn-secondary btn-lg" href={links.repo}><Icon name="github" size={18} />View on GitHub</a></Download>
@@ -1001,7 +970,7 @@ const lines = (t: string) => t.split('\n');
     }
   }
 
-  /* Privacy, benchmarks, roadmap, FAQ, CTA */
+  /* Privacy, roadmap, FAQ, CTA */
   .stack {
     display: flex;
     flex-direction: column;
@@ -1132,95 +1101,10 @@ const lines = (t: string) => t.split('\n');
   }
 
   /* --faint on a card needs a touch more light to keep 4.5:1 */
-  .bench,
   .cta {
     --faint: #878787;
   }
 
-  .bench {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    padding: clamp(24px, 3.9vw, 56px);
-    border-radius: clamp(24px, 2.2vw, 32px);
-    background: var(--card);
-  }
-
-  .bench-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 24px 64px;
-  }
-
-  .bench-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-    max-width: 640px;
-  }
-
-  .bench-tag {
-    background: var(--card-2);
-  }
-
-  .bench-intro {
-    color: var(--muted);
-    font-size: 18px;
-    line-height: 1.5;
-  }
-
-  .bench-btn {
-    gap: 10px;
-    padding: 14px 22px;
-    background: var(--card-2);
-    color: var(--faint);
-    font-size: 15px;
-    font-weight: 400;
-    cursor: default;
-  }
-
-  .bar {
-    display: grid;
-    gap: 6px 32px;
-    padding: 18px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .bar dt {
-    font-size: 17px;
-  }
-
-  .bar-text {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 15px;
-    line-height: 1.45;
-  }
-
-  .bar-bench {
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  .bar-slot {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--faint);
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  @media (min-width: 900px) {
-    .bar {
-      grid-template-columns: 220px 1fr auto;
-      align-items: center;
-    }
-  }
 
   .roadmap {
     display: grid;
