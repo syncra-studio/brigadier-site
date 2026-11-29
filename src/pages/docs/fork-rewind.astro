@@ -1,0 +1,70 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="fork-rewind">
+  <p>Three ways to change a chat's course: fork it into a new session from any answer, rewind it to one of your earlier messages, or move it to another agent and keep going.</p>
+
+  <h2>Fork from an answer</h2>
+  <p>Every answer has a fork button, <strong>Fork session from here</strong> (in a chat with no project, <strong>Fork chat from here</strong>). The session's <strong>…</strong> menu has <strong>Fork</strong> too, from its latest answer. The menu offers:</p>
+  <ul>
+    <li><strong>Fork to a new worktree</strong>: a new session on the same agent, in a worktree of its own. The line under it says where its files come from, usually <strong>Files as they were at this message</strong>.</li>
+    <li><strong>Fork chat</strong>, in a chat with no project: only the conversation is copied.</li>
+    <li><strong>Fork with another agent</strong>: pick another agent's model. Brigadier asks <strong>Fork to ‹agent›?</strong> first: "The fork goes on with ‹agent› in a new conversation, and it gets everything up to this answer."</li>
+  </ul>
+  <p>The new session opens at once, titled <strong>Fork of ‹title›</strong>. The original is left as it was.</p>
+  <Shot name="desk-08" alt="The fork menu open under an answer, offering a new worktree and another agent." />
+
+  <h2>Rewind to an earlier message</h2>
+  <ol class="steps">
+    <li>
+      <h3>Pick the message</h3>
+      <p>On one of your own messages, choose <strong>Edit message</strong>.</p>
+    </li>
+    <li>
+      <h3>Choose what happens to the files</h3>
+      <p>Brigadier asks <strong>Rewind to this message?</strong>: "The chat goes back to just before this message. Your message returns to the composer." Then pick one:</p>
+      <ul>
+        <li><strong>Keep files as they are</strong>: only the chat goes back.</li>
+        <li><strong>Undo the agent's file changes</strong>: the files changed during these turns go back, and the dialog lists them.</li>
+      </ul>
+    </li>
+    <li>
+      <h3>Rewind, then edit</h3>
+      <p>Choose <strong>Rewind</strong>. Your message is back in the message box to edit and send again.</p>
+    </li>
+  </ol>
+
+  <h2>What an undo covers</h2>
+  <p>Brigadier takes its own snapshot of the folder for each turn, and an undo puts back only what those snapshots recorded.</p>
+  <ul>
+    <li>Edits you made while the agent worked are included, and Redo brings them back.</li>
+    <li>Ignored files (like <code>.env</code>) aren't in snapshots and stay as they are.</li>
+    <li>Commits made since then stay.</li>
+    <li>Files you edited since, files too big to keep, and nested repositories stay as they are; the dialog names them.</li>
+    <li>If another session worked in the same folder during those turns, the files stay.</li>
+    <li>With no snapshot of a turn, or outside a git folder, files can't go back, and the dialog says why.</li>
+  </ul>
+
+  <h2>Redo</h2>
+  <p>After an undo, the message that confirms the rewind has <strong>Redo file changes</strong>. It puts the agent's changes back, keeping any file you've edited since. It redoes only the latest undo.</p>
+
+  <Callout title="There's no Revert button">
+    <p>To see exactly what the last turn changed, open the Changes card and pick Last turn in Review. See <DocLink to="review">Changes and review</DocLink>.</p>
+  </Callout>
+
+  <h2>Move a chat to another agent</h2>
+  <p>In the model picker (<kbd>⌘</kbd><kbd>.</kbd>), pick a model of another agent. Brigadier asks <strong>Switch to ‹agent›?</strong>: "The chat goes on with ‹agent› in a new conversation, and it gets everything so far, so nothing is lost." Choose <strong>Switch</strong>.</p>
+  <p>With your next message, the other agent starts a new conversation from a hand-off of the whole chat, followed by your words. The thread marks the change with <strong>Switched to ‹agent›</strong>. Picking another model of the same agent needs no confirm.</p>
+
+  <Systems
+    mac="Everything on this page."
+    windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    iphone="Fork from the latest answer, to a new worktree or as a chat, with Face ID; forking with another agent is the computer's. Rewind works as on the desktop, with Keep or Undo and Redo file changes. Picking another agent's model asks <strong>Switch to ‹agent›?</strong> with Face ID."
+  />
+</Docs>

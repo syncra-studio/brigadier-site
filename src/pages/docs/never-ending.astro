@@ -1,0 +1,81 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="never-ending">
+  <p>A session isn't tied to the window you watch it in. A background service owns your sessions, and each one runs in a process of its own. This page covers what happens when the app goes away, when a conversation grows long, and when an account runs out of usage.</p>
+
+  <h2>Quitting, crashes and updates</h2>
+  <p>Your sessions keep working when you quit Brigadier, when the app crashes, and while it updates. The background service and the sessions' processes outlive the app. Open it again and every session is where it got to.</p>
+  <ul>
+    <li><strong>Restart to update</strong> replaces only the app. Running sessions carry on.</li>
+    <li>On Mac, closing the window keeps the app in the menu bar. On Windows it stays in the notification area. Its menu has <strong>Open Brigadier</strong>, the sessions running now, and <strong>Quit Brigadier</strong>.</li>
+    <li>On Linux, closing the window quits the app. Your sessions keep running in the background service.</li>
+  </ul>
+
+  <h2>A restart of the computer</h2>
+  <p>A reboot stops the agents that were running. Nothing of Brigadier starts at login, on any system: the background service starts again when you open the app.</p>
+  <ul>
+    <li>Your sessions, their history, their worktrees and your settings stay in Brigadier's data folder.</li>
+    <li>A turn that was running when the computer went down shows <strong>Interrupted · the run stopped before it finished</strong>.</li>
+    <li>Send a new message in the session to carry on.</li>
+  </ul>
+
+  <h2>Long conversations start fresh</h2>
+  <p>Brigadier turns off each CLI's own compaction where the CLI allows it. Instead, once a conversation's context passes 250k tokens, or 75% of the model's window if that is smaller, whichever comes first, the session goes on in a fresh conversation. It keeps the same agent, account, model and effort.</p>
+  <p>The fresh conversation starts from a hand-off that Brigadier builds from the session's records: the whole conversation, oldest first, with references the agent can follow to read anything in full. It carries the agent's to-do list too.</p>
+  <ul>
+    <li>A turn that ended past the line goes on fresh with your next message.</li>
+    <li>A running turn is stopped once no tool is running, then goes on fresh.</li>
+    <li>A turn whose window filled goes on fresh at once.</li>
+  </ul>
+
+  <h2>How it shows in the thread</h2>
+  <p>The thread shows one line where it happened: <strong>Optimizing context…</strong> while it runs, then <strong>Context optimized</strong>. If it fails, the line reads <strong>Couldn’t optimize context · Nothing changed</strong>. Your thread stays whole either way.</p>
+  <Shot name="desk-17" alt="A long session's thread with the Context optimized line where the session went on in a fresh conversation." />
+  <p>If fresh conversations keep filling up without getting anywhere, Brigadier stops the turn with <strong>Stopped: this task keeps filling its context without making progress</strong>.</p>
+
+  <Callout title="Codex keeps its own compaction" tone="system">
+    <p>Codex can't turn its compaction off, so Brigadier sets it as late as Codex allows. Brigadier's fresh start normally comes first.</p>
+  </Callout>
+
+  <h2>Usage limits</h2>
+  <p>When an account hits a usage limit, the session stops and its thread says <strong>Usage limit on …</strong>, with when to try again, such as <strong>· try again at 14:10</strong>. The sidebar's foot shows each agent's usage and when it resets; see <DocLink to="agents">Agents and accounts</DocLink>.</p>
+  <Shot name="desk-04" alt="The sidebar's usage foot, and a divider in the thread that reads Switched automatically to Personal (Claude Code)." caption="With Switch accounts automatically turned on, a session moves to the next account and says so." />
+
+  <h2>Carry on when a limit resets</h2>
+  <p><strong>Carry on when a limit resets</strong> in Settings › Providers is on unless you turn it off. When it's on and the agent said when the limit resets, a chat stopped at the limit carries on by itself a minute after the reset. The limit's line then ends <strong>· carries on at 14:10</strong>. Off, it waits for you.</p>
+  <p>It doesn't apply:</p>
+  <ul>
+    <li>to workers, which their job's routing holds instead,</li>
+    <li>during a night, which carries on by itself (see <DocLink to="overnight">Overnight</DocLink>),</li>
+    <li>after you've sent a message yourself,</li>
+    <li>when no reset time was given.</li>
+  </ul>
+
+  <h2>Switch accounts or agents at a limit</h2>
+  <p>Both switches in Settings › Providers are off unless you turn them on.</p>
+  <ul>
+    <li><strong>Switch accounts automatically</strong>, per agent: "At a usage limit, work moves on to the next signed-in account of the agent with room." The session carries on there, told not to redo what it already did. Claude Code and Codex can have several accounts; OpenCode keeps one login.</li>
+    <li><strong>Switch to another agent automatically</strong>, one switch for all agents: "When every account of an agent is at its limit, work carries on with another agent."</li>
+  </ul>
+  <p>The thread marks the move with a divider, such as <strong>Switched automatically to Personal (Claude Code)</strong>.</p>
+  <Callout title="These can breach a vendor's terms" tone="careful">
+    <p>Turning on <strong>Switch accounts automatically</strong> asks first: "Switching ‹agent› accounts automatically to keep working past a usage limit may breach ‹vendor›'s terms. You turn it on at your own risk."</p>
+    <p>Turning on <strong>Switch to another agent automatically</strong> asks: "When an agent's accounts are all at their limit, the conversation goes to another vendor's agent (‹agents›), and that agent sees the whole thread, including what it read. You turn it on at your own risk."</p>
+  </Callout>
+
+  <h2>Keep the computer awake</h2>
+  <p><strong>Keep the computer awake</strong> in Settings › General is <strong>While agents work</strong> unless you change it: the screen stays on and the computer doesn't sleep while an agent is working. The other choices are <strong>Off</strong> and <strong>Always</strong>. To keep working with the lid closed, see <DocLink to="overnight">Overnight</DocLink>.</p>
+
+  <Systems
+    mac="Everything on this page. Closing the window keeps Brigadier in the menu bar."
+    windows="Everything on this page. Closing the window keeps Brigadier in the notification area."
+    linux="Everything on this page. Closing the window quits the app; sessions keep running in the background service."
+    iphone="Threads show the same lines. <strong>Carry on when a limit resets</strong>, both switching settings, with the same warnings, and <strong>Keep the computer awake</strong> are in the phone's Settings and change the computer's."
+  />
+</Docs>

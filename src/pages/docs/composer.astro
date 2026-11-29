@@ -1,0 +1,84 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="composer">
+  <p>The message box under every thread is where you talk to the agent. Its footer holds <strong>+</strong>, the permission level, the model and Send.</p>
+  <Shot name="desk-22" alt="The message box with the @ menu open, listing files, a note and a worker, and one queued message above it." />
+
+  <h2>Attach files and images</h2>
+  <ul>
+    <li><strong>+</strong> (<strong>Add files and more</strong>) › <strong>Files</strong> picks files from your computer. You can also drop them on the message box, or paste them.</li>
+    <li>An image goes into the text as a chip. Other files show as tiles beside the text.</li>
+    <li>A paste of 800 characters or more becomes a chip too, so the text stays readable.</li>
+  </ul>
+  <p>If the model can't read images, the box says <strong>This model does not support image inputs. Try a different model</strong>.</p>
+
+  <h2>Mention with @</h2>
+  <p>Type <code>@</code> to point the agent at something. With nothing typed, the menu has:</p>
+  <ul>
+    <li><strong>Workers</strong>: the session's workers.</li>
+    <li><strong>Notes</strong>: the project's notes (see <DocLink to="notes">Notes</DocLink>).</li>
+    <li><strong>Message directly</strong>: sends the message to a worker instead of the lead.</li>
+    <li><strong>Files</strong> (type to search) and <strong>Folders</strong>.</li>
+    <li><strong>Chats</strong>: your other sessions.</li>
+    <li><strong>Tabs</strong>: the session's browser tabs.</li>
+  </ul>
+  <p>As you type, it becomes one list ranked across workers, files, folders and other sessions.</p>
+
+  <h2>Commands with /</h2>
+  <p><kbd>/</kbd> opens the commands menu: the agent's own commands, then <strong>Tools</strong>, <strong>Skills</strong>, <strong>MCP servers</strong> and <strong>MCP prompts</strong>, filtered as you type. <strong>+</strong> lists the same tools, skills and servers.</p>
+  <p>Brigadier's own tools include <strong>Use the apps on your Mac</strong>, <strong>Open pages, click and type in Brigadier's browser</strong>, <strong>Draw 3 looks to pick from before building</strong>, <strong>Make or edit a picture</strong>, <strong>Search and read the web, with sources</strong> and <strong>Split the job across workers in parallel</strong>. Two commands are Brigadier's too:</p>
+  <ul>
+    <li><code>/new</code>: send the message as a new session, and stay here.</li>
+    <li><code>/overnight</code>: finish the job while you're away (see <DocLink to="overnight">Overnight</DocLink>).</li>
+  </ul>
+  <p>Skills and MCP servers come from <DocLink to="plugins">Plugins</DocLink>.</p>
+
+  <h2>Messages you send while it works</h2>
+  <p>With <strong>Follow-up behaviour</strong> on <strong>Queue</strong> (the default, in Settings › General), a message sent while the agent works waits in a queue above the message box. It goes when the turn ends. Each queued message has:</p>
+  <ul>
+    <li><strong>Steer</strong> (Submit without interrupting the model): sends it into the running turn now, where the agent can take it.</li>
+    <li>Delete.</li>
+    <li><strong>…</strong> › <strong>Edit</strong>: takes it back into an empty message box.</li>
+    <li>A grip, on hover, to drag it to another place in the queue.</li>
+  </ul>
+  <p>In an empty message box, <kbd>↑</kbd> takes back the last queued message to edit.</p>
+  <p>Set <strong>Follow-up behaviour</strong> to <strong>Steer</strong> and sending steers instead. Either way, <kbd>⌘</kbd><kbd>Enter</kbd> (or <kbd>⌥</kbd><kbd>Enter</kbd>) does the other for one message.</p>
+  <p>If you stop a reply, the queue pauses (<strong>Queue paused because you interrupted</strong>) until you resume it.</p>
+
+  <h2>Run a shell command with !</h2>
+  <p>Start a message with <code>!</code> and the box becomes a <strong>Shell command</strong> field (<strong>Run a command</strong>). The command runs in the session's folder, with no time limit. It runs at once when the agent is between turns; otherwise it waits in the queue for the turn to end. However it ends, the agent gets its output as a turn of its own.</p>
+  <p><kbd>Ctrl</kbd><kbd>C</kbd> in an empty message box stops the newest running command, on every system.</p>
+
+  <h2>Pick the model</h2>
+  <p><kbd>⌘</kbd><kbd>.</kbd> opens the model picker: your agents' models, <strong>Search all models</strong>, <strong>Favorites</strong> (star a model and it shows there), each model's <strong>Effort</strong>, and <strong>Fast</strong> where a model has it. Picking another agent's model mid-chat moves the chat to that agent; see <DocLink to="fork-rewind">Fork, rewind and switch</DocLink>.</p>
+
+  <h2>Keys</h2>
+  <div class="dtable">
+    <table>
+      <thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Enter</kbd></td><td>Send the message</td></tr>
+        <tr><td><kbd>⇧</kbd><kbd>Enter</kbd></td><td>Start a new line</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>Enter</kbd></td><td>While an answer works, send the message into it now (or queue it, with Steer as the default)</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>⌥</kbd><kbd>Enter</kbd></td><td>Send the message as a new session in the background, and stay here</td></tr>
+        <tr><td><kbd>↑</kbd></td><td>In an empty field, take back the last queued message</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>.</kbd></td><td>Open or close the model picker</td></tr>
+        <tr><td><kbd>/</kbd></td><td>Open the commands menu</td></tr>
+        <tr><td><kbd>Esc</kbd> <kbd>Esc</kbd></td><td>Stop the reply that is running</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The first <kbd>Esc</kbd> leaves the field, keeping your text; a second within two seconds stops the reply.</p>
+
+  <Systems
+    mac="Everything on this page."
+    windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd> and <kbd>Alt</kbd> for <kbd>⌥</kbd>."
+    linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd> and <kbd>Alt</kbd> for <kbd>⌥</kbd>."
+    iphone="Attach photos, files, or a file from the computer. <code>@</code>, <code>/</code> and <strong>+</strong> work as on the desktop. Queued messages move with <strong>Move up</strong> and <strong>Move down</strong> instead of dragging, and holding Send does the other of Queue and Steer. <code>!</code> commands need the phone's <strong>Shell</strong> power and Face ID."
+  />
+</Docs>

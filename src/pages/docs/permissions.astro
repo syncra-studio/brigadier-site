@@ -1,0 +1,97 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="permissions">
+  <p>Each session has a permission level, picked in the pill under the message box. When the agent needs your yes or your answer, it shows as a card in the thread.</p>
+
+  <h2>The three levels</h2>
+  <p>The level menu asks <strong>How should the agent’s actions be approved?</strong></p>
+  <ul>
+    <li><strong>Ask</strong>: asks before edits and commands.</li>
+    <li><strong>Auto</strong>: works on its own, asks before risky actions.</li>
+    <li><strong>Full access</strong>: unrestricted access to the internet and all your files.</li>
+  </ul>
+  <p>New sessions start on <strong>Default permission level</strong> in Settings › Configuration, <strong>Auto</strong> unless you change it. You can change a session's level from its pill at any time.</p>
+
+  <h2>What each level means for each agent</h2>
+  <p>Brigadier sets each CLI's own permission settings to match the level.</p>
+  <div class="dtable">
+    <table>
+      <thead><tr><th>Level</th><th>Claude Code</th><th>Codex</th><th>OpenCode</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ask</strong></td><td>Its default mode</td><td>Asks before every edit and command</td><td>Everything asks but reading and searching</td></tr>
+        <tr><td><strong>Auto</strong></td><td>Its own auto mode</td><td>Works in its sandbox; asks only to leave it, and Codex's own reviewer answers</td><td>Edits, commands and web fetches run; risky commands and paths outside the project ask</td></tr>
+        <tr><td><strong>Full access</strong></td><td>Bypasses its permission checks</td><td>Never asks, no sandbox</td><td>Everything runs</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>On Claude Code at Auto, when its own check can't give a verdict, for example during an outage, the action asks you instead.</p>
+
+  <Callout title="Full access" tone="careful">
+    <p>Picking <strong>Full access</strong> asks <strong>Turn on Full Access?</strong>: "Agents can use all of these without asking." It lists <strong>Files</strong>, <strong>Commands</strong> and <strong>Internet</strong>. Choose <strong>Turn on Full Access</strong> only for work you'd let run unwatched.</p>
+  </Callout>
+
+  <h2>Projects you haven't trusted</h2>
+  <p>The first time you work in a project, Brigadier asks <strong>Trust this folder?</strong>: "Agents can edit files and run commands here, asking as your permission level says, and the folder's own settings can run code."</p>
+  <ul>
+    <li><strong>Trust folder</strong>: each session runs at its own level.</li>
+    <li><strong>Let agents ask</strong>: every session there runs at Ask, whatever its level.</li>
+  </ul>
+  <p>In a folder you haven't trusted, the level menu says "This folder isn't trusted, so sessions here ask first. Change it in the project's settings." Turn on <strong>Trust this folder</strong> there when you're ready. See <DocLink to="git">Projects and git</DocLink>.</p>
+
+  <h2>Approval cards</h2>
+  <p>An approval names what it asks, such as <strong>Terminal</strong>, <strong>Edit files</strong> or <strong>Internet access</strong>, with the agent's reason or a plain question like <strong>Allow this command?</strong>, and the command, files or site under it.</p>
+  <Shot name="desk-21" alt="An approval card at Ask in the thread of a project that isn't trusted, asking to allow a command." />
+  <ul>
+    <li><strong>Allow once</strong> lets this one through.</li>
+    <li><strong>Allow for this session</strong> lets the same kind through for the rest of this chat: commands that start the same way, edits inside a folder, or connections to a site. It isn't saved across sessions.</li>
+    <li><strong>Deny</strong> turns it down.</li>
+    <li>Type in its field to <strong>Tell the agent what to do instead</strong>; Allow becomes <strong>Send</strong>.</li>
+  </ul>
+  <p>The cards waiting on you also show above the message box under <strong>Waiting for you</strong>.</p>
+  <Shot name="phone-02" phone alt="A session's thread in the iPhone app with an approval card waiting for an answer." caption="Cards can be answered from the phone too." />
+
+  <h2>Questions</h2>
+  <p>A question card lists the agent's answers. Choose one, or type your own under <strong>Your answer</strong>. <strong>No, and tell the agent what to do differently</strong> is there too, and most questions offer <strong>Skip</strong>.</p>
+
+  <h2>Keys on a card</h2>
+  <div class="dtable">
+    <table>
+      <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Enter</kbd></td><td>Answers the card in front with its main choice</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Turns the card in front down</td></tr>
+        <tr><td><kbd>1</kbd>–<kbd>9</kbd></td><td>Picks one of a question's answers by its number</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Claude's plan card</h2>
+  <p>When Claude Code proposes a plan in its plan mode, the card asks <strong>Build this plan?</strong> with <strong>Build it</strong>. To change the plan, reply to it instead. With <strong>Adversarial review</strong> on, the card first reads <strong>Reviewing this plan · ‹model›</strong> while another company's agent checks it, then shows what the review found. This card is Claude Code's alone; Brigadier has no plan mode of its own.</p>
+
+  <h2>Agents are told to ask instead of guessing</h2>
+  <p>Brigadier gives every agent a standing rule: before it builds, changes, sends or starts anything, if your request is vague, leaves a choice, or needs a guess, it asks and waits. It must ask with its question tool, so the question comes to you as a card.</p>
+  <p>When a reply ends with a question written as plain text instead, Brigadier sends it back to the agent once, so it asks properly. It doesn't do this for workers, whose questions go to their lead, or during a night.</p>
+  <p>This is a rule given to the agent, not a guarantee: an agent can still guess.</p>
+
+  <h2>Workers' asks</h2>
+  <p>A worker's questions go to its lead, and so do its approvals at Auto and Full access. At Ask, its approvals come to you. See <DocLink to="workers">Workers</DocLink>.</p>
+
+  <h2>Guards Brigadier adds</h2>
+  <ul>
+    <li><strong>Brigadier's browser</strong> asks with a <strong>Go ahead in the browser?</strong> card. At Ask, it asks before every click and typing. At Ask and Auto, it asks before paying, sending something in your name, deleting, signing in, entering a card or a one-time code, pressing something beside a password, and running a script. Full access runs them all. Agents never type into password fields, at any level. See <DocLink to="browser">Browser</DocLink>.</li>
+    <li><strong>Your Mac's apps</strong>: on Claude Code and OpenCode, commands that drive your apps in front of you (<code>osascript</code> to System Events or an app, and <code>cliclick</code>) are refused, and the agent is pointed to computer use, which works in the background. See <DocLink to="computer-use">Computer use</DocLink>.</li>
+  </ul>
+
+  <Systems
+    mac="Everything on this page."
+    windows="Everything on this page."
+    linux="Everything on this page."
+    iphone="Answer approval and question cards from the thread. One-time answers go straight through; <strong>Allow for this session</strong> asks for Face ID. Changing a session's level needs the phone's <strong>Permission level</strong> power and Face ID, and Full access shows the same confirm."
+  />
+</Docs>
