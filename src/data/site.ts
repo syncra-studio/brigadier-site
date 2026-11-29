@@ -96,8 +96,7 @@ export const steps = [
   },
 ] as const;
 
-/** `small`: a sparse phone screen, shown small beside the others (a field, a tick). */
-type Shot = { name: string; alt: string; small?: boolean };
+type Shot = { name: string; alt: string };
 type Chapter = {
   id: string;
   eyebrow: string;
@@ -146,7 +145,7 @@ export const chapters: readonly Chapter[] = [
       'Review a turn’s exact diff with Last turn, comment on lines, and send the comments back',
       'Every command shows as a row with its real output',
     ],
-    layout: 'right',
+    layout: 'wide',
     shots: [{ name: 'desk-03', alt: 'Review on Last turn: the turn’s exact diff, 2 files, 22 lines added, the note No test or build run this session, and your comment on line 7 of shipping.ts: Should £100 exactly ship free? This is > so a £100 basket still pays £4.95.' }],
   },
   {
@@ -167,11 +166,10 @@ export const chapters: readonly Chapter[] = [
     note: 'The iPhone app is coming to the App Store',
     layout: 'phones',
     shots: [
+      { name: 'phone-04', alt: 'Pairing by code: Enter code manually, with the 16 characters the computer shows typed in, and Connect.' },
       { name: 'phone-01', alt: 'The iPhone app’s sessions list on MacBook Pro: in storefront, Search results empty state marked as needing you, Product page image zoom working, Checkout totals rounding, and two chats.' },
       { name: 'phone-03', alt: 'The Changes sheet on the iPhone over the session: on its branch, the last turn’s four files, results.ts, its test, search.ts and filters.test.ts, 34 lines added.' },
       { name: 'phone-07', alt: 'Face ID before a risky step: over the session, Turn on Full Access? Agents can use all of these without asking, Files, Commands, Internet, with Cancel and Confirm with Face ID.' },
-      { name: 'phone-04', alt: 'Pairing by code: Enter code manually, with the 16 characters the computer shows typed in, and Connect.', small: true },
-      { name: 'phone-06', alt: 'Paired: the iPhone says You’re connected, MacBook Pro is ready on this iPhone.', small: true },
     ],
   },
   {
@@ -288,6 +286,7 @@ export const chapters: readonly Chapter[] = [
       'A model picker with search, favourites, efforts and the Fast tier',
     ],
     layout: 'wide',
+    under: true,
     shots: [
       { name: 'desk-15', alt: 'Settings › Routing: the Write code job’s ordered list, Opus 5.5 at High, GPT-6.2-Sol at High, Sonnet 5.5 at Medium, each with its 5-hour usage, and the other jobs: Look into the codebase, Research the web, Plan and orchestrate, Quick actions, Review.' },
       { name: 'desk-27', alt: 'Routing’s Rules, Never go above High effort, and Your results: per job, how much of each model’s work was merged and kept.' },
@@ -306,7 +305,7 @@ export const chapters: readonly Chapter[] = [
       'It brings in the skills and MCP servers your agents already have',
       'brigadier mcp works the same on every agent',
     ],
-    layout: 'left',
+    layout: 'wide',
     shots: [{ name: 'desk-09', alt: 'Settings › Plugins, Browse: the catalogue built into Brigadier, with Notion, Linear, Atlassian, Figma, Slack and more, and the MCP servers and Skills tabs, 2 each.' }],
   },
 ];

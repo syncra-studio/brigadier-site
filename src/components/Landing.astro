@@ -97,9 +97,9 @@ const lines = (t: string) => t.split('\n');
 // Shots beside text bleed to the viewport's edge on wide screens; full-width ones span it.
 const sizes = {
   wide: '(min-width: 1680px) 1600px, calc(100vw - 32px)',
-  side: '(min-width: 1280px) 60vw, 100vw',
-  inset: '(max-width: 759px) 100vw, (min-width: 1024px) 34vw, 50vw',
-  phone: '(min-width: 1024px) 280px, 44vw',
+  side: '(min-width: 1400px) 60vw, 100vw',
+  inset: '(max-width: 759px) 100vw, (min-width: 1680px) 1000px, 62vw',
+  phone: '(min-width: 1024px) 280px, (min-width: 760px) 23vw, 320px',
 };
 ---
 
@@ -201,7 +201,7 @@ const sizes = {
                 name={s.name}
                 alt={s.alt}
                 sizes={c.layout === 'phones' ? sizes.phone : i ? sizes.inset : c.layout === 'wide' ? sizes.wide : sizes.side}
-                class={c.layout === 'phones' ? (s.small ? 'ch-phone ch-phone-small' : 'ch-phone') : i ? (c.under ? 'ch-inset ch-under' : 'ch-inset') : 'ch-main'}
+                class={c.layout === 'phones' ? 'ch-phone' : i ? (c.under ? 'ch-inset ch-under' : 'ch-inset') : 'ch-main'}
               />
             ))}
           </div>
@@ -785,8 +785,10 @@ const sizes = {
       width: min(var(--w) / 2882 * 100%, 50%);
       margin: 0;
     }
+    /* Under the shot there's room for the inset at the main shot's scale, uncapped. */
     .ch-shots :global(.ch-inset.ch-under) {
       position: static;
+      width: calc(var(--w) / 2882 * 100%);
       margin: 16px 3% 0 auto;
     }
   }
@@ -820,22 +822,14 @@ const sizes = {
 
   .ch-phones .ch-shots {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* One phone per row on a phone screen, so each stays readable. */
+    grid-template-columns: minmax(0, 320px);
     gap: clamp(14px, 2.4vw, 32px);
     justify-content: center;
   }
 
   .ch-phones .ch-shots :global(.ch-phone) {
-    grid-row: span 2;
     filter: drop-shadow(0 24px 48px rgb(0 0 0 / 0.6));
-  }
-
-  /* Sparse screens (a field, a tick) stack small in one column, in order, beside the full-size phones. */
-  .ch-phones .ch-shots :global(.ch-phone-small) {
-    grid-row: auto;
-    width: 47%;
-    justify-self: center;
-    align-self: center;
   }
 
   @media (min-width: 760px) {
@@ -844,13 +838,10 @@ const sizes = {
       column-gap: 40px;
     }
     .ch-phones .ch-shots {
-      grid-template-columns: repeat(3, minmax(0, 280px)) minmax(0, 132px);
+      grid-template-columns: repeat(4, minmax(0, 280px));
     }
-    .ch-phones .ch-shots :global(.ch-phone:nth-child(2)) {
+    .ch-phones .ch-shots :global(.ch-phone:nth-child(even)) {
       transform: translateY(40px);
-    }
-    .ch-phones .ch-shots :global(.ch-phone-small) {
-      width: 100%;
     }
   }
 
@@ -870,7 +861,17 @@ const sizes = {
     }
   }
 
-  @media (min-width: 1280px) {
+  /* Stacked, a side chapter's crop stops at the app's real size. */
+  @media (max-width: 1399px) {
+    .ch-left .ch-shots :global(.ch-main),
+    .ch-right .ch-shots :global(.ch-main) {
+      max-width: calc(var(--w) * 0.5px);
+      margin-inline: auto;
+    }
+  }
+
+  /* Side by side only where the side shot still gets 0.8x the app's real size. */
+  @media (min-width: 1400px) {
     .ch-left,
     .ch-right {
       display: grid;
