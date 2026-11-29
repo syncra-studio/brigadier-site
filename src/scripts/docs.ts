@@ -34,19 +34,22 @@ if (dialog && opener && input && list && none && typeof dialog.showModal === 'fu
   if (key) key.textContent = mac ? '⌘K' : 'Ctrl K';
   opener.hidden = false;
 
-  let index: Section[] | null = null;
-  const load = async () => {
-    if (index) return index;
-    const res = await fetch('/docs/search.json');
-    index = res.ok ? ((await res.json()) as Section[]) : [];
-    return index;
-  };
+  // One download, shared by every keystroke that comes before it ends.
+  let index: Promise<Section[]> | null = null;
+  const load = () =>
+    (index ??= fetch('/docs/search.json')
+      .then((res) => (res.ok ? (res.json() as Promise<Section[]>) : []))
+      .catch(() => {
+        index = null;
+        return [];
+      }));
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
   const render = async () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     const all = await load();
+    // Read the query after the wait, so a slow first download never shows an older query's results.
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     if (!words.length) {
       list.innerHTML = '';
       none.hidden = true;

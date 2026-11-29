@@ -30,7 +30,7 @@ for (const file of pages) {
     const h2 = /^<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/.exec(part);
     const heading = h2 ? text(h2[2]) : '';
     const rest = text(h2 ? part.slice(h2[0].length) : part.replace(/<h1[\s\S]*?<\/h1>/, '').replace(/<p class="deyebrow">[\s\S]*?<\/p>/, ''));
-    out.push({ url: h2 ? `${url}#${h2[1]}` : url, page, heading, text: rest.slice(0, 600) });
+    out.push({ url: h2 ? `${url}#${h2[1]}` : url, page, heading, text: rest });
   }
 }
 writeFileSync(join(dist, 'docs', 'search.json'), JSON.stringify(out));
