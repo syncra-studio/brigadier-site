@@ -1,0 +1,100 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="routing">
+  <p>You pick the model for the chats you start. For the workers a session starts, Settings › Routing decides: each kind of work is a job, and each job has your list of models to try in order. Changes apply to new work only.</p>
+
+  <Shot name="desk-15" alt="Settings › Routing: one job open with its ordered list of agent, model and effort, a rule, Adversarial review on, and Your results." />
+
+  <h2>Jobs</h2>
+  <p>Brigadier starts with these jobs. Each has a line your agents read to pick the one that fits.</p>
+  <div class="dtable"><table>
+    <thead><tr><th>Job</th><th>Use this for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Write code</strong></td><td>Writing or changing code, with its tests.</td></tr>
+      <tr><td><strong>Look into the codebase</strong></td><td>Reading and analysing code without changing it: tracing, audits, explaining how something works. Not reviews.</td></tr>
+      <tr><td><strong>Research the web</strong></td><td>Finding and reading sources on the web, and summing them up with links.</td></tr>
+      <tr><td><strong>Plan and orchestrate</strong></td><td>Planning or designing a change, splitting it into jobs and leading the workers.</td></tr>
+      <tr><td><strong>Quick actions</strong></td><td>Fast, small steps: computer use, a lookup, a one-line edit.</td></tr>
+      <tr><td><strong>Review</strong></td><td>Adversarial reviews: try to break code or a plan.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>A job's header shows what it would run now. Open it to see its models, each with its quota or why it can't run.</li>
+    <li>Drag a model by its grip, or focus it and press <kbd>↑</kbd> <kbd>↓</kbd>, to change the order. Each place has its model and effort (<strong>Default</strong> is the model's own). <strong>Add model</strong> adds one; <strong>Remove</strong> takes one out.</li>
+    <li>The pencil (<strong>Edit job</strong>) changes its <strong>Name</strong> and <strong>Use this for</strong> line. <strong>New job</strong> adds your own; <strong>Delete job</strong> removes one.</li>
+    <li><strong>Review</strong> can't be renamed or deleted: Adversarial review runs on it by its name.</li>
+  </ul>
+
+  <h2>How a worker picks its model</h2>
+  <p>Every worker starts on a job or on a named model.</p>
+  <ul>
+    <li>On a job, it runs on the first model in your list with an account that has room. It moves to the next only when one is out of quota or can't run, and the worker's thread says so.</li>
+    <li>When every model of the job is out of quota, the worker is held for you.</li>
+    <li>A named model runs where your rules allow it, and is never replaced.</li>
+    <li>If you tell the session who should do a job, that wins.</li>
+  </ul>
+  <p>When a worker's work is wrong, the session can retry it: the same model one effort up (or once more where there is no higher effort), then the job's next model. That's at most two steps, then you decide.</p>
+
+  <h2>Which account a worker runs on</h2>
+  <p>With <strong>Switch accounts automatically</strong> off, a worker runs on the account the agent's new work starts on, if it has room. With it on, it goes to the account with room whose shortest limit resets soonest. Both are set per agent in <DocLink to="agents">Agents and accounts</DocLink>.</p>
+
+  <h2>Rules</h2>
+  <p><strong>Add rule</strong> offers two kinds:</p>
+  <ul>
+    <li><strong>Never use a model…</strong> picks a model. The rule reads, for example, <strong>Never use Opus 5.5</strong>.</li>
+    <li><strong>Never above an effort…</strong> caps the effort for <strong>Every agent</strong> or one agent. The rule reads <strong>Never go above High effort</strong>, or <strong>… on Claude</strong> for one agent.</li>
+  </ul>
+  <p>Every model Brigadier starts follows these: at each launch, in the pickers and in a worker's list. A barred model is refused; an effort above a cap runs at the cap. The × on a rule removes it.</p>
+
+  <h2>Your results</h2>
+  <p>Per job, how much of each model's work was merged and kept, credited to the model that really ran.</p>
+  <ul>
+    <li>Kept means finished with commits that are in its parent's branch, never retried or reverted.</li>
+    <li>Work cut off, stopped or out of quota isn't counted.</li>
+    <li>A percentage shows from 20 runs. Jobs get different work, so compare models within a job.</li>
+  </ul>
+
+  <h2>Offers</h2>
+  <p>Brigadier may offer a change on a job, such as a newer model your agents now list, or one your results favour. It works only from your CLIs' own model lists and your own results, and changes nothing until you answer:</p>
+  <ul>
+    <li><strong>Use it</strong> changes the job, with <strong>Undo</strong> while the page is open.</li>
+    <li><strong>Not now</strong> hides the offer for 7 days.</li>
+    <li><strong>Don't offer again</strong> ends it.</li>
+  </ul>
+  <p>Your agents never see offers.</p>
+
+  <h2>Adversarial review</h2>
+  <p>On by default. Another company's agent, on your <strong>Review</strong> job, tries to break work that needs it before you get it. That's a worker's changes that touch build or dependency files, remove tests, are large, took many tries, are flagged by their author, or that a quick look by a small model finds sensitive (sign-in, secrets, permissions, money, user data). It also reviews each plan before it's acted on.</p>
+  <p>Small, ordinary changes, docs, lockfiles and generated files go through without one, and each result says why. One review, one fix pass, then the session reports what is left; it never loops. The line under the switch says which agents' plans can be reviewed.</p>
+
+  <h2>Images</h2>
+  <p>Images your agents are asked to make or edit go to the model you pick in <strong>Images</strong> first, else to another that makes images. <strong>Automatic</strong> lets Brigadier choose.</p>
+
+  <h2>The model picker</h2>
+  <p>In the message box, the model button, or <kbd>⌘</kbd><kbd>.</kbd>, opens the picker:</p>
+  <ul>
+    <li><strong>Search all models</strong> across every agent.</li>
+    <li>Star a model to keep it in <strong>Favorites</strong>.</li>
+    <li>Pick an <strong>Effort</strong>, and <strong>Fast</strong> where the model has a fast tier.</li>
+    <li>Models a rule bars, and those you switch off in Settings › Providers, aren't listed.</li>
+  </ul>
+  <p>Picking another agent's model in a running chat moves the chat to that agent; see <DocLink to="fork-rewind">Fork, rewind and switch</DocLink>.</p>
+
+  <h2>Commit and pull request text</h2>
+  <p>Settings › Git › <strong>Write with</strong> picks the model that writes commit messages and pull request titles and descriptions you leave empty. See <DocLink to="git">Projects and git</DocLink>.</p>
+
+  <h2>What your agents see</h2>
+  <p>Agents read your setup with <code>brigadier models</code>: the models and efforts they may use (each model's default effort marked, and which make images), then your jobs and rules. It shows no usage or reset times.</p>
+
+  <Systems
+    mac="Everything on this page."
+    windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    iphone="Settings › Routing shows each job with its models in order and what it runs now. You can answer offers (Use it, Not now, Don't offer again), switch Adversarial review, pick where images go, remove rules and read Your results. Reordering, adding a job, a model or a rule, and renaming a job are on the computer. The phone's model picker has search, favorites, effort and Fast."
+  />
+</Docs>

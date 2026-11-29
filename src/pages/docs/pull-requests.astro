@@ -1,0 +1,78 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="pull-requests">
+  <p>Brigadier works with pull requests through your own GitHub CLI, <code>gh</code>, signed in as you. It creates them from a session, lists the ones that involve you, and hands review comments, failing checks and conflicts to an agent as a ready-made message.</p>
+
+  <Callout title="GitHub only" tone="system">
+    <p>Pull requests, their inbox, Compare and the Actions tab work only for repositories on GitHub, and need <code>gh</code> installed and signed in. On GitLab and other hosts, sessions push their branches with plain git; there are no merge requests here.</p>
+  </Callout>
+
+  <h2>Create a pull request</h2>
+  <ol class="steps">
+    <li>
+      <h3>Open Create PR</h3>
+      <p>From the Changes card's <strong>⋯</strong> menu choose <strong>Create pull request</strong>. Or press <kbd>⌘</kbd><kbd>K</kbd> and choose <strong>Create PR</strong> or <strong>Create draft PR</strong> for the session in front. Both need the session's branch to have a remote.</p>
+    </li>
+    <li>
+      <h3>Fill it in</h3>
+      <p>When there are local changes, <strong>Commit and push local changes</strong> is ticked; untick it to leave them out. A session still on the branch it would land into asks for a <strong>New branch</strong> first. Leave <strong>Title</strong> and <strong>Message</strong> empty and the <strong>Write with</strong> model writes them (see <DocLink to="git">Projects and git</DocLink>). The line under them shows the repository and head → base.</p>
+    </li>
+    <li>
+      <h3>Create it</h3>
+      <p><strong>Create PR</strong> or <strong>Create draft PR</strong>. A refusal leaves the dialog open with what you wrote and GitHub's words, and trying again does only what's left. If the branch already has a pull request, you get <strong>Open PR in browser</strong> instead.</p>
+    </li>
+  </ol>
+  <p>Once a branch has an open pull request, the card's menu has <strong>View PR</strong>, and <kbd>⌘</kbd><kbd>K</kbd> has <strong>Merge PR</strong> and <strong>Open PR on GitHub</strong>.</p>
+
+  <h2>Attach a pull request</h2>
+  <p><strong>Attach pull request</strong> in the card's menu joins an existing pull request to the chat: paste its link, <code>owner/name#n</code> or <code>#n</code>. The toast's <strong>Undo</strong> takes it off again.</p>
+
+  <h2>The inbox</h2>
+  <Shot name="desk-07" alt="The Pull Requests page with a pull request open: its summary, its checks with Fix beside a failing one, and the review chat beside it." />
+  <p><strong>Pull Requests</strong> in the sidebar lists the pull requests that involve you:</p>
+  <ul>
+    <li><strong>Open</strong>, <strong>Merged</strong> or <strong>Closed</strong>.</li>
+    <li>Grouped as <strong>Review requested</strong>, <strong>Authored</strong> and <strong>Others</strong>, each row with its repository, head → base and a dot for its checks.</li>
+    <li>The search takes GitHub's own qualifiers, such as <code>label:bug</code>. The <strong>Project</strong> and <strong>Account</strong> menus narrow it to one project or one of your GitHub accounts.</li>
+  </ul>
+  <p>A session's own pull requests also open from its Changes card, in a tab of the session.</p>
+
+  <h2>Review a pull request</h2>
+  <p>An open pull request shows <strong>Summary</strong> and its <strong>Changes</strong>, with its comments, reviewers, checks and merge conflicts on the right. Each pull request on the Pull Requests page has its own review chat beside it.</p>
+  <ul>
+    <li><strong>Review</strong> › <strong>Start review</strong> puts a review request in that chat's message box, ready to send. <strong>Review instructions</strong> you write there are added to every review you start.</li>
+    <li><strong>Approve</strong> opens <strong>Submit review</strong>: <strong>Approve</strong>, <strong>Comment</strong> or <strong>Request changes</strong>.</li>
+    <li>The toolbar also has <strong>Pin to sidebar</strong>, <strong>Copy URL</strong> and a link to the pull request on GitHub.</li>
+  </ul>
+
+  <h2>Fix</h2>
+  <p>Fix hands a problem to an agent. It puts a chip with the details into the chat's message box and selects the chat; nothing is sent until you send it.</p>
+  <div class="dtable"><table>
+    <thead><tr><th>Where</th><th>What the agent is asked</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fix</strong> by unresolved comments</td><td>Address the review comments, with each line comment and review quoted.</td></tr>
+      <tr><td><strong>Fix</strong> on a failing check, or <strong>Fix all</strong></td><td>Fix the failing checks, naming them.</td></tr>
+      <tr><td><strong>Fix</strong> by merge conflicts</td><td>Resolve the merge conflicts with the base branch.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Merge</h2>
+  <p><strong>Merge</strong> opens <strong>Merge pull request</strong> with three methods: <strong>Squash</strong> (Squash and merge), <strong>Merge commit</strong> (Create merge commit) and <strong>Do not squash</strong> (Merge without squashing). GitHub merges only if the head commit shown is still the latest. The <strong>Merge</strong> menu can also turn on auto-merge.</p>
+  <p>When a pull request can't be merged yet, Merge says why: for example, resolve merge conflicts, fix failing checks, or wait for checks to finish. Conflicts are the ones GitHub reports; Brigadier doesn't check for them itself.</p>
+
+  <h2>The Actions tab</h2>
+  <p>A session's <strong>Actions</strong> tab shows its repository's GitHub workflow runs and each run's page. <strong>Re-run failed jobs</strong> or <strong>Re-run all jobs</strong> asks first. On a failed run, <strong>Send to agent</strong> adds a chip that asks the session to fix it, sent with your next message.</p>
+
+  <Systems
+    mac="Everything on this page."
+    windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    iphone="Only a session's own pull requests, in its PRs sheet: open one, attach one, or create one. Create PR shows the repository, head → base, title and message whole before Face ID, and publishes them as written, so the Write with model isn't asked. There's no inbox, no merge and no Actions tab."
+  />
+</Docs>

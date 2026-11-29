@@ -1,0 +1,70 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="review">
+  <p>Every session's changes are one click away beside the chat. Review shows them as diffs, and a comment you leave on a line goes back to the session with your next message.</p>
+
+  <h2>The Changes card</h2>
+  <p>The card beside the chat shows the session's <strong>project · branch</strong> and the lines added and removed. Click it to open Review.</p>
+  <p>Its <strong>⋯</strong> menu has <strong>Copy branch</strong>, and in your own folder <strong>Switch branch</strong>. Once the branch has a remote it also has <strong>Compare branch</strong> and the pull request actions (see <DocLink to="pull-requests">Pull requests</DocLink>). The card also says when the branch is behind its upstream, or when the checkout is on another branch than the session's.</p>
+
+  <h2>Review and its scopes</h2>
+  <Shot name="desk-03" alt="The Review tab on Last turn, with a file's diff and a line comment box open under picked lines." />
+  <p>The menu at the top of Review picks what it compares:</p>
+  <div class="dtable"><table>
+    <thead><tr><th>Scope</th><th>Shows</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Last turn</strong></td><td>Exactly what the session's last turn changed, from the snapshots Brigadier takes of the folder at each turn.</td></tr>
+      <tr><td><strong>Uncommitted changes</strong></td><td>Everything not yet committed.</td></tr>
+      <tr><td><strong>Staged Changes</strong></td><td>Only what's staged.</td></tr>
+      <tr><td><strong>Changes</strong></td><td>Only what isn't staged.</td></tr>
+      <tr><td><strong>Branch since</strong> base</td><td>The whole branch since the branch it started from, named in the menu.</td></tr>
+    </tbody>
+  </table></div>
+  <p>A <strong>Good morning</strong> card adds an <strong>Overnight</strong> scope for the whole night's work (see <DocLink to="overnight">Overnight</DocLink>). Reading a scope never stages, reverts or changes anything in the folder.</p>
+  <p>Above the files, a short brief says what changed and which files want a look first, such as "a test file was deleted", and the session's last test or build run as a fact, such as "exited 0".</p>
+
+  <h2>Reading the diff</h2>
+  <ul>
+    <li>Each file has a sticky header with its path, its counts, copy, <strong>Open in</strong> and a fold.</li>
+    <li>Diffs are unified by default. The toolbar switches to a split diff, turns word wrap on or off, folds or opens every file, and refreshes.</li>
+    <li><strong>Open in</strong> opens a file in a <strong>File tab</strong>, in its <strong>Default app</strong>, or shows it in its folder. See <DocLink to="terminal">Terminal and files</DocLink> for the file viewer.</li>
+  </ul>
+
+  <h2>Comment on lines</h2>
+  <ol class="steps">
+    <li>
+      <h3>Pick the lines</h3>
+      <p>Select lines in the diff, or press a line's <strong>+</strong>.</p>
+    </li>
+    <li>
+      <h3>Write the comment</h3>
+      <p>Type in the box under them. <strong>Comment</strong> (<kbd>⌘</kbd><kbd>Enter</kbd>) adds it; <strong>Cancel</strong> (<kbd>Esc</kbd>) drops it.</p>
+    </li>
+    <li>
+      <h3>Send it</h3>
+      <p>Each comment becomes a chip above the message box, with the lines it's about. It stays marked on the diff until you send. Your next message takes every chip to the session.</p>
+    </li>
+  </ol>
+
+  <h2>Undoing a turn's changes</h2>
+  <Callout title="There's no Revert button">
+    <p>Review only reads. To undo what the agent changed, rewind the chat to the message before it and choose <strong>Undo the agent's file changes</strong>. It undoes only the file changes Brigadier recorded, and <strong>Redo</strong> brings them back. See <DocLink to="fork-rewind">Fork, rewind and switch</DocLink>.</p>
+  </Callout>
+
+  <Callout title="Compare is GitHub only" tone="system">
+    <p><strong>Compare branch</strong> opens GitHub's page comparing the branch with its base. On other hosts it says only GitHub's branches can be compared.</p>
+  </Callout>
+
+  <Systems
+    mac="Everything on this page."
+    windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    iphone="The Changes sheet has the Last turn, uncommitted and branch scopes, one file at a time. Tap a line, then another to take in the lines between, to write a comment; it becomes a chip like on the computer. There's no Open in and no diff options."
+  />
+</Docs>

@@ -1,0 +1,99 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="agents">
+  <p>Brigadier doesn't bring a model of its own. It runs the official coding CLIs you already use, under your own sign-ins, and where a CLI reports its usage limits, shows how much of each account's you have left.</p>
+
+  <h2>Supported agents</h2>
+  <ul>
+    <li><strong>Claude Code</strong>, with several accounts.</li>
+    <li><strong>Codex</strong>, with several accounts.</li>
+    <li><strong>OpenCode</strong>, with one login. It can also run local models through ollama, LM Studio or vLLM, with no sign-in.</li>
+  </ul>
+  <p>Each runs as its own CLI. Brigadier installs it with the vendor's own installer and signs it in with the CLI's own sign-in, so no credential is ever copied, shared or seen by Brigadier.</p>
+
+  <h2>Set up an agent</h2>
+  <p>Setup's <strong>Connect your agents</strong> screen does this the first time (see <a href="/docs/get-started">Get started</a>). Later, open Settings › Providers:</p>
+  <ol class="steps">
+    <li>
+      <h3>Set up</h3>
+      <p>Agents you haven't installed are under <strong>Not set up</strong>. <strong>Set up</strong> runs the CLI's installer. <strong>Add another agent</strong> at the bottom of that list does the same.</p>
+    </li>
+    <li>
+      <h3>Sign in</h3>
+      <p>Open the agent's row. Its <strong>Installation</strong> card shows its version and <strong>Sign in</strong> while it isn't signed in. The sign-in runs in your browser; where the CLI prints a one-time code, Brigadier shows it.</p>
+    </li>
+    <li>
+      <h3>Check it</h3>
+      <p>The agent's line reads <strong>Ready</strong> once it has a model to pick. <strong>Check again</strong> checks the agents and their accounts again.</p>
+    </li>
+  </ol>
+
+  <h2>An agent's page</h2>
+  <Shot name="desk-23" alt="Settings › Providers open on Claude Code: its Installation card, two accounts with their usage lines, and the Switch accounts automatically row." />
+  <p>A row in Providers opens the agent's own page:</p>
+  <ul>
+    <li><strong>Enabled</strong> turns the agent off or on. Off, its models are hidden from the model picker and it gets no work. Sessions already on it keep working.</li>
+    <li><strong>Installation</strong> shows the CLI's version. <strong>Update</strong> runs its own updater when a newer version is out. <strong>Location</strong> shows where the CLI runs from, and <strong>Change</strong> points Brigadier at another copy of it.</li>
+    <li><strong>Accounts</strong> lists who is signed in, with their usage.</li>
+    <li><strong>Models</strong> has a switch for each model. One you switch off is left out of new sessions' model pickers. Older models fold under <strong>Older models</strong>.</li>
+  </ul>
+
+  <h2>Several accounts</h2>
+  <p>Claude Code and Codex can each have several accounts, such as a work one and a personal one. On the agent's page:</p>
+  <ul>
+    <li><strong>Add a Claude Code account</strong> (or <strong>Add another…</strong>) runs the CLI's own sign-in for a new account.</li>
+    <li><strong>Use</strong> makes an account the one new chats start on. That one shows <strong>In use</strong>.</li>
+    <li>The <strong>⋯</strong> menu has <strong>Rename</strong>, <strong>Sign in again</strong> and <strong>Remove</strong>.</li>
+  </ul>
+  <p>Remove signs the account out with the CLI's own sign-out, then deletes its folder. Your history stays. Chats that were on it go on with this computer's login.</p>
+  <p>Claude Code accounts must be Claude subscription sign-ins. Codex takes a ChatGPT account or an API key. OpenCode keeps one login: its page lists the providers it's signed in to, and it has no accounts to switch between.</p>
+
+  <h2>Where added accounts live</h2>
+  <p>Each account you add is a separate home folder for its CLI, under <code>accounts</code> in Brigadier's data folder (see <a href="/docs/install#data">Where your data lives</a>). The CLI signs in there itself. Your computer's own login, the one in your usual home folder, is never touched.</p>
+  <p>So a conversation can carry on under any account, each added home links in your CLI's history and instructions from your own home, never a credential: <code>projects</code> and <code>CLAUDE.md</code> for Claude Code; <code>sessions</code>, <code>archived_sessions</code>, <code>config.toml</code> and <code>AGENTS.md</code> for Codex.</p>
+
+  <h2>Your CLI's own settings</h2>
+  <ul>
+    <li>A session's agent starts with its CLI's own settings, skills and MCP servers. The exception is any you turn off in <DocLink to="plugins">Plugins</DocLink>.</li>
+    <li>Workers start lean. On Claude Code they read only the project's settings, with none of your own MCP servers and with slash commands off. On Codex they run with no plugins, apps, skills or MCP servers of their own. They reach MCP servers through Brigadier, on its one sign-in.</li>
+    <li><strong>Agents' own memory</strong> in Settings › Configuration lets each agent keep its own notes between sessions. It's off until you turn it on, and workers never do.</li>
+  </ul>
+
+  <h2>Usage</h2>
+  <Shot name="desk-04" alt="The sidebar's Usage menu open, with each agent's tightest limit, such as 5-hour · resets in 2h 14m, and a Switched automatically divider in the thread." />
+  <p>Claude Code and Codex report their usage limits; OpenCode doesn't. The <strong>Usage</strong> button at the foot of the sidebar shows one row per agent: the tightest limit of the account in use, such as <strong>5-hour · resets in 2h 14m</strong>, and how much is used. A full one reads <strong>At limit</strong>. The icon is marked from 80% used, and more strongly from 90%.</p>
+  <p>On an agent's page, each account shows every limit it has (<strong>5-hour</strong>, <strong>Weekly</strong>, and for Claude Code <strong>Weekly · Opus</strong> and the like) with when it resets. Usage refreshes every few minutes while the page is open.</p>
+
+  <h2>At a usage limit</h2>
+  <p>Three settings decide what happens. The first two are at the top of Providers; the third is on each agent's page.</p>
+  <div class="dtable"><table>
+    <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Carry on when a limit resets</strong></td><td>On</td><td>A chat stopped at a usage limit carries on by itself a minute after the limit resets. Off, it waits for you.</td></tr>
+      <tr><td><strong>Switch accounts automatically</strong></td><td>Off, per agent</td><td>At a usage limit, work moves on to the next signed-in account of the agent with room. Off, you pick each time.</td></tr>
+      <tr><td><strong>Switch to another agent automatically</strong></td><td>Off</td><td>When every account of an agent is at its limit, work carries on with another agent. Off, it waits for the limit to reset.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Carrying on needs the setting enabled and a reset time from the agent. It doesn't apply to workers or to a night's work.</p>
+  <p>With switching off, the limit shows as a row in the chat with <strong>Switch to</strong> each other signed-in account of that agent, so moving on is one click you choose.</p>
+
+  <Callout title="Switching at a limit may breach a vendor's terms" tone="careful">
+    <p>Turning on <strong>Switch accounts automatically</strong> asks first: "Switching Claude Code accounts automatically to keep working past a usage limit may breach Anthropic's terms. You turn it on at your own risk." (The agent and company are named for each.)</p>
+    <p>Turning on <strong>Switch to another agent automatically</strong> warns that "the conversation goes to another vendor's agent", naming the agents it could go to, "and that agent sees the whole thread, including what it read. You turn it on at your own risk."</p>
+  </Callout>
+
+  <p>Which agent and model each job gets is set in <DocLink to="routing">Routing and models</DocLink>.</p>
+
+  <Systems
+    mac="Everything on this page. Added accounts live under <code>~/Library/Application Support/Brigadier/accounts</code>."
+    windows="Everything on this page. Added accounts live under <code>%LOCALAPPDATA%\Brigadier\accounts</code>."
+    linux="Everything on this page. Added accounts live under <code>~/.local/share/Brigadier/accounts</code>, or under <code>$XDG_DATA_HOME/Brigadier</code> where that's set."
+    iphone="Settings › Providers shows each agent, its accounts and their usage, and the three limit switches. You can pick the account in use, rename, remove and add one, each confirmed with Face ID. A sign-in opens on the computer; where it gives a code, the phone shows it."
+  />
+</Docs>
