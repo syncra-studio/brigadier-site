@@ -181,14 +181,14 @@ export const chapters: readonly Chapter[] = [
     ],
     bullets: [
       'If a task keeps filling its context without progress, it stops and says so',
-      'Fork a chat from any answer, onto the same CLI or another one',
-      'Rewind to an earlier message, edit it, and undo the file changes Brigadier recorded',
+      'Fork from any answer: into a new worktree with the files as they were then, or onto another agent',
+      'Edit an earlier message to rewind: the chat goes back to just before it, and you keep your files or undo the agent’s changes, with Redo to put them back',
       'Move a chat to another CLI mid-way; it carries on from a hand-off',
       'Stopped at a usage limit with a reset time? It carries on by itself a minute after the reset, unless you turn that off',
     ],
     layout: 'wide',
     shots: [
-      { name: 'desk-08', alt: 'A finished session’s last answer, each worker’s commit reviewed by the other company’s model and 7 of 7 tests passing, with its Fork menu open: Fork to a new worktree, with the files as they were at this message, or Fork with another agent.' },
+      { name: 'desk-08-fork', alt: 'A finished session’s last answer, each worker’s commit reviewed by the other company’s model and 7 of 7 tests passing, with its Fork menu open: Fork to a new worktree, with the files as they were at this message, or Fork with another agent.' },
       { name: 'desk-17', alt: 'A long session’s thread with the line Context optimized, where it carried on in a fresh conversation.' },
     ],
   },
