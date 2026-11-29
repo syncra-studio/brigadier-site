@@ -134,7 +134,7 @@ export const chapters: readonly Chapter[] = [
       'Agents can sound sure and be wrong, so Brigadier checks. A worker’s result is read from git, its branch, commits and diff, not from what the worker says. Risky work goes to a reviewer on another company’s model, told to break it with a command and its output, or an input and the wrong result. Overnight, nothing counts as done until that reviewer has checked the commit your branch is at and found nothing.',
     ],
     bullets: [
-      'Adversarial review is on by default, for risky work: build or dependency files, removed tests, large changes, many tries',
+      'Adversarial review is on by default, for risky work: build or dependency files, removed tests, large changes, many tries, or a change a quick look finds sensitive',
       'One review and one fix pass, never a loop',
       'Review a turn’s exact diff with Last turn, comment on lines, and send the comments back',
       'Every command shows as a row with its real output',
@@ -151,7 +151,7 @@ export const chapters: readonly Chapter[] = [
     ],
     bullets: [
       'End-to-end encrypted: the relay passes sealed traffic and holds no session keys',
-      'Notifications when a session needs you, is done, or stopped with an error; Apple and the relay see only “Your computer needs you”',
+      'Notifications when a session needs you, is done, or stopped with an error, sealed so Apple and the relay never read them',
       'Changes, files, notes, terminal, pull requests, fork and rewind',
       'Face ID before the risky steps',
       'Each phone has its own switches on the computer, for the shell, Full access, overnight, settings and paths outside projects, and every use is logged',
