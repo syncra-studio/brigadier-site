@@ -10,7 +10,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>Brigadier works with pull requests through your own GitHub CLI, <code>gh</code>, signed in as you. It creates them from a session, lists the ones that involve you, and hands review comments, failing checks and conflicts to an agent as a ready-made message.</p>
 
   <Callout title="GitHub only" tone="system">
-    <p>Pull requests, their inbox, Compare and the Actions tab work only for repositories on GitHub. Pull requests and the Actions tab need <code>gh</code> installed and signed in. On GitLab and other hosts, sessions push their branches with plain git; there are no merge requests here.</p>
+    <p>Pull requests, their inbox, Compare and the Actions tab work only for repositories on GitHub. Pull requests and the Actions tab need <code>gh</code> installed and signed in. On GitLab and other hosts, Brigadier does nothing with the remote: your agents can push branches there with plain git, and there are no merge requests here.</p>
   </Callout>
 
   <h2>Create a pull request</h2>

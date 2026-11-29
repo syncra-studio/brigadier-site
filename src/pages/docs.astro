@@ -8,7 +8,7 @@ import DocLink from '../components/docs/DocLink.astro';
 <Docs slug="">
   <p>
     Brigadier is a free, open-source app for Mac, Windows and Linux that runs the coding CLIs you already use: the official ones, unmodified, under your own sign-ins. You
-    say what you want in plain words. A session takes it on in its own copy of your project, and a bigger job gets a brigade: workers on any of your agents, each in a
+    say what you want in plain words. A session takes it on, by default in its own copy of your project (a git worktree), and a bigger job gets a brigade: workers on any of your agents, each in a
     worktree of its own, whose work comes back to the session.
   </p>
 
@@ -21,13 +21,13 @@ import DocLink from '../components/docs/DocLink.astro';
 
   <h2>What it does for you</h2>
   <ul>
-    <li><strong>A brigade behind every session.</strong> A session does small work itself and starts <DocLink to="workers">workers</DocLink> for parallel or long parts. When a worker's commits need it, an agent from another company checks them.</li>
-    <li><strong>One glance shows who needs you.</strong> A session waiting on a question or an approval says so in the sidebar, and one shortcut opens the next one waiting.</li>
+    <li><strong>A brigade behind every session.</strong> A session does small work itself and starts <DocLink to="workers">workers</DocLink> for parallel or long parts. When a worker's commits need it, an agent from another company checks them, if you have one connected.</li>
+    <li><strong>One glance shows who needs you.</strong> A session waiting on a question or an approval gets a dot in the sidebar, and its hover card says which. One shortcut opens the next one waiting.</li>
     <li><strong>Sessions that keep going.</strong> Quit, update or crash the app and your agents keep working. <DocLink to="never-ending">A long chat goes on in a fresh conversation from a hand-off instead of compacting.</DocLink></li>
     <li><strong>Safe by default.</strong> Each session runs at Ask, Auto or Full access, and a project you haven't trusted asks before edits and commands.</li>
-    <li><strong>Review before it lands.</strong> Read the branch's changes or just the last turn's, comment on lines and send the comments back, then open a pull request.</li>
+    <li><strong>Review before it lands.</strong> Read the branch's changes or just the last turn's, comment on lines and send the comments back, then open a pull request on GitHub.</li>
     <li><strong>A workspace per session.</strong> Terminals your agents can read, a browser they drive, project notes, mockups to choose from and, on a Mac, apps they can use without taking your mouse.</li>
-    <li><strong>Your phone too.</strong> The iPhone app reaches your computer on the same Wi-Fi, through Brigadier's free relay or over Tailscale, end-to-end encrypted.</li>
+    <li><strong>Your phone too.</strong> The iPhone app reaches your computer on the same Wi-Fi, through Brigadier's free relay (within its monthly allowance per computer) or over Tailscale, end-to-end encrypted.</li>
     <li><strong>Overnight.</strong> Agree on the work, start the night, and read a Good morning card with what was done and decided.</li>
     <li><strong>Nothing to sign up for.</strong> No Brigadier account and no telemetry. Your agents use your own subscriptions.</li>
   </ul>
@@ -44,7 +44,7 @@ import DocLink from '../components/docs/DocLink.astro';
   <h2>What it is not</h2>
   <ul>
     <li><strong>Not a code editor.</strong> It has a file viewer, not an editor with language features.</li>
-    <li><strong>Not an agent of its own.</strong> It has no model and holds no API key; the work is done by the CLIs you install and sign in to.</li>
+    <li><strong>Not an agent of its own.</strong> It has no model and no API key of its own; the work is done by the CLIs you install and sign in to.</li>
     <li><strong>Not a cloud service.</strong> Sessions run on your computer. It doesn't run them on remote or SSH machines.</li>
     <li><strong>Not on every device yet.</strong> One window per computer; there is no Android app, and the iPhone app isn't on the App Store yet.</li>
   </ul>

@@ -55,8 +55,8 @@ import Systems from '../../components/docs/Systems.astro';
   <p>Setup's <strong>Connect GitHub or GitLab</strong> step signs in through each host's own CLI, <code>gh</code> or <code>glab</code>, in your browser. <strong>Add account</strong> there signs in another one.</p>
   <ul>
     <li><strong>GitHub</strong> gives the most: <DocLink to="pull-requests">pull requests</DocLink>, their inbox, checks, Compare and the Actions tab.</li>
-    <li><strong>GitLab</strong> gets plain git pushes of your sessions' branches; there are no merge requests in Brigadier.</li>
-    <li>Other hosts, such as Bitbucket, Gitea, Forgejo or a self-hosted GitLab, get pushes only too.</li>
+    <li><strong>GitLab</strong>: nothing in Brigadier uses the connection yet. Your agents can push branches there with plain git, and there are no merge requests in Brigadier.</li>
+    <li>Other hosts, such as Bitbucket, Gitea, Forgejo or a self-hosted GitLab, are recognised by their URL only; your agents can push to them with plain git.</li>
   </ul>
   <Callout title="GitLab connects only during setup" tone="system">
     <p>No Settings page connects GitLab later; Settings › Git has only <strong>Write with</strong>. For GitHub, Brigadier reads every login <code>gh</code> keeps, so an account you sign in to with <code>gh</code> itself shows up too.</p>
@@ -77,7 +77,7 @@ import Systems from '../../components/docs/Systems.astro';
   </ul>
 
   <h2>Remove a project</h2>
-  <p><strong>Remove project…</strong>, at the bottom of its settings, takes it and its sessions out of Brigadier. The folder stays, and branches that hold unmerged work are asked about first.</p>
+  <p><strong>Remove project…</strong>, at the bottom of its settings, deletes its sessions, their worktrees and its merged branches; that can't be undone. The folder stays, and branches with work that never landed are kept, for you to delete after if you want. It can't run while a session is working.</p>
 
   <Systems
     mac="Everything on this page."

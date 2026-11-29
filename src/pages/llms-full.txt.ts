@@ -40,7 +40,7 @@ ${more.map(([, t, b]) => `- **${t}**: ${b}`).join('\n')}
 
 ## Privacy and trust: Your computer. Your logins. Nothing else.
 
-Brigadier is a desktop app, not a service. It drives the coding CLIs already on your computer and keeps everything else out of the loop.
+Brigadier is a desktop app, not a service: the only hosted part is the optional relay for your iPhone. It drives the coding CLIs already on your computer and keeps everything else out of the loop.
 
 ${trust.map(([, t, b]) => `- **${t}**: ${b}`).join('\n')}
 

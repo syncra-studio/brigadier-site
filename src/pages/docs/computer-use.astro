@@ -23,7 +23,7 @@ import Systems from '../../components/docs/Systems.astro';
     </li>
     <li>
       <h3>Answer macOS</h3>
-      <p>Turning it on raises macOS's own prompts for what's missing. Under <strong>Permissions</strong>, each row shows <strong>Granted</strong> or <strong>Not granted</strong>, with <strong>Grant…</strong> while it isn't granted and <strong>Open System Settings</strong>:</p>
+      <p>Turning it on raises macOS's own prompts for what's missing. Under <strong>Permissions</strong>, each row shows <strong>Granted</strong>, <strong>Not granted</strong> or <strong>Unknown</strong>, with <strong>Grant…</strong> while it isn't granted and <strong>Open System Settings</strong>:</p>
       <ul>
         <li><strong>Accessibility</strong>: read what's in app windows and use their controls.</li>
         <li><strong>Screen Recording</strong>: see app windows, to check what happened.</li>
@@ -57,7 +57,7 @@ import Systems from '../../components/docs/Systems.astro';
   </ul>
 
   <h2>When it asks you</h2>
-  <p>At <strong>Ask</strong>, the first time a chat wants an app, one card asks <strong>Use &lt;app&gt; on your Mac?</strong>: "Reads, clicks and types in it for the rest of this chat." A yes holds for that app in that chat, its workers included. A no is final for that turn. At <strong>Auto</strong> and <strong>Full access</strong> it never asks. See <DocLink to="permissions">Permissions and questions</DocLink>.</p>
+  <p>At <strong>Ask</strong>, the first time a chat wants an app, one card asks <strong>Use &lt;app&gt; on your Mac?</strong>: "Reads, clicks and types in it for the rest of this chat." A yes holds for that app in that chat, its workers included. A no is final for that turn. At <strong>Full access</strong> it never asks. At <strong>Auto</strong> it asks only for a turn Auto's own check left without a verdict, and in a folder you haven't trusted it asks as at Ask. See <DocLink to="permissions">Permissions and questions</DocLink>.</p>
 
   <h2>See it and stop it</h2>
   <ul>

@@ -14,7 +14,7 @@ const pages: Page[] = [
     title: 'General',
     rows: [
       ['Chat layout', 'Centered with your messages in bubbles, or stacked across the panel: <strong>Bubbles</strong> or <strong>Stacked</strong>.', 'Bubbles'],
-      ['Follow-up behaviour', 'What a message sent while an agent works does: <strong>Queue</strong> or <strong>Steer</strong>. <kbd>⌘</kbd><kbd>Enter</kbd> does the other for one message.', 'Queue'],
+      ['Follow-up behaviour', 'What a message sent while an agent works does: <strong>Queue</strong> or <strong>Steer</strong>. <kbd>⌘</kbd><kbd>Enter</kbd> (<kbd>Ctrl</kbd><kbd>Enter</kbd> on Windows and Linux) does the other for one message.', 'Queue'],
       ['Notify when a session finishes', 'A notification when a chat or session is done: <strong>In the background</strong> (only while Brigadier isn’t the app in front), <strong>Always</strong> or <strong>Never</strong>.', 'In the background'],
       ['When something needs you', 'Approvals and questions waiting for your answer.', 'On'],
       ['Play a sound', 'The system’s notification sound with each notification.', 'On'],
@@ -24,7 +24,7 @@ const pages: Page[] = [
       ['Keep going with the lid closed', 'Applied whenever the computer is kept awake. Mac and Linux only; on a Mac it asks for your administrator password once.', 'Off'],
       ['Take the tour', 'A short walk through the sidebar, tabs and the rest of the app. <strong>Start</strong> closes Settings and begins it.', '—'],
       ['Version', 'The Brigadier you’re running.', '—'],
-      ['Build', 'The build this Brigadier was made as.', '—'],
+      ['Build', 'The build this Brigadier was made as, where it has one.', '—'],
     ],
   },
   {
@@ -56,7 +56,7 @@ const pages: Page[] = [
       ['Not set up', 'Agents Brigadier can run that aren’t installed yet, with <strong>Set up</strong>.', '—'],
       ['Add another agent', 'Set up another agent Brigadier can run.', '—'],
       ['Installation', 'On an agent’s page: its CLI’s version with <strong>Install</strong>, its sign-in or <strong>Update</strong>, and its <strong>Location</strong>, where <strong>Change</strong> runs it from another CLI file.', '—'],
-      ['Accounts', 'On an agent’s page: who is signed in, <strong>Use</strong> to start new chats on an account, and a link to add another account of that agent. Where an agent has several accounts, usage refreshes every few minutes.', '—'],
+      ['Accounts', 'On an agent’s page: who is signed in, <strong>Use</strong> to start new chats on an account, and a link to add another account of that agent. For Claude Code and Codex, which can hold several accounts, usage refreshes every few minutes.', '—'],
       ['Switch accounts automatically', 'On an agent’s page, for Claude Code and Codex: at a usage limit, work moves on to the next signed-in account of the agent with room. Off, you pick each time. Turning it on warns that it may breach the vendor’s terms.', 'Off'],
       ['Models', 'On an agent’s page: each of its models, with a switch that hides it from the model picker.', 'On'],
     ],
@@ -235,6 +235,6 @@ const project: Row[] = [
     mac="Every page. The notifications row is <strong>macOS notifications</strong>, and Connections says <strong>Keep this Mac awake</strong>."
     windows="No Computer use page and no lid setting. The notifications row is <strong>Windows notifications</strong>; Connections may show <strong>Windows Firewall</strong> with <strong>Allow</strong>."
     linux="No Computer use page. The notifications row is <strong>Desktop notifications</strong>, with no button. <strong>Keep going with the lid closed</strong> shows only where the system allows it."
-    iphone="The phone's Settings change many of the same rows on the computer it's connected to, while that phone's <strong>Settings and accounts</strong> power is on. Connections, Keyboard shortcuts, Import Browser Data and Archived are on the computer only."
+    iphone="The phone's Settings change many of the same rows on the computer it's connected to, while that phone's <strong>Settings and accounts</strong> power is on. Connections, Keyboard shortcuts and Import Browser Data are on the computer only; archived sessions are in the phone's sessions list."
   />
 </Docs>

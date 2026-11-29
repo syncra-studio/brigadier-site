@@ -57,7 +57,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>Whatever would wait on you is settled for you, except a sign-in, which only you can do:</p>
   <ul>
     <li>A question from the session or one of its workers gets the answer that you're away overnight, and that it should decide by research and log the choice.</li>
-    <li>An approval is turned down with the same words.</li>
+    <li>An approval is turned down with the same words; a plan goes ahead, since the review checks it.</li>
     <li>A mockup round is skipped.</li>
     <li>At a usage limit it waits for the reset and goes on a minute after it, whether or not <strong>Carry on when a limit resets</strong> is on. With no reset time known, it tries again every 30 minutes.</li>
     <li>A turn that ends with parts still open is carried on. A turn that stays silent for 30 minutes is stopped and carried on.</li>
@@ -67,7 +67,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>A message you send in the night is yours, and the agent is told to follow it. If you stop a turn yourself, the session waits for you.</p>
 
   <h2>End the night</h2>
-  <p>The night ends by itself once every part is proven or set aside and the agent has written its report. To end it sooner, press <strong>I’m back</strong> on the strip, or the <strong>Overnight</strong> pill (<strong>I’m back: end the night</strong>). That stops the agent and its workers. Archiving the session ends its night too.</p>
+  <p>The night ends by itself once every part is proven or set aside and the agent has written its report. Brigadier sets a part aside itself after 5 turns in a row that change nothing, or 40 turns on it. To end it sooner, press <strong>I’m back</strong> on the strip, or the <strong>Overnight</strong> pill (<strong>I’m back: end the night</strong>). That stops the agent and its workers. Archiving the session ends its night too.</p>
 
   <h2>Good morning</h2>
   <Shot name="desk-05-full" alt="The Good morning card in a session's thread: a summary, Review changes, and the lists Done, with proof, Not done and Decided for you." />
@@ -99,7 +99,7 @@ import Systems from '../../components/docs/Systems.astro';
 
   <Systems
     mac="The lid switch asks for your administrator password once. On battery it warns at 15% (<strong>Plug in, or Brigadier sleeps at 10%</strong>) and lets the Mac sleep at 10%."
-    windows="The computer stays awake for the night; there's no lid switch, so closing a laptop's lid sleeps it."
+    windows="The computer stays awake for the night; there's no lid switch, so closing a laptop's lid does what Windows' own lid setting says (sleep, by default)."
     linux="The lid switch uses logind, with no administrator step and no battery cutoff or warning. It's hidden where logind refuses."
     iphone="Turn Overnight on, start the night and end it from the message box, each with Face ID, while the phone's <strong>Overnight</strong> power is on."
   />

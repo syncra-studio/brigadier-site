@@ -47,21 +47,21 @@ export const downloads = {
 };
 
 export const requirements =
-  'macOS 14 Sonoma or later, Apple silicon or Intel, signed and notarized · Windows or Linux, x64 · Computer use on Mac only · Needs a supported coding CLI, signed in';
+  'macOS 14 Sonoma or later, Apple silicon or Intel, signed and notarized · Windows or Linux, x64 · Computer use on Mac only · Needs a supported coding CLI';
 
 // Every sentence below is traced to brigadier's origin/main in the run's claims list.
 
 export const hero = {
   pill: `${VERSION_LABEL} · Mac, Windows and Linux · iPhone app coming to the App Store`,
   title: 'Your coding agents,\nworking as a brigade.',
-  sub: 'The official coding CLIs you already use, under your own logins. A session splits big jobs across workers in their own git worktrees, has another company’s model check the risky work, and brings it all back to your branch.',
+  sub: 'The official coding CLIs you already use, under your own logins. A session splits big jobs across workers in their own git worktrees, has another company’s model, when you have one, check the workers’ risky changes, and brings it all back to the session’s branch.',
   desk: {
     name: 'desk-01',
     alt: 'The Brigadier app mid-task: the session Search results empty state split the job into two workers, Empty state UI on Claude Code and Clear filters on Codex. Its adversarial review finished, and the thread shows the real git merge of the worker’s branch, 2 files changed, Success, then Merged. Waiting on Clear filters. The rail shows the branch with 1 worker working and 2 done.',
   },
   phone: {
     name: 'phone-02',
-    alt: 'The Brigadier iPhone app on the same session, Search results empty state: the lead’s plan for its two workers, both done and merging, and one approval to answer, Terminal, Run the tests, node --test, with Deny, Allow for this session and Allow once. The composer is at Ask, on Opus 5.5 High.',
+    alt: 'The Brigadier iPhone app on a session like it, Search results empty state: the lead’s plan for its two workers, both done and merging, and one approval to answer, Terminal, Run the tests, node --test, with Deny, Allow for this session and Allow once. The composer is at Ask, on Opus 5.5 High.',
   },
   howTitle: 'Say it. Watch it work.\nGet it back in your branch.',
   workspaceTitle: 'A terminal and notes\nyour agents can read.',
@@ -74,13 +74,13 @@ export const proof = [
   ['monitor', 'Mac · Windows · Linux'],
   ['terminal', 'The official CLIs, your logins'],
   ['cpu', 'Local models, no sign-in'],
-  ['smartphone', 'iPhone, end-to-end encrypted'],
+  ['smartphone', 'iPhone app coming, end-to-end encrypted'],
 ] as const;
 
 export const steps = [
   {
     title: 'Say it',
-    body: 'Type the task in plain words. Pick the CLI, the project and where it works: a new worktree, your local checkout or an existing worktree, from the branch you choose.',
+    body: 'Type the task in plain words. Pick the CLI, the project and where it works: a new worktree off the branch you choose, your local checkout, or an existing worktree.',
   },
   {
     title: 'It works in the open',
@@ -117,7 +117,7 @@ export const chapters: readonly Chapter[] = [
     eyebrow: 'The brigade',
     title: 'One session.\nA whole brigade.',
     body: [
-      'Big jobs split into workers on any of your CLIs, each in its own git worktree, so they never step on each other. The lead does small jobs itself and hands out the long or parallel parts.',
+      'Big jobs split into workers on any of your CLIs, each in its own git worktree, so they don’t get in each other’s way while they work. The lead is told to do small jobs itself and hand out the long or parallel parts.',
     ],
     bullets: [
       'Open any worker, read it live, and message it',
@@ -138,10 +138,10 @@ export const chapters: readonly Chapter[] = [
     eyebrow: 'Proof, not claims',
     title: 'It doesn’t take\nan agent’s word for it.',
     body: [
-      'Agents can sound sure and be wrong, so Brigadier checks. A worker’s result is read from git, its branch, commits and diff, not from what the worker says. Risky work goes to a reviewer on another company’s model, told to break it with a command and its output, or an input and the wrong result. Overnight, nothing counts as done until that reviewer has checked the commit your branch is at and found nothing.',
+      'Agents can sound sure and be wrong, so Brigadier checks. A worker’s result carries its branch, commits and diff, read from git, not just what the worker says. A worker’s risky changes go to a reviewer on another company’s model, told to break it with a command and its output, or an input and the wrong result. Overnight, nothing counts as done until that reviewer has checked the commit your branch is at and found nothing.',
     ],
     bullets: [
-      'Adversarial review is on by default, for risky work: build or dependency files, removed tests, large changes, many tries, or a change a quick look finds sensitive',
+      'Adversarial review is on by default for workers’ risky changes, when you have a second company’s CLI: build or dependency files, removed tests, large changes, many tries, or a change a quick look finds sensitive',
       'Plans from Claude’s plan mode are reviewed before they’re acted on',
       'One review and one fix pass, never a loop; small, ordinary changes go through without one, and each result says why',
       'Review a turn’s exact diff with Last turn, comment on lines, and send the comments back',
@@ -159,11 +159,11 @@ export const chapters: readonly Chapter[] = [
     ],
     bullets: [
       'End-to-end encrypted: the relay passes sealed traffic and holds no session keys',
-      'Notifications when a session needs you, is done, or stopped with an error, once you’ve been away from the computer two minutes, sealed so Apple and the relay never read them',
+      'Turn on notifications and the phone hears when a session needs you, is done, or stopped with an error, once you’ve been away from the computer two minutes, sealed so Apple and the relay never read them',
       'Changes, files, notes, terminal, pull requests, fork and rewind',
       'Face ID before the risky steps',
       'Each phone has its own switches on the computer, for the shell, Full access, overnight, settings and paths outside projects, and every use is logged',
-      'The relay is free, with 0.15 GB per computer a month; Wi-Fi and Tailscale don’t count',
+      'The relay is free, with 0.15 GB per computer a month while the shared free budget lasts; Wi-Fi and Tailscale don’t count',
     ],
     note: 'The iPhone app is coming to the App Store',
     layout: 'phones',
@@ -217,7 +217,7 @@ export const chapters: readonly Chapter[] = [
       'Every session has a built-in browser. Agents open your dev server, click, type, read the console and the network requests, while you watch or take over. Import your profiles from Safari, Chrome, Arc, Dia, Brave, Edge and other Chromium browsers, and agent tabs open already signed in. On Windows, current Chrome’s cookies don’t come across.',
     ],
     bullets: [
-      'Paying, sending and signing in ask you first',
+      'At Ask and Auto, paying, sending and signing in ask you first; password fields stay closed at every level',
       'Each imported profile stays its own profile, with DevTools and device sizes',
       'Agents open a page for you to see with brigadier show',
     ],
@@ -244,11 +244,11 @@ export const chapters: readonly Chapter[] = [
     eyebrow: 'Pull requests and git accounts',
     title: 'Pull requests,\nfrom one inbox.',
     body: [
-      'Open a pull request from the Changes card, with commit and push behind a checkbox. Review and merge GitHub pull requests from the inbox, and press Fix to hand comments, failed checks or conflicts to an agent. Sign in to as many GitHub accounts as you have through gh, and pick the one each project uses.',
+      'Open a pull request from the Changes card: the branch is pushed for you, and a checkbox commits your local changes first. Review and merge GitHub pull requests from the inbox, and press Fix to hand comments, failed checks or conflicts to an agent. Sign in to as many GitHub accounts as you have through gh, and pick the one each project uses.',
     ],
     bullets: [
       'A GitHub account per project: its pull requests and sessions use it, and a signed-out pick is refused, never swapped',
-      'Authored by me, Needs my review and Needs my team’s review; Open, Merged or Closed; merge, squash or rebase',
+      'Authored by me, Needs my review and Needs my team’s review; Open, Merged or Closed; squash, merge commit or rebase',
       'Attach a pull request to a session',
       'Branches you’ve published are fetched in the background',
     ],
@@ -303,7 +303,7 @@ export const chapters: readonly Chapter[] = [
       'Plugins are your skills and MCP servers, in one place for every agent. Install one once and every agent gets it in new sessions, in all your projects or the ones you choose. Browse the MCP Registry and skills.sh right from the app.',
     ],
     bullets: [
-      'A server that needs a sign-in signs in once, in Brigadier, and every session uses it',
+      'Most servers that need a sign-in sign in once, in Brigadier, and every session uses it',
       "Keys stay in your system's secret store; Brigadier keeps only their names",
       'It brings in the skills and MCP servers your agents already have',
       'brigadier mcp works the same on every agent',
@@ -324,7 +324,7 @@ export const workspace = [
     name: 'desk-33',
     title: 'Notes',
     body: 'Markdown notes per project. @-mention a note in a message and the agent reads it. Start a side chat beside a note.',
-    alt: 'A project note, Search launch checklist, two items ticked and three open, with the note’s own chat beside it, whose message @-mentions the note: Search launch checklist, tick off what the tag links finish.',
+    alt: 'A project note, Search launch checklist, two items ticked and three open, with the note’s own chat beside it, its composer holding a message that @-mentions the note: Search launch checklist, tick off what the tag links finish.',
   },
 ] as const;
 
@@ -334,29 +334,29 @@ export const moreShots: Readonly<Record<string, Shot>> = {
 };
 
 export const more = [
-  ['bell', 'Notifications', 'A question for you, an approval, a mockup to pick, done, an error or a usage limit, with a badge counting the sessions that need you. Click one to open its session.'],
-  ['search', 'Search every session', '⌘K searches the titles and messages of every session, archived ones too, plus commands.'],
+  ['bell', 'Notifications', 'A question for you, an approval, a mockup to pick, done, an error or a usage limit, with a badge for the sessions that need you. Click one to open its session.'],
+  ['search', 'Search every session', '⌘K (Ctrl+K on Windows and Linux) searches the titles and messages of every session, archived ones too, plus commands.'],
   ['list-ordered', 'Queue and Steer', 'Queue messages while it works: edit, drag to reorder, delete, or Steer one into the running turn.'],
   ['at-sign', '@mentions', 'Files, folders, sessions, workers, tabs, notes and plugins.'],
   ['slash', 'The / menu', 'Commands, skills, MCP prompts and tools.'],
   ['square-terminal', '! runs a command', 'Start a message with ! to run it in the shell.'],
   ['paperclip', 'Attachments', 'Images, files and long pastes.'],
-  ['layers', 'Background sessions', 'Start a task in the background with ⌘⌥Enter and stay where you are.'],
+  ['layers', 'Background sessions', 'Start a task in the background with ⌘⌥Enter (Ctrl+Alt+Enter) and stay where you are.'],
   ['pin', 'Pin, archive, restore', 'Pin the sessions you need, archive the rest, and undo an archive.'],
-  ['folder-git-2', 'Ready to run', 'New worktrees get the env files you pick, and your setup script runs before the first turn.'],
+  ['folder-git-2', 'Ready to run', 'New worktrees get the env files you pick, and in a trusted project your setup script runs before the first turn.'],
   ['shield-check', 'Ask, Auto or Full access', "Per session, mapped to the CLI's own modes. A project you haven't trusted stays at Ask."],
   ['download', 'Sets up your CLIs', "Setup installs a missing CLI with the vendor's own installer and signs it in with the CLI's own login."],
   ['refresh-cw', 'Auto-update', 'It checks for a new release and offers Restart to update; sessions keep running.'],
   ['file-check-2', 'Verifiable downloads', 'Every release ships GPG-signed SHA256SUMS.'],
   ['message-circle-warning', 'Feedback in one place', 'Send feedback as a GitHub issue, under your own account.'],
-  ['sliders-horizontal', 'Your setup respected', 'Sessions load your CLAUDE.md or AGENTS.md, settings, skills, MCP servers and hooks, as the plain CLI does.'],
+  ['sliders-horizontal', 'Your setup respected', 'Sessions load your CLAUDE.md or AGENTS.md, settings, skills, MCP servers and hooks. Brigadier adds its own instructions and leaves the CLI’s own memory off until you turn it on.'],
 ] as const;
 
 export const trust = [
   ['laptop', 'Runs locally on your computer', "Brigadier's servers never see your code. If you turn on the relay to reach your computer from your iPhone, it passes your sessions on end-to-end encrypted and can't read them."],
   ['user-x', 'No account, no telemetry', "There's no Brigadier account to create and nothing reporting back on how you use it."],
   ['key-round', 'Your logins stay yours', "Your logins stay with the official CLIs, on your computer. Brigadier doesn't collect them."],
-  ['hand', "The CLI's own permissions", "Ask, Auto or Full access, mapped to the CLI's own modes, and an untrusted project stays at Ask. Brigadier adds a few guards of its own, such as asking before its browser pays, sends or signs in."],
+  ['hand', "The CLI's own permissions", "Ask, Auto or Full access, mapped to the CLI's own modes, and an untrusted project stays at Ask. Brigadier adds a few guards of its own, such as never typing into a password field, and at Ask and Auto, asking before its browser pays, sends or signs in."],
 ] as const;
 
 export const roadmap = [
@@ -368,12 +368,12 @@ export const roadmap = [
 ] as const;
 
 export const faq = [
-  ['What do I need?', 'A Mac running macOS 14 Sonoma or later, on Apple silicon or Intel, or a Windows or Linux PC on x64, plus at least one supported coding CLI installed and signed in. Computer use is Mac-only for now. Brigadier uses the subscriptions you already have.'],
+  ['What do I need?', 'A Mac running macOS 14 Sonoma or later, on Apple silicon or Intel, or a Windows or Linux PC on x64, plus at least one supported coding CLI installed (signed in, unless it runs local models). Computer use is Mac-only for now. Brigadier uses the subscriptions you already have.'],
   ['Is it free?', 'Yes. Brigadier is MIT-licensed open source. You pay only for the CLI subscriptions you already have.'],
   ['Do I need an account?', 'No. There is no Brigadier account and no telemetry.'],
   ['Does Brigadier see my code or tokens?', "No. Brigadier runs locally on your computer and runs the official CLIs under your logins; your code and logins never go to Brigadier. The optional relay that lets the iPhone app reach your computer passes your sessions on end-to-end encrypted and can't read them."],
-  ['Does it push or merge on its own?', "Brigadier itself doesn't push: the one push in the app is the checkbox when you create a pull request. Your session runs git and gh as plain commands when the task calls for it, at the permission level you picked."],
-  ['Can I use it from my phone?', "Yes, with the iPhone app, which is coming to the App Store. Pair it with a QR code or by typing a code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free, with 0.15 GB per computer a month."],
+  ['Does it push or merge on its own?', "Brigadier itself pushes only when you create a pull request: it pushes that branch, and a checkbox commits your uncommitted changes first. Your session runs git and gh as plain commands when the task calls for it, at the permission level you picked."],
+  ['Can I use it from my phone?', "Soon: the iPhone app is coming to the App Store. Pair it with a QR code or by typing a code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free, with 0.15 GB per computer a month while the shared free budget lasts."],
   ['Does it work on Windows and Linux?', "Yes: a Windows x64 installer, and an AppImage, .deb and .rpm for Linux x64. The Windows installer isn't code-signed yet, so SmartScreen may ask: choose More info, then Run anyway. Computer use is Mac only."],
   ['Will it run other CLIs?', 'Claude Code, Codex and OpenCode today, and OpenCode can run local models through ollama, LM Studio or vLLM with no sign-in. More are coming. Each runs as itself, under your login, and can work in a brigade.'],
 ] as const;

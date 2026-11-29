@@ -13,7 +13,7 @@ const groups: Group[] = [
     rows: [
       ['Runs the official coding CLIs, unmodified, under your sign-ins', '', 'Yes', 'Yes', 'Yes', 'Chats run on the computer'],
       ['Local models through OpenCode, with no sign-in', '', 'Yes', 'Yes', 'Yes', 'Pick the model'],
-      ['Setup installs a missing CLI and signs it in with its own tools', '', 'Yes', 'Yes', 'Yes', 'Sign-in only'],
+      ['Setup installs a missing CLI and signs it in with its own tools', '', 'Yes', 'Yes', 'Yes', 'Install, sign in, update'],
       ['Several accounts each for Claude Code and Codex', 'OpenCode keeps one login', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Live usage: 5-hour and weekly windows, resets, At limit', 'Claude Code and Codex', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
@@ -39,7 +39,7 @@ const groups: Group[] = [
       ['Workers on any of your agents, each in its own worktree', 'Up to 6 at once by default', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Open a worker, read it live and message it', '', 'Yes', 'Yes', 'Yes', 'Message by @-mention'],
       ['Workers’ questions go to the session, which answers or asks you', '', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['An agent from another company reviews risky commits and plans', 'Adversarial review, on', 'Yes', 'Yes', 'Yes', 'Yes'],
+      ['When you have an agent from another company set up, it reviews risky worker commits and plans', 'Adversarial review, on', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
   },
   {
@@ -66,7 +66,7 @@ const groups: Group[] = [
     title: 'Fork, rewind, switch',
     page: 'fork-rewind',
     rows: [
-      ['Fork a chat from any answer, on the same agent or another', '', 'Yes', 'Yes', 'Yes', 'Yes'],
+      ['Fork a chat from any answer, on the same agent or another', '', 'Yes', 'Yes', 'Yes', 'Latest answer, same agent'],
       ['Rewind to an earlier message and undo the file changes since', 'Changes Brigadier recorded', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Move a chat to another agent mid-way', '', 'Yes', 'Yes', 'Yes', 'With Face ID'],
     ],
@@ -98,7 +98,7 @@ const groups: Group[] = [
     title: 'Projects and git',
     page: 'git',
     rows: [
-      ['Connect GitHub and GitLab', 'GitLab: pushes only', 'Yes', 'Yes', 'Yes', 'No'],
+      ['Connect GitHub and GitLab', 'GitLab: connected at setup; plain git pushes only, no merge requests', 'Yes', 'Yes', 'Yes', 'No'],
       ['Several GitHub accounts, one chosen per project', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Secret files and a setup script for each new worktree', 'Setup script: trusted projects', 'Yes', 'Yes', 'Yes', 'No'],
       ['Published branches fetched in the background', '', 'Yes', 'Yes', 'Yes', '—'],
@@ -108,9 +108,9 @@ const groups: Group[] = [
     title: 'Workspace',
     page: 'browser',
     rows: [
-      ['Built-in browser your agents drive; paying, sending and signing in ask first', '', 'Yes', 'Yes', 'Yes', 'No'],
+      ['Built-in browser your agents drive; paying, sending and signing in ask first, except at Full access', '', 'Yes', 'Yes', 'Yes', 'No'],
       ['Browser profiles, DevTools and device sizes', '', 'Yes', 'Yes', 'Yes', 'No'],
-      ['Import cookies and site data from your browser', 'Safari on Mac only', 'Yes', 'Chromium browsers', 'Chromium browsers', 'No'],
+      ['Import cookies and site data from your browser', 'Safari on Mac only', 'Yes', 'Chromium browsers; few cookies from current Chrome', 'Chromium browsers', 'No'],
       ['Terminal tabs your agents can list, read and open', '', 'Yes', 'Yes', 'Yes', 'With Face ID'],
       ['File tree and file viewer', '', 'Yes', 'Yes', 'Yes', 'Read only'],
       ['Markdown notes per project, read by agents when mentioned', '', 'Yes', 'Yes', 'Yes', 'Yes'],
@@ -130,7 +130,7 @@ const groups: Group[] = [
     page: 'plugins',
     rows: [
       ['Install a skill or MCP server once for every agent', '', 'Yes', 'Yes', 'Yes', 'Manage, no adding'],
-      ['One sign-in to an MCP server, served to every session', '', 'Yes', 'Yes', 'Yes', 'Some sign-ins'],
+      ['One sign-in to an MCP server, served to every session, where the server allows it', '', 'Yes', 'Yes', 'Yes', 'Some sign-ins'],
       ['Browse the MCP Registry and skills.sh', '', 'Yes', 'Yes', 'Yes', 'No'],
     ],
   },
@@ -139,7 +139,7 @@ const groups: Group[] = [
     page: 'overnight',
     rows: [
       ['Overnight: questions up front, the night at Full access, a Good morning card', 'Trusted projects', 'Yes', 'Yes', 'Yes', 'With Face ID'],
-      ['Keep the computer awake while agents work', 'On by default', 'Yes', 'Yes', 'Yes', '—'],
+      ['Keep the computer awake while agents work', 'On by default', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Keep going with the lid closed', 'Off until you turn it on', 'Yes, sleeps at 10% battery', 'No', 'Where the system allows', 'Switch'],
     ],
   },
@@ -147,17 +147,17 @@ const groups: Group[] = [
     title: 'iPhone and notifications',
     page: 'iphone',
     rows: [
-      ['Pair the iPhone app; reach the computer on Wi-Fi, by the relay or Tailscale', 'Off until you allow connections', 'Yes', 'Yes', 'Yes', 'Yes'],
+      ['Pair the iPhone app; reach the computer on Wi-Fi, by the relay or Tailscale', 'Off until you allow connections', 'Yes', 'Yes', 'Linux 6.7 or later', 'Yes'],
       ['End-to-end encrypted, with Face ID for risky steps', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Desktop notifications when a session needs you or finishes', 'On', 'Yes', 'Yes', 'While the window is open', '—'],
-      ['Phone notifications: Needs you, Done, Stopped with an error', 'Off until you turn them on', 'Yes', 'Yes', 'Yes', 'Yes'],
+      ['Phone notifications: Needs you, Done, Stopped with an error', 'Off until you turn them on; sent once you’ve been away from the computer 2 minutes', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
   },
   {
     title: 'Install and privacy',
     rows: [
       ['Signed and notarized download, or Homebrew', '', 'Yes', 'Not code-signed yet', 'AppImage, .deb, .rpm', '—'],
-      ['Updates itself in the background; Restart to update', '', 'Yes', 'Yes', 'Yes', '—'],
+      ['Updates itself in the background; Restart to update', '', 'Yes', 'Yes', 'Yes; .deb and .rpm ask for your password', '—'],
       ['No Brigadier account, no telemetry', '', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
   },

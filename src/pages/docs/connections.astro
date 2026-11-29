@@ -1,6 +1,5 @@
 ---
 import Docs from '../../layouts/Docs.astro';
-import Shot from '../../components/docs/Shot.astro';
 import Callout from '../../components/docs/Callout.astro';
 import DocLink from '../../components/docs/DocLink.astro';
 import Systems from '../../components/docs/Systems.astro';
@@ -10,7 +9,6 @@ import Systems from '../../components/docs/Systems.astro';
   <p>Your iPhone talks to your computer directly when they're on the same Wi-Fi. Away from home it goes through Brigadier's relay or your own Tailscale, whichever you choose. Every way is end-to-end encrypted, and all of it is set in Settings › Connections on the computer.</p>
 
   <h2>Allow connections</h2>
-  <Shot name="desk-25" alt="Settings › Connections on the computer: Allow connections on, a paired iPhone opened to its five power switches, and the Away from home section." />
   <p><strong>Allow connections</strong> is off until you turn it on. Off, no phone can reach the computer and no notification goes to one. On, its line says how a phone can reach the computer now, for example <strong>Reachable on this Wi-Fi only</strong> or <strong>Reachable on this Wi-Fi and through Brigadier's relay</strong>.</p>
 
   <h2>On the same Wi-Fi</h2>
