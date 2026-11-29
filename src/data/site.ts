@@ -57,7 +57,7 @@ export const hero = {
   sub: 'Claude Code, Codex and OpenCode, the official CLIs under your own logins. A session splits big jobs across workers in their own git worktrees, has another company’s model check the risky work, and brings it all back to your branch.',
   desk: {
     name: 'desk-01',
-    alt: 'The Brigadier app: a session thread with its workers in the rail, Claude Code and Codex workers among them, and the Changes card with the diff of the session’s branch.',
+    alt: 'The Brigadier app mid-task: the session Search results empty state splits the job into two workers, Empty state UI on Claude Code and Clear filters on Codex, and an adversarial review has started. The rail shows the branch and 3 workers working; the composer says 3 workers working, with Pause all.',
   },
   phone: {
     name: 'phone-02',

@@ -145,8 +145,8 @@ const sizes = {
     </section>
 
     <div class="stage rise-in-lg" style="--d:200ms">
-      <Visual name={hero.desk.name} alt={hero.desk.alt} sizes="max(100vw, 720px)" eager class="stage-desk" />
-      <Visual name={hero.phone.name} alt={hero.phone.alt} sizes="(min-width: 1900px) 360px, max(19vw, 132px)" eager class="stage-phone" />
+      <Visual name={hero.desk.name} alt={hero.desk.alt} sizes="(max-width: 759px) 180vw, 100vw" eager class="stage-desk" />
+      <Visual name={hero.phone.name} alt={hero.phone.alt} sizes="(max-width: 759px) 36vw, (min-width: 1900px) 360px, 19vw" eager class="stage-phone" />
     </div>
 
     <ul class="proof wrap" aria-label="At a glance">
@@ -589,15 +589,27 @@ const sizes = {
 
   .stage :global(.stage-desk) {
     width: max(100vw, 720px);
-    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
-    mask-image: linear-gradient(to bottom, #000 78%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent);
+    mask-image: linear-gradient(to bottom, #000 90%, transparent);
+  }
+
+  /* On a phone the window is zoomed in on its thread, so it stays readable. */
+  @media (max-width: 759px) {
+    .stage :global(.stage-desk) {
+      width: 180vw;
+      margin-left: -34vw;
+    }
+    .stage :global(.stage-phone) {
+      right: 4vw;
+      width: 36vw;
+    }
   }
 
   .stage :global(.stage-phone) {
     position: absolute;
     right: 5vw;
     bottom: 0;
-    width: max(19vw, 132px);
+    width: 19vw;
     max-width: 360px;
     filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.7));
   }
@@ -762,24 +774,17 @@ const sizes = {
     position: relative;
   }
 
+  /* The masters carry their own frame and rounded corners; the page adds only the shadow. */
   .ch-shots :global(.ch-main) {
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.1),
-      0 30px 80px rgb(0 0 0 / 0.6);
+    filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.6));
   }
 
   .ch-shots :global(.ch-inset) {
     position: absolute;
     right: -2%;
     bottom: -8%;
-    width: 44%;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.14),
-      0 24px 60px rgb(0 0 0 / 0.75);
+    width: 46%;
+    filter: drop-shadow(0 24px 48px rgb(0 0 0 / 0.75));
   }
 
   .ch-wide .ch-shots {
@@ -862,12 +867,6 @@ const sizes = {
     }
     .ch-right .ch-shots {
       margin-left: calc(-1 * max(var(--pad), (100vw - var(--max)) / 2));
-    }
-    .ch-left .ch-shots :global(.ch-main) {
-      border-radius: 14px 0 0 14px;
-    }
-    .ch-right .ch-shots :global(.ch-main) {
-      border-radius: 0 14px 14px 0;
     }
     .ch-right .ch-shots :global(.ch-inset) {
       right: auto;
