@@ -1,0 +1,60 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="notifications">
+  <p>Brigadier tells you when a session needs an answer or has finished: on the computer through the system's notifications, and on a paired iPhone through push notifications. Each has its own settings.</p>
+
+  <h2>On the computer</h2>
+  <p>A notification comes when a session has:</p>
+  <ul>
+    <li><strong>A question for you</strong>, is <strong>Awaiting approval</strong>, has <strong>A mockup to pick from</strong>, or says <strong>Sign-in needed</strong>;</li>
+    <li>finished: the session's title, with what it says or <strong>Done</strong>;</li>
+    <li>stopped: <strong>Stopped with an error</strong>, or, at a usage limit with a known reset and <strong>Carry on when a limit resets</strong> on, <strong>Usage limit</strong> and when it resets.</li>
+  </ul>
+  <p>Click one to open its session. None comes for an archived session, for the session on screen while Brigadier's window has focus, or for a chat beside a note.</p>
+
+  <h2>Settings</h2>
+  <Shot name="desk-28" alt="Settings › General › Notifications: Notifications aren't on yet with Allow, Notify when a session finishes set to In the background, When something needs you and Play a sound on, and macOS notifications with Notification settings…." />
+  <p>Settings › General › Notifications:</p>
+  <ul>
+    <li><strong>Notify when a session finishes</strong>: <strong>In the background</strong> (the default: only while Brigadier isn't the app in front), <strong>Always</strong> or <strong>Never</strong>.</li>
+    <li><strong>When something needs you</strong>: approvals and questions waiting for your answer. On by default.</li>
+    <li><strong>Play a sound</strong>: the system's notification sound with each one. On by default.</li>
+  </ul>
+  <p>On a first run, a <strong>Notifications aren't on yet</strong> row has <strong>Allow</strong>. If the system blocks them, <strong>Notifications are off</strong> says where to turn them on.</p>
+  <p>The Dock, taskbar or launcher also marks when sessions need you (see the end of this page).</p>
+
+  <Callout title="Only while Brigadier is open">
+    <p>The app sends desktop notifications, not the background service, so none arrive while Brigadier isn't running. Your sessions keep working meanwhile.</p>
+  </Callout>
+
+  <h2>On your iPhone</h2>
+  <p>A paired phone hears when a session needs you, is done, or stopped with an error. On iOS 17 or later each shows the session's title and <strong>Needs you</strong>, <strong>Done</strong> or <strong>Stopped with an error</strong>.</p>
+  <ol class="steps">
+    <li>
+      <h3>Turn them on, on the computer</h3>
+      <p>In Settings › Connections, under <strong>Away from home</strong>, turn on <strong>Notifications</strong>. It's off by default. <strong>Allow connections</strong> must be on too.</p>
+    </li>
+    <li>
+      <h3>Allow them on the phone</h3>
+      <p>The app asks for permission the first time it signs in to a computer.</p>
+    </li>
+  </ol>
+  <p>They come only once you've been away from the computer for 120 seconds. Where the computer can't tell, Settings › Connections says <strong>This computer can't tell whether you're at it, so they come even while you are.</strong></p>
+  <p>They work with the relay route off, and keep working when the relay's shared monthly budget pauses relay traffic. Each computer can send up to 500 a day.</p>
+
+  <h2>What Apple and the relay see</h2>
+  <p>Each notification is sealed on the computer with HPKE, so only your phone can open it. They're sent through Brigadier's relay to Apple's push service, and both see only the fixed words <strong>Your computer needs you</strong>. On iOS 17 or later the phone opens it to show the real title. On iOS 16 it shows its own fixed words, such as <strong>Your Mac needs you</strong>. See <DocLink to="connections">Connections and relay</DocLink> and the <a href="/privacy">privacy policy</a>.</p>
+
+  <Systems
+    mac="The status row is <strong>macOS notifications</strong>, with a button to System Settings. It also tells you when notifications are allowed but don't show. The Dock shows a count. With the lid switch and <strong>When something needs you</strong> on, a low battery warns: <strong>Plug in, or Brigadier sleeps at 10%</strong>."
+    windows="The status row is <strong>Windows notifications</strong>, with a button to Settings. The taskbar button gets a dot, not a count. Closing the window keeps Brigadier in the tray, so notifications keep coming."
+    linux="The status row is <strong>Desktop notifications</strong>, with no button: set them in your desktop's settings. The launcher shows a count where it supports one. Closing the window quits the app, so no notifications come until you open it again."
+    iphone="Push notifications need iOS 16.4 or later; the session's title shows on iOS 17 or later."
+  />
+</Docs>

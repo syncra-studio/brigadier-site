@@ -1,0 +1,72 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="connections">
+  <p>Your iPhone talks to your computer directly when they're on the same Wi-Fi. Away from home it goes through Brigadier's relay or your own Tailscale, whichever you choose. Every way is end-to-end encrypted, and all of it is set in Settings › Connections on the computer.</p>
+
+  <h2>Allow connections</h2>
+  <Shot name="desk-25" alt="Settings › Connections on the computer: Allow connections on, a paired iPhone opened to its five power switches, and the Away from home section." />
+  <p><strong>Allow connections</strong> is off until you turn it on. Off, no phone can reach the computer and no notification goes to one. On, its line says how a phone can reach the computer now, for example <strong>Reachable on this Wi-Fi only</strong> or <strong>Reachable on this Wi-Fi and through Brigadier's relay</strong>.</p>
+
+  <h2>On the same Wi-Fi</h2>
+  <p>On the same network the phone finds the computer by itself: the computer announces itself on the local network (Bonjour) while connections are allowed. On a Mac nothing else needs turning on. Linux announces it through Avahi, where Avahi runs. Windows needs its firewall rule once (below).</p>
+
+  <h2>Away from home</h2>
+  <p>Under <strong>Away from home</strong> (“Reach this Mac when your phone isn't on the same Wi-Fi”), <strong>Route</strong> has three choices:</p>
+  <ul>
+    <li><strong>Off</strong> (the default): your phone reaches the computer only on the same Wi-Fi.</li>
+    <li><strong>Brigadier's relay</strong>: the phone reaches it through Brigadier's hosted relay.</li>
+    <li><strong>Tailscale</strong>: the phone reaches it on your own tailnet. Install Tailscale on both and sign in to the same tailnet; the line shows the computer's tailnet address. Over Tailscale, pair with the QR code: a typed code works only on the same Wi-Fi or through the relay.</li>
+  </ul>
+  <p>If a phone's row asks you to open Brigadier on it once on this Wi-Fi, do that before you leave, so the phone learns the way in from away.</p>
+
+  <h2>Encryption</h2>
+  <p>Each connection is encrypted end to end between the phone and the computer with Noise (<code>Noise_IKpsk2_25519_ChaChaPoly_SHA256</code>), and the phone then signs in with a Face ID signature over the handshake. The keys stay on the phone and the computer. The relay only passes the encrypted bytes along; it holds no session keys and can't read your sessions.</p>
+  <p>What the relay does see: the IP addresses of open connections, how many bytes each computer's connections carried this month, and, for notifications, your phone's push token on its way to Apple. What it keeps, and for how long, is in the <a href="/privacy">privacy policy</a>.</p>
+
+  <h2>What the relay costs</h2>
+  <p>The relay is free. Each computer gets 0.15 GB through it a month (UTC). Traffic on the same Wi-Fi or over Tailscale doesn't count.</p>
+  <ul>
+    <li>With the relay chosen, Settings › Connections shows <strong>Used … of 150 MB this month</strong>.</li>
+    <li>From 80%, it warns: <strong>Away-from-home connections pause at 150 MB until</strong> the first of next month.</li>
+    <li>At 100%, the relay pauses that computer's phones until the next month: <strong>Away-from-home connections are paused until</strong> that date. <strong>On the same Wi-Fi it still works.</strong></li>
+  </ul>
+
+  <Callout title="A shared budget for everyone">
+    <p>Besides each computer's 0.15 GB, the whole relay has one shared monthly budget. Once it's spent, relay traffic pauses for every computer until the next month, and the line reads <strong>Away-from-home connections are paused for everyone.</strong> Same Wi-Fi and Tailscale keep working, and so do notifications.</p>
+  </Callout>
+
+  <h2>Keep the computer awake</h2>
+  <p>A sleeping computer can't answer. Under <strong>Other settings</strong>, <strong>Keep this Mac awake</strong> (<strong>Keep this computer awake</strong> on Windows and Linux) prevents sleep while the computer is plugged in and Allow connections is on. It's off until you turn it on; the <strong>You’re connected</strong> step after pairing offers it too.</p>
+
+  <h2>Windows Firewall</h2>
+  <Callout title="Windows only" tone="system">
+    <p>On Windows, phones on the same Wi-Fi or your tailnet can't reach the computer until you allow it once. A <strong>Windows Firewall</strong> row appears with <strong>Allow</strong>, which asks Windows' own administrator prompt to add a rule for the private network. Brigadier's relay works without it. Turning Allow connections off removes the rule again, through the same prompt.</p>
+  </Callout>
+
+  <h2>The phone gateway's sandbox</h2>
+  <p>The part of Brigadier that takes phone connections runs as a separate program, confined by the system's own sandbox:</p>
+  <div class="dtable">
+    <table>
+      <thead><tr><th>System</th><th>Sandbox</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mac</th><td>A Seatbelt profile</td></tr>
+        <tr><th scope="row">Windows</th><td>An AppContainer of its own, in a job that lets it start no process</td></tr>
+        <tr><th scope="row">Linux</th><td>Landlock and seccomp, applied before it reads a byte; needs Linux 6.7 or later</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>To pair a phone and set its powers, see <DocLink to="iphone">iPhone app</DocLink>. For phone notifications, see <DocLink to="notifications">Notifications</DocLink>.</p>
+
+  <Systems
+    mac="The computer announces itself on the Wi-Fi through Bonjour. The gateway runs under Seatbelt."
+    windows="Same Wi-Fi and Tailscale need the one-time Windows Firewall rule; the relay doesn't. The gateway runs in an AppContainer."
+    linux="The Wi-Fi announcement goes through Avahi; without it, pair with the QR code, or a typed code through the relay. The gateway needs Linux 6.7 or later for Landlock."
+    iphone="A paired phone tries the same Wi-Fi first, then the route you chose. When the relay pauses, the phone says so for that computer."
+  />
+</Docs>

@@ -1,0 +1,111 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="iphone">
+  <p>The Brigadier iPhone app is a remote for the sessions on your computer. Your agents keep running on the computer; the phone shows their threads, sends your messages and answers their cards. You pair it once, and it opens behind Face ID.</p>
+
+  <Callout title="Not on the App Store yet">
+    <p>The iPhone app isn't on the App Store yet. It needs iOS 16.4 or later. The desktop side, Settings › Connections, is in every Brigadier download.</p>
+  </Callout>
+
+  <h2>Pair your phone</h2>
+  <Shot name="phone-04" phone alt="The iPhone app's Enter code manually screen: a line asking for the 16 characters your Mac shows, a code field, and Back and Connect." />
+  <ol class="steps">
+    <li>
+      <h3>Allow connections on the computer</h3>
+      <p>Open Settings › Connections and press <strong>Connect a phone</strong>. If <strong>Allow connections</strong> is off, Brigadier asks <strong>Allow devices to control this computer?</strong> first; press <strong>Allow</strong>.</p>
+    </li>
+    <li>
+      <h3>Scan the QR code</h3>
+      <p>The computer shows a QR code. Scan it with the iPhone's Camera, which opens the Brigadier app, or open the app and tap <strong>Scan QR code</strong>. A fresh code is made before the shown one expires.</p>
+    </li>
+    <li>
+      <h3>Or type the code</h3>
+      <p>Press <strong>Enter code manually</strong> on the computer to see a 16-character code. In the app, tap <strong>Enter code manually</strong>, type it and tap <strong>Connect</strong>. Dashes and spaces don't matter. The code takes the QR code's place: the app uses it to find the computer and to secure the connection. It finds the computer on the same Wi-Fi or through Brigadier's relay, not over Tailscale: there, scan the QR code.</p>
+    </li>
+    <li>
+      <h3>Check the 6 digits</h3>
+      <p>The next screen reads <strong>Finishing secure setup…</strong>. After Face ID it shows 6 digits. They're a check, not a code to type: the computer asks whether to allow your phone and shows the same 6 digits. If they match, press <strong>Allow</strong> on the computer; otherwise press <strong>Deny</strong>.</p>
+    </li>
+    <li>
+      <h3>You're connected</h3>
+      <p>The computer and the phone both say <strong>You’re connected</strong>. The first time it signs in, the app asks whether it may send notifications.</p>
+    </li>
+  </ol>
+  <Shot name="phone-06" phone alt="The iPhone app's You're connected screen: the computer's name is ready on this iPhone, with Done." />
+  <p>To reach the computer away from home, turn on a route in Settings › Connections. See <DocLink to="connections">Connections and relay</DocLink>.</p>
+
+  <h2>What you can do from the phone</h2>
+  <Shot name="phone-02" phone alt="A session's thread on the iPhone with a Terminal approval card to run the tests: a field to tell the agent what to do instead, and Deny, Allow for this session and Allow once." />
+  <ul>
+    <li><strong>Chat.</strong> Send, queue (edit, move up or down, delete), steer, stop and resume. Pick the model. Attach photos, files, or a file from the computer.</li>
+    <li><strong>Answer cards.</strong> Questions and approvals come as the same cards as on the computer.</li>
+    <li><strong>Start a chat.</strong> New chat in a project, with its model and base branch. The computer picks where it works.</li>
+    <li><strong>Look at the work.</strong> Sheets for Changes, Files, Notes, Terminal, Pull requests, Sources, Background, the plan and mockups (read only, as screenshots).</li>
+    <li><strong>Review.</strong> In Changes, pick a scope (last turn, uncommitted or the branch), open a file's diff, and tap lines to comment. Comments go to the agent as chips above the message box.</li>
+    <li><strong>Pull requests.</strong> Create one, attach one, open one.</li>
+    <li><strong>Fork and rewind.</strong> Fork from the latest answer, on the same agent (forking to another agent is the computer's), or rewind to an earlier message, keeping the files or undoing the agent's changes.</li>
+    <li><strong>Move a chat to another agent</strong> from the model picker.</li>
+    <li><strong>Settings.</strong> Switch, add, rename and remove accounts; turn plugins on or off, sign in or out of them, or remove them; change Routing's switches and offers; change a project's settings.</li>
+    <li><strong>Keep the list tidy.</strong> Search sessions, archived ones too; rename, archive, restore and delete.</li>
+  </ul>
+  <Shot name="phone-03" phone alt="The Changes sheet on the iPhone: the session's branch, the Last turn scope picker, and its changed files with lines added and removed." />
+
+  <h2>What stays on the computer</h2>
+  <ul>
+    <li>Settings › Connections itself: pairing, routes and each phone's powers.</li>
+    <li>First-run setup, keyboard shortcuts and Import Browser Data.</li>
+    <li>The built-in browser and the pull request inbox.</li>
+    <li>A mockup's notes and <strong>Use</strong>.</li>
+    <li>Browsing and adding plugins.</li>
+    <li>A project's folder, secret files and setup script.</li>
+    <li>macOS's own permission prompts, such as computer use's.</li>
+  </ul>
+
+  <h2>Face ID</h2>
+  <p>The app opens on <strong>Brigadier is locked</strong> until Face ID unlocks it. After that, riskier steps each ask for a fresh Face ID, on a sheet that shows exactly what will run. Among them:</p>
+  <ul>
+    <li><strong>Allow for this session</strong> on an approval card.</li>
+    <li>Starting a new chat.</li>
+    <li>Deleting a session, which removes its worktree.</li>
+    <li>Changing an account or a project setting.</li>
+    <li>Creating a pull request.</li>
+    <li>Each use of a power, below.</li>
+  </ul>
+
+  <h2>Powers</h2>
+  <p>Five riskier things a phone can do each have a switch per phone, on the computer. Open the phone's row in Settings › Connections to see them. Each is on for a paired phone until you turn it off.</p>
+  <div class="dtable">
+    <table>
+      <thead><tr><th>Power</th><th>What it allows</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Shell</th><td>One Face ID runs any command on this Mac as you.</td></tr>
+        <tr><th scope="row">Permission level</th><td>One Face ID sets a session to Full access, so its agent then acts without asking.</td></tr>
+        <tr><th scope="row">Overnight</th><td>One Face ID hands a session to its agent to run alone until someone turns it off.</td></tr>
+        <tr><th scope="row">Settings and accounts</th><td>One Face ID can change which program Brigadier runs for an agent, or which account it uses.</td></tr>
+        <tr><th scope="row">Paths outside projects</th><td>One Face ID can hand any file you can read on this Mac to an agent.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>On Windows and Linux the descriptions say “this computer”. With a power off, the phone hears <strong>Turned off for this iPhone on your Mac</strong> (“on your computer” elsewhere). With <strong>Settings and accounts</strong> off, the phone reads no settings at all.</p>
+  <p>Under the switches, <strong>Activity</strong> lists each use of a power from that phone, with the time and the exact command.</p>
+
+  <h2>Unpair</h2>
+  <ul>
+    <li>On the computer: press <strong>Revoke access</strong> on the phone's row in Settings › Connections.</li>
+    <li>On the phone: press <strong>Forget this Mac</strong> (<strong>Forget this computer</strong> for Windows or Linux) in the list of computers.</li>
+  </ul>
+  <p>To pair again, start from <strong>Connect a phone</strong>.</p>
+
+  <Systems
+    mac="Pairs over the same Wi-Fi, the relay or Tailscale. The phone's words say “Mac”."
+    windows="Same Wi-Fi and Tailscale need a one-time Windows Firewall rule; the relay doesn't. The phone's words say “computer”."
+    linux="The phone gateway needs Linux 6.7 or later. Without Avahi, the Wi-Fi isn't told the computer is there: pair with the QR code, or a typed code through the relay."
+    iphone="iOS 16.4 or later, with Face ID. Not on the App Store yet."
+  />
+</Docs>

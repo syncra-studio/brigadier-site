@@ -1,0 +1,106 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="overnight">
+  <p>Overnight hands a session's job to its agent while you're away. Before you go, the agent asks everything it needs in one round and writes down what done means, part by part. You press <strong>Start night</strong>. In the morning a <strong>Good morning</strong> card says what was done, how it was checked, what wasn't done and what was decided for you.</p>
+
+  <h2>Turn it on</h2>
+  <p>Press the <strong>Overnight</strong> pill in the message box, beside the permission pill, or type <code>/overnight</code> (“Finish the job while you’re away”). It works in a session you're already in, or on the home screen for the session you're about to start, where the field asks <strong>What should be done by morning?</strong></p>
+  <p>Overnight is for the session you talk to. A worker can't have one, and an archived session can't either.</p>
+
+  <h2>The agent asks first</h2>
+  <p>With Overnight on, the agent is told to read what the job touches, then ask what's still open with its question tool, in one round:</p>
+  <ul>
+    <li>what is unclear;</li>
+    <li>what done means for each part;</li>
+    <li>what it may do on its own along the way: push, open a pull request, merge to main, deploy, message people, spend money, or delete outside its worktree.</li>
+  </ul>
+  <p>It's told not to ask what it can find out for itself. You answer on the cards, under <strong>Before you go</strong>. While you answer, the field asks <strong>Anything else before you go?</strong></p>
+
+  <h2>The agreed list</h2>
+  <Shot name="desk-24" alt="The Before you go card above the message box, with the agent's plan for the night and the Start night button." />
+  <p>Once it has what it needs, the agent records its done list, one item per part. It's told to write each one as the result you'll see when you run it. A <strong>Before you go</strong> card shows <strong>That’s all I need</strong>, what it will do on its own and, after <strong>On the way it may:</strong>, only the things you said yes to.</p>
+  <p>Change the job and the agent is told to record the whole list again. Once the night starts, the list is fixed.</p>
+
+  <h2>Start the night</h2>
+  <ol class="steps">
+    <li>
+      <h3>Press Start night</h3>
+      <p><strong>Start night</strong> sits under the list, beside <strong>This Mac stays awake</strong> (<strong>This computer stays awake</strong> on Windows and Linux). It's also under the agent's last questions, with <strong>Or start now: it picks what you skip and tells you in the morning</strong>: any answers you gave go first.</p>
+    </li>
+    <li>
+      <h3>The session goes to Full access</h3>
+      <p>The night runs at Full access. The level it had before comes back when the night ends, unless you picked a level yourself in the meantime.</p>
+    </li>
+    <li>
+      <h3>The thread marks it</h3>
+      <p>A line reads <strong>Overnight since</strong> and the time. Above the message box, a strip shows how long it's been going, how many parts are done and how many choices were made for you, with <strong>I’m back</strong>.</p>
+    </li>
+  </ol>
+
+  <Callout title="A night runs at Full access" tone="careful">
+    <p>At Full access the agent acts without asking. Workers it starts keep the level the session had before the night. Only what you agreed goes on its list of things it may do on the way. With nothing agreed, it's told it may do nothing outside its worktree. That list is an instruction to the agent: Brigadier doesn't enforce it. Agree only to what you'd accept it doing unattended.</p>
+  </Callout>
+
+  <h2>When Start night says no</h2>
+  <ul>
+    <li><strong>This folder isn’t trusted, so a night can’t run on Full access. Change it in the project’s settings.</strong> Turn on <strong>Trust this folder</strong> in the project's settings, or start the night in a trusted project. See <DocLink to="git">Projects and git</DocLink>.</li>
+    <li><strong>This agent has no Full access, so it can’t go overnight.</strong> Pick an agent that has a Full access level.</li>
+  </ul>
+
+  <h2>What happens in the night</h2>
+  <p>Whatever would wait on you is settled for you, except a sign-in, which only you can do:</p>
+  <ul>
+    <li>A question from the session or one of its workers gets the answer that you're away overnight, and that it should decide by research and log the choice.</li>
+    <li>An approval is turned down with the same words.</li>
+    <li>A mockup round is skipped.</li>
+    <li>At a usage limit it waits for the reset and goes on a minute after it, whether or not <strong>Carry on when a limit resets</strong> is on. With no reset time known, it tries again every 30 minutes.</li>
+    <li>A turn that ends with parts still open is carried on. A turn that stays silent for 30 minutes is stopped and carried on.</li>
+    <li>After 8 failures in a row, the night ends with <strong>Its agent kept failing, so the night ended early.</strong></li>
+  </ul>
+  <p>The agent is told to use <DocLink to="workers">workers</DocLink> for separate parts. A part counts as done only once a finished review of the branch, at its current commit, found no problems. Each choice it would have asked you about goes on the morning's list with the option it didn't take.</p>
+  <p>A message you send in the night is yours, and the agent is told to follow it. If you stop a turn yourself, the session waits for you.</p>
+
+  <h2>End the night</h2>
+  <p>The night ends by itself once every part is proven or set aside and the agent has written its report. To end it sooner, press <strong>I’m back</strong> on the strip, or the <strong>Overnight</strong> pill (<strong>I’m back: end the night</strong>). That stops the agent and its workers. Archiving the session ends its night too.</p>
+
+  <h2>Good morning</h2>
+  <Shot name="desk-05" alt="The Good morning card in a session's thread: a summary, Review changes, and the lists Done, with proof, Not done and Decided for you." />
+  <p>The card comes after a line that reads <strong>Back at</strong> (you ended it) or <strong>Ended at</strong> (it ended by itself), with how long the night ran. Under <strong>Good morning</strong> and the agent's summary:</p>
+  <ul>
+    <li><strong>Review changes</strong> opens the night's changes in Review. <strong>Try it</strong> opens a link where the agent said you can try the result.</li>
+    <li><strong>Done, with proof</strong>: each part, with who reviewed it and what it ran. A longer proof opens in full.</li>
+    <li><strong>Not done</strong>: each part left, with why, and, where the agent said what would finish it, a button for that.</li>
+    <li><strong>Decided for you</strong>: each choice, with why, and a button for the other option. Once pressed, it reads <strong>Keep</strong>, to take it back.</li>
+  </ul>
+  <p>The buttons put words in the message box. Nothing is sent until you send it. A night that ends by itself also brings a Done notification with its summary; one you end doesn't. See <DocLink to="notifications">Notifications</DocLink>.</p>
+
+  <h2>Keep the computer awake</h2>
+  <p>During a night the computer stays awake whatever <strong>Keep the computer awake</strong> is set to (Settings › General › Power: <strong>Off</strong>, <strong>While agents work</strong> or <strong>Always</strong>; the default is <strong>While agents work</strong>). Closing a laptop's lid still sleeps it, unless <strong>Keep going with the lid closed</strong> is on. That switch is off by default.</p>
+  <p>A restart of the computer stops the night's agent. Nothing starts Brigadier at login, so nothing runs until you open it again.</p>
+  <div class="dtable">
+    <table>
+      <thead><tr><th>System</th><th>Stays awake</th><th>Keep going with the lid closed</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mac</th><td>Yes</td><td>Asks for your administrator password once. On battery it warns at 15% and sleeps at 10%.</td></tr>
+        <tr><th scope="row">Windows</th><td>Yes</td><td>Not offered.</td></tr>
+        <tr><th scope="row">Linux</th><td>Yes</td><td>Through logind, with no administrator step and no battery cutoff. Hidden where logind refuses.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>From your iPhone</h2>
+  <p>The phone's message box has the same <strong>Overnight</strong> pill. <strong>Turn Overnight on?</strong>, <strong>Start night?</strong> and <strong>I’m back: end the night?</strong> each ask for Face ID. They need the <strong>Overnight</strong> power, which is on for each paired phone until you turn it off in Settings › Connections on the computer. See <DocLink to="iphone">iPhone app</DocLink>.</p>
+
+  <Systems
+    mac="The lid switch asks for your administrator password once. On battery it warns at 15% (<strong>Plug in, or Brigadier sleeps at 10%</strong>) and lets the Mac sleep at 10%."
+    windows="The computer stays awake for the night; there's no lid switch, so closing a laptop's lid sleeps it."
+    linux="The lid switch uses logind, with no administrator step and no battery cutoff or warning. It's hidden where logind refuses."
+    iphone="Turn Overnight on, start the night and end it from the message box, each with Face ID, while the phone's <strong>Overnight</strong> power is on."
+  />
+</Docs>
