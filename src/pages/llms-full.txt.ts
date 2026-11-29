@@ -14,13 +14,13 @@ export const GET: APIRoute = () => {
 
 > ${site.tagline} Nothing stuck. Nothing lost. Your work, landed.
 
-Public alpha, version ${VERSION}. Free and open source (MIT). macOS.
+Version ${VERSION}. Free and open source (MIT). Mac, Windows and Linux; computer use on Mac only.
 
 - Download for Mac: ${downloads.macArm} (Apple silicon), ${downloads.macIntel} (Intel)
 - Download for Windows: ${downloads.windows}
 - Download for Linux: ${downloads.appImage}, ${downloads.deb}, ${downloads.rpm}
 - All downloads: ${downloads.all}
-- Homebrew: \`${BREW}\`
+- Homebrew (Mac): \`${BREW}\`
 - Source: ${links.repo}
 - Docs: ${links.docs}
 - Requirements: ${requirements}
@@ -43,9 +43,9 @@ ${cap(capabilities.skills)}
 
 ${more.map(([, t, b]) => `- **${t}**: ${b}`).join('\n')}
 
-## Privacy and trust: Your Mac. Your logins. Nothing else.
+## Privacy and trust: Your computer. Your logins. Nothing else.
 
-Brigadier is a desktop app, not a service. It drives the coding CLIs already on your Mac and keeps everything else out of the loop.
+Brigadier is a desktop app, not a service. It drives the coding CLIs already on your computer and keeps everything else out of the loop.
 
 ${trust.map(([, t, b]) => `- **${t}**: ${b}`).join('\n')}
 
@@ -59,7 +59,7 @@ ${bars.map(([n, c, b]) => `- **${n}**: ${c} (${b})`).join('\n')}
 
 ## Roadmap: What's next. No dates.
 
-Brigadier is a public alpha. Expect rough edges. This is what we're working toward, without promising when.
+Brigadier is young. Expect rough edges. This is what we're working toward, without promising when.
 
 ${roadmap.map(([t, b], i) => `${i + 1}. **${t}**: ${b}`).join('\n')}
 

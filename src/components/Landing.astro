@@ -140,7 +140,7 @@ const lines = (t: string) => t.split('\n');
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <a class="announce rise-in" href={links.docs} style="--d:0ms">
-        <strong>Public alpha · {VERSION_LABEL}</strong>
+        <strong>{VERSION_LABEL} · Mac, Windows and Linux</strong>
         <span class="announce-sep" aria-hidden="true">·</span>
         <span class="announce-link">Read the docs</span>
         <span class="announce-chip" aria-hidden="true"><Icon name="arrow-up-right" size={12} /></span>
@@ -156,7 +156,7 @@ const lines = (t: string) => t.split('\n');
       <div class="hero-ctas rise-in" style="--d:180ms">
         <Download><a class="btn btn-secondary" href={links.repo}>View on GitHub</a></Download>
       </div>
-      <div class="hero-brew brew rise-in" style="--d:240ms">
+      <div class="hero-brew brew rise-in" style="--d:240ms" data-os="mac">
         <span class="faint">or</span>
         <code>{BREW}</code>
         <Copy text={BREW} class="copy-round" label="Copy the Homebrew command"><Icon name="copy" size={12} /></Copy>
@@ -317,10 +317,10 @@ const lines = (t: string) => t.split('\n');
         <div class="privacy-head">
           <div class="privacy-headline">
             <p class="eyebrow mono">Privacy and trust</p>
-            <h2 id="privacy-title" class="h-xl privacy-title">Your Mac. Your logins.<br />Nothing else.</h2>
+            <h2 id="privacy-title" class="h-xl privacy-title">Your computer. Your logins.<br />Nothing else.</h2>
           </div>
           <p class="privacy-intro">
-            Brigadier is a desktop app, not a service. It drives the coding CLIs already on your Mac and keeps everything
+            Brigadier is a desktop app, not a service. It drives the coding CLIs already on your computer and keeps everything
             else out of the loop.
           </p>
         </div>
@@ -383,9 +383,9 @@ const lines = (t: string) => t.split('\n');
           <p class="eyebrow mono">Roadmap</p>
           <h2 id="roadmap-title" class="h-lg">What's next.<br />No dates.</h2>
           <p class="roadmap-text">
-            Brigadier is a public alpha. Expect rough edges. This is what we're working toward, without promising when.
+            Brigadier is young. Expect rough edges. This is what we're working toward, without promising when.
           </p>
-          <p class="roadmap-pills"><span class="pill">{VERSION_LABEL} · public alpha</span><span class="pill">No dates</span></p>
+          <p class="roadmap-pills"><span class="pill">{VERSION_LABEL}</span><span class="pill">No dates</span></p>
         </div>
         <ol class="roadmap-list">
           {
@@ -433,7 +433,7 @@ const lines = (t: string) => t.split('\n');
         <div class="cta-buttons">
           <Download lg><a class="btn btn-secondary btn-lg" href={links.repo}><Icon name="github" size={18} />View on GitHub</a></Download>
         </div>
-        <div class="brew cta-brew">
+        <div class="brew cta-brew" data-os="mac">
           <span class="faint" aria-hidden="true">$</span>
           <code>{BREW}</code>
           <Copy text={BREW} class="copy-pill" label="Copy the Homebrew command"><Icon name="copy" size={12} /><span data-copy-label>Copy</span></Copy>
@@ -481,7 +481,7 @@ const lines = (t: string) => t.split('\n');
       </nav>
     </div>
     <div class="footer-bottom">
-      <p>Free and open source · MIT · macOS</p>
+      <p>Free and open source · MIT · Mac, Windows, Linux</p>
       <a class="mono" href={links.repo}>{REPO_LABEL}</a>
     </div>
   </footer>

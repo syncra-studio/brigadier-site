@@ -1,8 +1,10 @@
 // Single source for every fact and link on the page. The page, the JSON-LD and
 // the llms.txt files all read from here so they can't drift apart.
 
-export const VERSION = '0.1.0-alpha';
-export const VERSION_LABEL = 'v0.1.0';
+export const VERSION = '0.2.0';
+export const VERSION_LABEL = 'v0.2.0';
+// The user docs and the universal DMG exist only on the alpha's tag.
+const ALPHA = 'v0.1.0-alpha';
 export const REPO = 'https://github.com/syncra-studio/brigadier';
 export const REPO_LABEL = 'github.com/syncra-studio/brigadier';
 export const BREW = 'brew install --cask syncra-studio/tap/brigadier';
@@ -12,20 +14,20 @@ export const site = {
   name: 'Brigadier',
   title: 'Brigadier: your coding CLIs, working as a brigade',
   description:
-    'Brigadier is a free, open-source Mac app that runs Claude Code and Codex, unchanged, with a brigade behind every session. Nothing stuck, nothing lost, your work landed in your branch.',
+    'Brigadier is a free, open-source app for Mac, Windows and Linux that runs Claude Code and Codex, unchanged, with a brigade behind every session. Nothing stuck, nothing lost, your work landed in your branch.',
   tagline: 'Your CLIs, unchanged. A brigade behind every session.',
   publisher: 'Syncra Studio',
 };
 
 export const links = {
   repo: REPO,
-  dmg: `${REPO}/releases/download/v${VERSION}/Brigadier-${VERSION}-universal.dmg`,
+  dmg: `${REPO}/releases/download/${ALPHA}/Brigadier-0.1.0-alpha-universal.dmg`,
   releases: `${REPO}/releases`,
   homebrew: 'https://github.com/syncra-studio/homebrew-tap',
-  docs: `${REPO}/tree/v${VERSION}/docs/user`,
-  install: `${REPO}/blob/v${VERSION}/docs/user/install.md`,
-  gettingStarted: `${REPO}/blob/v${VERSION}/docs/user/first-task.md`,
-  privacy: `${REPO}/blob/v${VERSION}/docs/user/privacy.md`,
+  docs: `${REPO}/tree/${ALPHA}/docs/user`,
+  install: `${REPO}/blob/${ALPHA}/docs/user/install.md`,
+  gettingStarted: `${REPO}/blob/${ALPHA}/docs/user/first-task.md`,
+  privacy: `${REPO}/blob/${ALPHA}/docs/user/privacy.md`,
   license: `${REPO}/blob/main/LICENSE`,
   issues: `${REPO}/issues/new/choose`,
   security: `${REPO}/security/advisories/new`,
@@ -46,7 +48,7 @@ export const downloads = {
 };
 
 export const requirements =
-  'macOS 14 Sonoma or later · Apple silicon and Intel · Signed and notarized DMG · Needs a supported coding CLI, signed in';
+  'macOS 14 Sonoma or later, Apple silicon or Intel, signed and notarized · Windows or Linux, x64 · Computer use on Mac only · Needs a supported coding CLI, signed in';
 
 export const steps = [
   {
@@ -135,7 +137,7 @@ export const more = [
 ] as const;
 
 export const trust = [
-  ['laptop', 'Runs locally on your Mac', "Brigadier's servers never see your code. If you turn on the relay to reach your computer from your iPhone, it passes your sessions on end-to-end encrypted and can't read them."],
+  ['laptop', 'Runs locally on your computer', "Brigadier's servers never see your code. If you turn on the relay to reach your computer from your iPhone, it passes your sessions on end-to-end encrypted and can't read them."],
   ['user-x', 'No account, no telemetry', "There's no Brigadier account to create and nothing reporting back on how you use it."],
   ['key-round', 'Your logins stay yours', "Your logins stay with the official CLIs, on your computer. Brigadier doesn't collect them."],
   ['hand', "The CLI's own permissions", 'Ask, Accept edits or Full access, exactly as the CLI defines them. No extra sandbox or gate sits between you and the CLI.'],
@@ -150,7 +152,6 @@ export const bars = [
 ] as const;
 
 export const roadmap = [
-  ['Windows and Linux', 'Brigadier beyond macOS.'],
   ['More agents', 'More CLIs soon.'],
   ['Phone notifications', 'Hear when a session needs you or is done.'],
   ['Bring in existing work', 'Open an existing branch, PR or CLI session as a Brigadier session.'],
@@ -159,10 +160,10 @@ export const roadmap = [
 ] as const;
 
 export const faq = [
-  ['What do I need?', 'A Mac running macOS 14 Sonoma or later, on Apple silicon or Intel, plus at least one supported coding CLI installed and signed in. Brigadier uses the subscriptions you already have.'],
+  ['What do I need?', 'A Mac running macOS 14 Sonoma or later, on Apple silicon or Intel, or a Windows or Linux PC on x64, plus at least one supported coding CLI installed and signed in. Computer use is Mac-only for now. Brigadier uses the subscriptions you already have.'],
   ['Is it free?', 'Yes. Brigadier is MIT-licensed open source. You pay only for the CLI subscriptions you already have.'],
   ['Do I need an account?', 'No. There is no Brigadier account and no telemetry.'],
-  ['Does Brigadier see my code or tokens?', 'Brigadier runs locally on your Mac, with no servers of its own. Your code and logins never go to Brigadier. It runs the official CLIs, under your logins.'],
+  ['Does Brigadier see my code or tokens?', 'Brigadier runs locally on your computer, with no servers of its own. Your code and logins never go to Brigadier. It runs the official CLIs, under your logins.'],
   ['Does it push or merge on its own?', 'No. Your session runs git and gh as plain commands when the task calls for it. Work lands in the branch you chose, and nothing is pushed unless you ask.'],
   ['Will it run other CLIs?', 'Claude Code and Codex today. More are coming. Each runs as itself, under your login, and can work in a brigade.'],
 ] as const;

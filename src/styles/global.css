@@ -237,6 +237,10 @@ button {
   line-height: 1.55;
 }
 
+.brew[hidden] {
+  display: none !important;
+}
+
 .brew {
   display: inline-flex;
   align-items: center;
