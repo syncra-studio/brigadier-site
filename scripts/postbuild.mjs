@@ -76,6 +76,10 @@ ${preloads.length ? `/\n  Link: ${preloads.join(', ')}\n\n` : ''}/_astro/*
   Content-Type: application/json
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
 `;
 writeFileSync(join(dist, '_headers'), headers);
 console.log(`site mode: ${SITE_MODE}${IS_PRODUCTION ? ' (production)' : ' (preview, noindex)'}; _headers written with ${hashes.size} script hash(es)`);

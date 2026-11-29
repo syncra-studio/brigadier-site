@@ -1,0 +1,14 @@
+---
+// Where the computer's pairing QR points (https://brigadier.sh/p#…). With the app installed, iOS opens the app instead
+// (public/.well-known/apple-app-site-association). The offer is in the fragment, which browsers never send, and
+// nothing on this page reads it: no script of its own and no analytics.
+import Doc from '../layouts/Doc.astro';
+---
+
+<Doc title="Open with the Brigadier app" description="Open this with the Brigadier app on your iPhone." path="/p" noindex>
+  <h1>Open this with the Brigadier app on your iPhone</h1>
+  <p>
+    This link is the code your computer shows to connect your iPhone. With the Brigadier app installed, the Camera app opens
+    it in the app. You can also open Brigadier and tap Scan QR code.
+  </p>
+</Doc>

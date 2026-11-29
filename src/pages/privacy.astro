@@ -1,0 +1,117 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { links } from '../data/site';
+---
+
+<Doc
+  title="Privacy policy"
+  description="What Brigadier's relay, its notifications, the iPhone app and the payments for Brigadier Relay see and keep."
+  path="/privacy"
+>
+  <h1>Privacy policy</h1>
+  <p>Last updated: 29 November 2026</p>
+
+  <h2>Who we are</h2>
+  <p>
+    Brigadier is made by "SYNCRA" S.R.L., a limited-liability company registered in the Republic of Moldova (Chișinău).
+    Registration number (IDNO): 1025605006423. Registered address: str. Nicolae Dimo 24, ap. 138, Durlești, Chișinău,
+    MD-2003, Republic of Moldova. Contact: <a href="mailto:hello@syncra.studio">hello@syncra.studio</a>.
+  </p>
+  <p>
+    This policy covers Brigadier's relay and notifications, the Brigadier iPhone app, the payment for Brigadier Relay and
+    this website. The Brigadier app on your computer runs on your computer; its own
+    <a href={links.privacy}>privacy notes</a> say what it does.
+  </p>
+
+  <h2>Your iPhone and your computer</h2>
+  <p>
+    The iPhone app connects to your own computer: directly when it can (on the same Wi-Fi it tries that first), otherwise
+    through Brigadier's relay if you turned it on. Everything between them is end-to-end encrypted with private keys made on
+    your iPhone and your computer, which never leave them; only their public keys are shared. Your sessions, code,
+    messages, files and photos go between your iPhone and your computer, and to no server of ours in readable form. The
+    camera is used only to scan your computer's code. Photos are read only when you pick them to send to your computer,
+    and written only when you save an image from your computer to them.
+  </p>
+
+  <h2>Brigadier's relay</h2>
+  <p>
+    The relay passes the encrypted traffic between your iPhone and your computer when they can't reach each other
+    directly. It cannot read it. It runs on Cloudflare. What it sees and keeps:
+  </p>
+  <ul>
+    <li>
+      A room for each computer, named from the computer's public key, with: that key; which iPhones are paired with it,
+      kept only as one-way hashes; when the computer was last connected; and how many bytes it carried this month, for the
+      free ceiling, with an estimate of what it cost to run.
+    </li>
+    <li>
+      For each open connection, while it is open: its IP address, when it opened, and its state. IP addresses are also used
+      to limit how often connections are opened; the number of new rooms made from one address in a day is counted, and
+      that count is deleted at the end of the day (UTC). When your iPhone connects, the relay passes its IP address on to
+      your own computer, which holds it in memory only, to limit how often connections are opened from one address.
+    </li>
+    <li>
+      While a pairing code is open (at most 10 minutes): its lookup entry (the room, the computer's public key and a pass
+      to reach it) and the pending pairing. Each is deleted when the code expires, or earlier when the computer removes it.
+    </li>
+    <li>
+      Brigadier Relay's licence on a computer: a hash of its key (never the key itself), its state, when it ends, which of
+      up to 3 computers use it, the payments company's id for each of those, and when it was last checked; and how many
+      times a new licence key was tried on the computer in the last hour it tried one (up to 5 an hour).
+    </li>
+  </ul>
+  <p>
+    The relay keeps no copy of what it carries and writes no logs of it. A computer's room is not deleted on its own
+    today: it stays after the computer stops using the relay, until we delete it at your request (see Your choices).
+  </p>
+
+  <h2>Notifications</h2>
+  <p>
+    When your computer needs you, it seals the notification on your computer so only your iPhone can open it, and sends it
+    through the relay to Apple's push service. The relay and Apple see only the fixed text "Your computer needs you"; your
+    iPhone opens the sealed text and shows it (on iOS 17 or later). Otherwise, or if it can't be opened, your iPhone shows
+    its own fixed words for the computer it last set up notifications with, such as "Your Mac needs you", or the relay's
+    fixed text if it has none.
+    With each notification the relay sees your iPhone's push token and passes it to Apple; it does not keep the token. It
+    counts each computer's notifications per day (up to 500 a day).
+  </p>
+
+  <h2>Payment and the licence key</h2>
+  <p>
+    Brigadier Relay is sold by our payments company, Creem, as merchant of record. Creem takes the payment and handles
+    your billing details under its own <a href="https://www.creem.io/privacy">privacy notice</a>; Brigadier never sees
+    your card details.
+  </p>
+  <p>
+    You enter the licence key on your computer. Your computer sends it to the relay each time it connects to it and once
+    a day, and the relay checks it with Creem normally once a day (a check that fails may be tried again), sending the key and the computer's room or Creem's id for
+    it. From Creem's notices about your subscription the relay keeps only the subscription's id, its state, when that last
+    changed, and its licence keys' hashes.
+  </p>
+
+  <h2>This website</h2>
+  <p>brigadier.sh is served by Cloudflare. It sets no cookies and runs no analytics.</p>
+
+  <h2>Others who handle data</h2>
+  <ul>
+    <li>Cloudflare runs the relay and serves this website.</li>
+    <li>Apple delivers notifications to your iPhone.</li>
+    <li>Creem takes payments for Brigadier Relay.</li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <p>
+    The relay and notifications are each off until you turn them on, on your computer. With the relay off, your iPhone's
+    traffic with your computer does not go through it; notifications, if on, still do, and a typed code that no computer
+    on your Wi-Fi answers is looked up at the relay. Removing the licence key on your
+    computer takes it off that computer at the relay.
+    To see or delete what the relay holds about your computer, email
+    <a href="mailto:hello@syncra.studio">hello@syncra.studio</a> and we will answer.
+  </p>
+
+
+  <h2>Changes</h2>
+  <p>
+    When this policy changes, the new version is posted on this page with a new "last updated" date.
+  </p>
+</Doc>

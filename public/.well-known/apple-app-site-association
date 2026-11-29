@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7JQSPMWT79.sh.brigadier.mobile"],
+        "components": [{ "/": "/p" }, { "/": "/p/*" }]
+      }
+    ]
+  }
+}

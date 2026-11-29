@@ -1,0 +1,81 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { links } from '../data/site';
+---
+
+<Doc title="Terms" description="The terms for Brigadier Relay, Brigadier's notifications and the Brigadier iPhone app." path="/terms">
+  <h1>Terms</h1>
+  <p>Last updated: 29 November 2026</p>
+
+  <h2>Who we are</h2>
+  <p>
+    Brigadier is made by "SYNCRA" S.R.L., a limited-liability company registered in the Republic of Moldova (Chișinău).
+    Registration number (IDNO): 1025605006423. Registered address: str. Nicolae Dimo 24, ap. 138, Durlești, Chișinău,
+    MD-2003, Republic of Moldova. Contact: <a href="mailto:hello@syncra.studio">hello@syncra.studio</a>.
+  </p>
+
+  <h2>What these terms cover</h2>
+  <p>
+    Brigadier's relay, its notifications, the Brigadier iPhone app and Brigadier Relay, the paid plan. The Brigadier app on
+    your computer is open source under the <a href={links.license}>MIT License</a>, which is its licence.
+  </p>
+
+  <h2>The relay, free</h2>
+  <ul>
+    <li>Each computer may carry 0.15 GB a month through the relay, counted by calendar month (UTC).</li>
+    <li>Notifications are free and not counted in that: up to 500 a day a computer.</li>
+    <li>
+      Past the monthly amount, the relay carries no more for that computer until the next month, unless it has Brigadier
+      Relay. Free use of the relay can also pause before then if the relay's own monthly running budget is spent.
+    </li>
+    <li>The relay limits how often connections are opened and how many new computers one address adds in a day.</li>
+  </ul>
+
+  <h2>Brigadier Relay, paid</h2>
+  <ul>
+    <li>$4 a month, or $36 a year. Its licence key removes the monthly amount on up to 3 of your computers.</li>
+    <li>
+      It is sold by our payments company, Creem, as merchant of record: Creem takes the payment, charges any tax, and
+      handles billing, cancellation and refunds under its own
+      <a href="https://www.creem.io/buyer-terms">terms for buyers</a>.
+    </li>
+    <li>
+      You get a licence key and enter it on your computer. The key is checked with Creem normally once a day. When the
+      subscription ends or is cancelled, the monthly amount applies again.
+    </li>
+    <li>
+      Removing the key from a computer (while it is connected to the relay) takes it off that computer, so another can normally
+      use it.
+    </li>
+  </ul>
+
+  <h2>Using the relay</h2>
+  <p>
+    The relay is for reaching your own computer from your own iPhone. You may not use it to abuse others, to carry illegal
+    content, to attack or overload the relay or try to get around its limits, or to resell access to it. We may refuse
+    or stop a room that breaks these terms.
+  </p>
+
+  <h2>Availability</h2>
+  <p>
+    The relay, its notifications and the iPhone app are provided "as is". They may change or stop at any time, and we
+    make no promise of uptime.
+  </p>
+
+  <h2>Liability</h2>
+  <p>
+    As far as the law allows, our liability to you is limited to what you paid us for Brigadier Relay in the 12 months
+    before the claim.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>
+    These terms are under the law of the Republic of Moldova. Disputes go to the courts of Chișinău.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    When these terms change, the new version is posted on this page with a new "last updated" date, and applies from
+    that date.
+  </p>
+</Doc>

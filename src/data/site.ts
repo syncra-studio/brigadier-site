@@ -121,9 +121,9 @@ export const more = [
 ] as const;
 
 export const trust = [
-  ['laptop', 'Runs locally on your Mac', "Your code isn't sent to Brigadier's servers. There are none."],
+  ['laptop', 'Runs locally on your Mac', "Brigadier's servers never see your code. If you turn on the relay to reach your computer from your iPhone, it passes your sessions on end-to-end encrypted and can't read them."],
   ['user-x', 'No account, no telemetry', "There's no Brigadier account to create and nothing reporting back on how you use it."],
-  ['key-round', 'Your logins stay yours', 'Your logins stay with the official CLIs. Brigadier has no servers to send them to.'],
+  ['key-round', 'Your logins stay yours', "Your logins stay with the official CLIs, on your computer. Brigadier doesn't collect them."],
   ['hand', "The CLI's own permissions", 'Ask, Accept edits or Full access, exactly as the CLI defines them. No extra sandbox or gate sits between you and the CLI.'],
 ] as const;
 
