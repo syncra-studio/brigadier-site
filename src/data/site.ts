@@ -316,7 +316,7 @@ export const workspace = [
     name: 'desk-29',
     title: 'Terminal',
     body: 'Terminal tabs in every session. Agents can list them, read them and open one, so a dev server’s output is something they can check.',
-    alt: 'A session’s chat beside its Terminal tab: the agent read the dev server’s terminal with brigadier terminal read, opened a search for linen, and answered quoting the server’s log, GET /?q=linen 200.',
+    alt: 'A session’s chat, its Terminal tab next to it in the tab bar: the agent read the dev server’s terminal with brigadier terminal read, opened a search for linen, and answered quoting the server’s log, GET /?q=linen 200.',
   },
   {
     name: 'desk-12',
