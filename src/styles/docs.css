@@ -692,6 +692,17 @@ kbd {
   }
 }
 
+/* Under 400px brand + toolbar overflow: drop GitHub and the Docs suffix so Download fits at 320. */
+@media (max-width: 399px) {
+  .dbar-icon,
+  .dbrand-docs {
+    display: none;
+  }
+  .dbar-end {
+    gap: 12px;
+  }
+}
+
 @media (max-width: 520px) {
   .dbody {
     font-size: 16px;
