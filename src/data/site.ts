@@ -157,7 +157,7 @@ export const chapters: readonly Chapter[] = [
     ],
     bullets: [
       'End-to-end encrypted: the relay passes sealed traffic and holds no session keys',
-      'Notifications when a session needs you, is done, or stopped with an error, sealed so Apple and the relay never read them',
+      'Notifications when a session needs you, is done, or stopped with an error, once you’ve been away from the computer two minutes, sealed so Apple and the relay never read them',
       'Changes, files, notes, terminal, pull requests, fork and rewind',
       'Face ID before the risky steps',
       'Each phone has its own switches on the computer, for the shell, Full access, overnight, settings and paths outside projects, and every use is logged',
@@ -202,7 +202,7 @@ export const chapters: readonly Chapter[] = [
     bullets: [
       'It won’t run a night in a folder you haven’t trusted',
       'Review the night’s changes in one click',
-      'Keep it working with the lid closed, on Mac and Linux, if you turn that on; it sleeps again at 10% battery',
+      'Keep it working with the lid closed, on Mac and Linux, if you turn that on; a Mac sleeps again at 10% battery',
     ],
     layout: 'right',
     shots: [{ name: 'desk-05', alt: 'The Good morning card: what was done, each with its proof, what is left, and what it decided.' }],
@@ -212,7 +212,7 @@ export const chapters: readonly Chapter[] = [
     eyebrow: 'Browser use',
     title: 'A browser your\nagents drive.',
     body: [
-      'Every session has a built-in browser. Agents open your dev server, click, type, read the console and the network requests, while you watch or take over. Import your profiles from Safari, Chrome, Arc, Dia, Brave, Edge and other Chromium browsers, and agent tabs open already signed in.',
+      'Every session has a built-in browser. Agents open your dev server, click, type, read the console and the network requests, while you watch or take over. Import your profiles from Safari, Chrome, Arc, Dia, Brave, Edge and other Chromium browsers, and agent tabs open already signed in. On Windows, current Chrome’s cookies don’t come across.',
     ],
     bullets: [
       'Paying, sending and signing in ask you first',
