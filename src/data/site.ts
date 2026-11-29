@@ -255,7 +255,7 @@ export const chapters: readonly Chapter[] = [
     under: true,
     shots: [
       { name: 'desk-07', alt: 'The Pull Requests page with storefront #41, Search results: empty state with a Clear filters button, open: opened by Brigadier from a worker, a reviewer’s comment that the test job is red, and the failing test check with its Fix button.' },
-      { name: 'desk-30', alt: 'storefront’s settings, GitHub account: the picker open on two signed-in accounts, @alex-rivera, which can’t see this repository, and @alex-linenloom, which can and is picked.' },
+      { name: 'desk-16', alt: 'storefront’s settings, GitHub account: the picker open on two signed-in accounts, @alex-rivera, which can’t see this repository, and @alex-linenloom, which can and is picked.' },
     ],
   },
   {
