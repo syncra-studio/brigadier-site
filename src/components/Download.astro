@@ -4,7 +4,7 @@
 // Only Chromium browsers say whether a Mac is Apple silicon (client hints); Safari and Firefox report
 // "Intel" on every Mac, so there both Mac choices stay. Its buttons sit in the parent's row (the slot after them).
 import Icon from './Icon.astro';
-import { downloads } from '../data/site';
+import { downloads, links } from '../data/site';
 
 interface Props {
   lg?: boolean;
@@ -28,10 +28,10 @@ const icon = Astro.props.lg ? 18 : 17;
 <p class="dl-more">
   <span data-os="windows" hidden>
     The Windows installer isn't code-signed yet: if SmartScreen stops it, choose More info, then Run anyway. Its
-    checksum is in the release's GPG-signed SHA256SUMS.
+    checksum is in the release's GPG-signed SHA256SUMS, <a href={links.verify}>how to verify</a>.
   </span>
   <span data-os="linux" hidden>Also as a <a href={downloads.deb}>.deb</a> or an <a href={downloads.rpm}>.rpm</a>, for x64. </span>
-  <a href={downloads.all}>All downloads</a>
+  <a href={downloads.all}>All downloads</a> · <a href={links.verify}>Verify a download</a>
 </p>
 
 <script>

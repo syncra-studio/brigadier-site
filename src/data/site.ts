@@ -29,6 +29,7 @@ export const links = {
   license: `${REPO}/blob/main/LICENSE`,
   issues: `${REPO}/issues/new/choose`,
   security: `${REPO}/security/advisories/new`,
+  verify: `${REPO}/blob/main/README.md#verify-a-download`,
 };
 
 // The latest release's files by fixed names: release.yml uploads a version-free copy of each package, so
