@@ -22,7 +22,6 @@ Version ${VERSION}. Free and open source (MIT). Mac, Windows and Linux; computer
 - All downloads: ${downloads.all}
 - Homebrew (Mac): \`${BREW}\`
 - Source: ${links.repo}
-- Docs: ${links.docs}
 - Requirements: ${requirements}
 
 ## Give it a task. Get it back in your branch.

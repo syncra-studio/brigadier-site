@@ -74,7 +74,6 @@ const jsonLd = {
       operatingSystem: 'macOS 14 Sonoma or later, Windows, Linux',
       softwareVersion: VERSION,
       downloadUrl: downloads.all,
-      installUrl: links.install,
       releaseNotes: links.releases,
       license: 'https://opensource.org/license/mit',
       isAccessibleForFree: true,
@@ -120,7 +119,6 @@ const lines = (t: string) => t.split('\n');
       </a>
       <ul class="nav-links">
         {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
-        <li><a href={links.docs}>Docs</a></li>
       </ul>
       <div class="nav-end">
         <a class="icon-btn" href={links.repo} aria-label="Brigadier on GitHub">
@@ -130,7 +128,6 @@ const lines = (t: string) => t.split('\n');
           <summary class="icon-btn" aria-label="Menu"><Icon name="menu" size={18} /></summary>
           <ul class="menu-list">
             {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
-            <li><a href={links.docs}>Docs</a></li>
           </ul>
         </details>
       </div>
@@ -139,12 +136,6 @@ const lines = (t: string) => t.split('\n');
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <a class="announce rise-in" href={links.docs} style="--d:0ms">
-        <strong>{VERSION_LABEL} · Mac, Windows and Linux</strong>
-        <span class="announce-sep" aria-hidden="true">·</span>
-        <span class="announce-link">Read the docs</span>
-        <span class="announce-chip" aria-hidden="true"><Icon name="arrow-up-right" size={12} /></span>
-      </a>
       <h1 id="hero-title" class="hero-title rise-in" style="--d:60ms">
         <span>Meet</span>
         <Mark class="hero-mark" size={82} />
@@ -405,7 +396,7 @@ const lines = (t: string) => t.split('\n');
       <section id="faq" class="faq" aria-labelledby="faq-title">
         <div class="faq-intro">
           <h2 id="faq-title" class="faq-title">Questions</h2>
-          <p class="lede">The short answers. The long ones live in the <a class="link" href={links.docs}>user docs on GitHub</a>.</p>
+          <p class="lede">The short answers.</p>
         </div>
         <div class="faq-list">
           {
@@ -458,14 +449,6 @@ const lines = (t: string) => t.split('\n');
             <li><a href={links.releases}>Releases</a></li>
             <li><a href="/relay">Brigadier Relay</a></li>
             <li><a href="#roadmap">Roadmap</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Docs</h2>
-          <ul>
-            <li><a href={links.docs}>User docs</a></li>
-            <li><a href={links.gettingStarted}>Getting started</a></li>
-            <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
         <div>
@@ -614,43 +597,6 @@ const lines = (t: string) => t.split('\n');
     align-items: center;
     padding: clamp(56px, 6.7vw, 96px) var(--pad) clamp(48px, 5vw, 72px);
     text-align: center;
-  }
-
-  .announce {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 5px 6px 5px 14px;
-    border-radius: 999px;
-    background: var(--card);
-    font-size: 13px;
-    line-height: 1.2;
-    transition: background-color 0.2s;
-  }
-
-  .announce:hover {
-    background: #1d1d1d;
-  }
-
-  .announce strong {
-    font-weight: 500;
-  }
-
-  .announce-sep {
-    color: var(--faint);
-  }
-
-  .announce-link {
-    color: var(--muted);
-  }
-
-  .announce-chip {
-    display: grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 999px;
-    background: var(--card-2);
   }
 
   .hero-title {
