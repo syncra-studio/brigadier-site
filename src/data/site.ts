@@ -138,7 +138,8 @@ export const chapters: readonly Chapter[] = [
     ],
     bullets: [
       'Adversarial review is on by default, for risky work: build or dependency files, removed tests, large changes, many tries, or a change a quick look finds sensitive',
-      'One review and one fix pass, never a loop',
+      'Plans from Claude’s plan mode are reviewed before they’re acted on',
+      'One review and one fix pass, never a loop; small, ordinary changes go through without one, and each result says why',
       'Review a turn’s exact diff with Last turn, comment on lines, and send the comments back',
       'Every command shows as a row with its real output',
     ],
@@ -183,9 +184,9 @@ export const chapters: readonly Chapter[] = [
       'Move a chat to another CLI mid-way; it carries on from a hand-off',
       'Stopped at a usage limit with a reset time? It carries on by itself a minute after the reset, unless you turn that off',
     ],
-    layout: 'left',
+    layout: 'wide',
     shots: [
-      { name: 'desk-08', alt: 'The menu on an answer in a thread: Fork from here, onto the same CLI or another, and Rewind.' },
+      { name: 'desk-08', alt: 'A finished session’s last answer, each worker’s commit reviewed by the other company’s model and 7 of 7 tests passing, with its Fork menu open: Fork to a new worktree, with the files as they were at this message, or Fork with another agent.' },
       { name: 'desk-17', alt: 'A long session’s thread with the line Context optimized, where it carried on in a fresh conversation.' },
     ],
   },
@@ -234,6 +235,25 @@ export const chapters: readonly Chapter[] = [
     shots: [{ name: 'desk-10', alt: 'Three mockup variants, A, B and C, as live pages side by side.' }],
   },
   {
+    id: 'git',
+    eyebrow: 'Pull requests and git accounts',
+    title: 'Pull requests,\nfrom one inbox.',
+    body: [
+      'Open a pull request from the Changes card, with commit and push behind a checkbox. Review and merge GitHub pull requests from the inbox, and press Fix to hand comments, failed checks or conflicts to an agent. Sign in to as many GitHub accounts as you have through gh, and pick the one each project uses.',
+    ],
+    bullets: [
+      'A GitHub account per project: its pull requests and sessions use it, and a signed-out pick is refused, never swapped',
+      'Authored by me, Needs my review and Needs my team’s review; Open, Merged or Closed; merge, squash or rebase',
+      'Attach a pull request to a session',
+      'Branches you’ve published are fetched in the background',
+    ],
+    layout: 'wide',
+    shots: [
+      { name: 'desk-07', alt: 'The Pull Requests page with storefront #41, Search results: empty state with a Clear filters button, open: opened by Brigadier from a worker, a reviewer’s comment that the test job is red, and the failing test check with its Fix button.' },
+      { name: 'desk-16', alt: 'A project’s settings with its GitHub account picked from several signed-in accounts.' },
+    ],
+  },
+  {
     id: 'computer',
     eyebrow: 'Computer use',
     title: "Your Mac's apps,\nnot your focus.",
@@ -250,25 +270,6 @@ export const chapters: readonly Chapter[] = [
     shots: [{ name: 'desk-11', alt: 'Settings › Computer use beside a thread whose rows are brigadier computer commands.' }],
   },
   {
-    id: 'git',
-    eyebrow: 'Pull requests and git accounts',
-    title: 'Pull requests,\nfrom one inbox.',
-    body: [
-      'Open a pull request from the Changes card, with commit and push behind a checkbox. Review and merge GitHub pull requests from the inbox, and press Fix to hand comments, failed checks or conflicts to an agent. Sign in to as many GitHub accounts as you have through gh, and pick the one each project uses.',
-    ],
-    bullets: [
-      'A GitHub account per project: its pull requests and sessions use it, and a signed-out pick is refused, never swapped',
-      'Open, Merged and Closed; Review requested and Authored; merge, squash or rebase',
-      'Attach a pull request to a session',
-      'Branches you’ve published are fetched in the background',
-    ],
-    layout: 'wide',
-    shots: [
-      { name: 'desk-07', alt: 'The pull request inbox: open pull requests, one open with its checks and a Fix button.' },
-      { name: 'desk-16', alt: 'A project’s settings with its GitHub account picked from several signed-in accounts.' },
-    ],
-  },
-  {
     id: 'models',
     eyebrow: 'Models, accounts and routing',
     title: 'Every account.\nThe right model per job.',
@@ -281,10 +282,10 @@ export const chapters: readonly Chapter[] = [
       'Offers suggest newer models from your results and change nothing without your yes',
       'A model picker with search, favourites, efforts and the Fast tier',
     ],
-    layout: 'left',
+    layout: 'wide',
     shots: [
-      { name: 'desk-04', alt: 'The sidebar’s usage foot with the 5-hour limit and its reset, and a divider in the thread: Switched automatically to Personal (Claude Code).' },
-      { name: 'desk-15', alt: 'Settings › Routing: a job’s ordered list of agent, model and effort, a rule, and Your results.' },
+      { name: 'desk-15', alt: 'Settings › Routing: the Write code job’s ordered list, Opus 5.5 at High, GPT-6.2-Sol at High, Sonnet 5.5 at Medium, each with its 5-hour usage, and the other jobs: Look into the codebase, Research the web, Plan and orchestrate, Quick actions, Review.' },
+      { name: 'desk-19', alt: 'Routing’s Rules, Never go above High effort, and Your results: per job, how much of each model’s work was merged and kept.' },
     ],
   },
   {
@@ -300,7 +301,7 @@ export const chapters: readonly Chapter[] = [
       'It brings in the skills and MCP servers your agents already have',
       'brigadier mcp works the same on every agent',
     ],
-    layout: 'right',
+    layout: 'left',
     shots: [{ name: 'desk-09', alt: 'Plugins: the Browse, MCP servers and Skills tabs, with servers and skills available to every agent.' }],
   },
 ];
