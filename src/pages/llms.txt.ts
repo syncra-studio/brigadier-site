@@ -1,8 +1,15 @@
 // llms.txt (https://llmstxt.org): a plain-markdown summary of the site for AI
 // assistants, built from the same data as the page.
 import type { APIRoute } from 'astro';
-import { site, links, BREW, VERSION, requirements, faq } from '../data/site';
+import { site, links, downloads, BREW, VERSION, requirements, faq } from '../data/site';
 import { SITE_MODE } from '../../site-mode.mjs';
+
+// Full mode only: coming-soon keeps today's DMG link until the site launches [D214].
+const dl = `- [Download for Mac, Apple silicon](${downloads.macArm})
+- [Download for Mac, Intel](${downloads.macIntel})
+- [Download for Windows](${downloads.windows})
+- [Download for Linux: AppImage](${downloads.appImage}), [deb](${downloads.deb}), [rpm](${downloads.rpm})
+- [All downloads](${downloads.all})`;
 
 export const GET: APIRoute = () => {
   const body = `# ${site.name}
@@ -16,7 +23,7 @@ ${site.name} is a desktop app for macOS (public alpha, version ${VERSION}). It r
 
 ## Links
 
-${SITE_MODE === 'full' ? `- [Full page as markdown](${site.url}/llms-full.txt): everything on brigadier.sh in one file\n` : ''}- [Download the DMG](${links.dmg})
+${SITE_MODE === 'full' ? `- [Full page as markdown](${site.url}/llms-full.txt): everything on brigadier.sh in one file\n` : ''}${SITE_MODE === 'full' ? dl : `- [Download the DMG](${links.dmg})`}
 - [Source code on GitHub](${links.repo})
 - [User docs](${links.docs})
 - [Install guide](${links.install})

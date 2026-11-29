@@ -31,6 +31,19 @@ export const links = {
   security: `${REPO}/security/advisories/new`,
 };
 
+// The latest release's files by fixed names: release.yml uploads a version-free copy of each package, so
+// these never change and need no API call at page load, which could rate-limit [D214].
+const latest = `${REPO}/releases/latest/download`;
+export const downloads = {
+  macArm: `${latest}/Brigadier-arm64.dmg`,
+  macIntel: `${latest}/Brigadier-x64.dmg`,
+  windows: `${latest}/Brigadier-Setup.exe`,
+  appImage: `${latest}/Brigadier.AppImage`,
+  deb: `${latest}/brigadier_amd64.deb`,
+  rpm: `${latest}/brigadier.x86_64.rpm`,
+  all: `${REPO}/releases/latest`,
+};
+
 export const requirements =
   'macOS 14 Sonoma or later · Apple silicon and Intel · Signed and notarized DMG · Needs a supported coding CLI, signed in';
 

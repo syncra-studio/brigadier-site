@@ -1,7 +1,7 @@
 // The whole landing page as markdown, for AI assistants and agents.
 import type { APIRoute } from 'astro';
 import {
-  site, links, BREW, VERSION, requirements, steps, capabilities, more, trust, bars, roadmap, faq,
+  site, links, downloads, BREW, VERSION, requirements, steps, capabilities, more, trust, bars, roadmap, faq,
 } from '../data/site';
 
 const oneLine = (t: string) => t.replace(/\n/g, ' ');
@@ -16,7 +16,10 @@ export const GET: APIRoute = () => {
 
 Public alpha, version ${VERSION}. Free and open source (MIT). macOS.
 
-- Download for macOS: ${links.dmg}
+- Download for Mac: ${downloads.macArm} (Apple silicon), ${downloads.macIntel} (Intel)
+- Download for Windows: ${downloads.windows}
+- Download for Linux: ${downloads.appImage}, ${downloads.deb}, ${downloads.rpm}
+- All downloads: ${downloads.all}
 - Homebrew: \`${BREW}\`
 - Source: ${links.repo}
 - Docs: ${links.docs}

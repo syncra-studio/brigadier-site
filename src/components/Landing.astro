@@ -5,12 +5,14 @@ import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Visual from '../components/Visual.astro';
 import Copy from '../components/Copy.astro';
+import Download from '../components/Download.astro';
 import heroWindow from '../assets/shots/hero-window.png';
 import taskComposer from '../assets/shots/task-composer.png';
 import computerUse from '../assets/shots/computer-use.png';
 import {
   site,
   links,
+  downloads,
   BREW,
   VERSION,
   VERSION_LABEL,
@@ -69,9 +71,9 @@ const jsonLd = {
       image: `${site.url}/og.png`,
       applicationCategory: 'DeveloperApplication',
       applicationSubCategory: 'AI coding agent orchestration',
-      operatingSystem: 'macOS 14 Sonoma or later',
+      operatingSystem: 'macOS 14 Sonoma or later, Windows, Linux',
       softwareVersion: VERSION,
-      downloadUrl: links.dmg,
+      downloadUrl: downloads.all,
       installUrl: links.install,
       releaseNotes: links.releases,
       license: 'https://opensource.org/license/mit',
@@ -152,10 +154,7 @@ const lines = (t: string) => t.split('\n');
         {site.tagline}<br />Nothing stuck. Nothing lost. Your work, landed.
       </p>
       <div class="hero-ctas rise-in" style="--d:180ms">
-        <a class="btn btn-primary" href={links.dmg}>
-          <Icon name="apple-logo" size={17} />Download for macOS
-        </a>
-        <a class="btn btn-secondary" href={links.repo}>View on GitHub</a>
+        <Download><a class="btn btn-secondary" href={links.repo}>View on GitHub</a></Download>
       </div>
       <div class="hero-brew brew rise-in" style="--d:240ms">
         <span class="faint">or</span>
@@ -432,8 +431,7 @@ const lines = (t: string) => t.split('\n');
           usage limit and keeps going, then lands the work where you picked.
         </p>
         <div class="cta-buttons">
-          <a class="btn btn-primary btn-lg" href={links.dmg}><Icon name="apple" size={18} />Download for Mac</a>
-          <a class="btn btn-secondary btn-lg" href={links.repo}><Icon name="github" size={18} />View on GitHub</a>
+          <Download lg><a class="btn btn-secondary btn-lg" href={links.repo}><Icon name="github" size={18} />View on GitHub</a></Download>
         </div>
         <div class="brew cta-brew">
           <span class="faint" aria-hidden="true">$</span>
@@ -455,7 +453,7 @@ const lines = (t: string) => t.split('\n');
         <div>
           <h2>Product</h2>
           <ul>
-            <li><a href={links.dmg}>Download DMG</a></li>
+            <li><a href={downloads.all}>All downloads</a></li>
             <li><a href={links.homebrew}>Homebrew</a></li>
             <li><a href={links.releases}>Releases</a></li>
             <li><a href="/relay">Brigadier Relay</a></li>
