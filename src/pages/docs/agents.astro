@@ -15,7 +15,7 @@ import Systems from '../../components/docs/Systems.astro';
     <li><strong>Codex</strong>, with several accounts.</li>
     <li><strong>OpenCode</strong>, with one login. It can also run local models through ollama, LM Studio or vLLM, with no sign-in.</li>
   </ul>
-  <p>Each runs as its own CLI. Brigadier installs it with the vendor's own installer and signs it in with the CLI's own sign-in, so no credential is ever copied, shared or seen by Brigadier.</p>
+  <p>Each runs as its own CLI. Brigadier installs it with the vendor's own installer and signs it in with the CLI's own sign-in, so no credential is copied or shared.</p>
 
   <h2>Set up an agent</h2>
   <p>Setup's <strong>Connect your agents</strong> screen does this the first time (see <a href="/docs/get-started">Get started</a>). Later, open Settings › Providers:</p>
@@ -26,7 +26,7 @@ import Systems from '../../components/docs/Systems.astro';
     </li>
     <li>
       <h3>Sign in</h3>
-      <p>Open the agent's row. Its <strong>Installation</strong> card shows its version and <strong>Sign in</strong> while it isn't signed in. The sign-in runs in your browser; where the CLI prints a one-time code, Brigadier shows it.</p>
+      <p>Open the agent's row. Its <strong>Installation</strong> card shows its version and <strong>Sign in</strong> while it isn't signed in. The sign-in finishes in your browser, or in the CLI's own prompt on the card. Where the CLI prints a one-time code, Brigadier shows it; where the page gives you a code, you paste it back there.</p>
     </li>
     <li>
       <h3>Check it</h3>
@@ -47,12 +47,12 @@ import Systems from '../../components/docs/Systems.astro';
   <h2>Several accounts</h2>
   <p>Claude Code and Codex can each have several accounts, such as a work one and a personal one. On the agent's page:</p>
   <ul>
-    <li><strong>Add a Claude Code account</strong> (or <strong>Add another…</strong>) runs the CLI's own sign-in for a new account.</li>
+    <li><strong>Add a Claude Code account</strong> (<strong>Add another Claude Code account</strong> once one is signed in, and likewise for Codex) runs the CLI's own sign-in for a new account.</li>
     <li><strong>Use</strong> makes an account the one new chats start on. That one shows <strong>In use</strong>.</li>
     <li>The <strong>⋯</strong> menu has <strong>Rename</strong>, <strong>Sign in again</strong> and <strong>Remove</strong>.</li>
   </ul>
   <p>Remove signs the account out with the CLI's own sign-out, then deletes its folder. Your history stays. Chats that were on it go on with this computer's login.</p>
-  <p>Claude Code accounts must be Claude subscription sign-ins. Codex takes a ChatGPT account or an API key. OpenCode keeps one login: its page lists the providers it's signed in to, and it has no accounts to switch between.</p>
+  <p>An account you add for Claude Code must be a Claude subscription sign-in. Codex takes a ChatGPT account or an API key. OpenCode keeps one login: its page lists the providers it's signed in to, and it has no accounts to switch between.</p>
 
   <h2>Where added accounts live</h2>
   <p>Each account you add is a separate home folder for its CLI, under <code>accounts</code> in Brigadier's data folder (see <a href="/docs/install#data">Where your data lives</a>). The CLI signs in there itself. Your computer's own login, the one in your usual home folder, is never touched.</p>
@@ -62,7 +62,7 @@ import Systems from '../../components/docs/Systems.astro';
   <ul>
     <li>A session's agent starts with its CLI's own settings, skills and MCP servers. The exception is any you turn off in <DocLink to="plugins">Plugins</DocLink>.</li>
     <li>Workers start lean. On Claude Code they read only the project's settings, with none of your own MCP servers and with slash commands off. On Codex they run with no plugins, apps, skills or MCP servers of their own. They reach MCP servers through Brigadier, on its one sign-in.</li>
-    <li><strong>Agents' own memory</strong> in Settings › Configuration lets each agent keep its own notes between sessions. It's off until you turn it on, and workers never do.</li>
+    <li><strong>Agents’ own memory</strong> in Settings › Configuration lets each agent keep its own notes between sessions. It's off until you turn it on, and workers never do.</li>
   </ul>
 
   <h2>Usage</h2>
@@ -93,7 +93,7 @@ import Systems from '../../components/docs/Systems.astro';
   <Systems
     mac="Everything on this page. Added accounts live under <code>~/Library/Application Support/Brigadier/accounts</code>."
     windows="Everything on this page. Added accounts live under <code>%LOCALAPPDATA%\Brigadier\accounts</code>."
-    linux="Everything on this page. Added accounts live under <code>~/.local/share/Brigadier/accounts</code>, or under <code>$XDG_DATA_HOME/Brigadier</code> where that's set."
+    linux="Everything on this page. Added accounts live under <code>~/.local/share/Brigadier/accounts</code>, or under <code>$XDG_DATA_HOME/Brigadier/accounts</code> where that's set."
     iphone="Settings › Providers shows each agent, its accounts and their usage, and the three limit switches. You can pick the account in use, rename, remove and add one, each confirmed with Face ID. A sign-in opens on the computer; where it gives a code, the phone shows it."
   />
 </Docs>

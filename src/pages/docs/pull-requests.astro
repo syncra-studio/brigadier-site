@@ -10,7 +10,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>Brigadier works with pull requests through your own GitHub CLI, <code>gh</code>, signed in as you. It creates them from a session, lists the ones that involve you, and hands review comments, failing checks and conflicts to an agent as a ready-made message.</p>
 
   <Callout title="GitHub only" tone="system">
-    <p>Pull requests, their inbox, Compare and the Actions tab work only for repositories on GitHub, and need <code>gh</code> installed and signed in. On GitLab and other hosts, sessions push their branches with plain git; there are no merge requests here.</p>
+    <p>Pull requests, their inbox, Compare and the Actions tab work only for repositories on GitHub. Pull requests and the Actions tab need <code>gh</code> installed and signed in. On GitLab and other hosts, sessions push their branches with plain git; there are no merge requests here.</p>
   </Callout>
 
   <h2>Create a pull request</h2>
@@ -44,7 +44,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>A session's own pull requests also open from its Changes card, in a tab of the session.</p>
 
   <h2>Review a pull request</h2>
-  <p>An open pull request shows <strong>Summary</strong> and its <strong>Changes</strong>, with its comments, reviewers, checks and merge conflicts on the right. Each pull request on the Pull Requests page has its own review chat beside it.</p>
+  <p>An open pull request shows <strong>Summary</strong> and its <strong>Changes</strong>, with its comments, reviewers and checks on the right, and its merge conflicts when it has some. Each pull request on the Pull Requests page has its own review chat beside it.</p>
   <ul>
     <li><strong>Review</strong> › <strong>Start review</strong> puts a review request in that chat's message box, ready to send. <strong>Review instructions</strong> you write there are added to every review you start.</li>
     <li><strong>Approve</strong> opens <strong>Submit review</strong>: <strong>Approve</strong>, <strong>Comment</strong> or <strong>Request changes</strong>.</li>

@@ -25,7 +25,7 @@ import Systems from '../../components/docs/Systems.astro';
     <tbody>
       <tr><td><strong>Name</strong></td><td>What the sidebar calls it.</td></tr>
       <tr><td><strong>Folder</strong></td><td>Where it is. A project with sessions can't move.</td></tr>
-      <tr><td><strong>Repositories</strong></td><td>The repositories in the folder. A session works on its own copies of the ones it needs.</td></tr>
+      <tr><td><strong>Repositories</strong></td><td>Shown for a folder of several repositories: the ones in it. A session works on its own copies of the ones it needs.</td></tr>
       <tr><td><strong>Browser profile</strong></td><td>Its sessions' browser tabs open signed in as this profile; a tab can still switch. See <DocLink to="browser">Browser</DocLink>.</td></tr>
       <tr><td><strong>Trust this folder</strong></td><td>Agents work here, asking only as your permission level says; off, every session here asks first.</td></tr>
       <tr><td><strong>Branch prefix</strong></td><td>Starts each new session's branch name. It's <code>brigadier/</code> until you change it; leave it empty for none.</td></tr>
@@ -68,7 +68,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>With no account picked, Brigadier reads with the account that last worked for the repository, then gh's active account, then each other one.</p>
 
   <h2>Background fetch</h2>
-  <p>Branches you've published are fetched in the background. The Changes card says when a branch is behind its upstream.</p>
+  <p>Branches you've published are fetched in the background. The Changes card says when a session's base branch is behind its own upstream.</p>
 
   <h2>Commit and pull request text</h2>
   <ul>

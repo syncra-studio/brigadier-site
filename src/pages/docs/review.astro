@@ -11,7 +11,7 @@ import Systems from '../../components/docs/Systems.astro';
 
   <h2>The Changes card</h2>
   <p>The card beside the chat shows the session's <strong>project · branch</strong> and the lines added and removed. Click it to open Review.</p>
-  <p>Its <strong>⋯</strong> menu has <strong>Copy branch</strong>, and in your own folder <strong>Switch branch</strong>. Once the branch has a remote it also has <strong>Compare branch</strong> and the pull request actions (see <DocLink to="pull-requests">Pull requests</DocLink>). The card also says when the branch is behind its upstream, or when the checkout is on another branch than the session's.</p>
+  <p>Its <strong>⋯</strong> menu has <strong>Copy branch</strong>, and in your own folder <strong>Switch branch</strong>. Once the branch has a remote it also has <strong>Compare branch</strong> and the pull request actions (see <DocLink to="pull-requests">Pull requests</DocLink>). The card also says when the base branch is behind its own upstream, or when the checkout is on another branch than the session's.</p>
 
   <h2>Review and its scopes</h2>
   <Shot name="desk-03" alt="The Review tab on Last turn, with a file's diff and a line comment box open under picked lines." />
@@ -54,7 +54,7 @@ import Systems from '../../components/docs/Systems.astro';
 
   <h2>Undoing a turn's changes</h2>
   <Callout title="There's no Revert button">
-    <p>Review only reads. To undo what the agent changed, rewind the chat to the message before it and choose <strong>Undo the agent's file changes</strong>. It undoes only the file changes Brigadier recorded, and <strong>Redo</strong> brings them back. See <DocLink to="fork-rewind">Fork, rewind and switch</DocLink>.</p>
+    <p>Review only reads. To undo what the agent changed, rewind the chat to your message that started those turns and choose <strong>Undo the agent's file changes</strong>. It undoes only the file changes Brigadier recorded, and <strong>Redo file changes</strong> on the toast brings them back. See <DocLink to="fork-rewind">Fork, rewind and switch</DocLink>.</p>
   </Callout>
 
   <Callout title="Compare is GitHub only" tone="system">
