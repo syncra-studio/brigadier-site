@@ -106,6 +106,8 @@ type Chapter = {
   note?: string;
   layout: 'wide' | 'left' | 'right' | 'phones';
   shots: readonly Shot[];
+  /** The inset goes under the main shot, not over it: the words point at what it would cover. */
+  under?: boolean;
 };
 
 export const chapters: readonly Chapter[] = [
@@ -248,6 +250,7 @@ export const chapters: readonly Chapter[] = [
       'Branches you’ve published are fetched in the background',
     ],
     layout: 'wide',
+    under: true,
     shots: [
       { name: 'desk-07', alt: 'The Pull Requests page with storefront #41, Search results: empty state with a Clear filters button, open: opened by Brigadier from a worker, a reviewer’s comment that the test job is red, and the failing test check with its Fix button.' },
       { name: 'desk-16', alt: 'A project’s settings with its GitHub account picked from several signed-in accounts.' },

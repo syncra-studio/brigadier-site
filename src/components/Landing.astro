@@ -97,7 +97,7 @@ const lines = (t: string) => t.split('\n');
 const sizes = {
   wide: '(min-width: 1680px) 1600px, calc(100vw - 32px)',
   side: '(min-width: 1024px) 60vw, 100vw',
-  inset: '(min-width: 1024px) 26vw, 48vw',
+  inset: '(max-width: 759px) 100vw, (min-width: 1024px) 34vw, 50vw',
   phone: '(min-width: 1024px) 280px, 44vw',
 };
 ---
@@ -132,21 +132,16 @@ const sizes = {
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <p class="pill hero-pill rise-in">{hero.pill}</p>
-      <h1 id="hero-title" class="hero-title rise-in" style="--d:60ms">{lines(hero.title).map((l, i) => (i ? [<br />, l] : l))}</h1>
+      <h1 id="hero-title" class="hero-title rise-in" style="--d:60ms">{lines(hero.title).map((l) => <span class="ln">{l}</span>)}</h1>
       <p class="hero-sub rise-in" style="--d:120ms">{hero.sub}</p>
       <div class="hero-ctas rise-in" style="--d:180ms">
         <Download><a class="btn btn-secondary" href={links.repo}><Icon name="github" size={17} />View on GitHub</a></Download>
       </div>
-      <div class="hero-brew brew rise-in" style="--d:240ms" data-os="mac">
-        <span class="faint">or</span>
-        <code>{BREW}</code>
-        <Copy text={BREW} class="copy-round" label="Copy the Homebrew command"><Icon name="copy" size={12} /></Copy>
-      </div>
     </section>
 
     <div class="stage rise-in-lg" style="--d:200ms">
-      <Visual name={hero.desk.name} alt={hero.desk.alt} sizes="(max-width: 759px) 180vw, 100vw" eager class="stage-desk" />
-      <Visual name={hero.phone.name} alt={hero.phone.alt} sizes="(max-width: 759px) 36vw, (min-width: 1900px) 360px, 19vw" eager class="stage-phone" />
+      <Visual name={hero.desk.name} alt={hero.desk.alt} sizes="(max-width: 759px) 260vw, 100vw" eager class="stage-desk" />
+      <Visual name={hero.phone.name} alt={hero.phone.alt} sizes="(max-width: 759px) 36vw, (min-width: 1900px) 360px, 17vw" eager class="stage-phone" />
     </div>
 
     <ul class="proof wrap" aria-label="At a glance">
@@ -156,7 +151,7 @@ const sizes = {
     <section id="how-it-works" class="how wrap" aria-labelledby="how-title">
       <div class="sec-head">
         <p class="eyebrow mono">How it works</p>
-        <h2 id="how-title" class="h-xl">{lines(hero.howTitle).map((l, i) => (i ? [<br />, l] : l))}</h2>
+        <h2 id="how-title" class="h-xl">{lines(hero.howTitle).map((l) => <span class="ln">{l}</span>)}</h2>
       </div>
       <ol class="how-steps">
         {
@@ -185,7 +180,7 @@ const sizes = {
         <section id={c.id} class:list={['chapter', `ch-${c.layout}`]} aria-labelledby={`${c.id}-title`}>
           <div class="ch-text">
             <p class="eyebrow mono">{c.eyebrow}</p>
-            <h2 id={`${c.id}-title`} class="h-xl">{lines(c.title).map((l, i) => (i ? [<br />, l] : l))}</h2>
+            <h2 id={`${c.id}-title`} class="h-xl">{lines(c.title).map((l) => <span class="ln">{l}</span>)}</h2>
             <div class="ch-body">
               {c.body.map((p) => <p class="lede">{p}</p>)}
               <ul class="checks">
@@ -205,7 +200,7 @@ const sizes = {
                 name={s.name}
                 alt={s.alt}
                 sizes={c.layout === 'phones' ? sizes.phone : i ? sizes.inset : c.layout === 'wide' ? sizes.wide : sizes.side}
-                class={c.layout === 'phones' ? 'ch-phone' : i ? 'ch-inset' : 'ch-main'}
+                class={c.layout === 'phones' ? 'ch-phone' : i ? (c.under ? 'ch-inset ch-under' : 'ch-inset') : 'ch-main'}
               />
             ))}
           </div>
@@ -216,7 +211,7 @@ const sizes = {
     <section id="workspace" class="workspace wrap" aria-labelledby="workspace-title">
       <div class="sec-head">
         <p class="eyebrow mono">Workspace</p>
-        <h2 id="workspace-title" class="h-xl">{lines(hero.workspaceTitle).map((l, i) => (i ? [<br />, l] : l))}</h2>
+        <h2 id="workspace-title" class="h-xl">{lines(hero.workspaceTitle).map((l) => <span class="ln">{l}</span>)}</h2>
       </div>
       <ul class="ws-grid">
         {
@@ -331,7 +326,7 @@ const sizes = {
 
       <section id="download" class="cta" aria-labelledby="cta-title">
         <svg class="cta-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#mark"></use></svg>
-        <h2 id="cta-title" class="cta-title">{lines(cta.title).map((l, i) => (i ? [<br />, l] : l))}</h2>
+        <h2 id="cta-title" class="cta-title">{lines(cta.title).map((l) => <span class="ln">{l}</span>)}</h2>
         <p class="cta-text">{cta.body}</p>
         <div class="cta-buttons">
           <Download lg><a class="btn btn-secondary btn-lg" href={links.repo}><Icon name="github" size={18} />View on GitHub</a></Download>
@@ -537,26 +532,27 @@ const sizes = {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: clamp(48px, 6.4vw, 96px) var(--pad) clamp(36px, 4vw, 56px);
+    padding: clamp(18px, min(2.6vw, 2.8vh), 48px) var(--pad) clamp(16px, min(2vw, 2.4vh), 32px);
     text-align: center;
   }
 
   .hero-pill {
-    margin-bottom: 28px;
+    margin-bottom: clamp(12px, 1.6vh, 20px);
+    font-size: 12px;
   }
 
   .hero-title {
-    font-size: clamp(42px, 7vw, 100px);
+    font-size: clamp(33px, min(6.1vw, 8.4vh), 88px);
     line-height: 1.02;
     letter-spacing: -0.042em;
     font-weight: 500;
   }
 
   .hero-sub {
-    max-width: 780px;
-    padding-top: 26px;
+    max-width: 1020px;
+    padding-top: clamp(12px, 1.8vh, 20px);
     color: var(--muted);
-    font-size: clamp(17px, 1.7vw, 21px);
+    font-size: clamp(16px, 1.3vw, 18px);
     line-height: 1.5;
   }
 
@@ -565,18 +561,7 @@ const sizes = {
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
-    padding: 34px 0 18px;
-  }
-
-  .hero-brew {
-    padding: 6px 6px 6px 14px;
-  }
-
-  .hero-brew :global(.copy-round) {
-    width: 26px;
-    height: 26px;
-    border-radius: 999px;
-    background: var(--card);
+    padding-top: clamp(16px, 2.4vh, 26px);
   }
 
   .stage {
@@ -596,8 +581,8 @@ const sizes = {
   /* On a phone the window is zoomed in on its thread, so it stays readable. */
   @media (max-width: 759px) {
     .stage :global(.stage-desk) {
-      width: 180vw;
-      margin-left: -34vw;
+      width: 260vw;
+      margin-left: -48vw;
     }
     .stage :global(.stage-phone) {
       right: 4vw;
@@ -607,9 +592,9 @@ const sizes = {
 
   .stage :global(.stage-phone) {
     position: absolute;
-    right: 5vw;
-    bottom: 0;
-    width: 19vw;
+    top: clamp(20px, 3vw, 56px);
+    right: 6vw;
+    width: 17vw;
     max-width: 360px;
     filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.7));
   }
@@ -780,21 +765,28 @@ const sizes = {
   }
 
   .ch-shots :global(.ch-inset) {
-    position: absolute;
-    right: -2%;
-    bottom: -8%;
-    width: 46%;
+    margin-top: 12px;
     filter: drop-shadow(0 24px 48px rgb(0 0 0 / 0.75));
+  }
+
+  /* Over the main shot, inside its frame, at the main shot's own scale (masters are 2882 wide). */
+  @media (min-width: 760px) {
+    .ch-shots :global(.ch-inset) {
+      position: absolute;
+      right: 3%;
+      bottom: 5%;
+      width: min(var(--w) / 2882 * 100%, 50%);
+      margin: 0;
+    }
+    .ch-shots :global(.ch-inset.ch-under) {
+      position: static;
+      margin: 16px 3% 0 auto;
+    }
   }
 
   .ch-wide .ch-shots {
     width: min(100vw - 32px, 1600px);
     align-self: center;
-  }
-
-  .ch-wide .ch-shots :global(.ch-inset) {
-    right: 3%;
-    width: 40%;
   }
 
   .ch-phones .ch-text,
@@ -875,7 +867,7 @@ const sizes = {
     }
     .ch-right .ch-shots :global(.ch-inset) {
       right: auto;
-      left: -2%;
+      left: 3%;
     }
   }
 
@@ -1001,9 +993,6 @@ const sizes = {
   }
 
   @media (max-width: 599px) {
-    .hero-brew code {
-      font-size: 12px;
-    }
     .nav-end .btn-sm {
       display: none;
     }

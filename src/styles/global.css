@@ -64,6 +64,11 @@ p {
   text-wrap: pretty;
 }
 
+/* A headline's authored lines; each balances on its own, so none ends on a lone word. */
+.ln {
+  display: block;
+}
+
 ul,
 ol {
   padding: 0;

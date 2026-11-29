@@ -30,7 +30,7 @@ const [avif, webp] = img
   : [];
 ---
 
-<div class:list={['shot', phone ? 'shot-phone' : 'shot-desk', cls]} style={`aspect-ratio:${W}/${H}`}>
+<div class:list={['shot', phone ? 'shot-phone' : 'shot-desk', cls]} style={`aspect-ratio:${W}/${H};--w:${W}`}>
   {
     img ? (
       <picture>
