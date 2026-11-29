@@ -32,7 +32,7 @@ import Systems from '../../components/docs/Systems.astro';
 
   <h2>Watch them work</h2>
   <p>While workers run or wait, a strip above the message box lists them, with how long each has worked. From it you can pause, resume or end one, or use <strong>Pause all</strong> and <strong>End all</strong>. Ending a worker keeps its work on its branch. Stopping the lead's reply doesn't stop its workers; the thread says how many are still running.</p>
-  <p>The session's <strong>Workers</strong> tab lists every worker under <strong>Active</strong> and <strong>Done</strong>, each with what it's doing now.</p>
+  <p>The session's <strong>Workers</strong> tab lists every worker under <strong>Active</strong> and <strong>Done</strong>, each with its time, and the active ones with what they're doing now.</p>
   <Shot name="desk-18" alt="The Workers tab, with workers listed under Active and Done, each with its name and time." />
 
   <h2>Open one and message it</h2>
@@ -51,7 +51,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>See <DocLink to="permissions">Permissions and questions</DocLink>.</p>
 
   <h2>How their work comes back</h2>
-  <p>A worker commits on its branch when its work is done, then merges it into the lead's branch with plain <code>git merge</code>. On a conflict it aborts the merge, rebases its branch and merges again. A worker that changed nothing doesn't merge. Brigadier has no merge of its own: the agents run git.</p>
+  <p>A worker commits on its branch when its work is done, then merges it into the lead's branch with plain <code>git merge</code>. On a conflict it aborts the merge, rebases its branch and merges again. A worker that changed nothing doesn't merge. The lead is told it merges a worker's branch with plain git too, so the merge may come from either side. Brigadier has no merge of its own: the agents run git.</p>
   <p>When a worker finishes, its result goes to the lead by itself: how it ended, its last message, its branch and its commits. The lead's thread shows workers starting and finishing.</p>
 
   <h2>A second company checks the work</h2>
@@ -71,8 +71,8 @@ import Systems from '../../components/docs/Systems.astro';
 
   <Systems
     mac="Everything on this page."
-    windows="Everything on this page."
-    linux="Everything on this page."
+    windows="Everything on this page but computer use, which is Mac only."
+    linux="Everything on this page but computer use, which is Mac only."
     iphone="Workers show in the session's thread. Message one by mentioning it with <code>@</code>; there is no worker view of its own. <strong>Workers at once</strong> and <strong>Adversarial review</strong> are in the phone's Settings."
   />
 </Docs>

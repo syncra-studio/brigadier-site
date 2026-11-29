@@ -19,12 +19,12 @@ import Systems from '../../components/docs/Systems.astro';
   <p>A new worktree's branch name starts with the project's <strong>Branch prefix</strong>, <code>brigadier/</code> unless you change it in the project's settings. See <DocLink to="git">Projects and git</DocLink>.</p>
 
   <h2>Start one in the background</h2>
-  <p><kbd>⌘</kbd><kbd>⌥</kbd><kbd>Enter</kbd> sends the message as a new session in the background and leaves you where you are. The <code>/new</code> command also sends the message as a new session and keeps you here. Use either to hand off a side task without leaving the session you're reading.</p>
+  <p><kbd>⌘</kbd><kbd>⌥</kbd><kbd>Enter</kbd> sends the message as a new session in the background and leaves you where you are. In a session in a project, the <code>/new</code> command also sends the message as a new session and keeps you here. Use either to hand off a side task without leaving the session you're reading.</p>
 
   <h2>The sidebar</h2>
   <p>The sidebar lists your sessions. View, beside its name, has three menus:</p>
   <ul>
-    <li><strong>Organize sidebar</strong>: <strong>By projects</strong> (Pinned projects, then Projects, each folding its sessions under it, then Chats, the sessions in no project) or <strong>By sessions</strong> (one list).</li>
+    <li><strong>Organize sidebar</strong>: <strong>By projects</strong> (Pinned, then Projects, each folding its sessions under it, then Chats, the sessions in no project) or <strong>By sessions</strong> (Pinned, then Recents, one list with each row's project badge).</li>
     <li><strong>Sort by</strong>: <strong>Your last message</strong> or <strong>Last activity</strong>.</li>
     <li><strong>Show</strong>: tick the projects to list, and whether to list chats without one.</li>
   </ul>
@@ -55,7 +55,7 @@ import Systems from '../../components/docs/Systems.astro';
         <tr><td>Pin or unpin the open session</td><td><kbd>⌘</kbd><kbd>⌥</kbd><kbd>P</kbd></td></tr>
         <tr><td>Rename the open session</td><td><kbd>⌘</kbd><kbd>⌥</kbd><kbd>R</kbd></td></tr>
         <tr><td>Archive the open session, or the ones picked in the sidebar</td><td><kbd>⌘</kbd><kbd>⇧</kbd><kbd>A</kbd></td></tr>
-        <tr><td>Archive the sessions picked in the sidebar</td><td><kbd>⌘</kbd><kbd>Backspace</kbd></td></tr>
+        <tr><td>Archive the sessions picked in the sidebar</td><td><kbd>⌘</kbd><kbd>⌫</kbd></td></tr>
         <tr><td>Bring back what was just archived</td><td><kbd>⌘</kbd><kbd>Z</kbd></td></tr>
         <tr><td>Let go of the rows picked in the sidebar</td><td><kbd>Esc</kbd></td></tr>
       </tbody>
@@ -65,7 +65,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>Hover a row for its <strong>…</strong> menu and <strong>Archive</strong>. Archiving stops the session's agent. Its finished workers go with it; a worker still at work goes when it finishes.</p>
 
   <h2>Archived sessions</h2>
-  <p>Archived sessions dock below the list under <strong>Archived</strong>. They open read only, and their menu has <strong>Restore</strong> and <strong>Delete</strong>. Settings › Archived lists them all, with a search, as <strong>Archived sessions and chats</strong>: "Hidden from the sidebar; restore one to continue it."</p>
+  <p>Organized <strong>By sessions</strong>, archived sessions dock below the list under <strong>Archived</strong>. They open read only, and their menu has <strong>Restore</strong> and <strong>Delete</strong>. Settings › Archived lists them all, with a search, as <strong>Archived sessions and chats</strong>: "Hidden from the sidebar; restore one to continue it."</p>
 
   <h2>Sessions that message each other</h2>
   <p>An agent can send a message to another session with <code>brigadier send</code>, on any of your agents. It goes into that session's running turn, or starts its next one, under the caption <strong>Sent by ‹title› from another session</strong>. It never goes as you, so it can't answer or approve anything in your name. A chain of messages stops after 8 hops, and a session can send at most 20 a minute.</p>
@@ -79,6 +79,6 @@ import Systems from '../../components/docs/Systems.astro';
     mac="Everything on this page."
     windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd> and <kbd>Alt</kbd> for <kbd>⌥</kbd>."
     linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd> and <kbd>Alt</kbd> for <kbd>⌥</kbd>. Closing the window quits the app on Linux; your sessions keep running."
-    iphone="The sessions list follows the sidebar by projects, with the same marks. Its search reaches archived sessions too, and Archived docks below the list. Hold a row for its actions: archive, restore and delete. The phone pins projects, not sessions. A new session there picks its base branch; the computer picks the worktree. There is no background start."
+    iphone="The sessions list follows the sidebar by projects, with the same marks. Its search reaches archived sessions too, and Archived docks below the list. Hold a row for its actions: rename, archive, restore and delete. The phone pins projects, not sessions. A new session there picks its base branch; the computer picks the worktree. In a session in a project, <code>/new</code> sends the message as a new session, signed with Face ID."
   />
 </Docs>

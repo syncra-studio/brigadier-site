@@ -18,7 +18,7 @@ import DocLink from '../../../components/docs/DocLink.astro';
     </li>
     <li>
       <h3>Workers merge their parts</h3>
-      <p>Each worker commits on its own branch and merges it into the session's branch with plain <code>git merge</code>.</p>
+      <p>Each worker commits on its own branch and is told to merge it into the session's branch with plain <code>git merge</code>; the session's agent is told it may merge it too.</p>
     </li>
     <li>
       <h3>Let the review run</h3>

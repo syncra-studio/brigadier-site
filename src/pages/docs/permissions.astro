@@ -7,7 +7,7 @@ import Systems from '../../components/docs/Systems.astro';
 ---
 
 <Docs slug="permissions">
-  <p>Each session has a permission level, picked in the pill under the message box. When the agent needs your yes or your answer, it shows as a card in the thread.</p>
+  <p>Each session has a permission level, picked in the pill in the message box's footer. When the agent needs your yes or your answer, it shows as a card: an approval takes the message box's place, and a question sits just above it.</p>
 
   <h2>The three levels</h2>
   <p>The level menu asks <strong>How should the agent’s actions be approved?</strong></p>
@@ -16,7 +16,7 @@ import Systems from '../../components/docs/Systems.astro';
     <li><strong>Auto</strong>: works on its own, asks before risky actions.</li>
     <li><strong>Full access</strong>: unrestricted access to the internet and all your files.</li>
   </ul>
-  <p>New sessions start on <strong>Default permission level</strong> in Settings › Configuration, <strong>Auto</strong> unless you change it. You can change a session's level from its pill at any time.</p>
+  <p>New sessions in a trusted project start on <strong>Default permission level</strong> in Settings › Configuration, <strong>Auto</strong> unless you change it. You can change a session's level from its pill at any time.</p>
 
   <h2>What each level means for each agent</h2>
   <p>Brigadier sets each CLI's own permission settings to match the level.</p>
@@ -46,14 +46,13 @@ import Systems from '../../components/docs/Systems.astro';
 
   <h2>Approval cards</h2>
   <p>An approval names what it asks, such as <strong>Terminal</strong>, <strong>Edit files</strong> or <strong>Internet access</strong>, with the agent's reason or a plain question like <strong>Allow this command?</strong>, and the command, files or site under it.</p>
-  <Shot name="desk-21" alt="An approval card at Ask in the thread of a project that isn't trusted, asking to allow a command." />
+  <Shot name="desk-21" alt="An approval card at Ask, in place of the message box, in a project that isn't trusted, asking to allow a command." />
   <ul>
     <li><strong>Allow once</strong> lets this one through.</li>
     <li><strong>Allow for this session</strong> lets the same kind through for the rest of this chat: commands that start the same way, edits inside a folder, or connections to a site. It isn't saved across sessions.</li>
     <li><strong>Deny</strong> turns it down.</li>
     <li>Type in its field to <strong>Tell the agent what to do instead</strong>; Allow becomes <strong>Send</strong>.</li>
   </ul>
-  <p>The cards waiting on you also show above the message box under <strong>Waiting for you</strong>.</p>
   <Shot name="phone-02" phone alt="A session's thread in the iPhone app with an approval card waiting for an answer." caption="Cards can be answered from the phone too." />
 
   <h2>Questions</h2>
@@ -90,8 +89,8 @@ import Systems from '../../components/docs/Systems.astro';
 
   <Systems
     mac="Everything on this page."
-    windows="Everything on this page."
-    linux="Everything on this page."
+    windows="Everything on this page but the guard on your Mac's apps."
+    linux="Everything on this page but the guard on your Mac's apps."
     iphone="Answer approval and question cards from the thread. One-time answers go straight through; <strong>Allow for this session</strong> asks for Face ID. Changing a session's level needs the phone's <strong>Permission level</strong> power and Face ID, and Full access shows the same confirm."
   />
 </Docs>
