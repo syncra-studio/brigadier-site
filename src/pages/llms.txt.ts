@@ -3,6 +3,7 @@
 import type { APIRoute } from 'astro';
 import { site, links, downloads, BREW, VERSION, requirements, faq } from '../data/site';
 import { SITE_MODE } from '../../site-mode.mjs';
+import { docHref, docPages } from '../data/docs';
 
 // Full mode only: coming-soon keeps today's DMG link until the site launches [D214].
 const dl = `- [Download for Mac, Apple silicon](${downloads.macArm})
@@ -25,8 +26,7 @@ ${site.name} is a desktop app for Mac, Windows and Linux (version ${VERSION}). I
 
 ${SITE_MODE === 'full' ? `- [Full page as markdown](${site.url}/llms-full.txt): everything on brigadier.sh in one file\n` : ''}${SITE_MODE === 'full' ? dl : `- [Download the DMG](${links.dmg})`}
 - [Source code on GitHub](${links.repo})
-- [Docs](${links.docs}): install, get started, features, privacy, troubleshooting
-- [Privacy on your computer](${links.privacy})
+${docPages.map((p) => `- [Docs: ${p.title}](${site.url}${docHref(p.slug)}): ${p.lead}`).join('\n')}
 - [Releases](${links.releases})
 
 ## FAQ

@@ -1,45 +1,85 @@
 ---
-import Doc from '../../layouts/Doc.astro';
+import Docs from '../../layouts/Docs.astro';
+import Cmd from '../../components/docs/Cmd.astro';
+import Callout from '../../components/docs/Callout.astro';
 import { BREW, downloads, links } from '../../data/site';
 ---
 
-<Doc title="Install" description="Install Brigadier on Mac, Windows or Linux, check the download, update and uninstall." path="/docs/install">
-  <h1>Install</h1>
-  <p>You also need at least one supported coding CLI. Brigadier's setup can install it and sign you in.</p>
+<Docs slug="install">
+  <p>Brigadier is one download per system. You also need at least one supported coding CLI; Brigadier's setup can install it and sign you in, so you don't need it first.</p>
+
+  <h2>What you need</h2>
+  <div class="dtable">
+    <table>
+      <thead><tr><th>System</th><th>Needs</th><th>Download</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mac</th><td>macOS 14 Sonoma or later, Apple silicon or Intel</td><td><a href={downloads.macArm}>Apple silicon</a> · <a href={downloads.macIntel}>Intel</a></td></tr>
+        <tr><th scope="row">Windows</th><td>Windows on x64</td><td><a href={downloads.windows}>Brigadier-Setup.exe</a></td></tr>
+        <tr><th scope="row">Linux</th><td>x64</td><td><a href={downloads.appImage}>AppImage</a> · <a href={downloads.deb}>.deb</a> · <a href={downloads.rpm}>.rpm</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Every file is on the <a href={downloads.all}>latest release</a> page too.</p>
 
   <h2>Mac</h2>
-  <p>macOS 14 Sonoma or later. Download for <a href={downloads.macArm}>Apple silicon</a> or <a href={downloads.macIntel}>Intel</a>, open the dmg and drag Brigadier to Applications. It is signed and notarized.</p>
-  <p>Or with Homebrew: <code>{BREW}</code></p>
+  <ol class="steps">
+    <li><h3>Download</h3><p>Pick <a href={downloads.macArm}>Apple silicon</a> or <a href={downloads.macIntel}>Intel</a>. The app is signed and notarized.</p></li>
+    <li><h3>Install</h3><p>Open the dmg and drag Brigadier to Applications.</p></li>
+    <li><h3>Open it</h3><p>Open Brigadier from Applications. Setup starts; see <a href="/docs/get-started">Get started</a>.</p></li>
+  </ol>
+  <p>Or install it with Homebrew:</p>
+  <Cmd code={BREW} label="Copy the Homebrew command" />
 
   <h2>Windows</h2>
-  <p>Windows on x64. Run <a href={downloads.windows}>Brigadier-Setup.exe</a>; it installs for your account. It isn't code-signed yet: if SmartScreen stops it, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+  <ol class="steps">
+    <li><h3>Download</h3><p>Get <a href={downloads.windows}>Brigadier-Setup.exe</a>.</p></li>
+    <li><h3>Run it</h3><p>It installs for your Windows account only, with no admin prompt.</p></li>
+  </ol>
+  <Callout title="If SmartScreen stops it" tone="careful">
+    <p>The installer isn't code-signed yet, so Windows may warn about it. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+  </Callout>
 
   <h2>Linux</h2>
-  <p>x64. Pick one:</p>
-  <ul>
-    <li><a href={downloads.appImage}>AppImage</a>: <code>chmod +x Brigadier.AppImage</code>, then run it.</li>
-    <li><a href={downloads.deb}>.deb</a>: <code>sudo apt install ./brigadier_amd64.deb</code></li>
-    <li><a href={downloads.rpm}>.rpm</a>: <code>sudo dnf install ./brigadier.x86_64.rpm</code></li>
-  </ul>
+  <p>Pick one of the three packages.</p>
+  <h3>AppImage</h3>
+  <Cmd code="chmod +x Brigadier.AppImage && ./Brigadier.AppImage" />
+  <h3>.deb (Debian, Ubuntu)</h3>
+  <Cmd code="sudo apt install ./brigadier_amd64.deb" />
+  <h3>.rpm (Fedora, RHEL)</h3>
+  <Cmd code="sudo dnf install ./brigadier.x86_64.rpm" />
 
   <h2>Check a download</h2>
-  <p>Each release's <code>SHA256SUMS</code> is signed with our key. The steps are in <a href={links.verify}>Verify a download</a>.</p>
+  <p>Each release has a <code>SHA256SUMS</code> file signed with our GPG key. The steps to check a file against it are in <a href={links.verify}>Verify a download</a>.</p>
 
   <h2>Updating</h2>
-  <p>Brigadier checks for a new version a minute after it opens, then every six hours, and downloads it in the background. Choose <strong>Restart to update</strong> when you're ready; your sessions keep running through the restart.</p>
-  <p>On Linux the AppImage, .deb and .rpm all update this way; a .deb or .rpm update asks for your password. A Homebrew install updates itself too; <code>brew upgrade --cask --greedy brigadier</code> updates it from Homebrew.</p>
+  <p>Brigadier checks GitHub for a new version a minute after it opens, then every six hours, and downloads it in the background. When it's ready, the sidebar offers <strong>Restart to update</strong>. The restart replaces only the app: your sessions keep running through it.</p>
+  <ul>
+    <li>On Linux the AppImage, the .deb and the .rpm all update this way. A .deb or .rpm update asks for your password.</li>
+    <li>A Homebrew install updates itself the same way. To update it from Homebrew instead:</li>
+  </ul>
+  <Cmd code="brew upgrade --cask --greedy brigadier" />
 
   <h2 id="uninstall">Uninstall</h2>
   <ul>
-    <li>Mac: quit Brigadier and drag it from Applications to the Trash. With Homebrew: <code>brew uninstall --cask brigadier</code>, which also stops Brigadier's background service.</li>
-    <li>Windows: uninstall Brigadier in Settings › Apps.</li>
-    <li>Linux: delete the AppImage, or <code>sudo apt remove brigadier</code> or <code>sudo dnf remove brigadier</code>.</li>
+    <li><strong>Mac:</strong> quit Brigadier and drag it from Applications to the Trash. With Homebrew, the uninstall also stops Brigadier's background service:</li>
+  </ul>
+  <Cmd code="brew uninstall --cask brigadier" />
+  <ul>
+    <li><strong>Windows:</strong> uninstall Brigadier in Settings › Apps.</li>
+    <li><strong>Linux:</strong> delete the AppImage, or remove the package with <code>sudo apt remove brigadier</code> or <code>sudo dnf remove brigadier</code>.</li>
   </ul>
   <p>If Brigadier's background service is still running afterwards, restarting the computer stops it.</p>
-  <p>Your sessions, chats and settings stay in Brigadier's data folder, so a later install picks them up. To remove them too, delete it:</p>
-  <ul>
-    <li>Mac: <code>~/Library/Application Support/Brigadier</code></li>
-    <li>Windows: <code>%LOCALAPPDATA%\Brigadier</code></li>
-    <li>Linux: <code>~/.local/share/Brigadier</code></li>
-  </ul>
-</Doc>
+
+  <h2 id="data">Where your data lives</h2>
+  <p>Your sessions, chats and settings stay in Brigadier's data folder when you uninstall, so a later install picks them up. To remove them too, delete the folder:</p>
+  <div class="dtable">
+    <table>
+      <thead><tr><th>System</th><th>Data folder</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mac</th><td><code>~/Library/Application Support/Brigadier</code></td></tr>
+        <tr><th scope="row">Windows</th><td><code>%LOCALAPPDATA%\Brigadier</code></td></tr>
+        <tr><th scope="row">Linux</th><td><code>~/.local/share/Brigadier</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</Docs>

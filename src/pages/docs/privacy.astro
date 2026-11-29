@@ -1,28 +1,42 @@
 ---
-import Doc from '../../layouts/Doc.astro';
+import Docs from '../../layouts/Docs.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
 ---
 
-<Doc title="Privacy on your computer" description="What the Brigadier app keeps on your computer and what it contacts." path="/docs/privacy">
-  <h1>Privacy on your computer</h1>
-  <p>There is no Brigadier account and no telemetry. The app runs on your computer.</p>
+<Docs slug="privacy">
+  <p>There is no Brigadier account and no telemetry: no analytics, no crash reporter, nothing that reports how you use the app. The app runs on your computer.</p>
 
   <h2>Your agents</h2>
   <p>Brigadier runs the coding CLIs you install, unmodified, with their own sign-ins, and holds no API key of its own. What you send an agent goes to its provider as it would from your terminal, under that provider's terms.</p>
+  <p>Accounts you add are kept as separate homes for that CLI inside Brigadier's data folder, signed in by the CLI itself. Brigadier doesn't collect your logins.</p>
 
   <h2>What stays on your computer</h2>
   <ul>
-    <li>Your sessions, chats and settings, in Brigadier's data folder (see <a href="/docs/install#uninstall">Uninstall</a> for where it is).</li>
-    <li>The secret values of your plugins: in the macOS Keychain, in the Secret Service on Linux (GNOME Keyring or KWallet), and on Windows in a file only your Windows account can open.</li>
+    <li>Your sessions, chats, notes and settings, in Brigadier's data folder (see <a href="/docs/install#data">Where your data lives</a>).</li>
+    <li>The secret values of your plugins: in one macOS Keychain item on Mac; in the Secret Service on Linux (GNOME Keyring or KWallet), so with no keyring running they can't be saved; and on Windows in a file in the data folder sealed to your Windows account. Brigadier's plugin list keeps only their names.</li>
   </ul>
 
   <h2>What Brigadier contacts</h2>
-  <ul>
-    <li>GitHub, for its own updates.</li>
-    <li>An agent's official installer, only when you press Install.</li>
-    <li>GitHub or GitLab, when you connect them, for your repositories and pull requests.</li>
-    <li>The sites of plugins you browse or add, and the MCP servers you sign in to.</li>
-    <li>The pages you or your agents open in the built-in browser.</li>
-    <li>Send Feedback files your note as an issue under your own GitHub account.</li>
-  </ul>
-  <p>Reaching your computer from the iPhone app goes through Brigadier Relay; the <a href="/privacy">privacy policy</a> covers it.</p>
-</Doc>
+  <div class="dtable">
+    <table>
+      <thead><tr><th>What</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GitHub</th><td>To check for and download Brigadier's own updates: a minute after it opens, then every six hours.</td></tr>
+        <tr><th scope="row">The npm registry</th><td>To see whether a newer version of an agent's CLI is out.</td></tr>
+        <tr><th scope="row">An agent's official installer</th><td>Only when you press <strong>Install</strong> for that agent.</td></tr>
+        <tr><th scope="row">GitHub or GitLab</th><td>When you connect them, through their own CLIs: for your repositories and pushes, and on GitHub for pull requests and checks.</td></tr>
+        <tr><th scope="row">Your git remotes</th><td>Branches you've published are fetched in the background, by git.</td></tr>
+        <tr><th scope="row">Plugin registries and plugins' sites</th><td>When you browse or add skills and MCP servers, and the MCP servers you sign in to.</td></tr>
+        <tr><th scope="row">Web pages</th><td>The pages you or your agents open in the built-in browser.</td></tr>
+        <tr><th scope="row">GitHub, as you</th><td><strong>Send Feedback</strong> files your note as an issue under your own GitHub account.</td></tr>
+        <tr><th scope="row">Brigadier Relay and Apple's push service</th><td>Only if you turn on reaching your computer from the iPhone app through the relay, or phone notifications.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>None of these carries a record of how you use Brigadier.</p>
+
+  <Callout title="The iPhone app and the relay">
+    <p>Traffic between the iPhone app and your computer is end-to-end encrypted; the relay passes it on without the keys to read it. What it can see, and how long it keeps it, is in the <a href="/privacy">privacy policy</a>. <DocLink to="connections">Connections and relay</DocLink> explains how the phone reaches your computer.</p>
+  </Callout>
+</Docs>

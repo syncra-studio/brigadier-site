@@ -1,30 +1,98 @@
 ---
-import Doc from '../../layouts/Doc.astro';
+import Docs from '../../layouts/Docs.astro';
+import Shot from '../../components/docs/Shot.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
 ---
 
-<Doc title="Get started" description="Brigadier's setup screens and your first session." path="/docs/get-started">
-  <h1>Get started</h1>
+<Docs slug="get-started">
+  <p>The first time Brigadier opens, it walks you through four short screens. Each answer is kept as you give it, so if you stop half way, the next launch picks up where you left off.</p>
+
+  <Callout title="Keys on this site">
+    <p>Shortcuts are written the Mac way. On Windows and Linux, <kbd>⌘</kbd> is <kbd>Ctrl</kbd> and <kbd>⌥</kbd> is <kbd>Alt</kbd>.</p>
+  </Callout>
 
   <h2>Setup</h2>
-  <p>The first time Brigadier opens, it walks you through four short screens:</p>
-  <ol>
-    <li><strong>Name</strong>: what Brigadier calls you.</li>
-    <li><strong>Connect your agents</strong>: each supported coding CLI shows what it needs next. <strong>Install</strong> runs the CLI's own installer; <strong>Sign in</strong> runs its own sign-in, in your browser. You need one ready to continue.</li>
-    <li><strong>Connect GitHub or GitLab</strong>: to push and open pull or merge requests from your sessions. <strong>Skip for now</strong> if you don't use them.</li>
-    <li><strong>What should we work on?</strong> Pick folders on your computer, repositories from your GitHub accounts, or start a new one. You can also continue without a project.</li>
+  <Shot name="desk-19" alt="Brigadier's setup screen Connect your agents, listing the coding CLIs with Install or Sign in beside each one." />
+  <ol class="steps">
+    <li>
+      <h3>What should we call you?</h3>
+      <p>Type your name, then <strong>Continue</strong>.</p>
+    </li>
+    <li>
+      <h3>Connect your agents</h3>
+      <p>Each supported coding CLI shows how it stands: not installed, signed in, or in need of a sign-in. <strong>Install</strong> runs the CLI's own installer; <strong>Sign in</strong> runs its own sign-in in your browser. One ready agent is enough to continue; Brigadier sends each one a test prompt before it goes on.</p>
+    </li>
+    <li>
+      <h3>Connect GitHub or GitLab</h3>
+      <p>So your sessions can push their branches, and on GitHub open pull requests. Each signs in through its own CLI, <code>gh</code> or <code>glab</code>. Choose <strong>Skip for now</strong> if you don't use them.</p>
+      <p>GitHub gives the most: pull requests, their inbox and checks. GitLab gets plain pushes, and this step is the one place to connect it.</p>
+    </li>
+    <li>
+      <h3>What should we work on?</h3>
+      <p>Pick folders on your computer, repositories from any of your GitHub accounts, or start a new project. You can also <strong>Continue without a project</strong>.</p>
+    </li>
   </ol>
 
-  <h2>Add a project</h2>
-  <p>Press <strong>+</strong> (Add project) beside Projects in the sidebar. Until you turn on <strong>Trust this folder</strong> for a project, its sessions start at Ask.</p>
+  <h2>Add a project later</h2>
+  <p>Press <strong>+</strong> (Add project) beside Projects in the sidebar, or <kbd>⌘</kbd><kbd>O</kbd> to add a folder.</p>
+  <p>The first time you work in a project, Brigadier asks <strong>Trust this folder?</strong></p>
+  <ul>
+    <li><strong>Trust folder:</strong> agents work there, asking only as each session's permission level says.</li>
+    <li><strong>Let agents ask:</strong> every session there asks first, whatever its level.</li>
+  </ul>
+  <p>You can change it any time with <strong>Trust this folder</strong> in the project's settings.</p>
 
   <h2>Your first session</h2>
-  <p>Type the task in plain words and send it. Pick the agent and model in the message box, and how much it may do on its own:</p>
+  <ol class="steps">
+    <li>
+      <h3>Say what you want</h3>
+      <p>Type the task in plain words, as you would in your terminal.</p>
+    </li>
+    <li>
+      <h3>Pick where it works</h3>
+      <Shot name="desk-26" alt="The Work in menu open under the message box: New worktree, Local checkout and Existing worktree, with the base branch beside it." />
+      <p>In a git project, <strong>Work in</strong> offers three places:</p>
+      <ul>
+        <li><strong>New worktree</strong> (the default): a copy of the project on its own branch, so sessions can work in parallel. Pick the branch it starts from.</li>
+        <li><strong>Local checkout</strong>: the project itself, on the branch it has checked out.</li>
+        <li><strong>Existing worktree</strong>: another worktree of the project, on its branch.</li>
+      </ul>
+    </li>
+    <li>
+      <h3>Pick the agent, model and level</h3>
+      <p>The model picker (<kbd>⌘</kbd><kbd>.</kbd>) chooses the agent and model. The level says how the agent's actions are approved:</p>
+      <ul>
+        <li><strong>Ask</strong>: asks before edits and commands.</li>
+        <li><strong>Auto</strong>: works on its own, asks before risky actions.</li>
+        <li><strong>Full access</strong>: unrestricted access to the internet and all your files. Brigadier asks you to confirm it first.</li>
+      </ul>
+    </li>
+    <li>
+      <h3>Send it</h3>
+      <p><kbd>Enter</kbd> sends. <kbd>⌘</kbd><kbd>⌥</kbd><kbd>Enter</kbd> starts it as a new session in the background and leaves you where you are.</p>
+    </li>
+  </ol>
+
+  <h2>While it works</h2>
   <ul>
-    <li><strong>Ask</strong>: asks before edits and commands.</li>
-    <li><strong>Auto</strong>: works on its own, asks before risky actions.</li>
-    <li><strong>Full access</strong>: unrestricted access to the internet and all your files.</li>
+    <li>The chat shows the agent's answers and a row for each real command it ran, with its output.</li>
+    <li>A question or an approval comes as a card. <kbd>Enter</kbd> gives the main answer, <kbd>Esc</kbd> turns it down, and <kbd>1</kbd>–<kbd>9</kbd> picks one of a question's answers.</li>
+    <li>Messages you send while it works wait in a queue you can edit. <kbd>⌘</kbd><kbd>Enter</kbd> steers one into the running turn now; <kbd>Esc</kbd> <kbd>Esc</kbd> stops the reply.</li>
+    <li>Each session runs in a process of its own, so quitting, updating or restarting the app leaves it working. Restarting the computer stops it; send a new message to carry on.</li>
   </ul>
-  <p>In a git project a session works in its own worktree, a separate copy of the files on its own branch, unless you choose otherwise. A bigger task can start <strong>workers</strong>, each on any of your agents in its own worktree; you can open and message each one.</p>
-  <p>Each session runs in a process of its own, so quitting or restarting the app leaves your agents working.</p>
-  <p>Next: <a href="/docs/features">Features</a>.</p>
-</Doc>
+
+  <h2>When the job is bigger</h2>
+  <p>A session does small work itself. For parts that can run side by side, or a long job, it starts <DocLink to="workers">workers</DocLink>: each on any of your agents, in its own worktree off the session's branch. They show in the session's rail, never in your sidebar, and you can open any of them, read it as it works and message it.</p>
+
+  <h2>When it's done</h2>
+  <p>The Changes card beside the chat shows the project, the branch and the lines added and removed. Open it to review the diff, comment on lines and send the comments to the session, or open a pull request.</p>
+
+  <Systems
+    mac="Everything on this page. Closing the window keeps Brigadier in the menu bar. Computer use, for agents that use your Mac's apps, is Mac only; turn it on in Settings › Computer use."
+    windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>. Closing the window keeps Brigadier in the tray."
+    linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>. Closing the window quits the app; your sessions keep running."
+    iphone="Pair the iPhone app from the computer, then start chats, answer cards and review changes from the phone."
+  />
+</Docs>

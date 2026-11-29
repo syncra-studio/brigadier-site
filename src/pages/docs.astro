@@ -1,17 +1,60 @@
 ---
-import Doc from '../layouts/Doc.astro';
-import { links } from '../data/site';
+import Docs from '../layouts/Docs.astro';
+import Shot from '../components/docs/Shot.astro';
+import Callout from '../components/docs/Callout.astro';
+import DocLink from '../components/docs/DocLink.astro';
 ---
 
-<Doc title="Docs" description="Short guides to Brigadier 0.2.0 on Mac, Windows and Linux." path="/docs">
-  <h1>Docs</h1>
-  <p>Short guides to Brigadier 0.2.0 on Mac, Windows and Linux.</p>
+<Docs slug="">
+  <p>
+    Brigadier is a free, open-source app for Mac, Windows and Linux that runs the coding CLIs you already use: the official ones, unmodified, under your own sign-ins. You
+    say what you want in plain words. A session takes it on in its own copy of your project, and a bigger job gets a brigade: workers on any of your agents, each in a
+    worktree of its own, whose work comes back to the session.
+  </p>
+
+  <Shot
+    name="desk-01"
+    eager
+    alt="Brigadier's window: the sidebar of projects and sessions on the left, a session's chat in the middle with its real commands and output, and the session's workers and Changes card on the right."
+    caption="One window: every session, what each one is doing, and its workers and changes beside it."
+  />
+
+  <h2>What it does for you</h2>
   <ul>
-    <li><a href="/docs/install">Install</a>: download, verify, update and uninstall.</li>
-    <li><a href="/docs/get-started">Get started</a>: setup and your first session.</li>
-    <li><a href="/docs/features">Features</a>: what Brigadier does, and on which systems.</li>
-    <li><a href="/docs/privacy">Privacy on your computer</a>: what stays local and what Brigadier contacts.</li>
-    <li><a href="/docs/troubleshooting">Troubleshooting</a>: when something doesn't work.</li>
+    <li><strong>A brigade behind every session.</strong> A session does small work itself and starts <DocLink to="workers">workers</DocLink> for parallel or long parts. When a worker's commits need it, an agent from another company checks them.</li>
+    <li><strong>One glance shows who needs you.</strong> A session waiting on a question or an approval says so in the sidebar, and one shortcut opens the next one waiting.</li>
+    <li><strong>Sessions that keep going.</strong> Quit, update or crash the app and your agents keep working. <DocLink to="never-ending">A long chat goes on in a fresh conversation from a hand-off instead of compacting.</DocLink></li>
+    <li><strong>Safe by default.</strong> Each session runs at Ask, Auto or Full access, and a project you haven't trusted asks before edits and commands.</li>
+    <li><strong>Review before it lands.</strong> Read the branch's changes or just the last turn's, comment on lines and send the comments back, then open a pull request.</li>
+    <li><strong>A workspace per session.</strong> Terminals your agents can read, a browser they drive, project notes, mockups to choose from and, on a Mac, apps they can use without taking your mouse.</li>
+    <li><strong>Your phone too.</strong> The iPhone app reaches your computer on the same Wi-Fi, through Brigadier's free relay or over Tailscale, end-to-end encrypted.</li>
+    <li><strong>Overnight.</strong> Agree on the work, start the night, and read a Good morning card with what was done and decided.</li>
+    <li><strong>Nothing to sign up for.</strong> No Brigadier account and no telemetry. Your agents use your own subscriptions.</li>
   </ul>
-  <p>Found a bug or missing something? Use <strong>Send Feedback</strong> in the app, or <a href={links.issues}>open an issue</a>.</p>
-</Doc>
+  <p>Everything, with the systems each part runs on, is on <a href="/docs/features">Every feature, per system</a>.</p>
+
+  <h2>When to use it</h2>
+  <ul>
+    <li>You run more than one agent at a time and lose track of which one is waiting for you.</li>
+    <li>A job has parts that can run side by side, or that you'd like done by agents from different companies.</li>
+    <li>You want work to carry on while you're away from the desk, overnight or from your phone.</li>
+    <li>You want to keep the CLIs, settings and subscriptions you already have.</li>
+  </ul>
+
+  <h2>What it is not</h2>
+  <ul>
+    <li><strong>Not a code editor.</strong> It has a file viewer, not an editor with language features.</li>
+    <li><strong>Not an agent of its own.</strong> It has no model and holds no API key; the work is done by the CLIs you install and sign in to.</li>
+    <li><strong>Not a cloud service.</strong> Sessions run on your computer. It doesn't run them on remote or SSH machines.</li>
+    <li><strong>Not on every device yet.</strong> One window per computer; there is no Android app, and the iPhone app isn't on the App Store yet.</li>
+  </ul>
+
+  <Callout title="Next steps">
+    <p>Install Brigadier, then follow Get started: setup takes a few minutes and ends in your first session.</p>
+  </Callout>
+  <div class="dcards">
+    <a class="dcard" href="/docs/install"><strong>Install</strong><span>Mac, Windows or Linux, and how to check the download.</span></a>
+    <a class="dcard" href="/docs/get-started"><strong>Get started</strong><span>Setup, your first project and your first session.</span></a>
+    <a class="dcard" href="/docs/features"><strong>Every feature</strong><span>What Brigadier does, on each system.</span></a>
+  </div>
+</Docs>
