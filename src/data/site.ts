@@ -96,7 +96,8 @@ export const steps = [
   },
 ] as const;
 
-type Shot = { name: string; alt: string };
+/** `under`: this inset sits under the main shot, not over it (a chapter's `under` does it for all). */
+type Shot = { name: string; alt: string; under?: boolean };
 type Chapter = {
   id: string;
   eyebrow: string;
@@ -127,7 +128,7 @@ export const chapters: readonly Chapter[] = [
     ],
     layout: 'wide',
     shots: [
-      { name: 'desk-02', alt: 'A worker opened from its lead: Clear filters on Codex, GPT-6.2-Sol at High, with its brief, the job and login it was routed to, the work it did, its result, 2 of 2 tests passing and committed, and its own box to message it.' },
+      { name: 'desk-02', alt: 'A worker opened from its lead, in the session’s Workers tab: Clear filters on Codex, GPT-6.2-Sol at High, with its brief, the job and login it was routed to, and its work open: the edit to search.ts, the new filters.test.ts, its test run with pass 2, fail 0 and Success, its commit, and its own box to message it.' },
       { name: 'desk-18', alt: 'The session’s Workers tab: Active 2, the adversarial review of Clear filters and Clear filters working; Done 2, the adversarial review of Empty state UI and Empty state UI.' },
     ],
   },
@@ -146,7 +147,7 @@ export const chapters: readonly Chapter[] = [
       'Every command shows as a row with its real output',
     ],
     layout: 'wide',
-    shots: [{ name: 'desk-03', alt: 'Review on Last turn: the turn’s exact diff, 2 files, 22 lines added, the note No test or build run this session, and your comment on line 7 of shipping.ts: Should £100 exactly ship free? This is > so a £100 basket still pays £4.95.' }],
+    shots: [{ name: 'desk-03', alt: 'Review on Last turn: the turn’s exact diff, 2 files, 22 lines added, last run npm test, exited 0, both files open, and your comment on line 7 of shipping.ts: Should £100 exactly ship free? This is > so a £100 basket still pays £4.95.' }],
   },
   {
     id: 'iphone',
@@ -189,7 +190,7 @@ export const chapters: readonly Chapter[] = [
     layout: 'wide',
     shots: [
       { name: 'desk-08-fork', alt: 'A finished session’s last answer, each worker’s commit reviewed by the other company’s model and 7 of 7 tests passing, with its Fork menu open: Fork to a new worktree, with the files as they were at this message, or Fork with another agent.' },
-      { name: 'desk-17', alt: 'A long session’s thread with the line Context optimized, where it carried on in a fresh conversation.' },
+      { name: 'desk-32', alt: 'A long session’s thread: the answer before, 7 of 7 tests pass; the line Context optimized; then the next request, Show the shipping line in the cart breakdown at checkout, answered in the fresh conversation.', under: true },
     ],
   },
   {
@@ -221,8 +222,9 @@ export const chapters: readonly Chapter[] = [
     ],
     layout: 'wide',
     shots: [
-      { name: 'desk-06', alt: 'A browser tab in the session Check the search page, opened by the agent on the storefront’s dev server, localhost:5173/?q=linen: the search for linen lists the Linen shirt at £68 and the Linen trousers at £92.' },
-      { name: 'desk-14', alt: 'Settings › Import Browser Data: import from Safari, Chrome, Arc and other browsers, each profile kept separate.' },
+      { name: 'desk-06', alt: 'The agent’s own browser tab, in its Brigadier tab group, in the session Check the search page: the storefront’s dev server at localhost:5173, Linen & Loom’s Autumn edit, 8 pieces, free shipping over £100, a search field and a grid of products from the Linen shirt at £68 to Merino socks at £14.' },
+      { name: 'desk-31', alt: 'Import from Google Chrome, in Settings › Import Browser Data: each profile you tick stays separate in Brigadier; Work and Personal, both ticked, each to a new profile; agents working in a profile use its sign-ins; and Import 2 profiles.' },
+      { name: 'desk-06-chat', alt: 'The same session’s chat: It’s up on :5173. I’ll check the page in the browser. Then the agent’s commands, brigadier browser open, snapshot, navigate to the search for linen, wait for the text Linen trousers, navigate back, show, and a read of the dev server’s terminal.', under: true },
     ],
   },
   {
@@ -318,10 +320,10 @@ export const workspace = [
     alt: 'A session’s chat, its Terminal tab next to it in the tab bar: the agent read the dev server’s terminal with brigadier terminal read, opened a search for linen, and answered quoting the server’s log, GET /?q=linen 200.',
   },
   {
-    name: 'desk-12',
+    name: 'desk-33',
     title: 'Notes',
     body: 'Markdown notes per project. @-mention a note in a message and the agent reads it. Start a side chat beside a note.',
-    alt: 'A project note open beside the composer, where the message @-mentions it.',
+    alt: 'A project note, Search launch checklist, two items ticked and three open, with the note’s own chat beside it, whose message @-mentions the note: Search launch checklist, tick off what the tag links finish.',
   },
 ] as const;
 

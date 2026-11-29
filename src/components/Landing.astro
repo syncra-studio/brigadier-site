@@ -201,7 +201,7 @@ const sizes = {
                 name={s.name}
                 alt={s.alt}
                 sizes={c.layout === 'phones' ? sizes.phone : i ? sizes.inset : c.layout === 'wide' ? sizes.wide : sizes.side}
-                class={c.layout === 'phones' ? 'ch-phone' : i ? (c.under ? 'ch-inset ch-under' : 'ch-inset') : 'ch-main'}
+                class={c.layout === 'phones' ? 'ch-phone' : i ? (c.under || s.under ? 'ch-inset ch-under' : 'ch-inset') : 'ch-main'}
               />
             ))}
           </div>
@@ -776,20 +776,27 @@ const sizes = {
     filter: drop-shadow(0 24px 48px rgb(0 0 0 / 0.75));
   }
 
-  /* Over the main shot, inside its frame, at the main shot's own scale (masters are 2882 wide). */
+  /* Over the main shot, inside its frame, at the main shot's own scale (masters are 2882 wide).
+     Main and over-insets share one grid cell, so an inset under the shot doesn't move them. */
   @media (min-width: 760px) {
+    .ch-shots {
+      display: grid;
+    }
+    .ch-shots :global(.ch-main),
     .ch-shots :global(.ch-inset) {
-      position: absolute;
-      right: 3%;
-      bottom: 5%;
+      grid-area: 1 / 1;
+    }
+    .ch-shots :global(.ch-inset) {
+      align-self: end;
+      justify-self: end;
       width: min(var(--w) / 2882 * 100%, 50%);
-      margin: 0;
+      margin: 0 3% 3.1%;
     }
     /* Under the shot there's room for the inset at the main shot's scale, uncapped. */
     .ch-shots :global(.ch-inset.ch-under) {
-      position: static;
+      grid-area: auto;
       width: calc(var(--w) / 2882 * 100%);
-      margin: 16px 3% 0 auto;
+      margin: 16px 3% 0;
     }
   }
 
@@ -893,8 +900,7 @@ const sizes = {
       margin-left: calc(-1 * max(var(--pad), (100vw - var(--max)) / 2));
     }
     .ch-right .ch-shots :global(.ch-inset) {
-      right: auto;
-      left: 3%;
+      justify-self: start;
     }
   }
 
