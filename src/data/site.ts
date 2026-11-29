@@ -54,7 +54,7 @@ export const requirements =
 export const hero = {
   pill: `${VERSION_LABEL} · Mac, Windows and Linux · iPhone app coming to the App Store`,
   title: 'Your coding agents,\nworking as a brigade.',
-  sub: 'The official coding CLIs you already use, under your own logins. A session splits big jobs across workers in their own git worktrees, has another company’s model, when you have one, check the workers’ risky changes, and brings it all back to the session’s branch.',
+  sub: 'The official coding CLIs you already use, under your own logins. A session splits big jobs across workers in their own git worktrees, has a second company’s model check the workers’ risky changes, and brings it all back to your session’s branch.',
   desk: {
     name: 'desk-01',
     alt: 'The Brigadier app mid-task: the session Search results empty state split the job into two workers, Empty state UI on Claude Code and Clear filters on Codex. Its adversarial review finished, and the thread shows the real git merge of the worker’s branch, 2 files changed, Success, then Merged. Waiting on Clear filters. The rail shows the branch with 1 worker working and 2 done.',

@@ -60,7 +60,11 @@ h3 {
   text-wrap: balance;
 }
 
-p {
+/* Body text, bullets, cells: no lone last word. */
+p,
+li,
+td,
+dd {
   text-wrap: pretty;
 }
 

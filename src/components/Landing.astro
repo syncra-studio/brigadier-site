@@ -607,11 +607,11 @@ const sizes = {
   }
 
   /* Facts strip: proof right after the hero */
+  /* Inline items so text-wrap: balance evens the rows: never a lone last item. */
   .proof {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 28px;
+    text-align: center;
+    text-wrap: balance;
+    line-height: 34px;
     padding-block: 28px clamp(56px, 7vw, 104px);
     color: var(--muted);
     font-size: 15px;
@@ -621,6 +621,21 @@ const sizes = {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    margin-inline: 14px;
+    white-space: nowrap;
+  }
+
+  /* Phones: one fact per row. */
+  @media (max-width: 699px) {
+    .proof {
+      line-height: 1.5;
+    }
+    .proof li {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 10px;
+      white-space: normal;
+    }
   }
 
   .proof :global(svg) {
@@ -949,6 +964,12 @@ const sizes = {
     .ws-grid {
       grid-template-columns: 1fr 1fr;
     }
+  }
+
+  /* Card texts are a few short lines: balance them, so none ends on a lone word. */
+  .more-text p,
+  .roadmap-list p {
+    text-wrap: balance;
   }
 
   /* And much more: a dense grid of named cards */
