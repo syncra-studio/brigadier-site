@@ -989,6 +989,13 @@ const sizes = {
     }
   }
 
+  /* 15 cards after the lead: 3 columns fill; at 2 and 4 the last card spans two, so no row ends on a hole. */
+  @media (min-width: 640px) and (max-width: 999px), (min-width: 1280px) {
+    .more-item:last-child {
+      grid-column: span 2;
+    }
+  }
+
   @media (min-width: 1000px) {
     .more-grid {
       grid-template-columns: repeat(3, 1fr);
