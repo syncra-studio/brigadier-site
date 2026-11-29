@@ -57,7 +57,7 @@ export const hero = {
   sub: 'Claude Code, Codex and OpenCode, the official CLIs under your own logins. A session splits big jobs across workers in their own git worktrees, has another company’s model check the risky work, and brings it all back to your branch.',
   desk: {
     name: 'desk-01',
-    alt: 'The Brigadier app mid-task: the session Search results empty state splits the job into two workers, Empty state UI on Claude Code and Clear filters on Codex, and an adversarial review has started. The rail shows the branch and 3 workers working; the composer says 3 workers working, with Pause all.',
+    alt: 'The Brigadier app mid-task: the session Search results empty state split the job into two workers, Empty state UI on Claude Code and Clear filters on Codex. Its adversarial review finished, and the thread shows the real git merge of the worker’s branch, 2 files changed, Success, then Merged. Waiting on Clear filters. The rail shows the branch with 1 worker working and 2 done.',
   },
   phone: {
     name: 'phone-02',
@@ -124,7 +124,10 @@ export const chapters: readonly Chapter[] = [
       'Archive a session and its finished workers go with it',
     ],
     layout: 'wide',
-    shots: [{ name: 'desk-02', alt: 'A session with a Codex worker open beside the thread: the worker’s own chat, live, with a box to message it.' }],
+    shots: [
+      { name: 'desk-02', alt: 'A session with a Codex worker open beside the thread: the worker’s own chat, live, with a box to message it.' },
+      { name: 'desk-18', alt: 'The session’s Workers tab: Active 2, the adversarial review of Clear filters and Clear filters working; Done 2, the adversarial review of Empty state UI and Empty state UI.' },
+    ],
   },
   {
     id: 'proof',
