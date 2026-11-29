@@ -1,0 +1,41 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import DocLink from '../../../components/docs/DocLink.astro';
+---
+
+<Docs slug="recipes/fix-from-your-phone">
+  <p>You're away from your desk and a session stops to ask you something. With the iPhone app paired, you can answer it, ask for a fix and check the result without going back. Set it up once on the computer: in Settings › Connections turn on <strong>Allow connections</strong>, pair the phone with <strong>Connect a phone</strong>, and under <strong>Away from home</strong> turn on <strong>Notifications</strong>. Pick a <strong>Route</strong> there too if the phone won't be on the same Wi-Fi; notifications come either way.</p>
+
+  <h2>Steps</h2>
+  <ol class="steps">
+    <li>
+      <h3>Get the notification</h3>
+      <p>The phone shows the session's title with <strong>Needs you</strong> (on iOS 16, <strong>Your Mac needs you</strong> or <strong>Your computer needs you</strong>). Notifications also say <strong>Done</strong> or <strong>Stopped with an error</strong>.</p>
+    </li>
+    <li>
+      <h3>Open the session</h3>
+      <p>Open Brigadier on the phone. A session that needs you, or has news, has a blue dot in the list; open it.</p>
+    </li>
+    <li>
+      <h3>Answer the card</h3>
+      <p>The card waiting for you is in the chat. On an approval, <strong>Allow once</strong> goes straight through; <strong>Allow for this session</strong> asks for Face ID first. <strong>Deny</strong> turns it down, or type what to do instead and <strong>Send</strong>. On a question, pick an answer or type your own, then <strong>Submit</strong>.</p>
+    </li>
+    <li>
+      <h3>Send a follow-up</h3>
+      <p>Type the fix you want in the message box and send it. If the agent is still working, it queues or steers as <strong>Follow-up behaviour</strong> says on the computer.</p>
+    </li>
+    <li>
+      <h3>Look at the changes</h3>
+      <p>From the session's ⋯ menu open <strong>Changes</strong>. It starts on <strong>Last turn</strong>; tap a line to send the agent a comment on it.</p>
+    </li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <ul>
+    <li>The session runs on your computer; the phone only talks to it, end to end encrypted.</li>
+    <li>Notifications come only once the computer has had no input for two minutes, where it can tell; where it can't, they always come.</li>
+    <li>Answers that last, and the phone's powers such as Shell or setting a session to Full access, each need a fresh Face ID.</li>
+  </ul>
+
+  <p>More in <DocLink to="iphone">iPhone app</DocLink>, <DocLink to="notifications">Notifications</DocLink> and <DocLink to="permissions">Permissions and questions</DocLink>.</p>
+</Docs>

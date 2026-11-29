@@ -1,0 +1,240 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+
+// Each Settings page in the app's order (app/ui/src/settings/pages.ts), its rows from the page's *_ROWS words.
+// [setting, what it does (HTML), default]. '—' where a row has no default.
+type Row = [string, string, string];
+type Page = { title: string; line?: string; more?: [string, string]; rows: Row[] };
+
+const pages: Page[] = [
+  {
+    title: 'General',
+    rows: [
+      ['Chat layout', 'Centered with your messages in bubbles, or stacked across the panel: <strong>Bubbles</strong> or <strong>Stacked</strong>.', 'Bubbles'],
+      ['Follow-up behaviour', 'What a message sent while an agent works does: <strong>Queue</strong> or <strong>Steer</strong>. <kbd>⌘</kbd><kbd>Enter</kbd> does the other for one message.', 'Queue'],
+      ['Notify when a session finishes', 'A notification when a chat or session is done: <strong>In the background</strong> (only while Brigadier isn’t the app in front), <strong>Always</strong> or <strong>Never</strong>.', 'In the background'],
+      ['When something needs you', 'Approvals and questions waiting for your answer.', 'On'],
+      ['Play a sound', 'The system’s notification sound with each notification.', 'On'],
+      ['Notifications aren’t on yet', 'Shown until a first notification has gone out: <strong>Allow</strong> sends one. If macOS blocks them, <strong>Notifications are off</strong> shows instead, with <strong>Open System Settings</strong>.', '—'],
+      ['macOS notifications, Windows notifications or Desktop notifications', 'The system’s own notification settings. On Mac and Windows, <strong>Notification settings…</strong> opens them; on Linux they’re in your desktop’s settings.', '—'],
+      ['Keep the computer awake', 'Whether this computer may sleep while Brigadier is open: <strong>Off</strong>, <strong>While agents work</strong> or <strong>Always</strong>.', 'While agents work'],
+      ['Keep going with the lid closed', 'Applied whenever the computer is kept awake. Mac and Linux only; on a Mac it asks for your administrator password once.', 'Off'],
+      ['Take the tour', 'A short walk through the sidebar, tabs and the rest of the app. <strong>Start</strong> closes Settings and begins it.', '—'],
+      ['Version', 'The Brigadier you’re running.', '—'],
+      ['Build', 'The build this Brigadier was made as.', '—'],
+    ],
+  },
+  {
+    title: 'Configuration',
+    line: 'Choose how Brigadier works on your tasks. A project you haven’t trusted still starts on Ask.',
+    more: ['permissions', 'Permissions and questions'],
+    rows: [
+      ['Default permission level', 'Choose how much new sessions may do without asking: <strong>Ask</strong> (asks before edits and commands), <strong>Auto</strong> (works on its own, asks before risky actions) or <strong>Full access</strong> (unrestricted access to the internet and all your files; confirmed first).', 'Auto'],
+      ['Workers at once', 'How many workers a session and its workers may run at the same time, from 1 to 12.', '6'],
+      ['Agents’ own memory', 'Let each agent keep its own notes between sessions. Workers never do. A running session picks it up the next time its agent starts.', 'Off'],
+    ],
+  },
+  {
+    title: 'Keyboard shortcuts',
+    more: ['shortcuts', 'Keyboard shortcuts'],
+    rows: [
+      ['Search shortcuts', 'Lists every shortcut with what it does and its keys, and finds them by the words you type. Shortcuts can’t be changed.', '—'],
+      ['Search by keystrokes', 'The keyboard button in the search field: press it, then a shortcut, to see what those keys do. <kbd>Esc</kbd> cancels.', '—'],
+    ],
+  },
+  {
+    title: 'Providers',
+    line: 'The coding agents Brigadier runs, the accounts you use with them, and which models do what.',
+    more: ['agents', 'Agents and accounts'],
+    rows: [
+      ['Switch to another agent automatically', 'When every account of an agent is at its limit, work carries on with another agent. Off, it waits for the limit to reset. Turning it on warns that the other vendor’s agent sees the whole thread.', 'Off'],
+      ['Carry on when a limit resets', 'A chat stopped at a usage limit carries on by itself a minute after the limit resets. Off, it waits for you.', 'On'],
+      ['Agents', 'The coding agents Brigadier runs: how each stands, and its switch. A row opens the agent’s own page.', 'On'],
+      ['Not set up', 'Agents Brigadier can run that aren’t installed yet, with <strong>Set up</strong>.', '—'],
+      ['Add another agent', 'Set up another agent Brigadier can run.', '—'],
+      ['Installation', 'On an agent’s page: its CLI’s version with <strong>Install</strong>, its sign-in or <strong>Update</strong>, and its <strong>Location</strong>, where <strong>Change</strong> runs it from another CLI file.', '—'],
+      ['Accounts', 'On an agent’s page: who is signed in, <strong>Use</strong> to start new chats on an account, and a link to add another account of that agent. Where an agent has several accounts, usage refreshes every few minutes.', '—'],
+      ['Switch accounts automatically', 'On an agent’s page, for Claude Code and Codex: at a usage limit, work moves on to the next signed-in account of the agent with room. Off, you pick each time. Turning it on warns that it may breach the vendor’s terms.', 'Off'],
+      ['Models', 'On an agent’s page: each of its models, with a switch that hides it from the model picker.', 'On'],
+    ],
+  },
+  {
+    title: 'Plugins',
+    line: 'Connect your tools to every agent, in all your projects or just some.',
+    more: ['plugins', 'Plugins'],
+    rows: [
+      ['Browse', 'MCP servers and skills to install, by category.', '—'],
+      ['MCP servers', 'Servers every agent can use, in every project or only some.', '—'],
+      ['Skills', 'Skills every agent can use, in every project or only some.', '—'],
+    ],
+  },
+  {
+    title: 'Routing',
+    line: 'Which models do which job, the rules every model follows, and how their work went. Changes apply to new work only.',
+    more: ['routing', 'Routing and models'],
+    rows: [
+      ['Jobs', 'Your agents start each worker on the job that fits. Each job tries its models in your order: the next runs only when one is out of quota or can’t run.', '—'],
+      ['Adversarial review', 'Another company’s agent tries to break work that needs it before you get it: a worker’s changes that touch build or dependency files, remove tests, are large, took many tries, that its author flags, or that a quick look by a small model finds sensitive (sign-in, secrets, permissions, money, user data); and each plan before it’s acted on. Small, ordinary changes, docs, lockfiles and generated files go through without one, and each result says why. One review, one fix turn, never a loop.', 'On'],
+      ['Images', 'Images your agents are asked to make or edit go to this model first, else to another that makes images.', 'Automatic'],
+      ['Rules', 'Every model Brigadier starts follows these.', '—'],
+      ['Your results', 'Per job, how much of each model’s work was merged and kept. Credited to the model that really ran.', '—'],
+    ],
+  },
+  {
+    title: 'Git',
+    more: ['git', 'Projects and git'],
+    rows: [['Write with', 'The model that writes a pull request’s title and message, and its commit’s, when you leave them empty.', 'Picked for you once an agent’s models are known']],
+  },
+  {
+    title: 'Computer use',
+    more: ['computer-use', 'Computer use'],
+    rows: [
+      ['Let sessions use apps on this Mac', 'Sessions, Chats and their workers can see and control apps in the background.', 'Off'],
+      ['Show cursor', 'A cursor shows where an agent clicks, types and scrolls. Your own pointer stays yours.', 'On'],
+      ['Web pages in Brigadier’s browser', 'Agents open web pages in Brigadier’s browser, not in yours, unless you name your browser in the chat.', 'On'],
+      ['Accessibility', 'Read what’s in app windows and use their controls. Shows whether it’s granted, with <strong>Grant…</strong> until it is, and <strong>Open System Settings</strong>.', '—'],
+      ['Screen Recording', 'See app windows, to check what happened. Once granted, <strong>Test screen access</strong> checks it.', '—'],
+    ],
+  },
+  {
+    title: 'Connections',
+    more: ['connections', 'Connections and relay'],
+    rows: [
+      ['Allow connections', 'Lets authorized devices, such as your phone, connect to Brigadier and control this computer remotely. The line under it says how phones can reach it now.', 'Off'],
+      ['Windows Firewall', 'Windows only, until allowed: phones on this Wi-Fi and on your tailnet can’t reach this computer until you allow it once. Brigadier’s relay works without it.', '—'],
+      ['Phones', 'Your paired phones, and <strong>Connect a phone</strong>. Each phone has <strong>Revoke access</strong>, its <strong>Activity</strong>, and five powers that each need a fresh Face ID: <strong>Shell</strong>, <strong>Permission level</strong>, <strong>Overnight</strong>, <strong>Settings and accounts</strong> and <strong>Paths outside projects</strong>.', 'Powers on'],
+      ['Away from home › Route', 'How the phone reaches this computer when it isn’t on the same Wi-Fi: <strong>Off</strong>, <strong>Brigadier’s relay</strong> or <strong>Tailscale</strong>. Shown once connections are allowed.', 'Off'],
+      ['Away from home › Notifications', 'Paired phones hear when a session needs you or is done, also with the relay off. Only your phone can read them. Shown once connections are allowed.', 'Off'],
+      ['Keep this Mac awake (Keep this computer awake)', 'Under <strong>Other settings</strong>: prevent sleep when this computer is plugged in and remote access is enabled.', 'Off'],
+    ],
+  },
+  {
+    title: 'Browser',
+    line: 'The built-in browser, where links open, and what it keeps.',
+    more: ['browser', 'Browser'],
+    rows: [
+      ['Profiles', 'Separate sign-ins for each part of your life, and which profile new sessions start on (<strong>New sessions start on</strong>). <strong>New profile</strong> adds one; <strong>Import…</strong> opens Import Browser Data.', '—'],
+      ['Open web links in', 'Where links in answers, search results and pull requests open: <strong>Brigadier’s browser</strong> or <strong>Your default browser</strong>.', 'Your default browser'],
+      ['Open local dev URLs in', 'Where localhost and other local development sites open, such as a running preview.', 'Brigadier’s browser'],
+      ['Browsing data', 'Clear the built-in browser’s cookies, site data and cache, with <strong>Clear browsing data</strong>.', '—'],
+    ],
+  },
+  {
+    title: 'Import Browser Data',
+    more: ['browser', 'Browser'],
+    rows: [['Import from your browser', 'Bring your profiles from another browser on this computer. Each one becomes its own profile here, so previews and agent tabs open already signed in. Safari, Arc and Dia are on Mac only; Windows and Linux import from Chrome, Edge, Brave and other Chromium browsers.', '—']],
+  },
+  {
+    title: 'Storage',
+    rows: [
+      ['Free up space', 'Finished workers’ build files and leftovers of archived chats (build files, temp files, and worktrees with nothing unmerged).', '—'],
+      ['Everything', 'Build files, worktrees, temp files, chat history, browser data and Brigadier’s programs.', '—'],
+      ['Largest chats', 'How much each chat and its workers take.', '—'],
+    ],
+  },
+  {
+    title: 'Archived',
+    more: ['sessions', 'Sessions'],
+    rows: [['Archived sessions and chats', 'Hidden from the sidebar; restore one to continue it.', '—']],
+  },
+];
+
+// The project's own settings (app/ui/src/projects/settings.tsx, app/shared/projects.ts), in its order.
+const project: Row[] = [
+  ['Name', 'What the sidebar calls it. Click its icon to change it.', '—'],
+  ['Folder', 'Where it is on this computer. A project with sessions can’t move; a new folder is asked about trust again.', '—'],
+  ['Repositories', 'For a folder that holds several repositories: the repositories in it. A session works on its own copies of the ones it needs.', '—'],
+  ['GitHub account', 'For a GitHub project: the account its pull requests and sessions use. Each of your <code>gh</code> logins says whether it can see the repository. Pushes over SSH use your SSH key.', '—'],
+  ['Browser profile', 'Its sessions’ browser tabs open signed in as this profile; a tab can still switch.', 'The default profile'],
+  ['Trust this folder', 'Agents work here, asking only as your permission level says; off, every session here asks first.', 'Asked the first time'],
+  ['Branch prefix', 'Starts each new session’s branch name; leave it empty for none.', '<code>brigadier/</code>'],
+  ['Secret files', 'Git-ignored files, such as <code>.env.local</code>, copied into every new session’s worktree and never shown.', 'None'],
+  ['Setup script', 'Runs in each new worktree before its first turn, only while the folder is trusted; saved when you click away.', 'None'],
+  ['Remove project', 'Takes it and its sessions out of Brigadier; the folder stays, with branches that hold unmerged work asked about first.', '—'],
+];
+---
+
+<Docs slug="settings">
+  <p>Open Settings with <kbd>⌘</kbd><kbd>,</kbd> or the <strong>Settings</strong> button at the foot of the sidebar. While it's open, the sidebar lists its pages, and <kbd>Esc</kbd> goes back.</p>
+  <p>The <strong>Search</strong> field above the pages finds a page by its name, or by a name it had before (Providers was Accounts, Usage and Switching; Routing was Who does what), and any row by the words of its label, its line or its section. Each row below uses the app's own label.</p>
+
+  <Callout title="Not on every system" tone="system">
+    <p><strong>Computer use</strong> is a Settings page on Mac only. <strong>Keep going with the lid closed</strong> shows on Mac and Linux, not Windows, and on Linux only where the system allows it.</p>
+  </Callout>
+
+  {
+    pages.map((p) => (
+      <>
+        <h2>
+          {p.title}
+          {p.title === 'Computer use' && ' (Mac only)'}
+        </h2>
+        {(p.line || p.more) && (
+          <p>
+            {p.line && <>{p.line} </>}
+            {p.more && (
+              <>
+                More in <DocLink to={p.more[0]}>{p.more[1]}</DocLink>.
+              </>
+            )}
+          </p>
+        )}
+        <div class="dtable">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Setting</th>
+                <th scope="col">What it does</th>
+                <th scope="col">Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              {p.rows.map(([label, what, given]) => (
+                <tr>
+                  <th scope="row">{label}</th>
+                  <td set:html={what} />
+                  <td>{given}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))
+  }
+
+  <h2>Project settings</h2>
+  <p>Each project has its own settings. Open them from the project's menu in the sidebar (<strong>Settings</strong>), by clicking the project's icon, or from a session's menu (<strong>Project settings</strong>). More in <DocLink to="git">Projects and git</DocLink>.</p>
+  <div class="dtable">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Setting</th>
+          <th scope="col">What it does</th>
+          <th scope="col">Default</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          project.map(([label, what, given]) => (
+            <tr>
+              <th scope="row">{label}</th>
+              <td set:html={what} />
+              <td set:html={given} />
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <Systems
+    mac="Every page. The notifications row is <strong>macOS notifications</strong>, and Connections says <strong>Keep this Mac awake</strong>."
+    windows="No Computer use page and no lid setting. The notifications row is <strong>Windows notifications</strong>; Connections may show <strong>Windows Firewall</strong> with <strong>Allow</strong>."
+    linux="No Computer use page. The notifications row is <strong>Desktop notifications</strong>, with no button. <strong>Keep going with the lid closed</strong> shows only where the system allows it."
+    iphone="The phone's Settings change many of the same rows on the computer it's connected to, while that phone's <strong>Settings and accounts</strong> power is on. Connections, Keyboard shortcuts, Import Browser Data and Archived are on the computer only."
+  />
+</Docs>

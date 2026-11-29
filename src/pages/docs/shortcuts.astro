@@ -1,0 +1,165 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+
+// Copied from the app's app/ui/src/shortcuts.json, in its order and groups: [name, line, where, keys].
+// Keys are the app's accelerators: CmdOrCtrl is ⌘ on Mac and Ctrl elsewhere; Ctrl is Control everywhere.
+type Shortcut = [string, string, string, string[]];
+const groups: { title: string; rows: Shortcut[] }[] = [
+  {
+    title: 'App',
+    rows: [
+      ['Settings', 'Open Settings', '', ['CmdOrCtrl+,']],
+      ['Keyboard shortcuts', 'Show every shortcut', '', ['CmdOrCtrl+/']],
+      ['Search', 'Search projects and sessions', '', ['CmdOrCtrl+K']],
+      ['New chat', 'Back to the new chat you last had open, as you left it', '', ['CmdOrCtrl+N']],
+      ['Open folder', 'Add a folder as a project', '', ['CmdOrCtrl+O']],
+      ['Toggle sidebar', 'Show or hide the sidebar', '', ['CmdOrCtrl+B']],
+      ['Back', 'Go back to the place shown before', '', ['CmdOrCtrl+[']],
+      ['Forward', 'Go forward again', '', ['CmdOrCtrl+]']],
+    ],
+  },
+  {
+    title: 'Sessions',
+    rows: [
+      ['Archive', 'Archive the open session, or the ones picked in the sidebar', '', ['CmdOrCtrl+Shift+A']],
+      ['Archive picked', 'Archive the sessions picked in the sidebar', '', ['CmdOrCtrl+Backspace']],
+      ['Undo archive', 'Bring back what was just archived', '', ['CmdOrCtrl+Z']],
+      ['Clear picked', 'Let go of the rows picked in the sidebar', 'In the sidebar', ['Esc']],
+      ['Rename', 'Rename the open session', '', ['CmdOrCtrl+Alt+R']],
+      ['Pin', 'Pin or unpin the open session', '', ['CmdOrCtrl+Alt+P']],
+      ['Next waiting session', 'Open the next session waiting on you', '', ['CmdOrCtrl+Alt+A']],
+    ],
+  },
+  {
+    title: 'Tabs and panels',
+    rows: [
+      ['New tab', 'Open a new tab in the session', '', ['CmdOrCtrl+T']],
+      ['New note', 'Write a new note in the project', '', ['CmdOrCtrl+Shift+N']],
+      ['Close tab', 'Close the tab in front; from Chat, leave the session', '', ['CmdOrCtrl+W']],
+      ['Close other tabs', 'Close every tab but Chat and the one in front', '', ['CmdOrCtrl+Alt+W']],
+      ['Close focused tab', 'Close the tab that has the keyboard in the tab strip', '', ['Backspace']],
+      ['Reopen closed tab', 'Bring back the last tab closed', '', ['CmdOrCtrl+Shift+T']],
+      ['Previous tab', 'Show the tab to the left', '', ['CmdOrCtrl+Shift+[', 'CmdOrCtrl+Alt+Left', 'Ctrl+Shift+Tab']],
+      ['Next tab', 'Show the tab to the right', '', ['CmdOrCtrl+Shift+]', 'CmdOrCtrl+Alt+Right', 'Ctrl+Tab']],
+      ['Show tab', '1 shows the chat, 2 to 8 the tabs after it, 9 the last', '', ['CmdOrCtrl+1–9']],
+      ['Switch browser profile', 'Put the tab in front and new tabs on profile 1 to 9', '', ['CmdOrCtrl+Alt+1–9']],
+      ['Terminal', 'Open a terminal tab', '', ['CmdOrCtrl+J', 'Ctrl+`']],
+      ['Toggle right panel', "Show or hide the session's files", '', ['CmdOrCtrl+Alt+B']],
+      ['Files', "Show or hide the session's files in the right panel", '', ['CmdOrCtrl+Shift+E']],
+    ],
+  },
+  {
+    title: 'Message box',
+    rows: [
+      ['Send', 'Send the message', 'In the composer', ['Enter']],
+      ['New line', 'Start a new line in the message', '', ['Shift+Enter']],
+      ['Steer', 'While an answer works, send the message into it now', 'In the composer', ['CmdOrCtrl+Enter', 'Alt+Enter']],
+      ['Start as a new session', 'Send the message as a new session in the background, and stay here', '', ['CmdOrCtrl+Alt+Enter']],
+      ['Edit queued message', 'In an empty field, take back the last queued message', '', ['Up']],
+      ['Model', 'Open or close the model picker', 'In the composer', ['CmdOrCtrl+.']],
+      ['Commands', 'Open the commands menu', '', ['/']],
+      ['Stop', 'Stop the reply that is running', '', ['Esc Esc']],
+    ],
+  },
+  {
+    title: 'Cards',
+    rows: [
+      ['Allow', 'Answer the request card in front with its main choice', 'On a request card', ['Enter']],
+      ['Decline', 'Turn down the request card in front', 'On a request card', ['Esc']],
+      ['Pick an answer', "Choose one of a question's answers by its number", '', ['1–9']],
+    ],
+  },
+  {
+    title: 'Find, files and mockups',
+    rows: [
+      ['Find', 'Find text in the chat, or in the file in front', '', ['CmdOrCtrl+F']],
+      ['Find next', 'Go to the next match in the chat', '', ['CmdOrCtrl+G']],
+      ['Find previous', 'Go to the previous match in the chat', '', ['CmdOrCtrl+Shift+G']],
+      ['Go to line', 'Jump to a line of the file in front', '', ['Ctrl+G']],
+      ['Comment', 'Add the comment on the picked lines', 'In a comment on a file', ['CmdOrCtrl+Enter']],
+      ['Send notes', 'Send the notes on the mockup, or build the variant you picked', "In a mockup's tab", ['CmdOrCtrl+Enter']],
+    ],
+  },
+];
+
+const ARROWS: Record<string, string> = { Up: '↑', Down: '↓', Left: '←', Right: '→' };
+const MAC_KEYS: Record<string, string> = { ...ARROWS, Enter: '⏎', Backspace: '⌫' };
+
+// One press as the app writes it: modifiers ⌃⌥⇧⌘ then the key on Mac; Ctrl, Alt, Shift then the key elsewhere.
+function keysOf(press: string, mac: boolean): string[] {
+  const parts = press.split('+');
+  const key = parts.pop()!;
+  const has = (m: string) => parts.includes(m);
+  const mods = mac
+    ? [has('Ctrl') && '⌃', has('Alt') && '⌥', has('Shift') && '⇧', has('CmdOrCtrl') && '⌘']
+    : [(has('Ctrl') || has('CmdOrCtrl')) && 'Ctrl', has('Alt') && 'Alt', has('Shift') && 'Shift'];
+  return [...mods.filter((m): m is string => Boolean(m)), (mac ? MAC_KEYS : ARROWS)[key] ?? key];
+}
+---
+
+<Docs slug="shortcuts">
+  <p>The same list is in the app: open Settings › <strong>Keyboard shortcuts</strong>, or press <kbd>⌘</kbd><kbd>/</kbd>. Its search finds a shortcut by the words of its name, its line or where it applies, or, with the keyboard button (<strong>Search by keystrokes</strong>), by the keys you press next; <kbd>Esc</kbd> cancels. Shortcuts can't be changed. Some keys do different things in different places; the <em>where</em> under a shortcut says where it applies.</p>
+  <p>Where a shortcut has more than one set of keys, any of them works. <kbd>⌃</kbd> is the Control key on a Mac.</p>
+
+  {
+    groups.map((g) => (
+      <>
+        <h2>{g.title}</h2>
+        <div class="dtable">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Action</th>
+                <th scope="col">What it does</th>
+                <th scope="col">Mac</th>
+                <th scope="col">Windows and Linux</th>
+              </tr>
+            </thead>
+            <tbody>
+              {g.rows.map(([name, line, where, chips]) => (
+                <tr>
+                  <th scope="row">{name}</th>
+                  <td>
+                    {line}
+                    {where && <em> ({where.toLowerCase()})</em>}
+                  </td>
+                  {[true, false].map((mac) => (
+                    <td>
+                      {chips.map((chip, i) => (
+                        <>
+                          {i > 0 && ' or '}
+                          {chip.split(' ').map((press, j) => (
+                            <>
+                              {j > 0 && ' '}
+                              {keysOf(press, mac).map((k, n) => (
+                                <>
+                                  {n > 0 && !mac && '+'}
+                                  <kbd>{k}</kbd>
+                                </>
+                              ))}
+                            </>
+                          ))}
+                        </>
+                      ))}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))
+  }
+
+  <h2>Steer or queue</h2>
+  <p><kbd>⌘</kbd><kbd>Enter</kbd> (or <kbd>⌥</kbd><kbd>Enter</kbd>) in the message box does the opposite of <strong>Follow-up behaviour</strong> in Settings › General. With the default, <strong>Queue</strong>, it steers. Set to <strong>Steer</strong>, the shortcut becomes <strong>Queue</strong>: "While an answer works, send the message to wait its turn". <DocLink to="composer">The message box</DocLink> has more on the queue.</p>
+
+  <Systems
+    windows="<kbd>Ctrl</kbd> takes the place of <kbd>⌘</kbd> and <kbd>Alt</kbd> of <kbd>⌥</kbd>. <strong>Find next</strong> and <strong>Go to line</strong> are both <kbd>Ctrl</kbd>+<kbd>G</kbd>: in the chat while Find is open it goes to the next match, in a file tab it goes to a line."
+    linux="The same keys as on Windows, <strong>Find next</strong> and <strong>Go to line</strong> both on <kbd>Ctrl</kbd>+<kbd>G</kbd> too."
+    iphone="No keyboard shortcuts: the phone's Settings leave the page out."
+  />
+</Docs>

@@ -1,0 +1,46 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Callout from '../../../components/docs/Callout.astro';
+import DocLink from '../../../components/docs/DocLink.astro';
+---
+
+<Docs slug="recipes/overnight-run">
+  <p>You have a job that will take hours and you'd rather not sit with it. Open the session that should do it, in a project you trust, and tell it the job. Overnight runs on the session you talk to, not on one of its workers.</p>
+
+  <Callout title="The night runs at Full access" tone="careful">
+    <p>Once you press Start night, the session works without asking, with unrestricted access to the internet and all your files. Brigadier refuses to start a night in a folder you haven't trusted, or on an agent that has no Full access.</p>
+  </Callout>
+
+  <h2>Steps</h2>
+  <ol class="steps">
+    <li>
+      <h3>Turn on Overnight</h3>
+      <p>Click the <strong>Overnight</strong> pill after the permission pill in the message box, or type <code>/overnight</code>. The agent reads what the job touches and asks everything still open in one round: what done means, part by part, and what it may do alone, such as push, open a PR or merge.</p>
+    </li>
+    <li>
+      <h3>Answer before you go</h3>
+      <p>The questions come as a <strong>Before you go</strong> card. Answer them, and add anything else in the message box (<strong>Anything else before you go?</strong>). When it has what it needs, it says <strong>That’s all I need</strong> and what it will do alone.</p>
+    </li>
+    <li>
+      <h3>Start night</h3>
+      <p>Press <strong>Start night</strong>. You can also start before answering everything: it picks what you skip and tells you in the morning.</p>
+    </li>
+    <li>
+      <h3>Look in, or come back</h3>
+      <p>A strip shows how long it has been working and how many parts are done. <strong>I’m back</strong> ends the night.</p>
+    </li>
+    <li>
+      <h3>Read Good morning</h3>
+      <p>The <strong>Good morning</strong> card lists what's <strong>Done, with proof</strong>, what's <strong>Not done</strong> and why, and what was <strong>Decided for you</strong>. A button beside a part left or a decision puts a follow-up in the message box for you to send. <strong>Review changes</strong> opens the night's diff.</p>
+    </li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <ul>
+    <li>The list of parts is fixed once the night starts. The agent is told never to wait for you in the night: it decides each choice itself and records it under Decided for you.</li>
+    <li>A part counts as done only on a reviewer's run that found nothing, at the commit the branch is at.</li>
+    <li>The computer stays awake through the night, whatever <strong>Keep the computer awake</strong> says. Closing a laptop's lid still sleeps it unless <strong>Keep going with the lid closed</strong> is on (Mac and Linux).</li>
+  </ul>
+
+  <p>More in <DocLink to="overnight">Overnight</DocLink> and <DocLink to="permissions">Permissions and questions</DocLink>.</p>
+</Docs>

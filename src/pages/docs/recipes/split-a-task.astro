@@ -1,0 +1,46 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import DocLink from '../../../components/docs/DocLink.astro';
+---
+
+<Docs slug="recipes/split-a-task">
+  <p>You have a change with parts that don't depend on each other: say, an API endpoint, the screen that calls it, and its tests. One session can lead it and hand the parts to workers that run side by side. You need a git project. Trust it, or every session there asks before edits and commands.</p>
+
+  <h2>Steps</h2>
+  <ol class="steps">
+    <li>
+      <h3>Ask for the whole change</h3>
+      <p>Describe every part in one message. A session does small jobs itself and starts workers for parts that can run in parallel or take long. If you want workers, say so ("use workers for each part"): your word wins over its own rule.</p>
+    </li>
+    <li>
+      <h3>Watch the workers</h3>
+      <p>While they work, the workers strip above the message box shows them: one worker as its own row with what it's doing, two or more folded into a count you click to list them. Click a worker to open it in its own tab, read it live and message it. With two or more, <strong>Pause all</strong> and an ✕ that ends them all sit beside the count; their work stays on their branches.</p>
+    </li>
+    <li>
+      <h3>Workers merge their parts</h3>
+      <p>Each worker commits on its own branch and merges it into the session's branch with plain <code>git merge</code>.</p>
+    </li>
+    <li>
+      <h3>Let the review run</h3>
+      <p>When a worker ends with commits that need it, <strong>Adversarial review</strong> has another company's agent try to break them. The worker gets the findings for one fix turn. Then its result goes to the session, once.</p>
+    </li>
+    <li>
+      <h3>Review the changes</h3>
+      <p>In the summary card at the top of the chat, click the branch row under <strong>Changes</strong> to open Review. It starts on <strong>Last turn</strong>; other scopes show the uncommitted changes or the whole branch. A comment on lines waits as a chip above the message box and goes to the session with your next message.</p>
+    </li>
+    <li>
+      <h3>Open a pull request</h3>
+      <p>On a GitHub project, in the branch row's ⋯ menu choose <strong>Create pull request</strong>. If there are local changes, <strong>Commit and push local changes</strong> is ticked; then press <strong>Create PR</strong> or <strong>Create draft PR</strong>.</p>
+    </li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <ul>
+    <li>Each worker has its own worktree off the session's branch, so parts don't edit the same checkout.</li>
+    <li>A worker's questions go to the session's agent, not to you, so you aren't asked about each part.</li>
+    <li>Up to 6 workers run at once by default; change it with <strong>Workers at once</strong> in Settings › Configuration.</li>
+    <li>The review is one review, one fix turn, never a loop. Small, ordinary changes go through without one.</li>
+  </ul>
+
+  <p>More in <DocLink to="workers">Workers</DocLink>, <DocLink to="review">Changes and review</DocLink> and <DocLink to="pull-requests">Pull requests</DocLink>.</p>
+</Docs>
