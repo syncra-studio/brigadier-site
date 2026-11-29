@@ -20,6 +20,7 @@ import {
   chapters,
   workspace,
   more,
+  moreShots,
   trust,
   roadmap,
   faq,
@@ -233,10 +234,13 @@ const sizes = {
       <ul class="more-grid">
         {
           more.map(([icon, title, body]) => (
-            <li class="more-item">
-              <Icon name={icon} size={20} />
-              <h3>{title}</h3>
-              <p>{body}</p>
+            <li class:list={['more-item', moreShots[title] && 'more-lead']}>
+              <div class="more-text">
+                <Icon name={icon} size={20} />
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+              {moreShots[title] && <Visual name={moreShots[title].name} alt={moreShots[title].alt} sizes="(min-width: 1000px) 760px, calc(100vw - 40px)" class="more-shot" />}
             </li>
           ))
         }
@@ -941,6 +945,26 @@ const sizes = {
     padding: 22px;
     border-radius: 18px;
     background: var(--card);
+  }
+
+  .more-text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .more-lead {
+    grid-column: 1 / -1;
+    gap: 22px;
+  }
+
+  @media (min-width: 1000px) {
+    .more-lead {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      align-items: center;
+      gap: 40px;
+    }
   }
 
   .more-item :global(svg) {

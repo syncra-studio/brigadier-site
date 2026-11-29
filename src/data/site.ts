@@ -61,7 +61,7 @@ export const hero = {
   },
   phone: {
     name: 'phone-02',
-    alt: 'The Brigadier iPhone app showing the same session, with an approval card to answer.',
+    alt: 'The Brigadier iPhone app on the same session, Search results empty state: the lead’s plan for its two workers, both done and merging, and one approval to answer, Terminal, Run the tests, node --test, with Deny, Allow for this session and Allow once. The composer is at Ask, on Opus 5.5 High.',
   },
   howTitle: 'Say it. Watch it work.\nGet it back in your branch.',
   workspaceTitle: 'A terminal and notes\nyour agents can read.',
@@ -323,6 +323,11 @@ export const workspace = [
     alt: 'A project note open beside the composer, where the message @-mentions it.',
   },
 ] as const;
+
+/** A "much more" card that has a real shot leads the grid, full width, with it. */
+export const moreShots: Readonly<Record<string, Shot>> = {
+  Notifications: { name: 'desk-28', alt: 'Settings › General, Notifications: Notifications aren’t on yet, with Allow; Notify when a session finishes, In the background; When something needs you, on; Play a sound, on; macOS notifications, set in System Settings.' },
+};
 
 export const more = [
   ['bell', 'Notifications', 'A question for you, an approval, a mockup to pick, done, an error or a usage limit, with a badge counting the sessions that need you. Click one to open its session.'],
