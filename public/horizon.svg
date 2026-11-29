@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3600" height="2300" viewBox="0 0 3600 2300">
+  <defs>
+    <radialGradient id="a"><stop stop-color="#777b81" stop-opacity=".25"/><stop offset=".36" stop-color="#45494f" stop-opacity=".12"/><stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b"><stop stop-color="#c9cbd0" stop-opacity=".45"/><stop offset=".42" stop-color="#686b72" stop-opacity=".13"/><stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="edge"><stop stop-color="#0a0a0a"/><stop offset=".3" stop-color="#62656a"/><stop offset=".5" stop-color="#b8bbbf"/><stop offset=".7" stop-color="#62656a"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+  </defs>
+  <path fill="#0a0a0a" d="M0 0h3600v2300H0z"/>
+  <ellipse cx="1800" cy="1680" rx="1790" ry="850" fill="url(#a)"/>
+  <ellipse cx="1800" cy="1690" rx="1530" ry="240" fill="url(#b)"/>
+  <path d="M0 2050Q1800 1290 3600 2050V2300H0Z" fill="#0a0a0a"/>
+  <path d="M0 2050Q1800 1290 3600 2050" fill="none" stroke="url(#edge)" stroke-opacity=".5" stroke-width="1.5"/>
+</svg>
