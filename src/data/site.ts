@@ -85,11 +85,9 @@ export const links = {
 export const requirements =
   'macOS 14 Sonoma or later, Apple silicon or Intel, signed and notarized · Windows or Linux, x64 · Computer use on Mac only · Needs a supported coding CLI';
 
-// Every sentence below is traced to brigadier's origin/main in the run's claims list.
-
 export const hero = {
   pill: `${VERSION_LABEL} · Mac, Windows and Linux · iPhone app coming to the App Store`,
-  // The h1: the landing puts the mark before its last word (D147). The sub is one string (D151, D152).
+  // The h1: the landing puts the mark before its last word. The sub is one string.
   title: 'Meet Brigadier',
   sub: 'Your coding agents, working as a brigade. A session splits big jobs across workers, then runs an adversarial review of their risky changes.',
   desk: {

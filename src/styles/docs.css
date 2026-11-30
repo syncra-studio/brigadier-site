@@ -1,7 +1,7 @@
 /* The docs: top bar, map, article, "On this page", search. Docs-only; the site's tokens are in global.css. */
 
 /* The top bar: the landing's floating glass pill (.glass-bar in global.css). The bar and the grid have every page's
-   edges (.wrap: --max, --pad) (D153). */
+   edges (.wrap: --max, --pad). */
 .dtop {
   position: sticky;
   top: 10px;
@@ -17,7 +17,7 @@
   gap: 16px;
   padding: 7px 7px 7px 18px;
 }
-/* The brand: the logo and name link to the landing (D159); the Docs suffix beside it is plain text. */
+/* The brand: the logo and name link to the landing; the Docs suffix beside it is plain text. */
 .dbrand {
   display: inline-flex;
   align-items: center;

@@ -39,7 +39,7 @@ const nav = [
 ] as const;
 
 const lines = (t: string) => t.split('\n');
-// The h1 is "Meet [mark] Brigadier": the mark goes before its last word (D147). The sub's first sentence is kept whole (D152).
+// The h1 is "Meet [mark] Brigadier": the mark goes before its last word. The sub's first sentence is kept whole.
 const titleName = hero.title.split(' ').at(-1)!;
 const titleStart = hero.title.slice(0, -titleName.length).trim();
 const [subLead, ...subRest] = hero.sub.split(/(?<=\.) /);
@@ -102,7 +102,6 @@ const phoneShots = [
 ] as const;
 
 // Overnight, as a night in three steps: its body's three sentences, each with its scene.
-// The first two scenes are stand-ins (the step's mascot on a soft card) until the remastered ones replace the files (D125).
 const overnight = chapters.find((c) => c.id === 'overnight')!;
 const nightScene = ['scene-overnight-before', 'scene-overnight-night', 'scene-dawn'];
 const nightLabel = ['Before you go', 'Through the night', 'In the morning'];
@@ -271,7 +270,7 @@ const jsonLd = [
           </>
         );
 
-        // Mobile: Sessions large in front, the other three around it at depth, then every bullet in a compact list (D135, D137).
+        // Mobile: Sessions large in front, the other three around it at depth, then every bullet in a compact list.
         if (c.layout === 'phones')
           return (
             <section id={c.id} class="phones wrap" aria-labelledby={`${c.id}-title`}>
@@ -645,7 +644,7 @@ const jsonLd = [
     margin-top: 10px;
   }
 
-  /* As wide as the page's content (.wrap) at every width (D146). */
+  /* As wide as the page's content (.wrap) at every width. */
   .nav {
     display: flex;
     align-items: center;
@@ -789,7 +788,7 @@ const jsonLd = [
     }
   }
 
-  /* The hero's own pause control (WCAG 2.2.2): small, on its frame, not in the nav (D21, D22). */
+  /* The hero's own pause control (WCAG 2.2.2): small, on its frame, not in the nav. */
   .stage-pause {
     position: absolute;
     z-index: 2;
@@ -850,7 +849,7 @@ const jsonLd = [
     line-height: 1.55;
   }
 
-  /* Two lines from 700px up; narrower, the sub breaks after its first sentence (D152). */
+  /* Two lines from 700px up; narrower, the sub breaks after its first sentence. */
   @media (max-width: 699px) {
     .hero-lead {
       display: block;
@@ -1822,7 +1821,7 @@ const jsonLd = [
     font-size: 13px;
   }
 
-  /* Reveals (D134): every section's head rises in, then its content, a step behind each other. Scroll-driven, so no script;
+  /* Reveals: every section's head rises in, then its content, a step behind each other. Scroll-driven, so no script;
      off under reduced motion and Pause; without animation-timeline everything just shows. Opacity and transform only, so nothing moves the layout.
      Each element runs on its own view() timeline, over a fixed 200px of scroll that starts --i x 40px late. */
   :global(:is(.proof, .center-head, .index ul, .how-steps, .row-head, .ws-grid, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(2)) {

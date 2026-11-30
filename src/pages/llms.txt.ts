@@ -7,7 +7,7 @@ import { site, links, downloads, BREW, VERSION, requirements, faq, chapters, wor
 import { SITE_MODE } from '../../site-mode.mjs';
 import { docGroups, docHref } from '../data/docs';
 
-// Full mode only: coming-soon keeps today's DMG link until the site launches [D214].
+// Full mode only: coming-soon keeps today's DMG link until the site launches.
 const dl = `- [Download for Mac, Apple silicon](${downloads.macArm})
 - [Download for Mac, Intel](${downloads.macIntel})
 - [Download for Windows](${downloads.windows})

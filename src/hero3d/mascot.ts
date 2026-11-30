@@ -6,7 +6,7 @@ import {
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 
-// The cast (variant b): lead = Starred chevron, then Anchor, Cog, Star, Crown, in the app's --color-glyph-5/7/6/1/4.
+// The cast: lead = Starred chevron, then Anchor, Cog, Star, Crown, in the app's --color-glyph-5/7/6/1/4.
 export const colors = [0xf0b135, 0xf87966, 0x4ba3f7, 0xb58bf9, 0x68cb6e];
 
 // Each worker's glyph from the app's worker-glyphs.tsx on its 16-unit grid: [base (45% tone), mark (full tone)].
@@ -45,7 +45,7 @@ const outline = (profile: number[][], points: number) => new CatmullRomCurve3(pr
   .getPoints(points).map(p => new Vector2(Math.max(0, p.x), p.y));
 const turned = (profile: number[][], points = 56) => new LatheGeometry(outline(profile, points), 64);
 
-// The flared coat, in cast-sheet units (1 = 200 px of cast-lineup.png): hem at .52, narrowing to the kepi at 1.8.
+// The flared coat, in cast-sheet units (1 = 200 px of the cast sheet): hem at .52, narrowing to the kepi at 1.8.
 const profile = [[0, .46], [.56, .46], [.66, .5], [.665, .56], [.64, .78], [.58, 1.08], [.49, 1.44], [.4, 1.66], [.31, 1.8], [.2, 1.86], [0, 1.88]];
 // The coat's radius at a height, read off the same smooth outline the lathe turns (above the hem).
 const flank = outline(profile, 400).filter(p => p.y > .56);
