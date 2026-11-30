@@ -1,9 +1,11 @@
 // llms.txt (https://llmstxt.org): a plain-markdown summary of the site for AI
-// assistants, built from the same data as the page.
+// assistants, built from the same data as the page. Every docs page is listed from
+// src/data/docs.ts (only pages whose file exists), linking its Markdown twin
+// (scripts/docs-md.mjs).
 import type { APIRoute } from 'astro';
 import { site, links, downloads, BREW, VERSION, requirements, faq, chapters, workspace, more } from '../data/site';
 import { SITE_MODE } from '../../site-mode.mjs';
-import { docHref, docPages } from '../data/docs';
+import { docGroups, docHref } from '../data/docs';
 
 // Full mode only: coming-soon keeps today's DMG link until the site launches [D214].
 const dl = `- [Download for Mac, Apple silicon](${downloads.macArm})
@@ -17,23 +19,32 @@ export const GET: APIRoute = () => {
 
 > ${site.description}
 
-${site.name} is a desktop app for Mac, Windows and Linux (version ${VERSION}). It runs the official coding CLIs you already use, under your own logins. Every session can bring a brigade of workers, each in its own git worktree, which merge back into the session's branch, and a second company's model reviews the workers' risky changes. It is free and open source under the MIT license, with no account and no telemetry; an optional relay, end-to-end encrypted, lets the iPhone app (coming to the App Store) reach your computer.
+${site.name} is a desktop app for Mac, Windows and Linux (version ${VERSION}). It runs the official coding CLIs you already use, under your own logins. Every session can bring a brigade of workers, each in its own git worktree, which merge back into the session's branch, and, when you have a second company's CLI, its model reviews the workers' risky changes. It is free and open source under the MIT license, with no account and no telemetry; an optional relay, end-to-end encrypted, lets the phone app (coming to the App Store) reach your computer.
 
-Features: ${chapters.map((c) => c.eyebrow).join(', ')}, ${workspace.map((w) => w.title).join(', ')}, ${more.map(([, t]) => t).join(', ')}. Details in llms-full.txt.
+Features: ${chapters.map((c) => c.eyebrow).join(', ')}, ${workspace.map((w) => w.title).join(', ')}, ${more.map(([, t]) => t).join(', ')}.${SITE_MODE === 'full' ? ' Details in llms-full.txt.' : ''}
 
 - Install on a Mac: \`${BREW}\`, or a download below.
 - Requirements: ${requirements}.
 
-## Links
-
-${SITE_MODE === 'full' ? `- [Full page as markdown](${site.url}/llms-full.txt): everything on brigadier.sh in one file\n` : ''}${SITE_MODE === 'full' ? dl : `- [Download the DMG](${links.dmg})`}
-- [Source code on GitHub](${links.repo})
-${docPages.map((p) => `- [Docs: ${p.title}](${site.url}${docHref(p.slug)}): ${p.lead}`).join('\n')}
-- [Releases](${links.releases})
-
-## FAQ
+### Questions
 
 ${faq.map(([q, a]) => `- **${q}** ${a}`).join('\n')}
+
+${docGroups
+  .map((g) => `## Docs: ${g.title}\n\n${g.pages.map((p) => `- [${p.title}](${site.url}${docHref(p.slug)}.md): ${p.lead}`).join('\n')}`)
+  .join('\n\n')}
+
+## Download
+
+${SITE_MODE === 'full' ? dl : `- [Download the DMG](${links.dmg})`}
+- [Source code on GitHub](${links.repo})
+- [Releases](${links.releases})
+
+## Site
+
+${SITE_MODE === 'full' ? `- [Everything in one file](${site.url}/llms-full.txt): the landing page and every docs page as Markdown\n- [Landing page](${site.url}/index.md): the home page as Markdown\n` : ''}- [Relay](${site.url}/relay): the phone's end-to-end encrypted relay, its allowance and limits
+- [Privacy policy](${site.url}/privacy): what the relay, notifications and the phone app see and keep
+- [Terms](${site.url}/terms): the terms for the relay, notifications and the phone app
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

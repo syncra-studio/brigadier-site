@@ -1,5 +1,30 @@
-# Brigadier welcomes search engines and AI assistants.
+# Brigadier welcomes search engines and AI assistants. Everything here is public.
+# For language models: https://brigadier.sh/llms.txt (every docs page also has a .md twin).
+
 User-agent: *
+Allow: /
+
+# Named so it's plain they're welcome: search engines, and AI search, training and assistant crawlers.
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckDuckBot
+User-agent: DuckAssistBot
+User-agent: YandexBot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Meta-ExternalAgent
+User-agent: Amazonbot
+User-agent: MistralAI-User
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://brigadier.sh/sitemap-index.xml

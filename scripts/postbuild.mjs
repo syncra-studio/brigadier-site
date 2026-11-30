@@ -38,7 +38,13 @@ const preloads = [...home.matchAll(/<link rel="preload" href="([^"]+)" as="font"
   ([, href, type]) => `<${href}>; rel=preload; as=font; type=${type}; crossorigin`,
 );
 
-if (SITE_MODE === 'coming-soon') rmSync(join(dist, 'llms-full.txt'), { force: true });
+if (SITE_MODE === 'coming-soon') for (const f of ['llms-full.txt', 'index.md']) rmSync(join(dist, f), { force: true });
+
+// Each Markdown twin names its page as canonical, so search engines index the page, not the twin.
+const twins = readdirSync(dist, { recursive: true })
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => `/${f}\n  Link: <${new URL(f === 'index.md' ? '/' : `/${f.slice(0, -3)}`, 'https://brigadier.sh').href}>; rel="canonical"`)
+  .join('\n\n');
 
 const headers = `/*
   Content-Security-Policy: ${csp}${IS_PRODUCTION ? '' : '\n  X-Robots-Tag: noindex'}
@@ -68,6 +74,12 @@ ${preloads.length ? `/\n  Link: ${preloads.join(', ')}\n\n` : ''}/_astro/*
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+${twins}
 
 /site.webmanifest
   Content-Type: application/manifest+json

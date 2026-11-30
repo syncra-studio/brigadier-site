@@ -1,4 +1,4 @@
-// The whole landing page as markdown, for AI assistants and agents.
+// The landing page as Markdown (/index.md), for AI assistants and agents. scripts/docs-md.mjs adds the docs to it for /llms-full.txt.
 import type { APIRoute } from 'astro';
 import {
   site, links, downloads, BREW, VERSION, requirements, hero, proof, steps, chapters, workspace, more, trust, roadmap, faq, cta,
@@ -7,7 +7,7 @@ import {
 const oneLine = (t: string) => t.replace(/\n/g, ' ');
 
 export const GET: APIRoute = () => {
-  const body = `# ${site.name}: ${oneLine(hero.title)}
+  const body = `# ${site.title}
 
 > ${hero.sub}
 
@@ -40,7 +40,7 @@ ${more.map(([, t, b]) => `- **${t}**: ${b}`).join('\n')}
 
 ## Privacy and trust: Your computer. Your logins. Nothing else.
 
-Brigadier is a desktop app, not a service: the only hosted part is the optional relay for your iPhone. It drives the coding CLIs already on your computer and keeps everything else out of the loop.
+Brigadier is a desktop app, not a service: the only hosted part is the optional relay for your phone. It drives the coding CLIs already on your computer and keeps everything else out of the loop.
 
 ${trust.map(([, t, b]) => `- **${t}**: ${b}`).join('\n')}
 
@@ -62,5 +62,5 @@ ${cta.body}
 
 ${cta.next} Get started: ${links.docs}/get-started
 `;
-  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  return new Response(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
 };
