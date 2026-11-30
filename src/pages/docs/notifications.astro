@@ -7,24 +7,24 @@ import Systems from '../../components/docs/Systems.astro';
 ---
 
 <Docs slug="notifications">
-  <p>Brigadier tells you when a session needs an answer or has finished: on the computer through the system's notifications, and on a paired iPhone through push notifications. Each has its own settings.</p>
+  <p>Brigadier tells you when a session needs an answer or has finished: on the computer through the system's notifications, and on a paired phone through push notifications. Each has its own settings.</p>
 
   <h2>On the computer</h2>
   <p>A notification comes when a session has:</p>
   <ul>
     <li><strong>A question for you</strong>, is <strong>Awaiting approval</strong>, has <strong>A mockup to pick from</strong>, or says <strong>Sign-in needed</strong>;</li>
     <li>finished: the session's title, with what it says or <strong>Done</strong>;</li>
-    <li>stopped: <strong>Stopped with an error</strong>, or, at a usage limit with a known reset and <strong>Carry on when a limit resets</strong> on, <strong>Usage limit</strong> and when it resets.</li>
+    <li>stopped: <strong>Stopped with an error</strong>, or, at a usage limit with a known reset and Settings › Providers › <strong>At a usage limit</strong> on <strong>Wait, then carry on</strong>, <strong>Usage limit</strong> and when it resets.</li>
   </ul>
   <p>Click one to open its session. None comes for an archived session, for the session on screen while Brigadier's window has focus, or for a chat beside a note.</p>
 
   <h2>Settings</h2>
-  <Shot name="desk-28" alt="Settings › General › Notifications: Notifications aren't on yet with Allow, Notify when a session finishes set to In the background, When something needs you and Play a sound on, and macOS notifications with Notification settings…." />
+  <Shot name="desk-28" alt="Settings › General › Notifications: Notifications aren't on yet with Allow, Notify when a session finishes set to In the background, When something needs you and Play a sound on, Sound set to Funk, and macOS notifications with Notification settings…." />
   <p>Settings › General › Notifications:</p>
   <ul>
     <li><strong>Notify when a session finishes</strong>: <strong>In the background</strong> (the default: only while Brigadier isn't the app in front), <strong>Always</strong> or <strong>Never</strong>.</li>
     <li><strong>When something needs you</strong>: approvals and questions waiting for your answer. On by default.</li>
-    <li><strong>Play a sound</strong>: the system's notification sound with each one. On by default.</li>
+    <li><strong>Play a sound</strong>: a sound with each one. On by default. On a Mac, <strong>Sound</strong> picks it: one of macOS's own (Funk by default) or a file of yours; elsewhere it's the system's notification sound.</li>
   </ul>
   <p>On a first run, a <strong>Notifications aren't on yet</strong> row has <strong>Allow</strong>. If the system blocks them, <strong>Notifications are off</strong> says where to turn them on.</p>
   <p>The Dock, taskbar or launcher also marks when sessions need you (see the end of this page).</p>
@@ -33,12 +33,12 @@ import Systems from '../../components/docs/Systems.astro';
     <p>The app sends desktop notifications, not the background service, so none arrive while Brigadier isn't running. Your sessions keep working meanwhile.</p>
   </Callout>
 
-  <h2>On your iPhone</h2>
+  <h2>On your phone</h2>
   <p>A paired phone hears when a session needs you, is done, or stopped with an error. On iOS 17 or later each shows the session's title and <strong>Needs you</strong>, <strong>Done</strong> or <strong>Stopped with an error</strong>.</p>
   <ol class="steps">
     <li>
       <h3>Turn them on, on the computer</h3>
-      <p>In Settings › Connections, under <strong>Away from home</strong>, turn on <strong>Notifications</strong>. It's off by default. <strong>Allow connections</strong> must be on too.</p>
+      <p>In Settings › Connections, under <strong>More</strong> (shown once a phone is paired), turn on <strong>Notifications</strong>. It's off by default. <strong>Allow phones to connect</strong> must be on too.</p>
     </li>
     <li>
       <h3>Allow them on the phone</h3>

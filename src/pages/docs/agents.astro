@@ -71,21 +71,20 @@ import Systems from '../../components/docs/Systems.astro';
   <p>On an agent's page, each account shows every limit it has (<strong>5-hour</strong>, <strong>Weekly</strong>, and for Claude Code <strong>Weekly · Opus</strong> and the like) with when it resets. Usage refreshes every few minutes while the page is open.</p>
 
   <h2>At a usage limit</h2>
-  <p>Three settings decide what happens. <strong>Carry on when a limit resets</strong> and <strong>Switch to another agent automatically</strong> are at the top of Providers; <strong>Switch accounts automatically</strong> is on each agent's page.</p>
+  <p>Two settings decide what happens. <strong>At a usage limit</strong> is at the top of Providers; <strong>Switch accounts automatically</strong> is on each agent's page.</p>
   <div class="dtable"><table>
     <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td><strong>Carry on when a limit resets</strong></td><td>On</td><td>A chat stopped at a usage limit carries on by itself a minute after the limit resets. Off, it waits for you.</td></tr>
+      <tr><td><strong>At a usage limit</strong></td><td>Wait, then carry on</td><td>What work does once every account of an agent is at its limit. <strong>Wait, then carry on</strong>: a chat stopped at a limit carries on by itself a minute after it resets. <strong>Wait for me</strong>: it stays stopped until you carry on. <strong>Switch to another agent</strong>: work carries on with another agent.</td></tr>
       <tr><td><strong>Switch accounts automatically</strong></td><td>Off, per agent</td><td>At a usage limit, work moves on to the next signed-in account of the agent with room. Off, you pick each time.</td></tr>
-      <tr><td><strong>Switch to another agent automatically</strong></td><td>Off</td><td>When every account of an agent is at its limit, work carries on with another agent. Off, it waits for the limit to reset.</td></tr>
     </tbody>
   </table></div>
-  <p>Carrying on needs the setting enabled and a reset time from the agent. It doesn't apply to workers or to a night's work.</p>
+  <p>Carrying on needs <strong>Wait, then carry on</strong> and a reset time from the agent. It doesn't apply to workers or to a night's work.</p>
   <p>With switching off, the limit shows as a row in the chat with <strong>Switch to</strong> each other signed-in account of that agent, so moving on is one click you choose.</p>
 
   <Callout title="Switching at a limit may breach a vendor's terms" tone="careful">
     <p>Turning on <strong>Switch accounts automatically</strong> asks first: "Switching Claude Code accounts automatically to keep working past a usage limit may breach Anthropic's terms. You turn it on at your own risk." (The agent and company are named for each.)</p>
-    <p>Turning on <strong>Switch to another agent automatically</strong> warns that "the conversation goes to another vendor's agent", naming the agents it could go to, "and that agent sees the whole thread, including what it read. You turn it on at your own risk."</p>
+    <p>Picking <strong>Switch to another agent</strong> in <strong>At a usage limit</strong> warns that "the conversation goes to another vendor's agent", naming the agents it could go to, "and that agent sees the whole thread, including what it read. You turn it on at your own risk."</p>
   </Callout>
 
   <p>Which agent and model each job gets is set in <DocLink to="routing">Routing and models</DocLink>.</p>

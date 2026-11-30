@@ -8,7 +8,7 @@ import Systems from '../../components/docs/Systems.astro';
 <Docs slug="routing">
   <p>You pick the model for the chats you start. For the workers a session starts, Settings › Routing decides: each kind of work is a job, and each job has your list of models to try in order. Changes apply to new work only.</p>
 
-  <Shot name="desk-15" alt="Settings › Routing: the list of jobs, with Write code open on its ordered list of models and efforts, and Adversarial review on below." />
+  <Shot name="desk-15" alt="Settings › Routing: the list of jobs, with Write code open on its ordered list of models and efforts, then Review and Images below it." />
 
   <h2>Jobs</h2>
   <p>Brigadier starts with these jobs. Each has a line your agents read to pick the one that fits.</p>
@@ -21,13 +21,14 @@ import Systems from '../../components/docs/Systems.astro';
       <tr><td><strong>Plan and orchestrate</strong></td><td>Planning or designing a change, splitting it into jobs and leading the workers.</td></tr>
       <tr><td><strong>Quick actions</strong></td><td>Fast, small steps: computer use, a lookup, a one-line edit.</td></tr>
       <tr><td><strong>Review</strong></td><td>Adversarial reviews: try to break code or a plan.</td></tr>
+      <tr><td><strong>Images</strong></td><td>Making or editing images, when your agent has no image tool of its own.</td></tr>
     </tbody>
   </table></div>
   <ul>
     <li>A job's header shows what it would run now. Open it to see its models, each with its quota or why it can't run.</li>
     <li>Drag a model by its grip, or focus it and press <kbd>↑</kbd> <kbd>↓</kbd>, to change the order. Each place has its model and effort (<strong>Default</strong> is the model's own). <strong>Add model</strong> adds one; <strong>Remove</strong> takes one out.</li>
     <li>The pencil (<strong>Edit job</strong>) changes its <strong>Name</strong> and <strong>Use this for</strong> line. <strong>New job</strong> adds your own; <strong>Delete job</strong> removes one.</li>
-    <li><strong>Review</strong> can't be renamed or deleted: Adversarial review runs on it by its name.</li>
+    <li><strong>Review</strong> and <strong>Images</strong> can't be renamed or deleted: Adversarial review and image work run on them by their names. Only models that make images can be added to Images.</li>
   </ul>
 
   <h2>How a worker picks its model</h2>
@@ -74,7 +75,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>Small, ordinary changes, docs, lockfiles and generated files go through without one, and each result says why. One review, one fix pass, then the session reports what is left; it never loops. The line under the switch says which agents' plans can be reviewed.</p>
 
   <h2>Images</h2>
-  <p>Images your agents are asked to make or edit go to the model you pick in <strong>Images</strong> first, else to another that makes images. <strong>Automatic</strong> lets Brigadier choose.</p>
+  <p>Images your agents are asked to make or edit go to the <strong>Images</strong> job: only models that make images, tried in your order. Until you change it, it lists each agent's first model that makes images.</p>
 
   <h2>The model picker</h2>
   <p>In the message box, the model button, or <kbd>⌘</kbd><kbd>.</kbd>, opens the picker:</p>
@@ -96,6 +97,6 @@ import Systems from '../../components/docs/Systems.astro';
     mac="Everything on this page."
     windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
     linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
-    iphone="Settings › Routing shows each job with its models in order and what it runs now. You can answer offers (Use it, Not now, Don't offer again), switch Adversarial review, pick where images go, remove rules and read Your results. Reordering, adding a job, a model or a rule, and renaming a job are on the computer. The phone's model picker has search, favorites, effort and Fast."
+    iphone="Settings › Routing shows each job with its models in order and what it runs now. You can answer offers (Use it, Not now, Don't offer again), switch Adversarial review, remove rules and read Your results. Reordering, adding a job, a model or a rule, and renaming a job are on the computer. The phone's model picker has search, favorites, effort and Fast."
   />
 </Docs>

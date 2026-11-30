@@ -13,11 +13,13 @@ const pages: Page[] = [
   {
     title: 'General',
     rows: [
+      ['Your name', 'What Brigadier calls you.', '—'],
       ['Chat layout', 'Centered with your messages in bubbles, or stacked across the panel: <strong>Bubbles</strong> or <strong>Stacked</strong>.', 'Bubbles'],
       ['Follow-up behaviour', 'What a message sent while an agent works does: <strong>Queue</strong> or <strong>Steer</strong>. <kbd>⌘</kbd><kbd>Enter</kbd> (<kbd>Ctrl</kbd><kbd>Enter</kbd> on Windows and Linux) does the other for one message.', 'Queue'],
       ['Notify when a session finishes', 'A notification when a chat or session is done: <strong>In the background</strong> (only while Brigadier isn’t the app in front), <strong>Always</strong> or <strong>Never</strong>.', 'In the background'],
       ['When something needs you', 'Approvals and questions waiting for your answer.', 'On'],
-      ['Play a sound', 'The system’s notification sound with each notification.', 'On'],
+      ['Play a sound', 'A sound with each notification: on a Mac the one picked under <strong>Sound</strong>, elsewhere the system’s notification sound.', 'On'],
+      ['Sound', 'Mac only: one of macOS’s own sounds, or a sound file of yours with <strong>Choose a file…</strong>.', 'Funk'],
       ['Notifications aren’t on yet', 'Shown until a first notification has gone out: <strong>Allow</strong> sends one. If macOS blocks them, <strong>Notifications are off</strong> shows instead, with <strong>Open System Settings</strong>.', '—'],
       ['macOS notifications, Windows notifications or Desktop notifications', 'The system’s own notification settings. On Mac and Windows, <strong>Notification settings…</strong> opens them; on Linux they’re in your desktop’s settings.', '—'],
       ['Keep the computer awake', 'Whether this computer may sleep while Brigadier is open: <strong>Off</strong>, <strong>While agents work</strong> or <strong>Always</strong>.', 'While agents work'],
@@ -25,6 +27,7 @@ const pages: Page[] = [
       ['Take the tour', 'A short walk through the sidebar, tabs and the rest of the app. <strong>Start</strong> closes Settings and begins it.', '—'],
       ['Version', 'The Brigadier you’re running.', '—'],
       ['Build', 'The build this Brigadier was made as, where it has one.', '—'],
+      ['Updates', 'The update channel, or what the last check found, with <strong>Check now</strong>; <strong>Restart</strong> once an update is downloaded.', '—'],
     ],
   },
   {
@@ -50,8 +53,7 @@ const pages: Page[] = [
     line: 'The coding agents Brigadier runs, the accounts you use with them, and which models do what.',
     more: ['agents', 'Agents and accounts'],
     rows: [
-      ['Switch to another agent automatically', 'When every account of an agent is at its limit, work carries on with another agent. Off, it waits for the limit to reset. Turning it on warns that the other vendor’s agent sees the whole thread.', 'Off'],
-      ['Carry on when a limit resets', 'A chat stopped at a usage limit carries on by itself a minute after the limit resets. Off, it waits for you.', 'On'],
+      ['At a usage limit', 'Under <strong>Fallback</strong>: what work does once every account of an agent is at its limit. <strong>Switch to another agent</strong> carries it on with another agent, and warns first that the other vendor’s agent sees the whole thread; <strong>Wait, then carry on</strong> carries on by itself a minute after the limit resets; <strong>Wait for me</strong> stays stopped until you carry on.', 'Wait, then carry on'],
       ['Agents', 'The coding agents Brigadier runs: how each stands, and its switch. A row opens the agent’s own page.', 'On'],
       ['Not set up', 'Agents Brigadier can run that aren’t installed yet, with <strong>Set up</strong>.', '—'],
       ['Add another agent', 'Set up another agent Brigadier can run.', '—'],
@@ -59,6 +61,18 @@ const pages: Page[] = [
       ['Accounts', 'On an agent’s page: who is signed in, <strong>Use</strong> to start new chats on an account, and a link to add another account of that agent. For Claude Code and Codex, which can hold several accounts, usage refreshes every few minutes.', '—'],
       ['Switch accounts automatically', 'On an agent’s page, for Claude Code and Codex: at a usage limit, work moves on to the next signed-in account of the agent with room. Off, you pick each time. Turning it on warns that it may breach the vendor’s terms.', 'Off'],
       ['Models', 'On an agent’s page: each of its models, with a switch that hides it from the model picker.', 'On'],
+    ],
+  },
+  {
+    title: 'Routing',
+    line: 'Which models do which job, the rules every model follows, and how their work went. Changes apply to new work only.',
+    more: ['routing', 'Routing and models'],
+    rows: [
+      ['Jobs', 'Your agents start each worker on the job that fits. Each job tries its models in your order: the next runs only when one is out of quota or can’t run.', '—'],
+      ['Adversarial review', 'When you have another company’s agent set up, it tries to break work that needs it before you get it: a worker’s changes that touch build or dependency files, remove tests, are large, took many tries, that its author flags, or that a quick look by a small model finds sensitive (sign-in, secrets, permissions, money, user data); and each Claude Code plan before it’s acted on. Small, ordinary changes, docs, lockfiles and generated files go through without one, and each result says why. One review, one fix turn, never a loop.', 'On'],
+      ['Images', 'A job of its own under <strong>Jobs</strong>: images your agents are asked to make or edit go to its models, in your order. Only models that make images can be added, and it can’t be renamed or deleted.', '—'],
+      ['Rules', 'Every model Brigadier starts follows these.', '—'],
+      ['Your results', 'Per job, how much of each model’s work was merged and kept. Credited to the model that really ran.', '—'],
     ],
   },
   {
@@ -72,21 +86,16 @@ const pages: Page[] = [
     ],
   },
   {
-    title: 'Routing',
-    line: 'Which models do which job, the rules every model follows, and how their work went. Changes apply to new work only.',
-    more: ['routing', 'Routing and models'],
-    rows: [
-      ['Jobs', 'Your agents start each worker on the job that fits. Each job tries its models in your order: the next runs only when one is out of quota or can’t run.', '—'],
-      ['Adversarial review', 'Another company’s agent tries to break work that needs it before you get it: a worker’s changes that touch build or dependency files, remove tests, are large, took many tries, that its author flags, or that a quick look by a small model finds sensitive (sign-in, secrets, permissions, money, user data); and each plan before it’s acted on. Small, ordinary changes, docs, lockfiles and generated files go through without one, and each result says why. One review, one fix turn, never a loop.', 'On'],
-      ['Images', 'Images your agents are asked to make or edit go to this model first, else to another that makes images.', 'Automatic'],
-      ['Rules', 'Every model Brigadier starts follows these.', '—'],
-      ['Your results', 'Per job, how much of each model’s work was merged and kept. Credited to the model that really ran.', '—'],
-    ],
-  },
-  {
     title: 'Git',
     more: ['git', 'Projects and git'],
-    rows: [['Write with', 'The model that writes a pull request’s title and message, and its commit’s, when you leave them empty.', 'Picked for you once an agent’s models are known']],
+    line: 'How Brigadier and its agents write commit messages and pull requests, and name new branches.',
+    rows: [
+      ['Write with', 'The model that writes a pull request’s title and message, and its commit’s, when you leave them empty.', 'Picked for you once an agent’s models are known'],
+      ['Commit messages', 'How commit messages are written, the ones Brigadier writes for you and the agents’ own: <strong>Follow this repository</strong>, <strong>Conventional Commits</strong> or <strong>Custom instructions</strong>, which opens a box for your own guidance.', 'Follow this repository'],
+      ['Leave out AI co-author lines', 'Brigadier’s messages and the agents’ commits leave out Co-authored-by and generated-with lines that name an AI.', 'On'],
+      ['Pull requests', 'How an agent writes a pull request’s title and description when you ask it to open one, with the same three choices.', 'Follow this repository'],
+      ['Branch prefix', 'Under <strong>Branches</strong>: starts the names of new branches Brigadier makes; a project’s own prefix wins.', 'brigadier/'],
+    ],
   },
   {
     title: 'Computer use',
@@ -95,20 +104,8 @@ const pages: Page[] = [
       ['Let sessions use apps on this Mac', 'Sessions, Chats and their workers can see and control apps in the background.', 'Off'],
       ['Show cursor', 'A cursor shows where an agent clicks, types and scrolls. Your own pointer stays yours.', 'On'],
       ['Web pages in Brigadier’s browser', 'Agents open web pages in Brigadier’s browser, not in yours, unless you name your browser in the chat.', 'On'],
-      ['Accessibility', 'Read what’s in app windows and use their controls. Shows whether it’s granted, with <strong>Grant…</strong> until it is, and <strong>Open System Settings</strong>.', '—'],
+      ['Accessibility', 'Read what’s in app windows and use their controls. Shows <strong>Allowed</strong> once it’s granted; until then <strong>Allow…</strong>, which becomes <strong>Open System Settings</strong> once macOS has asked.', '—'],
       ['Screen Recording', 'See app windows, to check what happened. Once granted, <strong>Test screen access</strong> checks it.', '—'],
-    ],
-  },
-  {
-    title: 'Connections',
-    more: ['connections', 'Connections and relay'],
-    rows: [
-      ['Allow connections', 'Lets authorized devices, such as your phone, connect to Brigadier and control this computer remotely. The line under it says how phones can reach it now.', 'Off'],
-      ['Windows Firewall', 'Windows only, until allowed: phones on this Wi-Fi and on your tailnet can’t reach this computer until you allow it once. Brigadier’s relay works without it.', '—'],
-      ['Phones', 'Your paired phones, and <strong>Connect a phone</strong>. Each phone has <strong>Revoke access</strong>, its <strong>Activity</strong>, and five powers that each need a fresh Face ID: <strong>Shell</strong>, <strong>Permission level</strong>, <strong>Overnight</strong>, <strong>Settings and accounts</strong> and <strong>Paths outside projects</strong>.', 'Powers on'],
-      ['Away from home › Route', 'How the phone reaches this computer when it isn’t on the same Wi-Fi: <strong>Off</strong>, <strong>Brigadier’s relay</strong> or <strong>Tailscale</strong>. Shown once connections are allowed.', 'Off'],
-      ['Away from home › Notifications', 'Paired phones hear when a session needs you or is done, also with the relay off. Only your phone can read them. Shown once connections are allowed.', 'Off'],
-      ['Keep this Mac awake (Keep this computer awake)', 'Under <strong>Other settings</strong>: prevent sleep when this computer is plugged in and remote access is enabled.', 'Off'],
     ],
   },
   {
@@ -123,6 +120,19 @@ const pages: Page[] = [
     ],
   },
   {
+    title: 'Connections',
+    more: ['connections', 'Connections and relay'],
+    rows: [
+      ['Allow phones to connect', 'The switch on the card at the top, whose headline says whether and how your phones can reach this computer now. With no phone paired yet, <strong>Connect a phone</strong> turns it on.', 'Off'],
+      ['Windows Firewall', 'Windows only, until allowed: phones on this Wi-Fi and on your tailnet can’t reach this computer until you allow it once. Brigadier’s relay works without it.', '—'],
+      ['Phones', 'Your paired phones, and <strong>Connect a phone</strong>. Open a phone for <strong>Remove phone</strong>, its <strong>Activity</strong>, and five powers that each need a fresh Face ID: <strong>Shell</strong>, <strong>Permission level</strong>, <strong>Overnight</strong>, <strong>Settings and accounts</strong> and <strong>Paths outside projects</strong>.', 'Powers on'],
+      ['Reach', 'How a phone reaches this computer: <strong>This Wi-Fi only</strong>, <strong>Anywhere</strong> (through Brigadier’s relay) or <strong>Anywhere, with Tailscale</strong>. Shown while connections are allowed.', 'This Wi-Fi only'],
+      ['More › Notifications', 'Paired phones hear when an agent needs you or finishes, also with the relay off. Only your phone can read them. Shown once a phone is paired.', 'Off'],
+      ['More › Keep this Mac awake (Keep this computer awake)', 'Prevents sleep while this computer is plugged in and connections are allowed, so your phone can always reach it. Shown once a phone is paired.', 'Off'],
+      ['More › Relay use this month', 'With <strong>Anywhere</strong> chosen: how much of this month’s relay allowance this computer has used.', '—'],
+    ],
+  },
+  {
     title: 'Import Browser Data',
     more: ['browser', 'Browser'],
     rows: [['Import from your browser', 'Bring your profiles from another browser on this computer. Each one becomes its own profile here, so previews and agent tabs open already signed in. Safari, Arc and Dia are on Mac only; Windows and Linux import from Chrome, Edge, Brave and other Chromium browsers.', '—']],
@@ -130,9 +140,9 @@ const pages: Page[] = [
   {
     title: 'Storage',
     rows: [
+      ['What it is', 'How much space Brigadier takes, kind by kind: build files, worktrees, temp files, chat history, browser data and Brigadier’s programs.', '—'],
       ['Free up space', 'Finished workers’ build files and leftovers of archived chats (build files, temp files, and worktrees with nothing unmerged).', '—'],
-      ['Everything', 'Build files, worktrees, temp files, chat history, browser data and Brigadier’s programs.', '—'],
-      ['Largest chats', 'How much each chat and its workers take.', '—'],
+      ['Archive to free more', 'Chats nothing is working in, and how much archiving each would free.', '—'],
     ],
   },
   {
@@ -150,10 +160,12 @@ const project: Row[] = [
   ['GitHub account', 'For a GitHub project: the account its pull requests and sessions use. Each of your <code>gh</code> logins says whether it can see the repository. Pushes over SSH use your SSH key.', '—'],
   ['Browser profile', 'Its sessions’ browser tabs open signed in as this profile; a tab can still switch.', 'The default profile'],
   ['Trust this folder', 'Agents work here, asking only as your permission level says; off, every session here asks first.', 'Asked the first time'],
-  ['Branch prefix', 'Starts each new session’s branch name; leave it empty for none.', '<code>brigadier/</code>'],
+  ['Branch prefix', 'Starts each new session’s branch name; leave it empty for none.', 'Settings › Git’s, <code>brigadier/</code> unless you change it'],
   ['Secret files', 'Git-ignored files, such as <code>.env.local</code>, copied into every new session’s worktree and never shown.', 'None'],
   ['Setup script', 'Runs in each new worktree before its first turn, only while the folder is trusted; saved when you click away.', 'None'],
-  ['Remove project', 'Takes it and its sessions out of Brigadier; the folder stays, with branches that hold unmerged work asked about first.', '—'],
+  ['Time limit', 'How long the setup script may run; past it the script is stopped, and the agent starts.', '15 minutes'],
+  ['Runs in the background', 'Starts once the setup script ends and runs beside the agent, which may start before it ends: for work whose output the agent doesn’t read or edit at once, like a dev server, a long build or a database seed. It runs until it ends or the session is archived.', 'None'],
+  ['Remove project', 'Deletes its sessions, their worktrees and its merged branches; that can’t be undone. The folder stays, and branches with work that never landed are kept, for you to delete after if you want.', '—'],
 ];
 ---
 

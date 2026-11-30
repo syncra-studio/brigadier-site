@@ -2,7 +2,7 @@
 import Docs from '../../layouts/Docs.astro';
 import { docLink } from '../../data/docs';
 
-// [feature, note (or ''), Mac, Windows, Linux, iPhone]. "Yes" and "No" unless a word says how far.
+// [feature, note (or ''), Mac, Windows, Linux, Phone]. "Yes" and "No" unless a word says how far.
 type Row = [string, string, string, string, string, string];
 type Group = { title: string; page?: string; rows: Row[] };
 
@@ -46,7 +46,7 @@ const groups: Group[] = [
     title: 'Permissions',
     page: 'permissions',
     rows: [
-      ['Ask, Auto or Full access per session', 'Default permission level: Auto', 'Yes', 'Yes', 'Yes', 'Full access needs Face ID'],
+      ['Ask, Auto or Full access per session', 'Default permission level: Auto', 'Yes', 'Yes', 'Yes', 'With Face ID'],
       ['A project you havenâ€™t trusted asks before edits and commands', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Questions and approvals as cards', '', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
@@ -89,7 +89,7 @@ const groups: Group[] = [
     rows: [
       ['Changes card and Review, with the last turnâ€™s own diff', 'No Revert button', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Comment on lines and send the comments to the session', '', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['Create a pull request, with commit and push behind a checkbox', 'GitHub, needs gh', 'Yes', 'Yes', 'Yes', 'With Face ID'],
+      ['Create a pull request, which pushes its branch; a checkbox commits your changes first', 'GitHub, needs gh', 'Yes', 'Yes', 'Yes', 'With Face ID'],
       ['Pull request inbox: review, merge, Fix for comments, checks or conflicts', 'GitHub', 'Yes', 'Yes', 'Yes', 'No'],
       ['Attach a pull request to a session', '', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
@@ -114,7 +114,7 @@ const groups: Group[] = [
       ['Terminal tabs your agents can list, read and open', '', 'Yes', 'Yes', 'Yes', 'With Face ID'],
       ['File tree and file viewer', '', 'Yes', 'Yes', 'Yes', 'Read only'],
       ['Markdown notes per project, read by agents when mentioned', '', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['Mockups: a few versions as live pages, pins, pick one', '', 'Yes', 'Yes', 'Yes', 'View only'],
+      ['Mockups: a few versions as live pages, notes, pick one', '', 'Yes', 'Yes', 'Yes', 'View only'],
     ],
   },
   {
@@ -144,10 +144,10 @@ const groups: Group[] = [
     ],
   },
   {
-    title: 'iPhone and notifications',
-    page: 'iphone',
+    title: 'Phone and notifications',
+    page: 'mobile',
     rows: [
-      ['Pair the iPhone app; reach the computer on Wi-Fi, by the relay or Tailscale', 'Off until you allow connections', 'Yes', 'Yes', 'Linux 6.7 or later', 'Yes'],
+      ['Pair the phone app; reach the computer on Wi-Fi, by the relay or Tailscale', 'Off until you allow connections', 'Yes', 'Yes', 'Linux 6.7 or later', 'Yes'],
       ['End-to-end encrypted, with Face ID for risky steps', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Desktop notifications when a session needs you or finishes', 'On', 'Yes', 'Yes', 'While the window is open', 'â€”'],
       ['Phone notifications: Needs you, Done, Stopped with an error', 'Off until you turn them on; sent once youâ€™ve been away from the computer 2 minutes', 'Yes', 'Yes', 'Yes', 'Yes'],
@@ -166,7 +166,7 @@ const cell = (v: string) => (v === 'Yes' ? 'yes' : v === 'No' ? 'no' : v === 'â€
 ---
 
 <Docs slug="features">
-  <p>Every row is a feature, with what it does on each system. <strong>Yes</strong> and <strong>No</strong> are plain; a few words mean it works there in part. The iPhone column says what you can do from the iPhone app; a dash means it doesn't apply there. The note under a feature says if it's off until you turn it on.</p>
+  <p>Every row is a feature, with what it does on each system. <strong>Yes</strong> and <strong>No</strong> are plain; a few words mean it works there in part. The Phone column says what you can do from the phone app; a dash means it doesn't apply there. The note under a feature says if it's off until you turn it on.</p>
 
   {
     groups.map((g) => (
@@ -185,7 +185,7 @@ const cell = (v: string) => (v === 'Yes' ? 'yes' : v === 'No' ? 'no' : v === 'â€
                 <th scope="col" class="c">Mac</th>
                 <th scope="col" class="c">Windows</th>
                 <th scope="col" class="c">Linux</th>
-                <th scope="col" class="c">iPhone</th>
+                <th scope="col" class="c">Phone</th>
               </tr>
             </thead>
             <tbody>
@@ -210,7 +210,7 @@ const cell = (v: string) => (v === 'Yes' ? 'yes' : v === 'No' ? 'no' : v === 'â€
   }
 
   <h2>Not in Brigadier</h2>
-  <p>Things people ask about that Brigadier doesn't do today: an Android app, the iPhone app on the App Store (it's coming), sessions on remote or SSH machines, a code editor with language features, more than one window, voice input, sessions that keep running through a computer restart, and bringing in a session you started in a CLI outside Brigadier.</p>
+  <p>Things people ask about that Brigadier doesn't do today: an Android app, the phone app on the App Store (it's coming), sessions on remote or SSH machines, a code editor with language features, more than one window, voice input, sessions that keep running through a computer restart, and bringing in a session you started in a CLI outside Brigadier.</p>
 </Docs>
 
 <style>

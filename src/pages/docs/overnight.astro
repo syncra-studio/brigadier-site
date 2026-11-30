@@ -59,24 +59,24 @@ import Systems from '../../components/docs/Systems.astro';
     <li>A question from the session or one of its workers gets the answer that you're away overnight, and that it should decide by research and log the choice.</li>
     <li>An approval is turned down with the same words; a plan goes ahead, since the review checks it.</li>
     <li>A mockup round is skipped.</li>
-    <li>At a usage limit it waits for the reset and goes on a minute after it, whether or not <strong>Carry on when a limit resets</strong> is on. With no reset time known, it tries again every 30 minutes.</li>
+    <li>At a usage limit it waits for the reset and goes on a minute after it, even if Settings › Providers says <strong>Wait for me</strong>. With no reset time known, it tries again every 30 minutes.</li>
     <li>A turn that ends with parts still open is carried on. A turn that stays silent for 30 minutes is stopped and carried on.</li>
     <li>After 8 failures in a row, the night ends with <strong>Its agent kept failing, so the night ended early.</strong></li>
   </ul>
-  <p>The agent is told to use <DocLink to="workers">workers</DocLink> for separate parts. A part counts as done only once a finished review of the branch, at its current commit, found no problems. Each choice it would have asked you about goes on the morning's list with the option it didn't take.</p>
+  <p>The agent is told to use <DocLink to="workers">workers</DocLink> for separate parts. A part counts as done only once a finished review of the branch, at its current commit, found no problems. From a part's third review, one with findings also proves it once each finding is fixed after it or rejected with a reason; the proof lists them as exceptions. Each choice it would have asked you about goes on the morning's list with the option it didn't take.</p>
   <p>A message you send in the night is yours, and the agent is told to follow it. If you stop a turn yourself, the session waits for you.</p>
 
   <h2>End the night</h2>
   <p>The night ends by itself once every part is proven or set aside and the agent has written its report. Brigadier sets a part aside itself after 5 turns in a row that change nothing, or 40 turns on it. To end it sooner, press <strong>I’m back</strong> on the strip, or the <strong>Overnight</strong> pill (<strong>I’m back: end the night</strong>). That stops the agent and its workers. Archiving the session ends its night too.</p>
 
   <h2>Good morning</h2>
-  <Shot name="desk-05-full" alt="The Good morning card in a session's thread: a summary, Review changes, and the lists Done, with proof, Not done and Decided for you." />
-  <p>The card comes after a line that reads <strong>Back at</strong> (you ended it) or <strong>Ended at</strong> (it ended by itself), with how long the night ran. Under <strong>Good morning</strong> and the agent's summary:</p>
+  <Shot name="desk-05-full" alt="The Good morning card in a session's thread: the outcome, Review changes, and the lists Not done, Decided for you and Done, with proof." />
+  <p>The card comes after a line that reads <strong>Back at</strong> (you ended it) or <strong>Ended at</strong> (it ended by itself), with how long the night ran. Under <strong>Good morning</strong> and the night's outcome in a sentence:</p>
   <ul>
     <li><strong>Review changes</strong> opens the night's changes in Review. <strong>Try it</strong> opens a link where the agent said you can try the result.</li>
-    <li><strong>Done, with proof</strong>: each part, with who reviewed it and what it ran. A longer proof opens in full.</li>
-    <li><strong>Not done</strong>: each part left, with why, and, where the agent said what would finish it, a button for that.</li>
-    <li><strong>Decided for you</strong>: each choice, with why, and a button for the other option. Once pressed, it reads <strong>Keep</strong>, to take it back.</li>
+    <li><strong>Not done</strong>: each part left, one line each. Open one for why and, where the agent said what would finish it, its <strong>Next step</strong> with <strong>Ask for it</strong>.</li>
+    <li><strong>Decided for you</strong>: one row, such as <strong>3 decisions made while you were away</strong>. Open it, then a choice, for why and what <strong>Instead, it could</strong> do, with <strong>Change to this</strong>. Once pressed, it reads <strong>Keep as decided</strong>, to take it back.</li>
+    <li><strong>Done, with proof</strong>: each part, one line each, opening to who reviewed it and what it ran.</li>
   </ul>
   <p>The buttons put words in the message box. Nothing is sent until you send it. A night that ends by itself also brings a Done notification with its summary; one you end doesn't. See <DocLink to="notifications">Notifications</DocLink>.</p>
 
@@ -94,8 +94,8 @@ import Systems from '../../components/docs/Systems.astro';
     </table>
   </div>
 
-  <h2>From your iPhone</h2>
-  <p>The phone's message box has the same <strong>Overnight</strong> pill. <strong>Turn Overnight on?</strong>, <strong>Start night?</strong> and <strong>I’m back: end the night?</strong> each ask for Face ID. They need the <strong>Overnight</strong> power, which is on for each paired phone until you turn it off in Settings › Connections on the computer. See <DocLink to="iphone">iPhone app</DocLink>.</p>
+  <h2>From your phone</h2>
+  <p>The phone's message box has the same <strong>Overnight</strong> pill. <strong>Turn Overnight on?</strong>, <strong>Start night?</strong> and <strong>I’m back: end the night?</strong> each ask for Face ID. They need the <strong>Overnight</strong> power, which is on for each paired phone until you turn it off in Settings › Connections on the computer. See <DocLink to="mobile">Mobile</DocLink>.</p>
 
   <Systems
     mac="The lid switch asks for your administrator password once. On battery it warns at 15% (<strong>Plug in, or Brigadier sleeps at 10%</strong>) and lets the Mac sleep at 10%."

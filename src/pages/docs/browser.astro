@@ -13,7 +13,7 @@ import Systems from '../../components/docs/Systems.astro';
   <Shot name="desk-06" alt="The agent's browser tab in a session, in its Brigadier tab group, showing the project's storefront served by its dev server." caption="A browser tab on the dev server, in the session's tabs." />
 
   <h2>What agents can do in it</h2>
-  <p>An agent works the browser through <code>brigadier browser</code>, in tabs of its own that open behind yours. It can:</p>
+  <p>An agent works the browser through <code>brigadier browser</code>, in a tab of its own that opens behind yours. It goes from page to page in that one tab, and opens a second only to compare two pages side by side. It can:</p>
   <ul>
     <li>open a page, navigate, go back or reload</li>
     <li>read the page as text, with each control named (a snapshot)</li>
@@ -53,7 +53,7 @@ import Systems from '../../components/docs/Systems.astro';
   </ul>
 
   <h2>Previews of your dev server</h2>
-  <p>A preview is a browser tab on your dev server. An agent shows you one with <code>brigadier show</code>, which opens the page in a tab of the session, or reuses one already on that page:</p>
+  <p>A preview is a browser tab on your dev server. An agent starts your dev server with <code>brigadier preview</code>, on a free port of its own, and shows you the page with <code>brigadier show</code>, which opens the page in a tab of the session, or reuses one already on that page:</p>
   <Cmd code="brigadier show http://localhost:3000" />
   <p>It takes only <code>http</code> and <code>https</code> addresses. To see an <code>.html</code> file rendered, the agent serves it and shows its address. The same command opens a file of the checkout in the file viewer at a line.</p>
 

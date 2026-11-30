@@ -2,7 +2,7 @@
 import Docs from '../../layouts/Docs.astro';
 import Cmd from '../../components/docs/Cmd.astro';
 import Callout from '../../components/docs/Callout.astro';
-import { BREW, downloads, links } from '../../data/site';
+import { BREW, downloads, downloadNames, links } from '../../data/site';
 ---
 
 <Docs slug="install">
@@ -14,7 +14,7 @@ import { BREW, downloads, links } from '../../data/site';
       <thead><tr><th>System</th><th>Needs</th><th>Download</th></tr></thead>
       <tbody>
         <tr><th scope="row">Mac</th><td>macOS 14 Sonoma or later, Apple silicon or Intel</td><td><a href={downloads.macArm}>Apple silicon</a> · <a href={downloads.macIntel}>Intel</a></td></tr>
-        <tr><th scope="row">Windows</th><td>Windows on x64</td><td><a href={downloads.windows}>Brigadier-Setup.exe</a></td></tr>
+        <tr><th scope="row">Windows</th><td>Windows on x64</td><td><a href={downloads.windows}>{downloadNames.windows}</a></td></tr>
         <tr><th scope="row">Linux</th><td>x64</td><td><a href={downloads.appImage}>AppImage</a> · <a href={downloads.deb}>.deb</a> · <a href={downloads.rpm}>.rpm</a></td></tr>
       </tbody>
     </table>
@@ -32,7 +32,7 @@ import { BREW, downloads, links } from '../../data/site';
 
   <h2>Windows</h2>
   <ol class="steps">
-    <li><h3>Download</h3><p>Get <a href={downloads.windows}>Brigadier-Setup.exe</a>.</p></li>
+    <li><h3>Download</h3><p>Get <a href={downloads.windows}>{downloadNames.windows}</a>.</p></li>
     <li><h3>Run it</h3><p>It installs for your Windows account only, with no admin prompt.</p></li>
   </ol>
   <Callout title="If SmartScreen stops it" tone="careful">
@@ -42,11 +42,11 @@ import { BREW, downloads, links } from '../../data/site';
   <h2>Linux</h2>
   <p>Pick one of the three packages.</p>
   <h3>AppImage</h3>
-  <Cmd code="chmod +x Brigadier.AppImage && ./Brigadier.AppImage" />
+  <Cmd code={`chmod +x ${downloadNames.appImage} && ./${downloadNames.appImage}`} />
   <h3>.deb (Debian, Ubuntu)</h3>
-  <Cmd code="sudo apt install ./brigadier_amd64.deb" />
+  <Cmd code={`sudo apt install ./${downloadNames.deb}`} />
   <h3>.rpm (Fedora, RHEL)</h3>
-  <Cmd code="sudo dnf install ./brigadier.x86_64.rpm" />
+  <Cmd code={`sudo dnf install ./${downloadNames.rpm}`} />
 
   <h2>Check a download</h2>
   <p>Each release has a <code>SHA256SUMS</code> file signed with our GPG key. The steps to check a file against it are in <a href={links.verify}>Verify a download</a>.</p>

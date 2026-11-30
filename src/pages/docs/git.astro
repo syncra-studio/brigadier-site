@@ -28,9 +28,11 @@ import Systems from '../../components/docs/Systems.astro';
       <tr><td><strong>Repositories</strong></td><td>Shown for a folder of several repositories: the ones in it. A session works on its own copies of the ones it needs.</td></tr>
       <tr><td><strong>Browser profile</strong></td><td>Its sessions' browser tabs open signed in as this profile; a tab can still switch. See <DocLink to="browser">Browser</DocLink>.</td></tr>
       <tr><td><strong>Trust this folder</strong></td><td>Agents work here, asking only as your permission level says; off, every session here asks first.</td></tr>
-      <tr><td><strong>Branch prefix</strong></td><td>Starts each new session's branch name. It's <code>brigadier/</code> until you change it; leave it empty for none.</td></tr>
+      <tr><td><strong>Branch prefix</strong></td><td>Starts each new session's branch name. Until you change it, it's the one in Settings › Git (<code>brigadier/</code> by default); leave it empty for none.</td></tr>
       <tr><td><strong>Secret files</strong></td><td>Git-ignored files, such as <code>.env.local</code>, copied into every new session's worktree and never shown.</td></tr>
       <tr><td><strong>Setup script</strong></td><td>Runs in each new worktree before its first turn, only while the folder is trusted.</td></tr>
+      <tr><td><strong>Time limit</strong></td><td>How long the setup script may run, 15 minutes by default. Past it the script is stopped, and the agent starts.</td></tr>
+      <tr><td><strong>Runs in the background</strong></td><td>A second script that starts once the setup script ends and runs beside the agent, for work it doesn't need at once, like a dev server or a long build. It runs until it ends or the session is archived.</td></tr>
       <tr><td><strong>GitHub account</strong></td><td>Which of your GitHub accounts the project uses. Shown for GitHub projects only.</td></tr>
     </tbody>
   </table></div>
@@ -47,7 +49,7 @@ import Systems from '../../components/docs/Systems.astro';
     </li>
     <li>
       <h3>The setup script runs</h3>
-      <p>For example <code>pnpm install</code>. It runs once in the new worktree, and only while the folder is trusted. It's saved when you click away from the editor.</p>
+      <p>For example <code>pnpm install</code>. It runs once in the new worktree, and only while the folder is trusted. It's saved when you click away from the editor. Past the project's <strong>Time limit</strong> (15 minutes by default) it's stopped and the agent starts; then <strong>Runs in the background</strong>, if you set one, starts beside the agent.</p>
     </li>
   </ol>
 
@@ -59,7 +61,7 @@ import Systems from '../../components/docs/Systems.astro';
     <li>Other hosts, such as Bitbucket, Gitea, Forgejo or a self-hosted GitLab, are recognised by their URL only; your agents can push to them with plain git.</li>
   </ul>
   <Callout title="GitLab connects only during setup" tone="system">
-    <p>No Settings page connects GitLab later; Settings › Git has only <strong>Write with</strong>. For GitHub, Brigadier reads every login <code>gh</code> keeps, so an account you sign in to with <code>gh</code> itself shows up too.</p>
+    <p>No Settings page connects GitLab later; Settings › Git only sets how commit messages and pull requests are written, and the branch prefix. For GitHub, Brigadier reads every login <code>gh</code> keeps, so an account you sign in to with <code>gh</code> itself shows up too.</p>
   </Callout>
 
   <h2>Several GitHub accounts</h2>
@@ -73,7 +75,7 @@ import Systems from '../../components/docs/Systems.astro';
   <h2>Commit and pull request text</h2>
   <ul>
     <li>Settings › Git › <strong>Write with</strong> picks the model that writes a pull request's title and message, and its commit's, when you leave them empty. If that model isn't available, the session's own agent writes them on its light model.</li>
-    <li>Agents are told to write commit messages the way the repository's recent commits are written, else an imperative subject of at most 72 characters and a body wrapped at 72, with no trailers or attribution in commits or pull requests.</li>
+    <li>Agents are told to write commit messages the way the repository's recent commits are written, else an imperative subject of at most 72 characters and a body wrapped at 72, with no trailers or attribution in commits or pull requests. In Settings › Git, <strong>Commit messages</strong> and <strong>Pull requests</strong> can follow <strong>Conventional Commits</strong> or your <strong>Custom instructions</strong> instead, and turning off <strong>Leave out AI co-author lines</strong> lets those lines in.</li>
   </ul>
 
   <h2>Remove a project</h2>
@@ -83,6 +85,6 @@ import Systems from '../../components/docs/Systems.astro';
     mac="Everything on this page."
     windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>. Add project calls your computer <strong>This computer</strong>."
     linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>. Add project calls your computer <strong>This computer</strong>."
-    iphone="A project's settings on the phone have its name, Trust this folder, Branch prefix, GitHub account and its pin in the sidebar, each change signed with Face ID. Its folder, browser profile, secret files, setup script and Remove are on the computer. Settings › Git's Write with is there too. In the Files sheet, <strong>Add as project</strong> adds a folder on the computer as a project, with Face ID. Connecting GitHub or GitLab is on the computer."
+    iphone="A project's settings on the phone have its name, Trust this folder, Branch prefix, GitHub account and its pin in the sidebar, each change signed with Face ID. Its folder, browser profile, secret files, scripts and their time limit, and Remove are on the computer. Settings › Git's Write with is there too. In the Files sheet, <strong>Add as project</strong> adds a folder on the computer as a project, with Face ID. Connecting GitHub or GitLab is on the computer."
   />
 </Docs>

@@ -12,7 +12,7 @@ const TREE: DocGroup[] = [
       { slug: '', title: 'Brigadier in one minute', lead: 'What Brigadier is, what it does for you, and what it is not.' },
       { slug: 'install', title: 'Install', lead: 'Download Brigadier for Mac, Windows or Linux, check the file, update and uninstall.' },
       { slug: 'get-started', title: 'Get started', lead: 'Setup, your first project and your first session, step by step.' },
-      { slug: 'features', title: 'Every feature, per system', lead: 'One table of everything Brigadier does, on Mac, Windows, Linux and the iPhone.' },
+      { slug: 'features', title: 'Every feature, per system', lead: 'One table of everything Brigadier does, on Mac, Windows, Linux and your phone.' },
     ],
   },
   {
@@ -59,9 +59,9 @@ const TREE: DocGroup[] = [
   },
   { title: 'Overnight', pages: [{ slug: 'overnight', title: 'Overnight', lead: 'Agree on the work, start the night, read what was done in the morning.' }] },
   {
-    title: 'iPhone',
+    title: 'Mobile',
     pages: [
-      { slug: 'iphone', title: 'iPhone app', lead: 'Your sessions in your pocket: pair a phone, then chat, answer and review from it.' },
+      { slug: 'mobile', title: 'Mobile', lead: 'Your sessions in your pocket: pair a phone, then chat, answer and review from it.' },
       { slug: 'connections', title: 'Connections and relay', lead: 'How the phone reaches your computer, and what the relay can see.' },
       { slug: 'notifications', title: 'Notifications', lead: 'When Brigadier tells you a session needs you or is done.' },
     ],
@@ -71,7 +71,7 @@ const TREE: DocGroup[] = [
     pages: [
       { slug: 'recipes/split-a-task', title: 'Split a task across workers', lead: 'Hand a three-part change to workers and review what comes back.' },
       { slug: 'recipes/overnight-run', title: 'Run a job overnight', lead: 'Agree on the list, start the night, read Good morning.' },
-      { slug: 'recipes/fix-from-your-phone', title: 'Fix something from your phone', lead: 'Answer a card and send a fix from the iPhone.' },
+      { slug: 'recipes/fix-from-your-phone', title: 'Fix something from your phone', lead: 'Answer a card and send a fix from your phone.' },
     ],
   },
   {

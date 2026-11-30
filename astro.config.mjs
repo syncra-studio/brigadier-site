@@ -1,8 +1,8 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import react from '@astrojs/react';
 import { SITE_MODE } from './site-mode.mjs';
+import { lastModified, sourceOf } from './last-modified.mjs';
 
 export default defineConfig({
   site: 'https://brigadier.sh',
@@ -13,11 +13,14 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   prefetch: false,
-  // astro dev: pre-bundle React, or react-dom/client is served as CommonJS and the islands fail to hydrate.
-  vite: { optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime'] } },
+  // The phone page was /docs/iphone before it became Mobile.
+  redirects: { '/docs/iphone': '/docs/mobile' },
   integrations: [
-    react(),
-    sitemap(),
+    sitemap({
+      // /p (the pairing link) and the 404 are noindex.
+      filter: (page) => !['/p', '/404'].includes(new URL(page).pathname),
+      serialize: (item) => ({ ...item, lastmod: lastModified(sourceOf(new URL(item.url).pathname)).toISOString() }),
+    }),
     {
       // The home page is the full landing page or the coming-soon page; only
       // the one in use is compiled, so its CSS and images stay out of the other.

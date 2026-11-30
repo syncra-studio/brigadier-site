@@ -31,14 +31,14 @@ import DocLink from '../../../components/docs/DocLink.astro';
     </li>
     <li>
       <h3>Read Good morning</h3>
-      <p>The <strong>Good morning</strong> card lists what's <strong>Done, with proof</strong>, what's <strong>Not done</strong> and why, and what was <strong>Decided for you</strong>. A button beside a part left or a decision puts a follow-up in the message box for you to send. <strong>Review changes</strong> opens the night's diff.</p>
+      <p>The <strong>Good morning</strong> card lists what's <strong>Not done</strong> and why, what was <strong>Decided for you</strong>, and what's <strong>Done, with proof</strong>. Open a part left or a decision: <strong>Ask for it</strong> or <strong>Change to this</strong> puts a follow-up in the message box for you to send. <strong>Review changes</strong> opens the night's diff.</p>
     </li>
   </ol>
 
   <h2>Why it works</h2>
   <ul>
     <li>The list of parts is fixed once the night starts. The agent is told never to wait for you in the night: it decides each choice itself and records it under Decided for you.</li>
-    <li>A part counts as done only on a reviewer's run that found nothing, at the commit the branch is at.</li>
+    <li>A part counts as done only on a reviewer's run that found nothing, at the commit the branch is at, or, from its third review, once each finding is fixed or rejected with a reason.</li>
     <li>The computer stays awake through the night, whatever <strong>Keep the computer awake</strong> says. Closing a laptop's lid still sleeps it unless <strong>Keep going with the lid closed</strong> is on (Mac and Linux).</li>
   </ul>
 

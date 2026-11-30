@@ -16,10 +16,10 @@ import Systems from '../../components/docs/Systems.astro';
     <li><strong>Local checkout</strong>: the project itself, on the branch it has checked out.</li>
     <li><strong>Existing worktree</strong>: another worktree of the project, on its branch.</li>
   </ul>
-  <p>A new worktree's branch name starts with the project's <strong>Branch prefix</strong>, <code>brigadier/</code> unless you change it in the project's settings. See <DocLink to="git">Projects and git</DocLink>.</p>
+  <p>A new worktree's branch name starts with the <strong>Branch prefix</strong>, <code>brigadier/</code> unless you change it in Settings › Git or in the project's settings, where a project's own wins. See <DocLink to="git">Projects and git</DocLink>.</p>
 
   <h2>Start one in the background</h2>
-  <p><kbd>⌘</kbd><kbd>⌥</kbd><kbd>Enter</kbd> sends the message as a new session in the background and leaves you where you are. In a session in a project, the <code>/new</code> command also sends the message as a new session and keeps you here. Use either to hand off a side task without leaving the session you're reading.</p>
+  <p>In a session in a project, <kbd>⌘</kbd><kbd>⌥</kbd><kbd>Enter</kbd> sends the message as a new session in the background and leaves you where you are. The <code>/new</code> command does the same. Use either to hand off a side task without leaving the session you're reading.</p>
 
   <h2>The sidebar</h2>
   <p>The sidebar lists your sessions. View, beside its name, has three menus:</p>
@@ -31,9 +31,9 @@ import Systems from '../../components/docs/Systems.astro';
   <p>Workers never get a row of their own. They live in their session; see <DocLink to="workers">Workers</DocLink>.</p>
 
   <h2>Find the one that needs you</h2>
-  <p>Each row carries one mark at its end: a spinner while the agent works, and a small blue dot when the session needs you, failed, or has a reply you haven't read. Rest the pointer on a row to see its title, its mark in plain words and its project, for example <strong>Needs you · question</strong>, <strong>Needs you · approval</strong> or <strong>Usage limit · resets 14:10</strong>. A folded project shows a dot while a session under it needs you.</p>
+  <p>Each row carries one mark at its end: a spinner while the agent works, and a small blue dot when the session needs you, failed, or has a reply you haven't read. Rest the pointer on a row to see its title, its mark in plain words, its model and its project, for example <strong>Needs you · question</strong>, <strong>Needs you · approval</strong> or <strong>Usage limit · resets 14:10</strong>. A folded project shows a dot while a session under it needs you.</p>
   <p><kbd>⌘</kbd><kbd>⌥</kbd><kbd>A</kbd> (<strong>Next waiting session</strong>) opens the next session waiting on you.</p>
-  <Shot name="phone-01" phone alt="The iPhone app's sessions list grouped by project, with a blue dot at the end of the row of a session that needs you and a spinner on one that's working." caption="The phone lists sessions the way the sidebar does, marks included." />
+  <Shot name="phone-01" phone alt="The phone app's sessions list grouped by project, with a blue dot at the end of the row of a session that needs you and a spinner on one that's working." caption="The phone lists sessions the way the sidebar does, marks included." />
   <p>Brigadier can also tell you with a notification; see <DocLink to="notifications">Notifications</DocLink>.</p>
 
   <h2>Search every session</h2>
@@ -62,7 +62,7 @@ import Systems from '../../components/docs/Systems.astro';
     </table>
   </div>
   <p>Organized <strong>By sessions</strong>, pinned sessions sit at the top under Pinned. Organized <strong>By projects</strong>, you pin projects instead.</p>
-  <p>Hover a row for its <strong>…</strong> menu and <strong>Archive</strong>. Archiving stops the session's agent. Its finished workers go with it; a worker still at work goes when it finishes.</p>
+  <p>Hover a row for its <strong>…</strong> menu and <strong>Archive</strong>. Archiving stops the session's agent. Its finished workers go with it; a worker still at work goes when it finishes. While a shell or dev server you started works in the session's worktree, archive and delete refuse and name it; this isn't checked on Windows.</p>
 
   <h2>Archived sessions</h2>
   <p>Organized <strong>By sessions</strong>, archived sessions dock below the list under <strong>Archived</strong>. They open read only, and their menu has <strong>Restore</strong> and <strong>Delete</strong>. Settings › Archived lists them all, with a search, as <strong>Archived sessions and chats</strong>: "Hidden from the sidebar; restore one to continue it."</p>

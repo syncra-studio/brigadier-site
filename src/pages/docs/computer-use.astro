@@ -10,10 +10,10 @@ import Systems from '../../components/docs/Systems.astro';
   <p>When files, the shell or an app's own command line can't do a job, an agent can use the apps on your Mac instead: read a window, click its buttons, type into its fields, pick from its menus. It does this in the background, beside you, without moving your pointer or taking your keyboard.</p>
 
   <Callout title="Mac only, and off until you turn it on" tone="system">
-    <p>Computer use is on the Mac only; Settings › Computer use shows only there. It's off by default, and it needs the packaged app: a build without its helper, <strong>Brigadier Computer Use</strong>, can't run it.</p>
+    <p>Computer use is on the Mac only; Settings › Computer use shows only there. It's off by default. The first time you turn it on, Brigadier downloads its helper, <strong>Brigadier Computer Use</strong>; if that fails, <strong>Try again</strong> is beside the switch.</p>
   </Callout>
 
-  <Shot name="desk-11" alt="Settings › Computer use, Enable: Let sessions use apps on this Mac, off until you turn it on; Show cursor, on; Web pages in Brigadier's browser, on." caption="Settings › Computer use: the Enable switches." />
+  <Shot name="desk-11" alt="Settings › Computer use, Setup: Let sessions use apps on this Mac, off, with Computer use is off. under it, then the Accessibility and Screen Recording steps." caption="Settings › Computer use: the Setup card." />
 
   <h2>Turn it on</h2>
   <ol class="steps">
@@ -23,7 +23,7 @@ import Systems from '../../components/docs/Systems.astro';
     </li>
     <li>
       <h3>Answer macOS</h3>
-      <p>Turning it on raises macOS's own prompts for what's missing. Under <strong>Permissions</strong>, each row shows <strong>Granted</strong>, <strong>Not granted</strong> or <strong>Unknown</strong>, with <strong>Grant…</strong> while it isn't granted and <strong>Open System Settings</strong>:</p>
+      <p>Turning it on raises macOS's own prompts for what's missing. Under the switch, each grant reads <strong>Allowed</strong>, or has <strong>Allow…</strong>, which becomes <strong>Open System Settings</strong> once macOS has asked:</p>
       <ul>
         <li><strong>Accessibility</strong>: read what's in app windows and use their controls.</li>
         <li><strong>Screen Recording</strong>: see app windows, to check what happened.</li>
@@ -32,7 +32,7 @@ import Systems from '../../components/docs/Systems.astro';
     </li>
     <li>
       <h3>Test screen access</h3>
-      <p>Once Screen Recording reads Granted, <strong>Test screen access</strong> takes one picture of Brigadier's own window, so macOS's capture alert comes while you're there. If macOS asks, choose <strong>Allow</strong>.</p>
+      <p>Once Screen Recording reads Allowed, <strong>Test screen access</strong> takes one picture of Brigadier's own window, so macOS's capture alert comes while you're there. If macOS asks, choose <strong>Allow</strong>.</p>
     </li>
   </ol>
 
@@ -67,7 +67,7 @@ import Systems from '../../components/docs/Systems.astro';
   </ul>
 
   <h2>Updates wait</h2>
-  <p>The helper runs from inside the app, so <strong>Restart to update</strong> waits until no agent is using the computer.</p>
+  <p>The helper ends with Brigadier's background service, which an update replaces, so <strong>Restart to update</strong> waits until no agent is using the computer.</p>
 
   <Systems
     mac="Everything on this page."
