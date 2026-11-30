@@ -8,43 +8,24 @@ import { site, links, VERSION, VERSION_LABEL } from '../data/site';
 const description =
   'Brigadier is a free, open-source Mac app that runs your coding CLIs, unchanged, with a brigade behind every session. The site is coming soon; the public alpha is on GitHub.';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${site.url}/#org`,
-      name: site.publisher,
-      url: site.url,
-      logo: `${site.url}/icon-512.png`,
-      sameAs: ['https://github.com/syncra-studio'],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${site.url}/#website`,
-      url: `${site.url}/`,
-      name: site.name,
-      description,
-      publisher: { '@id': `${site.url}/#org` },
-      inLanguage: 'en',
-    },
-    {
-      '@type': 'SoftwareApplication',
-      '@id': `${site.url}/#app`,
-      name: site.name,
-      description,
-      url: `${site.url}/`,
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'macOS 14 Sonoma or later',
-      softwareVersion: VERSION,
-      license: 'https://opensource.org/license/mit',
-      isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      publisher: { '@id': `${site.url}/#org` },
-      sameAs: [links.repo],
-    },
-  ],
-};
+// Base adds the Organization and the WebSite this points at.
+const jsonLd = [
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${site.url}/#app`,
+    name: site.name,
+    description,
+    url: `${site.url}/`,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'macOS 14 Sonoma or later',
+    softwareVersion: VERSION,
+    license: 'https://opensource.org/license/mit',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@id': `${site.url}/#org` },
+    sameAs: [links.repo],
+  },
+];
 ---
 
 <Base title="Brigadier: coming soon" description={description} jsonLd={jsonLd}>

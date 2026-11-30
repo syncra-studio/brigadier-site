@@ -1,12 +1,13 @@
 ---
+import { Image, Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
-import Visual from '../components/Visual.astro';
-import Demo from '../components/Demo.astro';
-import HeroDemo from '../demos/demo-01/island';
 import Copy from '../components/Copy.astro';
 import Download from '../components/Download.astro';
+import artBrigade from '../assets/art/hero-brigade.png';
+import artKey from '../assets/art/key.png';
+import type { ImageMetadata } from 'astro';
 import {
   site,
   links,
@@ -22,7 +23,7 @@ import {
   chapters,
   workspace,
   more,
-  moreShots,
+  moreLead,
   trust,
   roadmap,
   faq,
@@ -30,98 +31,148 @@ import {
 } from '../data/site';
 
 const nav = [
+  ['How it works', '#how-it-works'],
   ['Features', '#features'],
-  ['iPhone', '#iphone'],
+  ['Mobile', '#mobile'],
   ['Privacy', '#privacy'],
-  ['FAQ', '#faq'],
   ['Docs', '/docs'],
 ] as const;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${site.url}/#org`,
-      name: site.publisher,
-      url: site.url,
-      logo: `${site.url}/icon-512.png`,
-      sameAs: ['https://github.com/syncra-studio'],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${site.url}/#website`,
-      url: `${site.url}/`,
-      name: site.name,
-      description: site.description,
-      publisher: { '@id': `${site.url}/#org` },
-      inLanguage: 'en',
-    },
-    {
-      '@type': 'SoftwareApplication',
-      '@id': `${site.url}/#app`,
-      name: site.name,
-      description: site.description,
-      url: `${site.url}/`,
-      image: `${site.url}/og.png`,
-      applicationCategory: 'DeveloperApplication',
-      applicationSubCategory: 'AI coding agent orchestration',
-      operatingSystem: 'macOS 14 Sonoma or later, Windows, Linux',
-      softwareVersion: VERSION,
-      downloadUrl: downloads.all,
-      installUrl: links.install,
-      releaseNotes: links.releases,
-      license: 'https://opensource.org/license/mit',
-      isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      publisher: { '@id': `${site.url}/#org` },
-      sameAs: [links.repo],
-      featureList: [...chapters.map((c) => c.eyebrow), ...workspace.map((w) => w.title), ...more.map(([, t]) => t)],
-    },
-    {
-      '@type': 'SoftwareSourceCode',
-      '@id': `${site.url}/#source`,
-      name: 'brigadier',
-      codeRepository: links.repo,
-      license: 'https://opensource.org/license/mit',
-      programmingLanguage: ['Rust', 'TypeScript'],
-      targetProduct: { '@id': `${site.url}/#app` },
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${site.url}/#faq`,
-      mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-    },
-  ],
-};
-
 const lines = (t: string) => t.split('\n');
-// Shots beside text bleed to the viewport's edge on wide screens; full-width ones span it.
-const sizes = {
-  wide: '(min-width: 1680px) 1600px, calc(100vw - 32px)',
-  side: '(min-width: 1400px) 60vw, 100vw',
-  inset: '(max-width: 759px) 100vw, (min-width: 1680px) 1000px, 62vw',
-  phone: '(min-width: 1024px) 280px, (min-width: 760px) 23vw, 320px',
+// The h1 is "Meet [mark] Brigadier": the mark goes before its last word (D147). The sub's first sentence is kept whole (D152).
+const titleName = hero.title.split(' ').at(-1)!;
+const titleStart = hero.title.slice(0, -titleName.length).trim();
+const [subLead, ...subRest] = hero.sub.split(/(?<=\.) /);
+
+// Each chapter's scene; the words are in site.ts.
+const chapterScene: Record<string, string> = {
+  brigade: 'scene-brigade',
+  proof: 'scene-proof',
+  endless: 'scene-endless',
+  browser: 'scene-browser',
+  mockups: 'scene-mockups',
+  git: 'scene-git',
+  computer: 'scene-computer',
+  models: 'scene-models',
+  plugins: 'scene-plugins',
 };
+// The rendered scenes (src/assets/scenes, made for this page): their edges are --bg, so they melt into it.
+const sceneFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/scenes/*.png', { eager: true });
+const scene = (name: string) => {
+  const img = sceneFiles[`../assets/scenes/${name}.png`]?.default;
+  if (!img) throw new Error(`Missing scene src/assets/scenes/${name}.png`);
+  return img;
+};
+const sceneWidths = [480, 720, 960, 1280, 1536];
+// What each scene shows, read off the scene itself (alt text). The mascot-only art keeps alt="".
+const sceneAlt: Record<string, string> = {
+  'hero-still': 'Brigadier’s mascots: the lead in the middle, wired to four workers.',
+  'scene-brigade': 'A lead hands work to its workers: Empty state UI and Clear filters, each with an adversarial review of its own.',
+  'scene-proof': 'The last turn’s diff of src/cart/shipping.ts, with a review comment on a line: should £100 exactly ship free?',
+  'scene-endless': 'One long session: the answer Added shipping(lines), 7 of 7 tests pass, then Context optimized, then the next request.',
+  'scene-browser': 'The agent’s own browser tab, in the session Check the search page, on the storefront’s dev server at localhost:5173.',
+  'scene-mockups': 'The Product page mockup: three live versions of the Linen shirt page, A · Photo first, B · Side by side and C · Story, each with a note bar and its Use button.',
+  'scene-git': 'The open pull request storefront #41, Search results: empty state with a Clear filters button, beside its checks.',
+  'scene-computer': 'Settings › Computer use: Setup with Let sessions use apps on this Mac, on, and Accessibility and Screen Recording allowed; Options with Show cursor, on.',
+  'scene-models': 'Routing for Write code: Opus 5.5 at High, GPT-6.2-Sol at High, then Sonnet 5.5 at Medium, each with its 5-hour usage.',
+  'scene-plugins': 'Plugins, Browse: Notion, Linear, Atlassian, Dropbox, Figma and Canva, each with its + to install, beside the MCP servers and Skills tabs.',
+  'scene-terminal': 'A chat beside its Terminal tab: the agent read the dev server’s log with brigadier terminal read, and says the search page works.',
+  'scene-notes': 'The note Search launch checklist, two items ticked, and a message that mentions the note.',
+  'scene-notifications': 'Notification settings: When something needs you, on; Play a sound, on, the sound below with each notification; Sound, Funk.',
+  'scene-overnight-before': 'Before the night: the agent’s list for tonight, That’s all I need, and Start night.',
+  'scene-overnight-night': 'Through the night: 2h 14m in, 1 of 2 parts done.',
+  'scene-dawn': 'The Good morning card: the night’s outcome, then Not done, Decided for you, and Done, with proof.',
+  'scene-iphone-pair': 'Pairing the phone by code: Enter code manually, the 16 characters typed in, and Connect.',
+  'scene-iphone-sessions': 'The phone’s sessions list on MacBook Pro: the storefront project’s sessions and a chat.',
+  'scene-iphone-changes': 'The Changes sheet on the phone: the last turn’s 4 files on the session’s branch.',
+  'scene-iphone-faceid': 'On the phone, Turn on Full Access?, with Confirm with Face ID.',
+};
+const altOf = (name: string) => {
+  if (!sceneAlt[name]) throw new Error(`No alt text for scene ${name} in sceneAlt`);
+  return sceneAlt[name];
+};
+const workspaceScene = ['scene-terminal', 'scene-notes'];
+
+// The Mobile chapter's four phone scenes, each with its short label; Sessions (index 1) leads.
+const phoneShots = [
+  ['Pair', 'scene-iphone-pair'],
+  ['Sessions', 'scene-iphone-sessions'],
+  ['Changes', 'scene-iphone-changes'],
+  ['Face ID', 'scene-iphone-faceid'],
+] as const;
+
+// Overnight, as a night in three steps: its body's three sentences, each with its scene.
+// The first two scenes are stand-ins (the step's mascot on a soft card) until the remastered ones replace the files (D125).
+const overnight = chapters.find((c) => c.id === 'overnight')!;
+const nightScene = ['scene-overnight-before', 'scene-overnight-night', 'scene-dawn'];
+const nightLabel = ['Before you go', 'Through the night', 'In the morning'];
+const nightSteps = overnight.body[0].split(/(?<=\.) (?=[A-Z])/).map((text, i) => ({ text, scene: nightScene[i], label: nightLabel[i] }));
+if (nightSteps.length !== 3) throw new Error(`Overnight's body should be 3 sentences, got ${nightSteps.length}`);
+
+const sizes = {
+  wide: '(min-width: 1296px) 1200px, calc(100vw - 40px)',
+  side: '(min-width: 1296px) 700px, (min-width: 960px) 56vw, calc(100vw - 40px)',
+  fanLead: '(min-width: 1296px) 420px, (min-width: 700px) 34vw, 60vw',
+  fan: '(min-width: 1296px) 300px, (min-width: 700px) 24vw, 28vw',
+};
+const artWidths = [240, 360, 480, 640, 960];
+const heroStill = scene('hero-still');
+const heroPortrait = await getImage({ src: scene('hero-still-portrait'), widths: [720, 1080], format: 'webp' });
+const screenshot = await getImage({ src: scene('scene-app'), width: 1536, format: 'webp' });
+
+// Base adds the Organization and the WebSite these point at.
+const jsonLd = [
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${site.url}/#app`,
+    name: site.name,
+    description: site.description,
+    url: `${site.url}/`,
+    image: `${site.url}/og.png`,
+    screenshot: { '@type': 'ImageObject', url: new URL(screenshot.src, site.url).href, caption: hero.desk.alt },
+    applicationCategory: 'DeveloperApplication',
+    applicationSubCategory: 'AI coding agent orchestration',
+    operatingSystem: 'macOS 14 Sonoma or later, Windows, Linux',
+    softwareVersion: VERSION,
+    downloadUrl: downloads.all,
+    installUrl: links.install,
+    releaseNotes: links.releases,
+    license: 'https://opensource.org/license/mit',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@id': `${site.url}/#org` },
+    sameAs: [links.repo],
+    featureList: [...chapters.map((c) => c.eyebrow), ...workspace.map((w) => w.title), ...more.map(([, t]) => t)],
+  },
+  {
+    '@type': 'SoftwareSourceCode',
+    '@id': `${site.url}/#source`,
+    name: 'brigadier',
+    codeRepository: links.repo,
+    license: 'https://opensource.org/license/mit',
+    programmingLanguage: ['Rust', 'TypeScript'],
+    targetProduct: { '@id': `${site.url}/#app` },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${site.url}/#faq`,
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
 ---
 
-<Base jsonLd={jsonLd}>
+<Base jsonLd={jsonLd} markdown="/index.md">
   <a class="skip" href="#main">Skip to content</a>
-
   <header class="top">
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="Brigadier home">
-        <Mark size={24} />
+        <Mark size={22} />
         <span>Brigadier</span>
       </a>
       <ul class="nav-links">
         {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
       </ul>
       <div class="nav-end">
-        <button class="icon-btn pause" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" data-pause>
-          <svg class="if-on" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor" /><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor" /></svg>
-          <svg class="if-off" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.6v8.8a.8.8 0 0 0 1.2.7l7-4.4a.8.8 0 0 0 0-1.4l-7-4.4a.8.8 0 0 0-1.2.7Z" fill="currentColor" /></svg>
-        </button>
         <a class="icon-btn" href={links.repo} aria-label="Brigadier on GitHub">
           <Icon name="github" size={17} />
         </a>
@@ -130,6 +181,7 @@ const sizes = {
           <summary class="icon-btn" aria-label="Menu"><Icon name="menu" size={18} /></summary>
           <ul class="menu-list">
             {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+            <li><a href="#faq">FAQ</a></li>
           </ul>
         </details>
       </div>
@@ -137,36 +189,48 @@ const sizes = {
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <p class="pill hero-pill rise-in">{hero.pill}</p>
-      <h1 id="hero-title" class="hero-title rise-in" style="--d:60ms">{lines(hero.title).map((l) => <span class="ln">{l}</span>)}</h1>
-      <p class="hero-sub rise-in" style="--d:120ms">{hero.sub}</p>
-      <div class="hero-ctas rise-in" style="--d:180ms">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="pill hero-pill rise-in" style="--d:40ms">{hero.pill}</p>
+      <h1 id="hero-title" class="h-2xl hero-title rise-in" style="--d:80ms">{titleStart} <span class="hero-name"><Mark class="hero-mark" size="1em" />{titleName}</span></h1>
+      <p class="hero-sub rise-in" style="--d:140ms"><span class="hero-lead">{subLead}</span> {subRest.join(' ')}</p>
+      <div class="hero-ctas rise-in" style="--d:200ms">
         <Download><a class="btn btn-secondary" href={links.repo}><Icon name="github" size={17} />View on GitHub</a></Download>
       </div>
     </section>
 
-    <div class="stage rise-in-lg" style="--d:200ms">
-      <Demo shot={hero.desk.name} alt={hero.demoAlt} sizes="(max-width: 759px) 260vw, 100vw" wide={[1440, 900]} compact={[390, 760]} focus="33% 0" eager class="stage-desk">
-        <HeroDemo client:load />
-      </Demo>
-      <Visual name={hero.phone.name} alt={hero.phone.alt} sizes="(max-width: 759px) 1px, 22vw" eager class="stage-phone" />
+    <div class="wrap rise-in-lg" style="--d:260ms">
+      <div class="stage" data-hero3d>
+        <picture class="stage-still">
+          <source media="(max-width: 759px)" srcset={heroPortrait.srcSet.attribute} sizes="88vw" />
+          <Image src={heroStill} widths={[960, 1440, 1920, 2400]} sizes="(min-width: 1296px) 1200px, 88vw" alt={altOf('hero-still')} loading="eager" fetchpriority="high" />
+        </picture>
+        <div class="stage-live" aria-hidden="true"></div>
+        <button class="icon-btn pause stage-pause" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" data-pause>
+          <svg class="if-on" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor" /><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor" /></svg>
+          <svg class="if-off" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.6v8.8a.8.8 0 0 0 1.2.7l7-4.4a.8.8 0 0 0 0-1.4l-7-4.4a.8.8 0 0 0-1.2.7Z" fill="currentColor" /></svg>
+        </button>
+      </div>
     </div>
 
     <ul class="proof wrap" aria-label="At a glance">
       {proof.map(([icon, text]) => <li><Icon name={icon} size={16} />{text}</li>)}
     </ul>
 
-    <section id="how-it-works" class="how wrap" aria-labelledby="how-title">
-      <div class="sec-head">
-        <p class="eyebrow mono">How it works</p>
-        <h2 id="how-title" class="h-xl">{lines(hero.howTitle).map((l) => <span class="ln">{l}</span>)}</h2>
+    <section class="showcase wrap" aria-labelledby="showcase-title">
+      <div class="center-head">
+        <p class="eyebrow">The app</p>
+        <h2 id="showcase-title" class="h-xl">The brigade,<br />on your desktop.</h2>
       </div>
+      <Picture src={scene('scene-app')} formats={['avif', 'webp']} widths={sceneWidths} sizes={sizes.wide} alt={hero.desk.alt} pictureAttributes={{ class: 'scene show-scene reveal' }} />
+    </section>
+
+    <section id="how-it-works" class="how wrap" aria-labelledby="how-title">
+      <h2 id="how-title" class="h-xl center">{lines(hero.howTitle).map((l) => <span class="ln">{l}</span>)}</h2>
       <ol class="how-steps">
         {
           steps.map((s, i) => (
-            <li class="how-step">
-              <span class="mono how-n">{String(i + 1).padStart(2, '0')}</span>
+            <li class="soft-card reveal">
+              <span class="how-n">{i + 1}</span>
               <h3>{s.title}</h3>
               <p>{s.body}</p>
             </li>
@@ -176,7 +240,7 @@ const sizes = {
     </section>
 
     <nav id="features" class="index wrap" aria-label="Features">
-      <p class="eyebrow mono">Everything in the box</p>
+      <p class="eyebrow">Everything in the box</p>
       <ul>
         {chapters.map((c) => <li><a class="pill" href={`#${c.id}`}>{c.eyebrow}</a></li>)}
         <li><a class="pill" href="#workspace">Terminal and notes</a></li>
@@ -185,14 +249,48 @@ const sizes = {
     </nav>
 
     {
-      chapters.map((c) => (
-        <section id={c.id} class:list={['chapter', `ch-${c.layout}`]} aria-labelledby={`${c.id}-title`}>
-          <div class="ch-text">
-            <p class="eyebrow mono">{c.eyebrow}</p>
-            <h2 id={`${c.id}-title`} class="h-xl">{lines(c.title).map((l) => <span class="ln">{l}</span>)}</h2>
-            <div class="ch-body">
-              {c.body.map((p) => <p class="lede">{p}</p>)}
-              <ul class="checks">
+      chapters.map((c) => {
+        const heading = (
+          <>
+            <p class="eyebrow">{c.eyebrow}</p>
+            <h2 id={`${c.id}-title`} class={c.layout === 'left' || c.layout === 'right' ? 'h-lg' : 'h-xl'}>{lines(c.title).map((l) => <span class="ln">{l}</span>)}</h2>
+          </>
+        );
+        const words = (
+          <>
+            {c.body.map((p) => <p class="lede">{p}</p>)}
+            <ul class="checks">
+              {c.bullets.map((b) => (
+                <li>
+                  <Icon name="check" size={15} />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+            {c.note && <p class="note">{c.note}</p>}
+          </>
+        );
+
+        // Mobile: Sessions large in front, the other three around it at depth, then every bullet in a compact list (D135, D137).
+        if (c.layout === 'phones')
+          return (
+            <section id={c.id} class="phones wrap" aria-labelledby={`${c.id}-title`}>
+              <div class="center-head">
+                {heading}
+                {c.body.map((p) => <p class="lede">{p}</p>)}
+                {c.note && <p class="note">{c.note}</p>}
+              </div>
+              <ul class="fan">
+                {phoneShots.map(([label, name], i) => (
+                  <li class={`fan-${i}`}>
+                    <figure>
+                      <Picture src={scene(name)} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840]} sizes={i === 1 ? sizes.fanLead : sizes.fan} alt={altOf(name)} pictureAttributes={{ class: 'scene' }} />
+                      <figcaption>{label}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+              <ul class="checks phones-checks">
                 {c.bullets.map((b) => (
                   <li>
                     <Icon name="check" size={15} />
@@ -200,37 +298,80 @@ const sizes = {
                   </li>
                 ))}
               </ul>
-              {c.note && <p class="ch-note mono">{c.note}</p>}
+            </section>
+          );
+
+        if (c.id === 'overnight')
+          return (
+            <section id={c.id} class={`row row-side row-${c.layout} night wrap`} aria-labelledby={`${c.id}-title`} data-switch data-auto>
+              <div class="row-text reveal">
+                {heading}
+                <div class="night-play">
+                  <div class="night-steps" aria-live="off">
+                    {nightSteps.map((s, i) => (
+                      <div class="panel night-step" data-panel={i} data-on={i === 0 ? '' : undefined}>
+                        <p class="night-label">{s.label}</p>
+                        <blockquote class="bubble">{s.text}</blockquote>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="scrub" role="group" aria-label="The night, step by step">
+                    <button type="button" class="scrub-arrow" data-step="-1" aria-label="Previous step"><Icon name="chevron-left" size={16} /></button>
+                    {nightSteps.map((s, i) => (
+                      <button type="button" class="scrub-stop" data-to={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                        <span class="scrub-dot" aria-hidden="true"></span>
+                        <span class="sr-only">{s.label}</span>
+                      </button>
+                    ))}
+                    <button type="button" class="scrub-arrow" data-step="1" aria-label="Next step"><Icon name="chevron-right" size={16} /></button>
+                  </div>
+                </div>
+                <ul class="checks">
+                  {c.bullets.map((b) => (
+                    <li>
+                      <Icon name="check" size={15} />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="scene-wrap night-scenes reveal">
+                {nightSteps.map((s, i) => (
+                  <div class="panel" data-panel={i} data-on={i === 0 ? '' : undefined}>
+                    <Picture src={scene(s.scene)} formats={['avif', 'webp']} widths={sceneWidths} sizes={sizes.side} alt={altOf(s.scene)} pictureAttributes={{ class: 'scene' }} />
+                  </div>
+                ))}
+              </div>
+            </section>
+          );
+
+        const wide = c.layout === 'wide';
+        return (
+          <section id={c.id} class:list={['row wrap', wide ? 'row-wide' : `row-side row-${c.layout}`]} aria-labelledby={`${c.id}-title`}>
+            <div class:list={['row-text', !wide && 'reveal']}>
+              {wide ? <div class="row-head">{heading}</div> : heading}
+              <div class="row-words">{words}</div>
             </div>
-          </div>
-          <div class="ch-shots">
-            {c.shots.map((s, i) => (
-              <Visual
-                name={s.name}
-                alt={s.alt}
-                sizes={c.layout === 'phones' ? sizes.phone : i ? sizes.inset : c.layout === 'wide' ? sizes.wide : sizes.side}
-                class={c.layout === 'phones' ? 'ch-phone' : i ? (c.under || s.under ? 'ch-inset ch-under' : 'ch-inset') : 'ch-main'}
-              />
-            ))}
-          </div>
-        </section>
-      ))
+            <div class="scene-wrap reveal">
+              <Picture src={scene(chapterScene[c.id])} formats={['avif', 'webp']} widths={sceneWidths} sizes={wide ? sizes.wide : sizes.side} alt={altOf(chapterScene[c.id])} pictureAttributes={{ class: 'scene' }} />
+            </div>
+          </section>
+        );
+      })
     }
 
     <section id="workspace" class="workspace wrap" aria-labelledby="workspace-title">
-      <div class="sec-head">
-        <p class="eyebrow mono">Workspace</p>
+      <div class="center-head">
+        <p class="eyebrow">Workspace</p>
         <h2 id="workspace-title" class="h-xl">{lines(hero.workspaceTitle).map((l) => <span class="ln">{l}</span>)}</h2>
       </div>
       <ul class="ws-grid">
         {
-          workspace.map((w) => (
-            <li class="ws-card">
-              <Visual name={w.name} alt={w.alt} sizes="(min-width: 960px) 600px, calc(100vw - 40px)" class="ws-shot" />
-              <div class="ws-text">
-                <h3>{w.title}</h3>
-                <p>{w.body}</p>
-              </div>
+          workspace.map((w, i) => (
+            <li class="ws-item reveal">
+              <Picture src={scene(workspaceScene[i])} formats={['avif', 'webp']} widths={sceneWidths} sizes="(min-width: 960px) 600px, calc(100vw - 40px)" alt={altOf(workspaceScene[i])} pictureAttributes={{ class: 'scene' }} />
+              <h3>{w.title}</h3>
+              <p>{w.body}</p>
             </li>
           ))
         }
@@ -238,108 +379,115 @@ const sizes = {
     </section>
 
     <section id="more" class="more wrap" aria-labelledby="more-title">
-      <h2 id="more-title" class="h-lg">And much more</h2>
-      <ul class="more-grid">
-        {
-          more.map(([icon, title, body]) => (
-            <li class:list={['more-item', moreShots[title] && 'more-lead']}>
-              <div class="more-text">
-                <Icon name={icon} size={20} />
+      <h2 id="more-title" class="h-xl center">And much more</h2>
+      {
+        more
+          .filter(([, title]) => title === moreLead)
+          .map(([icon, title, body]) => (
+            <div class="soft-card more-lead reveal">
+              <div>
+                <span class="more-icon"><Icon name={icon} size={18} /></span>
                 <h3>{title}</h3>
                 <p>{body}</p>
               </div>
-              {moreShots[title] && <Visual name={moreShots[title].name} alt={moreShots[title].alt} sizes="(min-width: 1000px) 760px, calc(100vw - 40px)" class="more-shot" />}
-            </li>
+              <Picture src={scene('scene-notifications')} formats={['avif', 'webp']} widths={sceneWidths} sizes="(min-width: 1000px) 640px, calc(100vw - 80px)" alt={altOf('scene-notifications')} pictureAttributes={{ class: 'scene more-shot' }} />
+            </div>
           ))
-        }
-      </ul>
-    </section>
-
-    <div class="stack wrap">
-      <section id="privacy" class="privacy" aria-labelledby="privacy-title">
-        <div class="privacy-head">
-          <div class="privacy-headline">
-            <p class="eyebrow mono">Privacy and trust</p>
-            <h2 id="privacy-title" class="h-xl privacy-title">Your computer. Your logins.<br />Nothing else.</h2>
-          </div>
-          <p class="privacy-intro">
-            Brigadier is a desktop app, not a service: the only hosted part is the optional relay for your iPhone. It drives the coding CLIs already on your computer and keeps everything
-            else out of the loop.
-          </p>
-        </div>
-        <ul class="trust">
-          {
-            trust.map(([icon, title, body]) => (
-              <li class="trust-card">
-                <span class="trust-icon">
-                  <Icon name={icon} size={18} />
-                </span>
+      }
+      <ul class="more-list">
+        {
+          more
+            .filter(([, title]) => title !== moreLead)
+            .map(([icon, title, body]) => (
+              <li class="more-item">
+                <span class="more-icon"><Icon name={icon} size={17} /></span>
                 <div>
                   <h3>{title}</h3>
                   <p>{body}</p>
                 </div>
               </li>
             ))
-          }
-        </ul>
-        <div class="license">
-          <p>
-            <strong>Free and open source.</strong>
-            <span>You pay only for the CLI subscriptions you already have.</span>
-          </p>
-          <a class="pill license-tag" href={links.license}><Icon name="scale" size={14} /><span>MIT license</span></a>
-        </div>
-      </section>
+        }
+      </ul>
+    </section>
 
-      <section id="roadmap" class="roadmap" aria-labelledby="roadmap-title">
-        <div class="roadmap-intro">
-          <p class="eyebrow mono">Roadmap</p>
-          <h2 id="roadmap-title" class="h-lg">What's next.<br />No dates.</h2>
-          <p class="roadmap-text">
-            Brigadier is young. Expect rough edges. This is what we're working toward, without promising when.
-          </p>
-          <p class="roadmap-pills"><span class="pill">{VERSION_LABEL}</span><span class="pill">No dates</span></p>
-        </div>
-        <ol class="roadmap-list">
-          {
-            roadmap.map(([title, body], i) => (
-              <li>
-                <span class="mono roadmap-n">{String(i + 1).padStart(2, '0')}</span>
+    <section id="privacy" class="privacy wrap" aria-labelledby="privacy-title">
+      <div class="center-head">
+        <Picture src={artKey} formats={['avif', 'webp']} widths={artWidths} sizes="(min-width: 760px) 200px, 40vw" alt="" pictureAttributes={{ class: 'art privacy-art' }} />
+        <p class="eyebrow">Privacy and trust</p>
+        <h2 id="privacy-title" class="h-2xl">Your computer.<br />Your logins.<br />Nothing else.</h2>
+        <p class="lede">
+          Brigadier is a desktop app, not a service: the only hosted part is the optional relay for your iPhone. It drives the coding CLIs already on your computer and keeps everything
+          else out of the loop.
+        </p>
+      </div>
+      <ul class="trust reveal">
+        {
+          trust.map(([icon, title, body]) => (
+            <li>
+              <h3><span class="trust-icon"><Icon name={icon} size={16} /></span>{title}</h3>
+              <p>{body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="license">
+        <p>
+          <strong>Free and open source.</strong>
+          <span>You pay only for the CLI subscriptions you already have.</span>
+        </p>
+        <a class="pill" href={links.license}><Icon name="scale" size={14} /><span>MIT license</span></a>
+      </div>
+    </section>
+
+    <section id="roadmap" class="roadmap wrap" aria-labelledby="roadmap-title">
+      <div class="roadmap-intro">
+        <p class="eyebrow">Roadmap</p>
+        <h2 id="roadmap-title" class="h-xl">What's next.<br />No dates.</h2>
+        <p class="lede">Brigadier is young. Expect rough edges. This is what we're working toward, without promising when.</p>
+        <p class="roadmap-pills"><span class="pill">{VERSION_LABEL}</span><span class="pill">No dates</span></p>
+      </div>
+      <ol class="roadmap-list">
+        {
+          roadmap.map(([title, body], i) => (
+            <li>
+              <span class="roadmap-n">{String(i + 1).padStart(2, '0')}</span>
+              <div>
                 <h3>{title}</h3>
                 <p>{body}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </section>
-    </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
 
-    <div class="stack stack-end wrap">
-      <section id="faq" class="faq" aria-labelledby="faq-title">
-        <div class="faq-intro">
-          <h2 id="faq-title" class="faq-title">Questions</h2>
-          <p class="lede">The short answers. The long ones are in the <a class="link" href="/docs">docs</a>.</p>
-        </div>
-        <div class="faq-list">
-          {
-            faq.map(([q, a], i) => (
-              <details class="faq-item" name="faq" open={i === 0}>
-                <summary>
-                  <h3>{q}</h3>
-                  <Icon name="plus" size={20} class="faq-plus" />
-                  <Icon name="minus" size={20} class="faq-minus" />
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))
-          }
-        </div>
-      </section>
+    <section id="faq" class="faq wrap" aria-labelledby="faq-title">
+      <div class="faq-intro">
+        <h2 id="faq-title" class="h-xl">Questions</h2>
+        <p class="lede">The short answers. The long ones are in the <a class="link" href="/docs">docs</a>.</p>
+      </div>
+      <div class="faq-list">
+        {
+          faq.map(([q, a], i) => (
+            <details class="faq-item" name="faq" open={i === 0}>
+              <summary>
+                <h3>{q}</h3>
+                <Icon name="plus" size={20} class="faq-plus" />
+                <Icon name="minus" size={20} class="faq-minus" />
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
 
+    <div class="wrap">
       <section id="download" class="cta" aria-labelledby="cta-title">
-        <svg class="cta-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#mark"></use></svg>
-        <h2 id="cta-title" class="cta-title">{lines(cta.title).map((l) => <span class="ln">{l}</span>)}</h2>
-        <p class="cta-text">{cta.body}</p>
+        <Picture src={artBrigade} formats={['avif', 'webp']} widths={[360, 560, 840]} sizes="(min-width: 760px) 420px, 76vw" alt="" pictureAttributes={{ class: 'art cta-art' }} />
+        <h2 id="cta-title" class="h-xl">{lines(cta.title).map((l) => <span class="ln">{l}</span>)}</h2>
+        <p class="lede cta-text">{cta.body}</p>
         <div class="cta-buttons">
           <Download lg><a class="btn btn-secondary btn-lg" href={links.repo}><Icon name="github" size={18} />View on GitHub</a></Download>
         </div>
@@ -357,7 +505,7 @@ const sizes = {
   <footer class="footer wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand" href="/" aria-label="Brigadier home"><Mark size={26} /><span>Brigadier</span></a>
+        <a class="brand" href="/" aria-label="Brigadier home"><Mark size={24} /><span>Brigadier</span></a>
         <p>Your coding agents,<br />working as a brigade.</p>
       </div>
       <nav class="footer-cols" aria-label="Footer">
@@ -392,7 +540,31 @@ const sizes = {
 </Base>
 
 <script>
-  // "Pause animations": stops every demo (the islands unmount to their real shots) and remembers it for the visit.
+  // The 3D hero is never on the critical path: it loads once the page has loaded, the browser is idle and the stage is on screen,
+  // and never on Save-Data or a slow connection. Its still stays under it, and stays alone without WebGL (mountHero is then a no-op).
+  const stage = document.querySelector<HTMLElement>('[data-hero3d]');
+  const live = stage?.querySelector<HTMLElement>('.stage-live');
+  const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (stage && live && !net?.saveData && !/2g|3g/.test(net?.effectiveType ?? '')) {
+    // No timeout: on a busy phone the hero waits until the main thread is really free. Loading and building are separate idle tasks.
+    const idle = (f: () => void) => (window.requestIdleCallback ? requestIdleCallback(f) : setTimeout(f, 200));
+    const mount = () =>
+      import('../hero3d/hero').then(({ mountHero }) =>
+        idle(() => {
+          mountHero(live);
+          if (live.querySelector('canvas')) requestAnimationFrame(() => requestAnimationFrame(() => stage.toggleAttribute('data-live', true)));
+        }),
+      );
+    const whenSeen = () =>
+      new IntersectionObserver((es, io) => es.some((e) => e.isIntersecting) && (io.disconnect(), mount())).observe(stage);
+    // 3 s after load: the first scroll or tap gets a free main thread (parsing three and building the scene take ~450 ms on a
+    // mid phone). The canvas fades in over a still of the same frame, so the wait barely shows.
+    const start = () => setTimeout(() => idle(whenSeen), 3000);
+    if (document.readyState === 'complete') start();
+    else addEventListener('load', start, { once: true });
+  }
+
+  // "Pause animations": stops the 3D hero (and any demo) and remembers it for the visit.
   const root = document.documentElement;
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-pause]')) {
     const show = () => {
@@ -411,6 +583,31 @@ const sizes = {
       document.dispatchEvent(new Event('demos:pause'));
     });
   }
+
+  // Switchers (the night's steps): one step at a time, its words and its scene. Without script every step shows.
+  for (const box of document.querySelectorAll<HTMLElement>('[data-switch]')) {
+    const panels = [...box.querySelectorAll<HTMLElement>('[data-panel]')];
+    const stops = [...box.querySelectorAll<HTMLButtonElement>('[data-to]')];
+    let at = 0;
+    const go = (i: number) => {
+      at = (i + stops.length) % stops.length;
+      panels.forEach((p) => p.toggleAttribute('data-on', Number(p.dataset.panel) === at));
+      stops.forEach((s, j) => s.setAttribute('aria-pressed', String(j === at)));
+    };
+    // A click takes over from the autoplay for good, and from then on each step is announced.
+    const take = (i: number) => {
+      box.removeAttribute('data-auto');
+      box.querySelector('[aria-live]')?.setAttribute('aria-live', 'polite');
+      go(i);
+    };
+    stops.forEach((s) => s.addEventListener('click', () => take(Number(s.dataset.to))));
+    box.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => take(at + Number(b.dataset.step))));
+    // Autoplay: the active stop's fill is the clock. CSS holds it on hover, focus, off-screen, reduced motion and Pause; its end moves on.
+    if (box.hasAttribute('data-auto')) {
+      box.addEventListener('animationend', (e) => (e.target as Element).classList.contains('scrub-dot') && box.hasAttribute('data-auto') && go(at + 1));
+      new IntersectionObserver(([e]) => box.toggleAttribute('data-seen', e.isIntersecting), { rootMargin: '-20% 0px' }).observe(box);
+    }
+  }
 </script>
 
 <style>
@@ -418,88 +615,123 @@ const sizes = {
     color: var(--faint);
   }
 
+  .center {
+    text-align: center;
+  }
+
   .link {
     text-decoration: underline;
-    text-decoration-color: rgb(255 255 255 / 0.3);
     text-underline-offset: 3px;
+    text-decoration-color: rgb(255 255 255 / 0.3);
   }
 
   .link:hover {
-    color: var(--fg);
+    text-decoration-color: currentColor;
   }
 
-  .faint {
+  .eyebrow {
+    font-weight: 500;
+    font-size: 14px;
     color: var(--faint);
   }
 
-  .link {
-    text-decoration: underline;
-    text-decoration-color: rgb(255 255 255 / 0.3);
-    text-underline-offset: 3px;
-  }
+  /* Nav: a floating pill that stays at the top */
 
-  .link:hover {
-    color: var(--fg);
-  }
-
-  /* Nav */
   .top {
-    position: relative;
-    z-index: 10;
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    padding-inline: var(--pad);
+    margin-top: 10px;
   }
 
+  /* As wide as the page's content (.wrap) at every width (D146). */
   .nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 18px 28px;
+    gap: 16px;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: 7px 7px 7px 18px;
+    border-radius: 999px;
+    background: rgb(22 22 24 / 0.72);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 8px 30px rgb(0 0 0 / 0.4);
+    backdrop-filter: saturate(1.6) blur(18px);
+    -webkit-backdrop-filter: saturate(1.6) blur(18px);
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
+    font-weight: 600;
     font-size: 17px;
-    font-weight: 500;
-    letter-spacing: -0.2px;
+    letter-spacing: -0.01em;
   }
 
   .nav-links {
     display: none;
-    align-items: center;
-    gap: 28px;
-    margin-left: auto;
-    margin-right: 28px;
+    flex: 1;
+    justify-content: center;
+    gap: 4px;
     font-size: 14px;
+  }
+
+  .nav-links a,
+  .menu-list a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 999px;
     color: var(--muted);
+    transition:
+      color 0.2s,
+      background-color 0.2s;
   }
 
   .nav-links a:hover,
-  .menu-list a:hover,
-  .footer a:hover {
+  .menu-list a:hover {
     color: var(--fg);
+    background: rgb(255 255 255 / 0.06);
   }
 
   .nav-end {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  @media (min-width: 900px) {
+    .nav-links {
+      display: flex;
+    }
+
+    .nav-end {
+      margin-left: 0;
+    }
+
+    .menu {
+      display: none;
+    }
   }
 
   .icon-btn {
-    display: grid;
+    display: inline-grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 999px;
-    background: var(--pill);
-    color: var(--fg);
-    cursor: pointer;
-    transition: background-color 0.2s;
+    color: var(--muted);
+    transition:
+      color 0.2s,
+      background-color 0.2s;
   }
 
   .icon-btn:hover {
-    background: #303030;
+    color: var(--fg);
+    background: rgb(255 255 255 / 0.06);
   }
 
   .menu {
@@ -508,6 +740,7 @@ const sizes = {
 
   .menu summary {
     list-style: none;
+    cursor: pointer;
   }
 
   .menu summary::-webkit-details-marker {
@@ -517,124 +750,24 @@ const sizes = {
   .menu-list {
     position: absolute;
     right: 0;
-    top: calc(100% + 8px);
+    top: calc(100% + 10px);
     min-width: 200px;
     padding: 8px;
-    border-radius: 16px;
+    border-radius: 22px;
     background: var(--card);
     box-shadow:
-      0 0 0 1px var(--line),
-      0 20px 40px rgb(0 0 0 / 0.5);
-    color: var(--muted);
-  }
-
-  .menu-list a {
-    display: block;
-    padding: 10px 12px;
-    border-radius: 10px;
-  }
-
-  @media (min-width: 900px) {
-    .nav-links {
-      display: flex;
-    }
-    .menu {
-      display: none;
-    }
-  }
-
-  .top {
-    position: sticky;
-    top: 0;
-    background: rgb(10 10 10 / 0.78);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .nav {
-    padding-block: 12px;
+      inset 0 0 0 1px var(--line),
+      0 20px 50px rgb(0 0 0 / 0.5);
   }
 
   .btn-sm {
-    padding: 9px 16px;
+    padding: 10px 16px;
     font-size: 14px;
   }
 
-  /* Hero: the words, then one real desktop shot from edge to edge with the iPhone in front */
-  .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: clamp(18px, min(2.6vw, 2.8vh), 48px) var(--pad) clamp(16px, min(2vw, 2.4vh), 32px);
-    text-align: center;
-  }
-
-  .hero-pill {
-    margin-bottom: clamp(12px, 1.6vh, 20px);
-    font-size: 12px;
-  }
-
-  .hero-title {
-    font-size: clamp(33px, min(6.1vw, 8.4vh), 88px);
-    line-height: 1.02;
-    letter-spacing: -0.042em;
-    font-weight: 500;
-  }
-
-  .hero-sub {
-    max-width: 1020px;
-    padding-top: clamp(12px, 1.8vh, 20px);
-    color: var(--muted);
-    font-size: clamp(16px, 1.3vw, 18px);
-    line-height: 1.5;
-  }
-
-  .hero-ctas {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    padding-top: clamp(16px, 2.4vh, 26px);
-  }
-
-  .stage {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    padding-bottom: clamp(24px, 5vw, 80px);
-    background: radial-gradient(60% 55% at 50% 40%, rgb(255 255 255 / 0.07), transparent 70%);
-  }
-
-  /* At least 820px, so the demo always plays its wide cut, as the shot showed (the stage goes compact below 820). */
-  .stage :global(.stage-desk) {
-    width: max(100vw, 820px);
-    -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent);
-    mask-image: linear-gradient(to bottom, #000 90%, transparent);
-  }
-
-  /* On a phone the window is zoomed in on its thread, so it stays readable. */
-  @media (max-width: 759px) {
-    .stage :global(.stage-desk) {
-      width: 260vw;
-      margin-left: -48vw;
-    }
-  }
-
-  /* In front of the window's right edge, below the rail's Workers line (top 26% of the window). */
-  .stage :global(.stage-phone) {
-    position: absolute;
-    top: calc(100vw * 1802 / 2882 * 0.26);
-    right: 4vw;
-    width: 22vw;
-    filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.7));
-  }
-
-  /* On a phone the iPhone would hide the thread; the iPhone chapter shows it instead. */
-  @media (max-width: 759px) {
-    .stage :global(.stage-phone) {
-      display: none;
-    }
+  .btn-lg {
+    padding: 15px 26px;
+    font-size: 17px;
   }
 
   .pause .if-off,
@@ -646,96 +779,239 @@ const sizes = {
     display: block;
   }
 
-  /* Only with script, the only way it works. */
   :global(html:not(.js)) .pause {
     display: none;
   }
 
-  /* Facts strip: proof right after the hero */
-  /* Inline items so text-wrap: balance evens the rows: never a lone last item. */
-  .proof {
+  @media (max-width: 479px) {
+    .nav-end .btn-sm {
+      display: none;
+    }
+  }
+
+  /* The hero's own pause control (WCAG 2.2.2): small, on its frame, not in the nav (D21, D22). */
+  .stage-pause {
+    position: absolute;
+    z-index: 2;
+    right: 14px;
+    bottom: 14px;
+    width: 34px;
+    height: 34px;
+    background: rgb(22 22 24 / 0.7);
+    box-shadow: inset 0 0 0 1px var(--line);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Hero */
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    text-wrap: balance;
-    line-height: 34px;
-    padding-block: 28px clamp(56px, 7vw, 104px);
+    padding-top: clamp(56px, 12vh, 140px);
+    padding-bottom: clamp(40px, 7vh, 80px);
+  }
+
+
+  :global(.art img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-pill {
+    margin-bottom: 22px;
+  }
+
+  /* .h-2xl, capped at 12vw so "Meet [mark] Brigadier" stays on one line down to 320px. */
+  .hero-title {
+    font-size: min(clamp(44px, 6.4vw, 84px), 12vw);
+  }
+
+  .hero-name {
+    white-space: nowrap;
+  }
+
+  /* The mark at the h1's cap height, sitting on the baseline. */
+  .hero-title :global(.hero-mark) {
+    display: inline-block;
+    width: 0.72em;
+    height: 0.72em;
+    margin-right: 0.14em;
+    vertical-align: -0.02em;
+  }
+
+  .hero-sub {
+    max-width: 760px;
+    margin-top: 24px;
     color: var(--muted);
-    font-size: 15px;
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.55;
+  }
+
+  /* Two lines from 700px up; narrower, the sub breaks after its first sentence (D152). */
+  @media (max-width: 699px) {
+    .hero-lead {
+      display: block;
+      text-wrap: balance;
+    }
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 32px;
+  }
+
+  /* Scenes: rendered for this page on --bg, their outer 8% faded so no frame shows; the middle (the app, the mascots) stays whole. */
+  :global(.scene) {
+    display: block;
+    --fade: transparent, #000 8%, #000 92%, transparent;
+    -webkit-mask-image: linear-gradient(90deg, var(--fade)), linear-gradient(var(--fade));
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, var(--fade)), linear-gradient(var(--fade));
+    mask-composite: intersect;
+  }
+
+  :global(.scene img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* The hero: the 3D brigade (src/hero3d) over its own still, which shows until it renders, and stays without WebGL,
+     under reduced motion and with Pause animations on. */
+  .stage {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    max-width: 1200px;
+    margin-inline: auto;
+    border-radius: var(--radius-xl);
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  @media (max-width: 759px) {
+    .stage {
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  .stage-still :global(img),
+  .stage-live {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stage-live {
+    opacity: 0;
+    transition: opacity 0.8s var(--ease-out);
+  }
+
+  .stage[data-live] .stage-live {
+    opacity: 1;
+  }
+
+  /* At a glance */
+
+  .proof {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+    padding-top: 36px;
+    color: var(--muted);
+    font-size: 14px;
   }
 
   .proof li {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-inline: 14px;
-    white-space: nowrap;
   }
 
-  /* Phones: one fact per row. */
-  @media (max-width: 699px) {
-    .proof {
-      line-height: 1.5;
-    }
-    .proof li {
-      display: flex;
-      justify-content: center;
-      margin: 0 0 10px;
-      white-space: normal;
-    }
+  /* Sections */
+
+  section {
+    scroll-margin-top: 80px;
   }
 
-  .proof :global(svg) {
-    color: var(--faint);
+  .how,
+  .row,
+  .phones,
+  .night,
+  .workspace,
+  .more,
+  .privacy,
+  .roadmap,
+  .faq {
+    margin-top: clamp(96px, 14vw, 180px);
   }
 
-  .sec-head {
+  .row + .row {
+    margin-top: clamp(72px, 9vw, 120px);
+  }
+
+  .center-head {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    max-width: 820px;
-  }
-
-  /* How it works */
-  .how {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-    padding-bottom: clamp(56px, 7vw, 104px);
-  }
-
-  .how-steps {
-    display: grid;
+    align-items: center;
     gap: 16px;
+    max-width: 820px;
+    margin-inline: auto;
+    text-align: center;
   }
 
-  .how-step {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 28px;
-    border-radius: 24px;
+  .center-head .lede {
+    max-width: 720px;
+  }
+
+  .lede {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .note {
+    color: var(--faint);
+    font-size: 14px;
+  }
+
+  .soft-card {
+    padding: 26px;
+    border-radius: 28px;
     background: var(--card);
   }
 
-  .how-n {
-    color: var(--faint);
-    font-size: 13px;
+  .soft-card h3 {
+    font-size: 19px;
+    letter-spacing: -0.01em;
   }
 
-  .how-step h3 {
-    font-size: 22px;
-    line-height: 1.2;
-    letter-spacing: -0.4px;
-  }
-
-  .how-step p {
+  .soft-card p {
+    margin-top: 8px;
     color: var(--muted);
     font-size: 15px;
     line-height: 1.55;
   }
 
+  /* How it works */
+
+  .how-steps {
+    display: grid;
+    gap: 14px;
+    margin-top: 48px;
+  }
+
   @media (min-width: 700px) {
     .how-steps {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
@@ -745,476 +1021,563 @@ const sizes = {
     }
   }
 
-  /* Index of chapters */
+  .how-n {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 40px;
+    border-radius: 50%;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Feature index */
+
   .index {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 16px;
-    padding-bottom: clamp(24px, 3vw, 40px);
+    margin-top: 72px;
   }
 
   .index ul {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
+    max-width: 900px;
   }
 
-  .index a.pill {
+  .index .pill {
+    font-size: 14px;
     color: var(--fg);
     transition: background-color 0.2s;
   }
 
-  .index a.pill:hover {
-    background: #303030;
-  }
-
-  /* Chapters: one feature, one real shot. wide = shot under the words, as wide as the screen
-     allows; left/right = the shot beside the words, bleeding to the screen's edge; phones = a row. */
-  .chapter {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(32px, 4vw, 56px);
-    width: 100%;
-    max-width: calc(var(--max) + 2 * var(--pad));
-    margin-inline: auto;
-    padding: clamp(64px, 8.3vw, 128px) var(--pad) 0;
-  }
-
-  .ch-text {
-    display: grid;
-    gap: 20px;
-  }
-
-  .ch-body {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .checks {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-top: 4px;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.45;
-  }
-
-  .checks li {
-    display: flex;
-    gap: 12px;
-    align-items: baseline;
-  }
-
-  .checks :global(svg) {
-    color: var(--fg);
-    flex: none;
-    transform: translateY(2px);
-  }
-
-  .ch-note {
-    align-self: flex-start;
-    padding: 8px 14px;
-    border-radius: 999px;
-    background: var(--pill);
-    color: var(--muted);
-    font-size: 13px;
-  }
-
-  .ch-shots {
-    position: relative;
-  }
-
-  /* The masters carry their own frame and rounded corners; the page adds only the shadow. */
-  .ch-shots :global(.ch-main) {
-    filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.6));
-  }
-
-  .ch-shots :global(.ch-inset) {
-    margin-top: 12px;
-    filter: drop-shadow(0 24px 48px rgb(0 0 0 / 0.75));
-  }
-
-  /* Over the main shot, inside its frame, at the main shot's own scale (masters are 2882 wide).
-     Main and over-insets share one grid cell, so an inset under the shot doesn't move them. */
-  @media (min-width: 760px) {
-    .ch-shots {
-      display: grid;
-    }
-    .ch-shots :global(.ch-main),
-    .ch-shots :global(.ch-inset) {
-      grid-area: 1 / 1;
-    }
-    .ch-shots :global(.ch-inset) {
-      align-self: end;
-      justify-self: end;
-      width: min(var(--w) / 2882 * 100%, 50%);
-      margin: 0 3% 3.1%;
-    }
-    /* Under the shot there's room for the inset at the main shot's scale, uncapped. */
-    .ch-shots :global(.ch-inset.ch-under) {
-      grid-area: auto;
-      width: calc(var(--w) / 2882 * 100%);
-      margin: 16px 3% 0;
-    }
-  }
-
-  .ch-wide .ch-shots {
-    width: min(100vw - 32px, 1600px);
-    align-self: center;
-  }
-
-  .ch-phones .ch-text,
-  .ch-phones .sec-head {
-    text-align: center;
-    justify-items: center;
-  }
-
-  .ch-phones .ch-note {
-    align-self: center;
-  }
-
-  .ch-phones .ch-body {
-    align-items: center;
-    max-width: 760px;
-    margin-inline: auto;
-  }
-
-  .ch-phones .checks {
-    display: grid;
-    grid-template-columns: 1fr;
-    text-align: left;
-  }
-
-  .ch-phones .ch-shots {
-    display: grid;
-    /* One phone per row on a phone screen, so each stays readable. */
-    grid-template-columns: minmax(0, 320px);
-    gap: clamp(14px, 2.4vw, 32px);
-    justify-content: center;
-  }
-
-  .ch-phones .ch-shots :global(.ch-phone) {
-    filter: drop-shadow(0 24px 48px rgb(0 0 0 / 0.6));
-  }
-
-  @media (min-width: 760px) {
-    .ch-phones .checks {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 40px;
-    }
-    .ch-phones .ch-shots {
-      grid-template-columns: repeat(4, minmax(0, 280px));
-    }
-    .ch-phones .ch-shots :global(.ch-phone:nth-child(even)) {
-      transform: translateY(40px);
-    }
-  }
-
-  @media (min-width: 960px) {
-    .ch-wide .ch-text {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 80px;
-    }
-    .ch-wide .ch-text .eyebrow,
-    .ch-wide .ch-text h2 {
-      grid-column: 1;
-    }
-    .ch-wide .ch-body {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      padding-top: 40px;
-    }
-  }
-
-  /* Stacked, a side chapter's crop stops at the app's real size. */
-  @media (max-width: 1399px) {
-    .ch-left .ch-shots :global(.ch-main),
-    .ch-right .ch-shots :global(.ch-main) {
-      max-width: calc(var(--w) * 0.5px);
-      margin-inline: auto;
-    }
-  }
-
-  /* Side by side only where the side shot still gets 0.8x the app's real size. */
-  @media (min-width: 1400px) {
-    .ch-left,
-    .ch-right {
-      display: grid;
-      grid-template-columns: minmax(340px, 5fr) 7fr;
-      align-items: center;
-      column-gap: 64px;
-    }
-    .ch-right {
-      grid-template-columns: 7fr minmax(340px, 5fr);
-    }
-    .ch-right .ch-text {
-      order: 2;
-    }
-    /* The shot runs off the screen's edge on its side. */
-    .ch-left .ch-shots {
-      margin-right: calc(-1 * max(var(--pad), (100vw - var(--max)) / 2));
-    }
-    .ch-right .ch-shots {
-      margin-left: calc(-1 * max(var(--pad), (100vw - var(--max)) / 2));
-    }
-    .ch-right .ch-shots :global(.ch-inset) {
-      justify-self: start;
-    }
-  }
-
-  /* Workspace: terminal and notes */
-  .workspace {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-    padding-top: clamp(96px, 11vw, 160px);
-  }
-
-  .ws-grid {
-    display: grid;
-    gap: 16px;
-  }
-
-  .ws-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 24px;
+  .index .pill:hover {
     background: var(--card);
   }
 
-  .ws-card :global(.ws-shot) {
-    border-bottom: 1px solid var(--line);
+  /* Checks */
+
+  .checks {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
   }
 
-  .ws-text {
-    padding: 24px 28px 28px;
-  }
-
-  .ws-text h3 {
-    font-size: 22px;
-    letter-spacing: -0.4px;
-    margin-bottom: 8px;
-  }
-
-  .ws-text p {
+  .checks li {
+    display: grid;
+    grid-template-columns: 15px 1fr;
+    gap: 10px;
     color: var(--muted);
     font-size: 15px;
-    line-height: 1.55;
+    line-height: 1.5;
+  }
+
+  .checks :global(svg) {
+    margin-top: 4px;
+    color: var(--fg);
+  }
+
+  /* Chapter rows */
+
+  .row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .row-words .lede + .lede {
+    margin-top: 12px;
+  }
+
+  .scene-wrap {
+    position: relative;
+    margin-top: 24px;
+  }
+
+  .row-wide .scene-wrap {
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+
+  /* The app, in its own scene. */
+  .showcase {
+    margin-top: clamp(96px, 12vw, 160px);
+  }
+
+  .showcase :global(.show-scene) {
+    max-width: 1200px;
+    margin: 32px auto 0;
   }
 
   @media (min-width: 960px) {
+    .row-wide .row-text {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .row-head {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .row-wide .row-words {
+      padding-top: 30px;
+    }
+
+    .row-side {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(40px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .row-side .scene-wrap {
+      margin-top: 0;
+    }
+
+    .row-left {
+      grid-template-columns: 7fr 5fr;
+    }
+
+    .row-left > .scene-wrap {
+      order: -1;
+    }
+  }
+
+  /* The side-by-side run alternates; each half slides in from its own side (see the reveals at the end). */
+  .row-side > .row-text {
+    --from: -1;
+  }
+
+  .row-side > .scene-wrap {
+    --from: 1;
+  }
+
+  .row-left > .row-text {
+    --from: 1;
+  }
+
+  .row-left > .scene-wrap {
+    --from: -1;
+  }
+
+  :global(html:not(.js)) .scrub {
+    display: none;
+  }
+
+  /* Mobile: Sessions large in front, the other three behind it at depth, then every bullet in a compact list. */
+  .phones-checks {
+    max-width: 1000px;
+    margin: 40px auto 0;
+  }
+
+  /* Dark overlaps lighten, so no image boxes show. */
+  .fan {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 1120px;
+    margin: 48px auto 0;
+  }
+
+  .fan li {
+    mix-blend-mode: lighten;
+  }
+
+  .fan .fan-1 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    width: 64%;
+  }
+
+  .fan figcaption {
+    margin-top: 2px;
+    color: var(--faint);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .fan .fan-1 figcaption {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* A shallow arc, left to right in reading order: Sessions in front, the others smaller and dimmer behind it. */
+  @media (min-width: 700px) {
+    .fan {
+      display: block;
+      position: relative;
+      aspect-ratio: 2 / 1.05;
+    }
+
+    .fan li {
+      position: absolute;
+      z-index: 2;
+      top: 12%;
+      width: 24%;
+    }
+
+    .fan .fan-0 {
+      left: 3%;
+    }
+
+    .fan .fan-1 {
+      z-index: 3;
+      left: 23%;
+      top: 0;
+      width: 34%;
+    }
+
+    .fan .fan-2 {
+      left: 54%;
+    }
+
+    .fan .fan-3 {
+      z-index: 1;
+      left: 76%;
+      top: 18%;
+      width: 21%;
+    }
+
+    .fan figure {
+      position: relative;
+    }
+
+    /* The captions sit on the scene's floor, so the gap under each phone doesn't depend on the picture. */
+    .fan figcaption {
+      position: absolute;
+      inset: auto 0 10%;
+    }
+
+    .fan li:not(.fan-1) :global(.scene) {
+      filter: brightness(0.75);
+    }
+  }
+
+  @media (min-width: 700px) {
+    .phones-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 40px;
+    }
+
+    .phones-checks li {
+      font-size: 14px;
+    }
+  }
+
+  /* With script, panels show one at a time; the grid stacks them so the box keeps its height. */
+  :global(html.js) [data-switch] .panel {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.6s var(--ease-out),
+      visibility 0s 0.6s;
+  }
+
+  :global(html.js) [data-switch] .panel[data-on] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.6s var(--ease-out);
+  }
+
+  /* The night: its step's words and a small scrubber on the left, the step's scene on the right. */
+  .night-play {
+    margin-top: 8px;
+  }
+
+  .night-steps,
+  .night-scenes {
+    display: grid;
+  }
+
+  .night-step {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+
+  :global(html:not(.js)) .night-steps,
+  :global(html:not(.js)) .night-scenes {
+    gap: 24px;
+  }
+
+  .night-label {
+    color: #ffd23f;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .bubble {
+    margin: 0;
+    padding: 18px 22px;
+    border-radius: 24px;
+    background: var(--card-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .scrub {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    width: max-content;
+    margin-top: 16px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--card);
+  }
+
+  .scrub-arrow {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--muted);
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+
+  .scrub-arrow:hover {
+    color: var(--fg);
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  .scrub-stop {
+    display: grid;
+    place-items: center;
+    height: 32px;
+    padding-inline: 6px;
+    border-radius: 999px;
+  }
+
+  .scrub-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(#ffd23f, #ffd23f) left / 0 100% no-repeat rgb(255 255 255 / 0.22);
+    transition:
+      width 0.35s var(--ease-out),
+      background-color 0.2s;
+  }
+
+  .scrub-stop:hover .scrub-dot {
+    background-color: rgb(255 255 255 / 0.4);
+  }
+
+  .scrub-stop[aria-pressed='true'] .scrub-dot {
+    width: 28px;
+    background-size: 100% 100%;
+  }
+
+  /* Autoplay: the active dot fills over the step; the switcher script moves on when it's full. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .night[data-auto] .scrub-stop[aria-pressed='true'] .scrub-dot {
+      animation: night-fill 4.5s linear both;
+    }
+
+    .night:not([data-seen]) .scrub-dot,
+    .night:focus-within .scrub-dot,
+    .night-play:hover .scrub-dot,
+    :global(html.paused) .night .scrub-dot {
+      animation-play-state: paused !important;
+    }
+  }
+
+  @keyframes night-fill {
+    from {
+      background-size: 0 100%;
+    }
+  }
+
+  /* Workspace */
+
+  .ws-grid {
+    display: grid;
+    gap: 40px 20px;
+    margin-top: 48px;
+  }
+
+  @media (min-width: 900px) {
     .ws-grid {
       grid-template-columns: 1fr 1fr;
     }
   }
 
-  /* Card texts are a few short lines: balance them, so none ends on a lone word. */
-  .more-text p,
-  .roadmap-list p {
-    text-wrap: balance;
+  .ws-item h3 {
+    margin-top: 22px;
+    font-size: 22px;
+    letter-spacing: -0.015em;
   }
 
-  /* And much more: a dense grid of named cards */
-  .more {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    padding-block: clamp(88px, 10vw, 144px) clamp(32px, 4vw, 56px);
+  .ws-item p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 52ch;
   }
 
-  .more-grid {
-    display: grid;
-    gap: 12px;
-  }
-
-  .more-item {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 22px;
-    border-radius: 18px;
-    background: var(--card);
-  }
-
-  .more-text {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
+  /* And much more: the lead card, then calm icon rows, 3 across on a desktop. */
   .more-lead {
-    grid-column: 1 / -1;
-    gap: 22px;
+    display: grid;
+    gap: 24px;
+    align-items: center;
+    margin-top: 48px;
   }
 
   @media (min-width: 1000px) {
     .more-lead {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      align-items: center;
-      gap: 40px;
+      grid-template-columns: 1fr 1fr;
+      padding: 12px 32px;
     }
   }
 
-  .more-item :global(svg) {
-    color: var(--muted);
-    margin-bottom: 4px;
+  /* The one scene on a --card: its --bg shadows take the card's colour instead of showing as a darker oval. */
+  :global(.more-shot) {
+    mix-blend-mode: lighten;
   }
 
-  .more-item h3 {
-    font-size: 17px;
-    line-height: 1.25;
+  .more-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: var(--card-2);
+    color: var(--fg);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
   }
 
-  .more-item p {
-    color: var(--muted);
-    font-size: 14.5px;
-    line-height: 1.5;
+  .more-list {
+    display: grid;
+    gap: 4px 14px;
+    margin-top: 28px;
   }
 
   @media (min-width: 640px) {
-    .more-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  /* 15 cards after the lead: 3 columns fill; at 2 and 4 the last card spans two, so no row ends on a hole. */
-  @media (min-width: 640px) and (max-width: 999px), (min-width: 1280px) {
-    .more-item:last-child {
-      grid-column: span 2;
+    .more-list {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (min-width: 1000px) {
-    .more-grid {
+    .more-list {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 
-  @media (min-width: 1280px) {
-    .more-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .cta-next {
-    color: var(--muted);
-    font-size: 15px;
-  }
-
-  /* Chapters rise in as they scroll into view: CSS only, where the browser supports it. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .ch-shots,
-      .ws-card,
-      .how-step {
-        animation: rise-in linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 40%;
-      }
-    }
-  }
-
-  @media (max-width: 599px) {
-    .nav-end .btn-sm {
-      display: none;
-    }
-  }
-
-  /* Privacy, roadmap, FAQ, CTA */
-  .stack {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(88px, 8.3vw, 120px);
-    padding-block: clamp(64px, 8.3vw, 120px);
-  }
-
-  .stack-end {
-    padding-bottom: 0;
-  }
-
-  .privacy {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-  }
-
-  .privacy-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px 80px;
-  }
-
-  .privacy-headline {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    max-width: 680px;
-  }
-
-  .privacy-title {
-    line-height: 1.05;
-  }
-
-  .privacy-intro {
-    max-width: 400px;
-    color: var(--muted);
-    font-size: 18px;
-    line-height: 1.5;
-  }
-
-  .trust {
+  .more-item {
     display: grid;
-    gap: 16px;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    padding: clamp(10px, 1.4vw, 16px);
+    border-radius: 20px;
+    transition: background-color 0.2s;
   }
 
-  .trust-card {
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
-    padding: 28px;
-    border-radius: 24px;
+  .more-item .more-icon {
+    margin: 0;
+    background: var(--card);
+    color: var(--muted);
+  }
+
+  .more-item:hover {
     background: var(--card);
   }
 
-  .trust-icon {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 22px;
-    background: var(--card-2);
+  .more-item:hover .more-icon {
+    background: var(--fg);
+    color: var(--bg);
   }
 
-  .trust-card h3 {
-    font-size: 24px;
-    line-height: 1.17;
-    letter-spacing: -0.5px;
-    margin-bottom: 12px;
+  .more-item h3 {
+    padding-top: 7px;
+    font-size: 16px;
+    letter-spacing: -0.01em;
   }
 
-  .trust-card p {
+  .more-item p {
+    margin-top: 4px;
     color: var(--muted);
+    font-size: 14px;
     line-height: 1.55;
   }
 
-  @media (min-width: 640px) {
+  /* Privacy */
+
+  :global(.privacy-art) {
+    width: min(200px, 40vw);
+  }
+
+  /* One panel, four short rows in a 2x2, hairlines between them. */
+  .trust {
+    display: grid;
+    gap: 1px;
+    margin-top: 48px;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--line);
+  }
+
+  @media (min-width: 760px) {
     .trust {
       grid-template-columns: 1fr 1fr;
     }
   }
 
-  @media (min-width: 1100px) {
-    .trust {
-      grid-template-columns: repeat(4, 1fr);
-    }
-    .trust-card {
-      min-height: 335px;
+  .trust li {
+    padding: 24px 28px;
+    background: var(--card);
+  }
+
+  .trust h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+
+  .trust-icon {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--card-2);
+  }
+
+  .trust p {
+    margin-top: 8px;
+    padding-left: 44px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 479px) {
+    .trust p {
+      padding-left: 0;
     }
   }
 
@@ -1223,144 +1586,98 @@ const sizes = {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px 32px;
-    padding: 28px 0;
-    border-block: 1px solid var(--line);
-  }
-
-  .license p {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 16px;
+    gap: 16px;
+    margin-top: 14px;
+    padding: 22px 26px;
+    border-radius: 28px;
+    background: var(--card);
+    color: var(--muted);
   }
 
   .license strong {
-    font-weight: 400;
-    font-size: 20px;
-    letter-spacing: -0.4px;
-  }
-
-  .license span {
-    color: var(--muted);
-  }
-
-  .license-tag {
-    padding: 8px 16px;
     color: var(--fg);
+    font-weight: 500;
+    margin-right: 6px;
   }
 
-  .license-tag :global(svg) {
-    color: var(--muted);
-  }
-
-  /* --faint on a card needs a touch more light to keep 4.5:1 */
-  .cta {
-    --faint: #878787;
-  }
-
+  /* Roadmap */
 
   .roadmap {
     display: grid;
-    gap: 48px;
+    gap: 40px;
   }
 
   .roadmap-intro {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-  }
-
-  .roadmap-text {
-    color: var(--muted);
-    font-size: 18px;
-    line-height: 1.5;
+    gap: 16px;
+    align-items: flex-start;
   }
 
   .roadmap-pills {
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
   }
 
   .roadmap-list li {
     display: grid;
-    grid-template-columns: 32px 1fr;
-    gap: 4px 24px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .roadmap-list li:first-child {
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+    padding: 22px 0;
     border-top: 1px solid var(--line);
   }
 
   .roadmap-n {
     color: var(--faint);
-    font-size: 13px;
-    line-height: 1.9;
-    grid-row: span 2;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    padding-top: 3px;
   }
 
   .roadmap-list h3 {
-    font-size: 20px;
-    line-height: 1.25;
-    letter-spacing: -0.3px;
+    font-size: 19px;
   }
 
   .roadmap-list p {
+    margin-top: 4px;
     color: var(--muted);
-    line-height: 1.55;
   }
 
-  @media (min-width: 1000px) {
-    .roadmap {
-      grid-template-columns: 400px 1fr;
-      gap: 80px;
+  @media (min-width: 960px) {
+    .roadmap,
+    .faq {
+      grid-template-columns: 5fr 7fr;
+      gap: 64px;
     }
   }
 
-  /* Title and text side by side only where the text column gets real width. */
-  @media (min-width: 1280px) {
-    .roadmap-list li {
-      grid-template-columns: 32px 240px 1fr;
-      gap: 32px;
-    }
-    .roadmap-n {
-      grid-row: auto;
-    }
-  }
+  /* FAQ */
 
   .faq {
     display: grid;
-    gap: 40px;
+    gap: 32px;
   }
 
   .faq-intro {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-  }
-
-  .faq-title {
-    font-size: clamp(40px, 4.4vw, 52px);
-    line-height: 1.08;
-    letter-spacing: -1.6px;
-  }
-
-  .faq-list {
-    border-top: 1px solid var(--line);
+    gap: 16px;
   }
 
   .faq-item {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-item:last-child {
     border-bottom: 1px solid var(--line);
   }
 
   .faq-item summary {
     display: flex;
     align-items: center;
-    gap: 24px;
-    padding: 28px 0;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 0;
     cursor: pointer;
     list-style: none;
   }
@@ -1370,86 +1687,50 @@ const sizes = {
   }
 
   .faq-item h3 {
-    flex: 1;
-    font-size: 20px;
-    line-height: 1.3;
-    letter-spacing: -0.3px;
+    font-size: 19px;
+    letter-spacing: -0.01em;
   }
 
-  .faq-item summary :global(svg) {
+  .faq-item p {
+    padding-bottom: 24px;
+    max-width: 64ch;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .faq-item :global(.faq-plus),
+  .faq-item :global(.faq-minus) {
     flex: none;
     color: var(--muted);
   }
 
-  .faq-item :global(.faq-minus),
-  .faq-item[open] :global(.faq-plus) {
+  .faq-item[open] :global(.faq-plus),
+  .faq-item:not([open]) :global(.faq-minus) {
     display: none;
   }
 
-  .faq-item[open] :global(.faq-minus) {
-    display: block;
-    color: var(--fg);
-  }
-
-  .faq-item p {
-    max-width: 640px;
-    margin-top: -12px;
-    padding-bottom: 28px;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  @media (min-width: 1000px) {
-    .faq {
-      grid-template-columns: 360px 1fr;
-      gap: 80px;
-    }
-  }
+  /* Download */
 
   .cta {
-    position: relative;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 24px;
-    padding: clamp(72px, 8.3vw, 120px) clamp(20px, 2.8vw, 40px) clamp(150px, 16.7vw, 240px);
-    border-radius: clamp(24px, 2.2vw, 32px);
-    /* w04's horizon art: the mark rises over it like the morning the copy promises. */
-    background: url(/horizon.svg) center calc(100% + 90px) / max(1400px, 130%) auto no-repeat var(--bg);
-    box-shadow: inset 0 0 0 1px var(--line);
+    gap: 20px;
+    margin-top: clamp(96px, 14vw, 180px);
+    padding: clamp(48px, 7vw, 96px) clamp(20px, 5vw, 64px);
+    border-radius: var(--radius-xl);
+    background: var(--card);
     text-align: center;
+    scroll-margin-top: 80px;
   }
 
-  .cta-mark {
-    position: absolute;
-    left: 50%;
-    top: calc(100% - clamp(180px, 21.5vw, 310px));
-    width: max(560px, calc(1100 / 1200 * 100%));
-    height: auto;
-    aspect-ratio: 1;
-    transform: translateX(-50%);
-    fill: rgb(255 255 255 / 0.03);
-    stroke: rgb(255 255 255 / 0.14);
-    stroke-width: 1px;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .cta > :not(.cta-mark) {
-    position: relative;
-  }
-
-  .cta-title {
-    font-size: clamp(36px, 4.45vw, 64px);
-    line-height: 1.05;
-    letter-spacing: -0.034em;
+  :global(.cta-art) {
+    width: min(420px, 76vw);
   }
 
   .cta-text {
-    max-width: 720px;
-    color: var(--muted);
-    font-size: 17px;
-    line-height: 1.5;
+    max-width: 680px;
   }
 
   .cta-buttons {
@@ -1457,13 +1738,7 @@ const sizes = {
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
-    padding-top: 16px;
-  }
-
-  .btn-lg {
-    gap: 10px;
-    padding: 16px 26px;
-    font-size: 15px;
+    margin-top: 8px;
   }
 
   .cta-brew {
@@ -1473,69 +1748,68 @@ const sizes = {
   }
 
   .cta-brew :global(.copy-pill) {
-    padding: 5px 10px;
+    padding: 7px 12px;
     border-radius: 999px;
-    background: var(--card-2);
-    font-family: var(--font-sans);
+    background: var(--card);
     font-size: 12px;
   }
 
+  .cta-next {
+    max-width: 620px;
+    color: var(--muted);
+  }
+
   .cta-req {
+    max-width: 620px;
     color: var(--faint);
     font-size: 13px;
   }
 
   /* Footer */
+
   .footer {
-    display: flex;
-    flex-direction: column;
-    gap: 72px;
-    padding-top: clamp(64px, 8.3vw, 120px);
-    padding-bottom: 56px;
+    margin-top: 96px;
+    padding-bottom: 40px;
   }
 
   .footer-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 48px;
-  }
-
-  .footer-brand {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    gap: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
   }
 
   .footer-brand p {
+    margin-top: 14px;
     color: var(--muted);
-    font-size: 14px;
-    line-height: 1.55;
   }
 
   .footer-cols {
     display: flex;
-    flex-wrap: wrap;
-    gap: 40px 96px;
-  }
-
-  .footer-cols div {
-    width: 160px;
+    gap: clamp(40px, 8vw, 120px);
   }
 
   .footer-cols h2 {
     margin-bottom: 14px;
     color: var(--faint);
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 14px;
   }
 
-  .footer-cols ul {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .footer-cols li + li {
+    margin-top: 10px;
+  }
+
+  .footer-cols a,
+  .footer-bottom a {
     color: var(--muted);
-    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-cols a:hover,
+  .footer-bottom a:hover {
+    color: var(--fg);
   }
 
   .footer-bottom {
@@ -1543,19 +1817,106 @@ const sizes = {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 12px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
+    margin-top: 48px;
     color: var(--faint);
     font-size: 13px;
   }
 
-  @media (max-width: 599px) {
-    .footer-cols {
-      width: 100%;
-      gap: 32px 24px;
+  /* Reveals (D134): every section's head rises in, then its content, a step behind each other. Scroll-driven, so no script;
+     off under reduced motion and Pause; without animation-timeline everything just shows. Opacity and transform only, so nothing moves the layout.
+     Each element runs on its own view() timeline, over a fixed 200px of scroll that starts --i x 40px late. */
+  :global(:is(.proof, .center-head, .index ul, .how-steps, .row-head, .ws-grid, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(2)) {
+    --i: 1;
+  }
+
+  :global(:is(.proof, .center-head, .index ul, .how-steps, .row-head, .ws-grid, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(3)) {
+    --i: 2;
+  }
+
+  :global(:is(.proof, .center-head, .index ul, .how-steps, .row-head, .ws-grid, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(4)) {
+    --i: 3;
+  }
+
+  :global(:is(.proof, .center-head, .index ul, .cta) > :nth-child(n + 5)) {
+    --i: 4;
+  }
+
+  /* Lists in columns step by column; their later rows are later on the page anyway. */
+  :global(.more-list > :nth-child(3n + 2)),
+  :global(.phones-checks > :nth-child(2n)) {
+    --i: 1;
+  }
+
+  :global(.more-list > :nth-child(3n)) {
+    --i: 2;
+  }
+
+  :global(.reveal),
+  :global(.fan > li) {
+    --y: 40px;
+    --s: 0.98;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      :global(
+          html:not(.paused)
+            :is(
+              .reveal,
+              .proof > li,
+              .center-head > *,
+              :is(.how, .more) > h2,
+              .index > .eyebrow,
+              .index li,
+              .row-wide .row-head > *,
+              .row-wide .row-words,
+              .more-item,
+              .license,
+              .roadmap-intro > *,
+              .roadmap-list > li,
+              .faq-intro > *,
+              .faq-item,
+              .cta > *,
+              .footer-top > *,
+              .footer-bottom,
+              .fan > li,
+              .phones-checks > li
+            )
+        ) {
+        /* Longhands on purpose: the minifier folds a shorthand plus animation-timeline into "animation: … view()", which browsers drop. */
+        animation-name: reveal;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry calc(var(--i, 0) * 40px) entry calc(200px + var(--i, 0) * 40px);
+      }
+
+      /* The last line of the page can't scroll 200px into view, so it finishes as it arrives. */
+      :global(html:not(.paused) footer.footer .footer-bottom) {
+        animation-range: entry 0% entry 100%;
+      }
     }
-    .footer-cols div {
-      width: calc(50% - 12px);
+
+    /* Desktop side-by-side chapters: words and scene slide in from their own sides instead. */
+    @media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
+      :global(html:not(.paused)) .row-side > .reveal {
+        animation-name: slide-in;
+        animation-range: entry 10% cover 40%;
+      }
+    }
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(calc(var(--from) * 72px));
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(var(--y, 20px)) scale(var(--s, 1));
     }
   }
 </style>

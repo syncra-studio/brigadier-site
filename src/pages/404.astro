@@ -1,35 +1,46 @@
 ---
-import Base from '../layouts/Base.astro';
-import Mark from '../components/Mark.astro';
+import { Picture } from 'astro:assets';
+import Doc from '../layouts/Doc.astro';
+import artWave from '../assets/art/wave.png';
 ---
 
-<Base title="Page not found · Brigadier" path="/404" noindex>
-  <main class="nf">
-    <Mark size={64} />
+<Doc title="Page not found" description="This page doesn’t exist on brigadier.sh. The home page and the docs are a click away." path="/404" noindex>
+  <div class="nf">
+    <Picture src={artWave} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="200px" alt="" loading="eager" pictureAttributes={{ class: 'nf-art' }} />
     <h1>Nothing landed here.</h1>
     <p>This page doesn't exist. The rest of Brigadier does.</p>
-    <a class="btn btn-primary" href="/">Back to brigadier.sh</a>
-  </main>
-</Base>
+    <div class="nf-go">
+      <a class="btn btn-primary" href="/">Back to brigadier.sh</a>
+      <a class="btn btn-secondary" href="/docs">Docs</a>
+    </div>
+  </div>
+</Doc>
 
 <style>
   .nf {
-    min-height: 100svh;
+    min-height: 56svh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
-    padding: 24px;
+    gap: 16px;
     text-align: center;
   }
-  h1 {
-    font-size: clamp(36px, 6vw, 56px);
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+  .nf-art {
+    width: 200px;
   }
-  p {
-    color: var(--muted);
-    margin-bottom: 12px;
+  .nf-art :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .nf h1 {
+    margin: 0;
+  }
+  .nf-go {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
   }
 </style>
