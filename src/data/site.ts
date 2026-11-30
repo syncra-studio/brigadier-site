@@ -47,7 +47,7 @@ const release = await (async () => {
     console.log(`[release] GitHub latest published release: ${result.tag}`);
     return result;
   } catch (error) {
-    const fallback = releaseInfo('v0.2.0');
+    const fallback = releaseInfo('v0.1.0');
     console.warn(`[release] Using fallback ${fallback.tag}: ${error instanceof Error ? error.message : String(error)}`);
     return fallback;
   }
