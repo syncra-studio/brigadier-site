@@ -6,8 +6,10 @@
 import Base from './Base.astro';
 import Mark from '../components/Mark.astro';
 import Icon from '../components/Icon.astro';
+import SiteFooter from '../components/docs/SiteFooter.astro';
 import { docGroups, docHref, docPage, docPages } from '../data/docs';
-import { links } from '../data/site';
+import { links, site } from '../data/site';
+import { lastModified, sourceOf } from '../../last-modified.mjs';
 import '../styles/docs.css';
 
 interface Props {
@@ -46,19 +48,59 @@ const body = (await Astro.slots.render('default')).replace(/<h2([^>]*)>([\s\S]*?
   return `<h2${attrs}>${inner}</h2>`;
 });
 const title = slug ? `${page.title} · Brigadier Docs` : 'Brigadier Docs';
+
+const url = new URL(path, site.url).href;
+// The page's first shot, else the site's card.
+const image = new URL(/<figure class="shot[^"]*">[\s\S]*?<img src="([^"]+)"/.exec(body)?.[1] ?? '/og.png', site.url).href;
+const crumbs = [
+  ['Brigadier', `${site.url}/`],
+  ['Docs', `${site.url}/docs`],
+  ...(slug ? [[page.title, url]] : []),
+];
+const jsonLd = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, item })),
+  },
+  {
+    '@type': 'TechArticle',
+    '@id': `${url}#article`,
+    headline: page.title,
+    description: page.lead,
+    url,
+    mainEntityOfPage: url,
+    image,
+    articleSection: group.title,
+    dateModified: lastModified(sourceOf(path)).toISOString(),
+    inLanguage: 'en',
+    author: { '@id': `${site.url}/#org` },
+    publisher: { '@id': `${site.url}/#org` },
+    isPartOf: { '@id': `${site.url}/#website` },
+  },
+];
+
+// Suggestions shown when the search dialog opens with no query yet: fixed on-ramps, then one link
+// per sidebar group (its top page), under that group's own label.
+const quick = ['get-started', 'install']
+  .map((s) => docPages.find((p) => p.slug === s))
+  .filter((p): p is (typeof docPages)[number] => !!p)
+  .map((p) => ({ url: docHref(p.slug), title: p.title }));
+const groups = docGroups.map((g) => ({ title: g.title, url: docHref(g.pages[0].slug), pageTitle: g.pages[0].title }));
 ---
 
-<Base title={title} description={page.lead} path={path}>
+<Base title={title} description={page.lead} path={path} jsonLd={jsonLd} markdown={`${path}.md`}>
   <a class="skip" href="#doc">Skip to the page</a>
-  <header class="dbar">
-    <a class="dbrand" href="/docs" aria-label="Brigadier Docs home"><Mark size={22} /><span>Brigadier</span><span class="dbrand-docs">Docs</span></a>
-    <div class="dbar-end">
-      <button type="button" class="dsearch-open" data-search-open hidden aria-haspopup="dialog">
-        <Icon name="search" size={14} /><span>Search</span><kbd data-search-key>Ctrl K</kbd>
-      </button>
-      <a class="dbar-link" href="/">Home</a>
-      <a class="dbar-icon" href={links.repo} aria-label="Brigadier on GitHub"><Icon name="github" size={18} /></a>
-      <a class="btn btn-primary dbar-dl" href="/docs/install">Download</a>
+  <header class="dtop">
+    <div class="dbar glass-bar">
+      <span class="dbrand"><a class="dbrand" href="/" aria-label="Brigadier home"><Mark size={22} /><span>Brigadier</span></a><span class="dbrand-docs">Docs</span></span>
+      <div class="dbar-end">
+        <button type="button" class="dsearch-open" data-search-open hidden aria-haspopup="dialog" aria-label="Search the docs">
+          <Icon name="search" size={14} /><span>Search</span><kbd data-search-key>Ctrl K</kbd>
+        </button>
+        <a class="dbar-link" href="/">Home</a>
+        <a class="dbar-icon" href={links.repo} aria-label="Brigadier on GitHub"><Icon name="github" size={18} /></a>
+        <a class="btn btn-primary dbar-dl" href="/docs/install">Download</a>
+      </div>
     </div>
   </header>
 
@@ -106,9 +148,14 @@ const title = slug ? `${page.title} · Brigadier Docs` : 'Brigadier Docs';
 
     <main id="doc" class="dmain" tabindex="-1">
       <article data-index>
-        <p class="deyebrow">{group.title}</p>
-        <h1>{page.title}</h1>
-        <p class="dlead">{page.lead}</p>
+        <div class:list={['dhead', { 'dhead-art': Astro.slots.has('art') }]}>
+          <div>
+            <p class="deyebrow pill">{group.title}</p>
+            <h1 class="h-xl">{page.title}</h1>
+            <p class="dlead">{page.lead}</p>
+          </div>
+          <slot name="art" />
+        </div>
         {
           toc.length > 2 && (
             <details class="dtoc-m">
@@ -147,18 +194,9 @@ const title = slug ? `${page.title} · Brigadier Docs` : 'Brigadier Docs';
         }
       </nav>
 
-      <footer class="dfoot">
-        <p>
-          Something wrong or missing? Use <strong>Send Feedback</strong> in the app, or <a href={links.issues}>open an issue</a>.
-        </p>
-        <p class="dfoot-links">
-          <a href="/">brigadier.sh</a>
-          <a href="/relay">Relay</a>
-          <a href="/privacy">Privacy policy</a>
-          <a href="/terms">Terms</a>
-          <a href={links.repo}>GitHub</a>
-        </p>
-      </footer>
+      <p class="dfoot">
+        Something wrong or missing? Use <strong>Send Feedback</strong> in the app, or <a href={links.issues}>open an issue</a>.
+      </p>
     </main>
 
     {
@@ -177,14 +215,17 @@ const title = slug ? `${page.title} · Brigadier Docs` : 'Brigadier Docs';
     }
   </div>
 
+  <SiteFooter />
+
   <dialog class="dsearch" aria-label="Search the docs" data-search>
     <form method="dialog" class="dsearch-box" role="search">
       <Icon name="search" size={16} />
       <input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" data-search-input />
       <button type="submit" class="dsearch-esc" aria-label="Close search">Esc</button>
     </form>
-    <ul class="dsearch-list" data-search-list aria-label="Results"></ul>
+    <ul class="dsearch-list" data-search-list aria-label="Suggestions"></ul>
     <p class="dsearch-none" data-search-none hidden>Nothing found. Try fewer words.</p>
+    <script type="application/json" data-search-suggestions set:html={JSON.stringify({ quick, groups })} />
   </dialog>
 </Base>
 

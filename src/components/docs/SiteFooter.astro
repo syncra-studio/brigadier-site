@@ -1,0 +1,97 @@
+---
+// The landing's footer, for the docs, the text pages and the 404. A copy of Landing.astro's, which keeps its own
+// (with its reveals); keep the two in step. Same-page anchors point at the landing.
+import Mark from '../Mark.astro';
+import { links, downloads, REPO_LABEL } from '../../data/site';
+---
+
+<footer class="sfoot wrap">
+  <div class="sfoot-top">
+    <div class="sfoot-brand">
+      <a class="sfoot-logo" href="/" aria-label="Brigadier home"><Mark size={24} /><span>Brigadier</span></a>
+      <p>Your coding agents,<br />working as a brigade.</p>
+    </div>
+    <nav class="sfoot-cols" aria-label="Footer">
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href={downloads.all}>All downloads</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href={links.homebrew}>Homebrew</a></li>
+          <li><a href={links.releases}>Releases</a></li>
+          <li><a href="/relay">Brigadier Relay</a></li>
+          <li><a href="/#roadmap">Roadmap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href={links.repo}>Source on GitHub</a></li>
+          <li><a href={links.license}>MIT License</a></li>
+          <li><a href={links.issues}>Report an issue</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="sfoot-bottom">
+    <p>Free and open source · MIT · Mac, Windows, Linux</p>
+    <a class="mono" href={links.repo}>{REPO_LABEL}</a>
+  </div>
+</footer>
+
+<style>
+  .sfoot {
+    margin-top: 96px;
+    padding-bottom: 40px;
+  }
+  .sfoot-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .sfoot-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .sfoot-brand p {
+    margin-top: 14px;
+    color: var(--muted);
+  }
+  .sfoot-cols {
+    display: flex;
+    gap: clamp(40px, 8vw, 120px);
+  }
+  .sfoot-cols h2 {
+    margin-bottom: 14px;
+    color: var(--faint);
+    font-size: 14px;
+  }
+  .sfoot-cols li + li {
+    margin-top: 10px;
+  }
+  .sfoot a:not(.sfoot-logo) {
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .sfoot a:hover {
+    color: var(--fg);
+  }
+  .sfoot-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 48px;
+    color: var(--faint);
+    font-size: 13px;
+  }
+</style>

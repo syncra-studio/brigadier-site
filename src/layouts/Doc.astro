@@ -1,11 +1,14 @@
 ---
-// A plain text page (the Relay page, the privacy policy, the terms, /p): Base with the brand, one column and a footer.
+// A plain text page (the Relay page, the privacy policy, the terms, /p, the 404): the glass bar, one column and the site footer.
 import Base from './Base.astro';
 import Mark from '../components/Mark.astro';
+import Icon from '../components/Icon.astro';
+import SiteFooter from '../components/docs/SiteFooter.astro';
+import { links } from '../data/site';
 
 interface Props {
   title: string;
-  description: string;
+  description?: string;
   path: string;
   noindex?: boolean;
 }
@@ -14,46 +17,95 @@ const { title, description, path, noindex } = Astro.props;
 ---
 
 <Base title={`${title} · Brigadier`} description={description} path={path} noindex={noindex}>
+  <header class="top">
+    <div class="bar glass-bar">
+      <a class="brand" href="/" aria-label="Brigadier home"><Mark size={22} /><span>Brigadier</span></a>
+      <a class="bar-link" href="/docs">Docs</a>
+      <a class="bar-icon" href={links.repo} aria-label="Brigadier on GitHub"><Icon name="github" size={18} /></a>
+    </div>
+  </header>
   <main class="doc wrap">
-    <a class="brand" href="/" aria-label="Brigadier home"><Mark size={26} /><span>Brigadier</span></a>
     <article>
       <slot />
     </article>
-    <footer>
-      <a href="/docs">Docs</a>
-      <a href="/relay">Relay</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="/">brigadier.sh</a>
-    </footer>
   </main>
+  <SiteFooter />
 </Base>
 
 <style>
-  .doc {
-    max-width: calc(760px + 2 * var(--pad));
-    padding-block: 48px;
+  /* The floating glass pill (.glass-bar in global.css), as wide as every page's content (.wrap: --max, --pad) (D153). */
+  .top {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    margin-top: 10px;
+    padding-inline: var(--pad);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: 7px 7px 7px 18px;
   }
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
+    margin-right: auto;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .bar-link,
+  .bar-icon {
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 14px;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+  .bar-link {
+    padding: 8px 12px;
+  }
+  .bar-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+  }
+  .bar-link:hover,
+  .bar-icon:hover {
     color: var(--fg);
-    text-decoration: none;
-    font-weight: 500;
+    background: rgb(255 255 255 / 0.06);
+  }
+  .doc {
+    padding-top: 24px;
+  }
+  /* The page's edges are the site's (.wrap); the prose keeps a readable line length inside them, the h1 doesn't (D155). */
+  article > :global(*) {
+    max-width: 760px;
+  }
+  article > :global(h1) {
+    max-width: none;
   }
   article {
     padding-block: 48px;
   }
+  /* The landing's .h-xl, and its 500-weight h2s. */
   article :global(h1) {
-    font-size: clamp(36px, 6vw, 52px);
+    font-size: clamp(36px, 4.6vw, 60px);
     letter-spacing: -0.03em;
-    line-height: 1.1;
+    line-height: 1.06;
     margin-bottom: 24px;
   }
   article :global(h2) {
-    font-size: 22px;
-    margin: 36px 0 12px;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 44px 0 12px;
   }
   article :global(p),
   article :global(ul) {
@@ -75,18 +127,15 @@ const { title, description, path, noindex } = Astro.props;
     color: var(--fg);
     overflow-wrap: anywhere;
   }
+  /* The docs' link underline. */
   article :global(a:not(.btn)) {
     color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.3);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s;
   }
-  footer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    border-top: 1px solid var(--line);
-    padding-top: 24px;
-    font-size: 14px;
-  }
-  footer a {
-    color: var(--muted);
+  article :global(a:not(.btn):hover) {
+    text-decoration-color: var(--fg);
   }
 </style>
