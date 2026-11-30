@@ -489,12 +489,6 @@ kbd {
   font-weight: 400;
   color: var(--fg);
 }
-.dtable tr.dgroup th {
-  padding-top: 18px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--faint);
-}
 
 /* Shots */
 .shot {

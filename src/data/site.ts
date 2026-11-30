@@ -1,7 +1,7 @@
 // Single source for every fact and link on the page. The page, the JSON-LD and
 // the llms.txt files all read from here so they can't drift apart.
 
-export const REPO = 'https://github.com/syncra-studio/brigadier';
+const REPO = 'https://github.com/syncra-studio/brigadier';
 export const REPO_LABEL = 'github.com/syncra-studio/brigadier';
 export const BREW = 'brew install --cask syncra-studio/tap/brigadier';
 
@@ -78,7 +78,6 @@ export const links = {
   privacy: `${site.url}/docs/privacy`,
   license: `${REPO}/blob/main/LICENSE`,
   issues: `${REPO}/issues/new/choose`,
-  security: `${REPO}/security/advisories/new`,
   verify: `${REPO}/blob/main/README.md#verify-a-download`,
 };
 
