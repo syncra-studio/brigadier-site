@@ -64,4 +64,8 @@ and downloads stay current.
 Found something wrong on the site or in the docs? Open an issue on the
 [app's repo](https://github.com/syncra-studio/brigadier/issues).
 
-<!-- License: to be added once chosen. -->
+## License
+
+The code is [MIT](LICENSE). The art, mascots, illustrations, icons, `public/og.png` and the site's
+copy (the wording in `src/data/site.ts` and `src/pages/`) are not: all rights reserved. See
+[LICENSE](LICENSE) for the exact paths.
