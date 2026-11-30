@@ -1,11 +1,15 @@
 ---
 import Docs from '../layouts/Docs.astro';
 import Shot from '../components/docs/Shot.astro';
-import Callout from '../components/docs/Callout.astro';
 import DocLink from '../components/docs/DocLink.astro';
+import Icon from '../components/Icon.astro';
+import { Picture } from 'astro:assets';
+import artLead from '../assets/art/lead.png';
+import artBrigade from '../assets/art/hero-brigade.png';
 ---
 
 <Docs slug="">
+  <Picture slot="art" src={artLead} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(max-width: 640px) 120px, (min-width: 1280px) 120px, 150px" alt="" loading="eager" pictureAttributes={{ class: 'dhead-pic' }} />
   <p>
     Brigadier is a free, open-source app for Mac, Windows and Linux that runs the coding CLIs you already use: the official ones, unmodified, under your own sign-ins. You
     say what you want in plain words. A session takes it on, by default in its own copy of your project (a git worktree), and a bigger job gets a brigade: workers on any of your agents, each in a
@@ -27,7 +31,7 @@ import DocLink from '../components/docs/DocLink.astro';
     <li><strong>Safe by default.</strong> Each session runs at Ask, Auto or Full access, and a project you haven't trusted asks before edits and commands.</li>
     <li><strong>Review before it lands.</strong> Read the branch's changes or just the last turn's, comment on lines and send the comments back, then open a pull request on GitHub.</li>
     <li><strong>A workspace per session.</strong> Terminals your agents can read, a browser they drive, project notes, mockups to choose from and, on a Mac, apps they can use without taking your mouse.</li>
-    <li><strong>Your phone too.</strong> The iPhone app reaches your computer on the same Wi-Fi, through Brigadier's free relay (within its monthly allowance per computer) or over Tailscale, end-to-end encrypted.</li>
+    <li><strong>Your phone too.</strong> The phone app reaches your computer on the same Wi-Fi, through Brigadier's free relay (within its monthly allowance per computer) or over Tailscale, end-to-end encrypted.</li>
     <li><strong>Overnight.</strong> Agree on the work, start the night, and read a Good morning card with what was done and decided.</li>
     <li><strong>Nothing to sign up for.</strong> No Brigadier account and no telemetry. Your agents use your own subscriptions.</li>
   </ul>
@@ -46,15 +50,17 @@ import DocLink from '../components/docs/DocLink.astro';
     <li><strong>Not a code editor.</strong> It has a file viewer, not an editor with language features.</li>
     <li><strong>Not an agent of its own.</strong> It has no model and no API key of its own; the work is done by the CLIs you install and sign in to.</li>
     <li><strong>Not a cloud service.</strong> Sessions run on your computer. It doesn't run them on remote or SSH machines.</li>
-    <li><strong>Not on every device yet.</strong> One window per computer; there is no Android app, and the iPhone app isn't on the App Store yet.</li>
+    <li><strong>Not on every device yet.</strong> One window per computer; there is no Android app, and the phone app isn't on the App Store yet.</li>
   </ul>
 
-  <Callout title="Next steps">
+  <section class="dnext" aria-labelledby="next-steps">
+    <Picture src={artBrigade} formats={['avif', 'webp']} widths={[360, 560, 840]} sizes="(min-width: 760px) 380px, 70vw" alt="" pictureAttributes={{ class: 'dnext-art' }} />
+    <p id="next-steps" class="dnext-t">Next steps</p>
     <p>Install Brigadier, then follow Get started: setup takes a few minutes and ends in your first session.</p>
-  </Callout>
-  <div class="dcards">
-    <a class="dcard" href="/docs/install"><strong>Install</strong><span>Mac, Windows or Linux, and how to check the download.</span></a>
-    <a class="dcard" href="/docs/get-started"><strong>Get started</strong><span>Setup, your first project and your first session.</span></a>
-    <a class="dcard" href="/docs/features"><strong>Every feature</strong><span>What Brigadier does, on each system.</span></a>
-  </div>
+    <div class="dcards">
+      <a class="dcard dcard-go" href="/docs/install"><span class="dcard-icon"><Icon name="download" size={17} /></span><strong>Install</strong><span>Mac, Windows or Linux, and how to check the download.</span></a>
+      <a class="dcard" href="/docs/get-started"><span class="dcard-icon"><Icon name="circle-play" size={17} /></span><strong>Get started</strong><span>Setup, your first project and your first session.</span></a>
+      <a class="dcard" href="/docs/features"><span class="dcard-icon"><Icon name="list-checks" size={17} /></span><strong>Every feature</strong><span>What Brigadier does, on each system.</span></a>
+    </div>
+  </section>
 </Docs>

@@ -15,7 +15,7 @@ interface Props {
 const { name, alt, caption, phone = false, eager = false } = Astro.props;
 const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/shots/*.png', { eager: true });
 const src = shots[`../../assets/shots/${name}.png`]?.default;
-const widths = (phone ? [400, 800] : [720, 1440, 2160]).filter((w) => src && w <= src.width);
+const widths = (phone ? [400, 800] : [720, 1080, 1440, 2160]).filter((w) => src && w <= src.width);
 ---
 
 {
@@ -27,7 +27,7 @@ const widths = (phone ? [400, 800] : [720, 1440, 2160]).filter((w) => src && w <
         formats={['avif', 'webp']}
         fallbackFormat="png"
         widths={widths}
-        sizes={phone ? '(max-width: 600px) 70vw, 320px' : '(max-width: 900px) 100vw, 760px'}
+        sizes={phone ? '(max-width: 600px) 70vw, 320px' : '(max-width: 899px) 88vw, 660px'}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
       />

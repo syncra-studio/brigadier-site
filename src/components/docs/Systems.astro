@@ -1,5 +1,5 @@
 ---
-// The closing "On each system" section: what differs on Mac, Windows, Linux and the iPhone app.
+// The closing "On each system" section: what differs on Mac, Windows, Linux and the phone app.
 // Leave a system out when there is nothing to say about it.
 interface Props {
   mac?: string;
@@ -9,7 +9,7 @@ interface Props {
   title?: string;
 }
 const { title = 'On each system', ...rows } = Astro.props;
-const names = { mac: 'Mac', windows: 'Windows', linux: 'Linux', iphone: 'iPhone' } as const;
+const names = { mac: 'Mac', windows: 'Windows', linux: 'Linux', iphone: 'Phone' } as const;
 ---
 
 <h2>{title}</h2>

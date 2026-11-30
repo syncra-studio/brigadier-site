@@ -1,25 +1,30 @@
 /* The docs: top bar, map, article, "On this page", search. Docs-only; the site's tokens are in global.css. */
 
-.dbar {
+/* The top bar: the landing's floating glass pill (.glass-bar in global.css). The bar and the grid have every page's
+   edges (.wrap: --max, --pad) (D153). */
+.dtop {
   position: sticky;
-  top: 0;
+  top: 10px;
   z-index: 20;
+  max-width: calc(var(--max) + 2 * var(--pad));
+  margin: 10px auto 0;
+  padding-inline: var(--pad);
+}
+.dbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 60px;
-  padding-inline: 24px;
-  background: rgb(10 10 10 / 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+  padding: 7px 7px 7px 18px;
 }
+/* The brand: the logo and name link to the landing (D159); the Docs suffix beside it is plain text. */
 .dbrand {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
 }
 .dbrand-docs {
   color: var(--muted);
@@ -30,31 +35,45 @@
 .dbar-end {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 6px;
 }
 .dbar-link,
 .dbar-icon {
+  border-radius: 999px;
   color: var(--muted);
-  font-size: 14.5px;
-  transition: color 0.2s;
+  font-size: 14px;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.dbar-link {
+  padding: 8px 12px;
+}
+.dbar-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
 }
 .dbar-link:hover,
 .dbar-icon:hover {
   color: var(--fg);
+  background: rgb(255 255 255 / 0.06);
 }
 .dbar-dl {
-  padding: 8px 16px;
+  padding: 10px 16px;
   font-size: 14px;
 }
 .dsearch-open {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 34px;
-  padding: 0 8px 0 12px;
-  border: 1px solid var(--line);
+  height: 38px;
+  margin-right: 4px;
+  padding: 0 8px 0 14px;
   border-radius: 999px;
-  background: var(--card);
+  background: var(--pill);
+  box-shadow: inset 0 0 0 1px var(--line);
   color: var(--muted);
   font-size: 14px;
 }
@@ -65,7 +84,7 @@
   font-family: var(--font-mono);
   font-size: 11.5px;
   padding: 2px 6px;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--card-2);
   color: var(--muted);
 }
@@ -73,29 +92,27 @@
 .dgrid {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr) 210px;
-  gap: 56px;
-  max-width: 1400px;
+  gap: 48px;
+  max-width: calc(var(--max) + 2 * var(--pad));
   margin-inline: auto;
-  padding-inline: 24px;
+  padding-inline: var(--pad);
 }
 
 /* The map */
 .dnav,
 .dtoc {
   position: sticky;
-  top: 60px;
+  top: 72px;
   align-self: start;
-  max-height: calc(100vh - 60px);
+  max-height: calc(100vh - 72px);
   overflow-y: auto;
   padding: 24px 0 48px;
   scrollbar-width: thin;
 }
 .dnav-t {
-  margin: 20px 0 6px 10px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  margin: 22px 0 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--faint);
 }
 .dnav-g:first-child .dnav-t {
@@ -104,8 +121,8 @@
 .dnav a,
 .dnav-m a {
   display: block;
-  padding: 5px 10px;
-  border-radius: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
   font-size: 14.5px;
   line-height: 1.4;
   color: var(--muted);
@@ -116,6 +133,7 @@
 .dnav a:hover,
 .dnav-m a:hover {
   color: var(--fg);
+  background: rgb(255 255 255 / 0.06);
 }
 .dnav a[aria-current='page'],
 .dnav-m a[aria-current='page'] {
@@ -125,7 +143,9 @@
 
 .dnav-m {
   display: none;
-  border-bottom: 1px solid var(--line);
+  margin: 12px 20px 0;
+  border-radius: 22px;
+  background: var(--card);
 }
 .dnav-m summary,
 .dtoc-m summary {
@@ -174,13 +194,13 @@
 }
 .dtoc-m {
   display: none;
-  margin: 24px 0 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  margin: 28px 0 0;
+  border-radius: 22px;
+  background: var(--card);
   font-size: 14.5px;
 }
 .dtoc-m summary {
-  padding: 11px 16px;
+  padding: 13px 20px;
   color: var(--muted);
 }
 .dtoc-m summary::after {
@@ -192,7 +212,7 @@
   content: '–';
 }
 .dtoc-m ul {
-  padding: 0 16px 12px;
+  padding: 0 20px 14px;
 }
 .dtoc-m a {
   display: block;
@@ -204,24 +224,29 @@
 .dmain {
   min-width: 0;
   max-width: 760px;
-  padding: 44px 0 72px;
+  padding: 44px 0 8px;
   outline: none;
 }
 .deyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint);
-  margin-bottom: 14px;
+  margin-bottom: 20px;
 }
-.dmain h1 {
-  font-size: clamp(34px, 4.2vw, 48px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+/* The docs home's head carries a mascot (the lead, with its clipboard) in the corner the title leaves free. */
+.dhead-art {
+  position: relative;
+}
+.dhead-pic {
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  width: 150px;
+}
+.dhead-pic img,
+.dnext-art img {
+  width: 100%;
+  height: auto;
 }
 .dlead {
-  margin-top: 16px;
+  margin-top: 18px;
   font-size: clamp(17px, 1.6vw, 19px);
   line-height: 1.55;
   color: var(--muted);
@@ -233,19 +258,19 @@
   color: #cfcfcf;
 }
 .dbody h2 {
-  margin: 56px 0 12px;
-  font-size: 25px;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  margin: 64px 0 12px;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
   color: var(--fg);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 88px;
 }
 .dbody h3 {
   margin: 32px 0 6px;
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: -0.01em;
   color: var(--fg);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 88px;
 }
 .dbody > :first-child {
   margin-top: 32px;
@@ -331,11 +356,10 @@ kbd {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--card-2);
-  border: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
 }
 .dbody ol.steps > li:not(:last-child)::after {
   content: '';
@@ -352,25 +376,42 @@ kbd {
 
 /* Callouts */
 .callout {
-  margin-top: 24px;
-  padding: 16px 20px;
-  border: 1px solid var(--line);
-  border-left: 3px solid rgb(255 255 255 / 0.45);
-  border-radius: 12px;
+  --tone: var(--fg);
+  margin-top: 28px;
+  padding: 22px 26px;
+  border-radius: 28px;
   background: var(--card);
   font-size: 15.5px;
   line-height: 1.6;
 }
 .callout[data-tone='careful'] {
-  border-left-color: #e8a64b;
+  --tone: #e8a64b;
 }
 .callout[data-tone='system'] {
-  border-left-color: #7ea6ff;
+  --tone: #7ea6ff;
 }
 .callout-t {
-  margin: 0 0 4px !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px !important;
+  font-size: 17px;
   font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--fg);
+}
+.callout-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--card-2);
+  color: var(--tone);
+}
+.callout > :not(.callout-t) {
+  margin-left: 44px;
 }
 .callout > :nth-child(2) {
   margin-top: 0;
@@ -382,10 +423,9 @@ kbd {
 }
 .cmd pre {
   margin: 0;
-  padding: 14px 84px 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #111;
+  padding: 16px 84px 16px 20px;
+  border-radius: 20px;
+  background: var(--card);
   overflow-x: auto;
   font-size: 14px;
   line-height: 1.6;
@@ -399,12 +439,12 @@ kbd {
 }
 .cmd-copy {
   position: absolute;
-  top: 9px;
-  right: 9px;
-  padding: 4px 11px;
-  border: 1px solid var(--line);
+  top: 11px;
+  right: 11px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: var(--card-2);
+  box-shadow: inset 0 0 0 1px var(--line);
   font-size: 12.5px;
   color: var(--muted);
 }
@@ -416,8 +456,8 @@ kbd {
 /* Tables: wrap in <div class="dtable"> so a wide one scrolls on its own. */
 .dtable {
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 24px;
+  background: var(--card);
 }
 .dtable table {
   width: 100%;
@@ -427,15 +467,16 @@ kbd {
 }
 .dtable th,
 .dtable td {
-  padding: 10px 14px;
+  padding: 11px 16px;
   text-align: left;
   vertical-align: top;
   border-top: 1px solid var(--line);
 }
 .dtable thead th {
   border-top: 0;
-  background: var(--card);
-  color: var(--fg);
+  padding-block: 14px 10px;
+  color: var(--faint);
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -449,11 +490,9 @@ kbd {
   color: var(--fg);
 }
 .dtable tr.dgroup th {
-  background: rgb(255 255 255 / 0.025);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding-top: 18px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--faint);
 }
 
@@ -463,7 +502,7 @@ kbd {
 }
 .shot img {
   width: 100%;
-  border-radius: 12px;
+  border-radius: 16px;
 }
 .shot-phone {
   max-width: 320px;
@@ -491,6 +530,46 @@ kbd {
   font-weight: 500;
 }
 
+/* The docs home's closing card: the landing's download card, with the brigade. */
+.dnext {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 64px;
+  padding: clamp(32px, 5vw, 56px) clamp(16px, 4vw, 40px);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  text-align: center;
+}
+.dnext-art {
+  width: min(380px, 70vw);
+}
+.dbody .dnext-t {
+  margin-top: 8px;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  color: var(--fg);
+}
+.dbody .dnext p:not(.dnext-t) {
+  margin-top: 0;
+  max-width: 52ch;
+  color: var(--muted);
+}
+.dnext .dcards {
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  text-align: left;
+}
+.dbody .dnext a.dcard {
+  background: var(--bg);
+}
+.dbody .dnext a.dcard:hover {
+  background: var(--card-2);
+}
+
 /* Cards that lead on, e.g. "Next steps" on the docs home */
 .dcards {
   display: grid;
@@ -500,18 +579,38 @@ kbd {
 }
 .dbody a.dcard {
   display: block;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  padding: 22px 24px;
+  border-radius: 28px;
   background: var(--card);
   text-decoration: none;
-  transition: border-color 0.15s;
+  transition: background-color 0.15s;
 }
 .dbody a.dcard:hover {
-  border-color: rgb(255 255 255 / 0.24);
+  background: var(--card-2);
+}
+/* The landing's "And much more" icon tile; the first card's is lit, as the way on. */
+.dcard .dcard-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0 0 16px;
+  border-radius: 12px;
+  background: var(--card-2);
+  color: var(--muted);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.dcard-go .dcard-icon,
+.dcard:hover .dcard-icon {
+  background: var(--fg);
+  color: var(--bg);
 }
 .dcard strong {
   display: block;
+  font-size: 17px;
+  letter-spacing: -0.01em;
 }
 .dcard span {
   display: block;
@@ -530,18 +629,22 @@ kbd {
 }
 .dpager a {
   display: block;
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  font-size: 15.5px;
-  transition: border-color 0.15s;
+  padding: 20px 24px;
+  border-radius: 28px;
+  background: var(--card);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s;
 }
 .dpager a:hover {
-  border-color: rgb(255 255 255 / 0.24);
+  background: var(--card-2);
 }
 .dpager span {
   display: block;
   font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--faint);
   margin-bottom: 2px;
 }
@@ -550,23 +653,18 @@ kbd {
   text-align: right;
 }
 .dfoot {
-  margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
+  margin-top: 40px;
   font-size: 14px;
   color: var(--muted);
 }
 .dfoot a {
   color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.3);
+  text-underline-offset: 3px;
 }
-.dfoot-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-top: 12px;
-}
-.dfoot-links a {
-  color: var(--muted);
+.dfoot a:hover {
+  text-decoration-color: var(--fg);
 }
 
 /* Search */
@@ -575,24 +673,28 @@ kbd {
   max-height: min(560px, 80vh);
   margin: 12vh auto auto;
   padding: 0;
-  border: 1px solid rgb(255 255 255 / 0.12);
-  border-radius: 16px;
-  background: #141414;
+  border: 0;
+  border-radius: 28px;
+  background: var(--card);
   color: var(--fg);
-  box-shadow: 0 24px 80px rgb(0 0 0 / 0.6);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 24px 80px rgb(0 0 0 / 0.6);
 }
 .dsearch[open] {
   display: flex;
   flex-direction: column;
 }
 .dsearch::backdrop {
-  background: rgb(0 0 0 / 0.6);
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .dsearch-box {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 14px;
+  padding: 0 18px;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
 }
@@ -607,22 +709,29 @@ kbd {
   font-size: 17px;
   outline: none;
 }
+/* Esc beside it already closes; the native clear cross was a second, unstyled control. */
+.dsearch-box input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
 .dsearch-esc {
   font-family: var(--font-mono);
   font-size: 11.5px;
-  padding: 3px 7px;
-  border-radius: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
   background: var(--card-2);
   color: var(--muted);
 }
 .dsearch-list {
   overflow-y: auto;
-  padding: 6px;
+  padding: 8px;
 }
 .dsearch-list a {
   display: block;
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 14.5px;
+  color: var(--fg);
 }
 .dsearch-list a:hover,
 .dsearch-list a:focus-visible {
@@ -646,8 +755,17 @@ kbd {
   color: var(--muted);
   font-size: 14.5px;
 }
+.dsearch-group {
+  padding: 12px 14px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
 
-@media (max-width: 1199px) {
+/* Three columns from 1280px: inside the shared container that leaves the article 580px or more. */
+@media (max-width: 1279px) {
   .dgrid {
     grid-template-columns: 230px minmax(0, 1fr);
     gap: 48px;
@@ -663,7 +781,6 @@ kbd {
 @media (max-width: 899px) {
   .dgrid {
     display: block;
-    padding-inline: 20px;
   }
   .dnav {
     display: none;
@@ -672,7 +789,7 @@ kbd {
     display: block;
   }
   .dbar {
-    padding-inline: 16px;
+    padding-left: 16px;
   }
   .dbar-link {
     display: none;
@@ -686,7 +803,7 @@ kbd {
     display: none;
   }
   .dsearch-open {
-    width: 34px;
+    width: 38px;
     padding: 0;
     justify-content: center;
   }
@@ -699,7 +816,21 @@ kbd {
     display: none;
   }
   .dbar-end {
-    gap: 12px;
+    gap: 4px;
+  }
+}
+
+/* Phones, and three columns (whose article leaves the title no free corner): the mascot stands above the pill. */
+@media (max-width: 640px), (min-width: 1280px) {
+  .dhead-art {
+    display: flex;
+    flex-direction: column;
+  }
+  .dhead-pic {
+    position: static;
+    order: -1;
+    width: 120px;
+    margin: -16px 0 -4px -10px;
   }
 }
 
@@ -707,9 +838,12 @@ kbd {
   .dbody {
     font-size: 16px;
   }
+  .callout > :not(.callout-t) {
+    margin-left: 0;
+  }
   .dbody h2 {
-    margin-top: 44px;
-    font-size: 22px;
+    margin-top: 48px;
+    font-size: 24px;
   }
   .systems > div {
     grid-template-columns: 1fr;
@@ -730,6 +864,7 @@ kbd {
   .dnav a,
   .dpager a,
   .dcard,
+  .dcard-icon,
   .dbody a {
     transition: none;
   }

@@ -5,10 +5,12 @@ interface Props {
   title: string;
   tone?: 'note' | 'careful' | 'system';
 }
+import Icon from '../Icon.astro';
 const { title, tone = 'note' } = Astro.props;
+const icon = { note: 'info', careful: 'triangle-alert', system: 'monitor' }[tone];
 ---
 
 <aside class="callout" data-tone={tone}>
-  <p class="callout-t">{title}</p>
+  <p class="callout-t"><span class="callout-icon"><Icon name={icon} size={15} /></span>{title}</p>
   <slot />
 </aside>
