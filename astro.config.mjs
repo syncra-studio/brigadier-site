@@ -13,8 +13,6 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   prefetch: false,
-  // The phone page was /docs/iphone before it became Mobile.
-  redirects: { '/docs/iphone': '/docs/mobile' },
   integrations: [
     sitemap({
       // /p (the pairing link) and the 404 are noindex.
