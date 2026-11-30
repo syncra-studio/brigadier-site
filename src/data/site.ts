@@ -1,27 +1,76 @@
 // Single source for every fact and link on the page. The page, the JSON-LD and
 // the llms.txt files all read from here so they can't drift apart.
 
-export const VERSION = '0.2.0';
-export const VERSION_LABEL = 'v0.2.0';
-// The universal DMG exists only on the alpha's tag.
-const ALPHA = 'v0.1.0-alpha';
 export const REPO = 'https://github.com/syncra-studio/brigadier';
 export const REPO_LABEL = 'github.com/syncra-studio/brigadier';
 export const BREW = 'brew install --cask syncra-studio/tap/brigadier';
+
+type ReleaseAsset = { name: string; browser_download_url: string };
+
+function releaseInfo(tag: string, assets?: ReleaseAsset[]) {
+  const version = tag.replace(/^v/, '');
+  const names = {
+    macArm: `Brigadier-${version}-arm64.dmg`,
+    macIntel: `Brigadier-${version}-x64.dmg`,
+    windows: `Brigadier-Setup-${version}.exe`,
+    appImage: `Brigadier-${version}.AppImage`,
+    deb: `brigadier_${version}_amd64.deb`,
+    rpm: `brigadier-${version}.x86_64.rpm`,
+  };
+  const base = `${REPO}/releases/download/${encodeURIComponent(tag)}/`;
+  const downloads = Object.fromEntries(Object.entries(names).map(([key, name]) => {
+    if (!assets) return [key, `${base}${name}`];
+    const asset = assets.find((asset) => asset.name === name);
+    if (!asset || asset.browser_download_url !== `${base}${name}`) throw new Error(`Missing release asset: ${name}`);
+    return [key, asset.browser_download_url];
+  })) as Record<keyof typeof names, string>;
+  return { version, tag, names, downloads: { ...downloads, all: `${REPO}/releases/tag/${encodeURIComponent(tag)}` } };
+}
+
+// Resolved once during the static build; no GitHub requests from visitors' browsers.
+const release = await (async () => {
+  try {
+    // Override only for offline build checks; never send the token to an alternate host.
+    const api = process.env.BRIGADIER_RELEASE_API_URL ?? 'https://api.github.com';
+    const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
+    if (api === 'https://api.github.com' && process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    const response = await fetch(`${api}/repos/syncra-studio/brigadier/releases/latest`, {
+      headers,
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`GitHub HTTP ${response.status}`);
+    const data = await response.json();
+    if (typeof data.tag_name !== 'string' || !data.tag_name.trim() || data.draft !== false || data.prerelease !== false || !Array.isArray(data.assets)) {
+      throw new Error('Expected a published stable release with assets');
+    }
+    const result = releaseInfo(data.tag_name, data.assets);
+    console.log(`[release] GitHub latest published release: ${result.tag}`);
+    return result;
+  } catch (error) {
+    const fallback = releaseInfo('v0.2.0');
+    console.warn(`[release] Using fallback ${fallback.tag}: ${error instanceof Error ? error.message : String(error)}`);
+    return fallback;
+  }
+})();
+
+export const VERSION = release.version;
+export const VERSION_LABEL = release.tag;
+export const downloads = release.downloads;
+export const downloadNames = release.names;
 
 export const site = {
   url: 'https://brigadier.sh',
   name: 'Brigadier',
   title: 'Brigadier: your coding agents, working as a brigade',
   description:
-    'Brigadier is a free, open-source app for Mac, Windows and Linux that runs your coding CLIs, the official ones under your own logins, with a brigade of workers behind every session, each in its own git worktree.',
+    'A free, open-source app for Mac, Windows and Linux that runs the official coding CLIs under your own logins, with a brigade of workers behind every session.',
   tagline: 'Your coding CLIs, under your own logins. A brigade behind every session.',
   publisher: 'Syncra Studio',
 };
 
 export const links = {
   repo: REPO,
-  dmg: `${REPO}/releases/download/${ALPHA}/Brigadier-0.1.0-alpha-universal.dmg`,
+  dmg: downloads.macArm,
   releases: `${REPO}/releases`,
   homebrew: 'https://github.com/syncra-studio/homebrew-tap',
   docs: `${site.url}/docs`,
@@ -31,19 +80,6 @@ export const links = {
   issues: `${REPO}/issues/new/choose`,
   security: `${REPO}/security/advisories/new`,
   verify: `${REPO}/blob/main/README.md#verify-a-download`,
-};
-
-// The latest release's files by fixed names: release.yml uploads a version-free copy of each package, so
-// these never change and need no API call at page load, which could rate-limit [D214].
-const latest = `${REPO}/releases/latest/download`;
-export const downloads = {
-  macArm: `${latest}/Brigadier-arm64.dmg`,
-  macIntel: `${latest}/Brigadier-x64.dmg`,
-  windows: `${latest}/Brigadier-Setup.exe`,
-  appImage: `${latest}/Brigadier.AppImage`,
-  deb: `${latest}/brigadier_amd64.deb`,
-  rpm: `${latest}/brigadier.x86_64.rpm`,
-  all: `${REPO}/releases/latest`,
 };
 
 export const requirements =
