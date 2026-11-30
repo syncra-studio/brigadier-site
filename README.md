@@ -1,0 +1,67 @@
+<p align="center">
+  <a href="https://brigadier.sh"><img src="public/og.png" width="800" alt="Brigadier: your coding agents, working as a brigade. Felt mascots in officer's caps around the desktop app and the phone app, on made-up data."></a>
+</p>
+
+<h1 align="center">brigadier.sh</h1>
+
+<p align="center">The website of Brigadier, a desktop app where your coding agents work as a team, under your own sign-ins.</p>
+
+<p align="center">
+  <a href="https://brigadier.sh">Website</a> ·
+  <a href="https://brigadier.sh/docs">Docs</a> ·
+  <a href="https://github.com/syncra-studio/brigadier">The app</a>
+</p>
+
+This repo is the source of [brigadier.sh](https://brigadier.sh): the landing page, the docs, and the
+relay, privacy and terms pages. The app itself lives in
+[syncra-studio/brigadier](https://github.com/syncra-studio/brigadier).
+
+It's a static [Astro](https://astro.build) site, served by Cloudflare Workers.
+
+## Run it
+
+You need Node 24 (see `.node-version`; 22.12 or later works) and pnpm 12 (`packageManager` in
+`package.json`; `corepack enable` picks it up).
+
+```sh
+pnpm install
+pnpm dev      # http://localhost:4321
+pnpm build    # writes dist/
+```
+
+`pnpm preview` builds and serves `dist/` with Wrangler, as Cloudflare does.
+
+## Where things live
+
+- `src/data/site.ts`: the landing page's copy and every fact and link on it. The page, its JSON-LD
+  and the llms files all read from here.
+- `src/pages/docs/**`: the docs, one `.astro` file per page. `src/data/docs.ts` sets their order in
+  the sidebar.
+- `src/pages/relay.astro`, `privacy.astro`, `terms.astro`: the relay, privacy and terms pages.
+- `src/assets/scenes`: the illustrations.
+- `scripts/`: build steps that run after `astro build`:
+  - `docs-index.mjs` writes the docs search index.
+  - `docs-md.mjs` writes a Markdown twin of every docs page and `llms-full.txt`.
+  - `postbuild.mjs` writes `_headers`: caching, and a CSP that lists the hash of each inline script.
+- `site-mode.mjs`: whether a build is production (the `main` branch) or a preview, which is served
+  with `noindex`.
+
+## The version on the page
+
+At build time `src/data/site.ts` asks GitHub for the app's latest published release and takes the
+version and download links from it. If GitHub can't be reached, or the release lacks one of the
+expected download files, the build falls back to v0.1.0 and says so in its log. Set `GITHUB_TOKEN`
+to avoid GitHub's rate limit.
+
+## Deploys
+
+Cloudflare builds and deploys `main` to brigadier.sh. Other branches get preview URLs. Publishing a
+release of the app triggers a rebuild through the app repo's `notify-site` workflow, so the version
+and downloads stay current.
+
+## Contributing
+
+Found something wrong on the site or in the docs? Open an issue on the
+[app's repo](https://github.com/syncra-studio/brigadier/issues).
+
+<!-- License: to be added once chosen. -->
