@@ -66,6 +66,6 @@ Found something wrong on the site or in the docs? Open an issue on the
 
 ## License
 
-The code is [MIT](LICENSE). The art, mascots, illustrations, icons, `public/og.png` and the site's
+The code is [MIT](LICENSE). The art, mascots, illustrations, icons, the Brigadier name and logo mark, `public/og.png` and the site's
 copy (the wording in `src/data/site.ts` and `src/pages/`) are not: all rights reserved. See
 [LICENSE](LICENSE) for the exact paths.

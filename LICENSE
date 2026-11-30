@@ -29,5 +29,7 @@ site's copy. All rights reserved by SYNCRA, SRL. That is:
 - public/og.png
 - the icons: public/favicon.ico, public/favicon.svg, public/apple-touch-icon.png
   and public/icon-*.png
+- the Brigadier name and logo mark, including public/horizon.svg and the mark
+  drawn in src/components/Mark.astro and MarkSprite.astro
 - the wording in src/data/site.ts and src/pages/ (the code in those files is
   covered)
