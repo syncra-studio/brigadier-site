@@ -42,17 +42,20 @@ pnpm build    # writes dist/
 - `scripts/`: build steps that run after `astro build`:
   - `docs-index.mjs` writes the docs search index.
   - `docs-md.mjs` writes a Markdown twin of every docs page and `llms-full.txt`.
-  - `postbuild.mjs` writes `_headers`: caching, and a CSP that lists the hash of each inline script.
+  - `postbuild.mjs` writes `_headers`: caching, and a CSP that lists the hash of each inline script;
+    and adds the download redirects to `_redirects`.
 - `site-mode.mjs`: whether a build is production (the `main` branch) or a preview, which is served
   with `noindex`.
 
 ## The version on the page
 
-The download buttons link GitHub's `/releases/latest/download/<name>`, using the version-free copies
-the app's release workflow attaches to every release, so they always get the newest files. At build
-time `src/data/site.ts` reads the version label from where `/releases/latest` redirects, with no API
-call or token, and checks each download link works. If either fails, the build fails, and Cloudflare
-keeps the last good deploy.
+Each download has its own address on brigadier.sh, such as `/download/windows` (`/download/mac` is
+Apple silicon; bare `/download` opens the page's download section). The list is in `src/data/site.ts`,
+and `scripts/postbuild.mjs` writes it into `_redirects` as 302s to GitHub's
+`/releases/latest/download/<name>`, using the version-free copies the app's release workflow attaches
+to every release, so they always get the newest files. At build time `src/data/site.ts` reads the
+version label from where `/releases/latest` redirects, with no API call or token, and checks each
+file is there. If either fails, the build fails, and Cloudflare keeps the last good deploy.
 
 ## Deploys
 

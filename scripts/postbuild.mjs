@@ -3,9 +3,10 @@
 // scripts Astro emitted (so no 'unsafe-inline' for scripts). Preview builds
 // get noindex; the coming-soon build drops the full-page llms file.
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { IS_PRODUCTION, SITE_MODE } from '../site-mode.mjs';
 import { join } from 'node:path';
+import { downloadRedirects } from '../src/data/site.ts';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
 const hashes = new Set();
@@ -95,3 +96,5 @@ ${twins}
 `;
 writeFileSync(join(dist, '_headers'), headers);
 console.log(`site mode: ${SITE_MODE}${IS_PRODUCTION ? ' (production)' : ' (preview, noindex)'}; _headers written with ${hashes.size} script hash(es)`);
+// Temporary, so a browser never caches an old download; each path also with a trailing slash, which _redirects doesn't fold.
+appendFileSync(join(dist, '_redirects'), downloadRedirects.map(([from, to]) => `${from} ${to} 302\n${from}/ ${to} 302\n`).join(''));

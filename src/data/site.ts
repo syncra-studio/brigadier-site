@@ -7,20 +7,30 @@ export const BREW = 'brew install --cask syncra-studio/tap/brigadier';
 
 const RELEASES = `${REPO}/releases`;
 
-// The version-free copies the app's release workflow attaches to every release: GitHub redirects
-// /releases/latest/download/<name> to the newest one, so the buttons stay current between builds.
-export const downloadNames = {
-  macArm: 'Brigadier-arm64.dmg',
-  macIntel: 'Brigadier-x64.dmg',
-  windows: 'Brigadier-Setup.exe',
-  appImage: 'Brigadier.AppImage',
-  deb: 'brigadier_amd64.deb',
-  rpm: 'brigadier.x86_64.rpm',
-};
+// Each file's own address on brigadier.sh, and the version-free copy of it the app's release workflow attaches
+// to every release, which GitHub's /releases/latest/download/<name> redirects to in the newest release.
+// scripts/postbuild.mjs writes them into _redirects, so the links stay current and survive a move off GitHub.
+const files = {
+  macArm: ['mac-arm64', 'Brigadier-arm64.dmg'],
+  macIntel: ['mac-intel', 'Brigadier-x64.dmg'],
+  windows: ['windows', 'Brigadier-Setup.exe'],
+  appImage: ['linux-appimage', 'Brigadier.AppImage'],
+  deb: ['linux-deb', 'brigadier_amd64.deb'],
+  rpm: ['linux-rpm', 'brigadier.x86_64.rpm'],
+} as const;
+type FileKey = keyof typeof files;
+const latestFile = (name: string) => `${RELEASES}/latest/download/${name}`;
+export const downloadNames = Object.fromEntries(Object.entries(files).map(([key, [, name]]) => [key, name])) as Record<FileKey, string>;
 export const downloads = {
-  ...(Object.fromEntries(Object.entries(downloadNames).map(([key, name]) => [key, `${RELEASES}/latest/download/${name}`])) as Record<keyof typeof downloadNames, string>),
+  ...(Object.fromEntries(Object.entries(files).map(([key, [path]]) => [key, `https://brigadier.sh/download/${path}`])) as Record<FileKey, string>),
   all: `${RELEASES}/latest`,
 };
+// Bare /download opens the page's download section; /download/mac is Apple silicon.
+export const downloadRedirects = [
+  ['/download', '/#download'],
+  ['/download/mac', latestFile(files.macArm[1])],
+  ...Object.values(files).map(([path, name]) => [`/download/${path}`, latestFile(name)]),
+];
 
 // Resolved once during the static build; no GitHub requests from visitors' browsers. No API, so no token and no API
 // rate limit: /releases/latest redirects to the newest release's tag. Any failure fails the build, so
@@ -29,7 +39,8 @@ const head = (url: string) => fetch(url, { method: 'HEAD', signal: AbortSignal.t
 const latest = await head(downloads.all);
 const tag = latest.ok ? latest.url.match(/\/releases\/tag\/([^/?#]+)$/)?.[1] : undefined;
 if (!tag) throw new Error(`[release] No latest release: ${downloads.all} gave HTTP ${latest.status} at ${latest.url}`);
-await Promise.all(Object.values(downloads).map(async (url) => {
+await Promise.all(Object.values(files).map(async ([, name]) => {
+  const url = latestFile(name);
   const response = await head(url);
   if (!response.ok) throw new Error(`[release] Missing release asset: ${url} gave HTTP ${response.status}`);
 }));
