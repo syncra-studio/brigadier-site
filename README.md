@@ -48,10 +48,11 @@ pnpm build    # writes dist/
 
 ## The version on the page
 
-At build time `src/data/site.ts` asks GitHub for the app's latest published release and takes the
-version and download links from it. If GitHub can't be reached, or the release lacks one of the
-expected download files, the build falls back to v0.1.0 and says so in its log. Set `GITHUB_TOKEN`
-to avoid GitHub's rate limit.
+The download buttons link GitHub's `/releases/latest/download/<name>`, using the version-free copies
+the app's release workflow attaches to every release, so they always get the newest files. At build
+time `src/data/site.ts` reads the version label from where `/releases/latest` redirects, with no API
+call or token, and checks each download link works. If either fails, the build fails, and Cloudflare
+keeps the last good deploy.
 
 ## Deploys
 

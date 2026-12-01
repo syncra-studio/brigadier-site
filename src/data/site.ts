@@ -5,58 +5,38 @@ const REPO = 'https://github.com/syncra-studio/brigadier';
 export const REPO_LABEL = 'github.com/syncra-studio/brigadier';
 export const BREW = 'brew install --cask syncra-studio/tap/brigadier';
 
-type ReleaseAsset = { name: string; browser_download_url: string };
+const RELEASES = `${REPO}/releases`;
 
-function releaseInfo(tag: string, assets?: ReleaseAsset[]) {
-  const version = tag.replace(/^v/, '');
-  const names = {
-    macArm: `Brigadier-${version}-arm64.dmg`,
-    macIntel: `Brigadier-${version}-x64.dmg`,
-    windows: `Brigadier-Setup-${version}.exe`,
-    appImage: `Brigadier-${version}.AppImage`,
-    deb: `brigadier_${version}_amd64.deb`,
-    rpm: `brigadier-${version}.x86_64.rpm`,
-  };
-  const base = `${REPO}/releases/download/${encodeURIComponent(tag)}/`;
-  const downloads = Object.fromEntries(Object.entries(names).map(([key, name]) => {
-    if (!assets) return [key, `${base}${name}`];
-    const asset = assets.find((asset) => asset.name === name);
-    if (!asset || asset.browser_download_url !== `${base}${name}`) throw new Error(`Missing release asset: ${name}`);
-    return [key, asset.browser_download_url];
-  })) as Record<keyof typeof names, string>;
-  return { version, tag, names, downloads: { ...downloads, all: `${REPO}/releases/tag/${encodeURIComponent(tag)}` } };
-}
+// The version-free copies the app's release workflow attaches to every release: GitHub redirects
+// /releases/latest/download/<name> to the newest one, so the buttons stay current between builds.
+export const downloadNames = {
+  macArm: 'Brigadier-arm64.dmg',
+  macIntel: 'Brigadier-x64.dmg',
+  windows: 'Brigadier-Setup.exe',
+  appImage: 'Brigadier.AppImage',
+  deb: 'brigadier_amd64.deb',
+  rpm: 'brigadier.x86_64.rpm',
+};
+export const downloads = {
+  ...(Object.fromEntries(Object.entries(downloadNames).map(([key, name]) => [key, `${RELEASES}/latest/download/${name}`])) as Record<keyof typeof downloadNames, string>),
+  all: `${RELEASES}/latest`,
+};
 
-// Resolved once during the static build; no GitHub requests from visitors' browsers.
-const release = await (async () => {
-  try {
-    // Override only for offline build checks; never send the token to an alternate host.
-    const api = process.env.BRIGADIER_RELEASE_API_URL ?? 'https://api.github.com';
-    const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
-    if (api === 'https://api.github.com' && process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-    const response = await fetch(`${api}/repos/syncra-studio/brigadier/releases/latest`, {
-      headers,
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!response.ok) throw new Error(`GitHub HTTP ${response.status}`);
-    const data = await response.json();
-    if (typeof data.tag_name !== 'string' || !data.tag_name.trim() || data.draft !== false || data.prerelease !== false || !Array.isArray(data.assets)) {
-      throw new Error('Expected a published stable release with assets');
-    }
-    const result = releaseInfo(data.tag_name, data.assets);
-    console.log(`[release] GitHub latest published release: ${result.tag}`);
-    return result;
-  } catch (error) {
-    const fallback = releaseInfo('v0.1.0');
-    console.warn(`[release] Using fallback ${fallback.tag}: ${error instanceof Error ? error.message : String(error)}`);
-    return fallback;
-  }
-})();
+// Resolved once during the static build; no GitHub requests from visitors' browsers. No API, so no token and no API
+// rate limit: /releases/latest redirects to the newest release's tag. Any failure fails the build, so
+// Cloudflare keeps the last good deploy rather than showing an old version.
+const head = (url: string) => fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(10_000) });
+const latest = await head(downloads.all);
+const tag = latest.ok ? latest.url.match(/\/releases\/tag\/([^/?#]+)$/)?.[1] : undefined;
+if (!tag) throw new Error(`[release] No latest release: ${downloads.all} gave HTTP ${latest.status} at ${latest.url}`);
+await Promise.all(Object.values(downloads).map(async (url) => {
+  const response = await head(url);
+  if (!response.ok) throw new Error(`[release] Missing release asset: ${url} gave HTTP ${response.status}`);
+}));
 
-export const VERSION = release.version;
-export const VERSION_LABEL = release.tag;
-export const downloads = release.downloads;
-export const downloadNames = release.names;
+export const VERSION_LABEL = decodeURIComponent(tag);
+export const VERSION = VERSION_LABEL.replace(/^v/, '');
+console.log(`[release] Latest release: ${VERSION_LABEL}`);
 
 export const site = {
   url: 'https://brigadier.sh',
@@ -71,7 +51,7 @@ export const site = {
 export const links = {
   repo: REPO,
   dmg: downloads.macArm,
-  releases: `${REPO}/releases`,
+  releases: RELEASES,
   homebrew: 'https://github.com/syncra-studio/homebrew-tap',
   docs: `${site.url}/docs`,
   install: `${site.url}/docs/install`,
