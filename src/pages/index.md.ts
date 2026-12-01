@@ -27,7 +27,7 @@ Version ${VERSION}. ${proof.map(([, t]) => t).join(' · ')}.
 ${steps.map((s, i) => `${i + 1}. **${s.title}**: ${s.body}`).join('\n')}
 
 ${chapters
-  .map((c) => `## ${c.eyebrow}: ${oneLine(c.title)}\n\n${c.body.join('\n\n')}\n\n${c.bullets.map((b) => `- ${b}`).join('\n')}${c.note ? `\n\n${c.note}.` : ''}`)
+  .map((c) => `## ${c.eyebrow}: ${oneLine(c.title)}\n\n${c.body.join('\n\n')}\n\n${c.bullets.map((b) => `- ${b}`).join('\n')}${c.note ? `\n\n${c.noteHref ? `[${c.note}](${c.noteHref})` : c.note}.` : ''}`)
   .join('\n\n')}
 
 ## Workspace: ${oneLine(hero.workspaceTitle)}

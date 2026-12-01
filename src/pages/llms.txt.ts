@@ -19,7 +19,7 @@ export const GET: APIRoute = () => {
 
 > ${site.description}
 
-${site.name} is a desktop app for Mac, Windows and Linux (version ${VERSION}). It runs the official coding CLIs you already use, under your own logins. Every session can bring a brigade of workers, each in its own git worktree, which merge back into the session's branch, and, when you have a second company's CLI, its model reviews the workers' risky changes. It is free and open source under the MIT license, with no account and no telemetry; an optional relay, end-to-end encrypted, lets the phone app (coming to the App Store) reach your computer.
+${site.name} is a desktop app for Mac, Windows and Linux (version ${VERSION}). It runs the official coding CLIs you already use, under your own logins. Every session can bring a brigade of workers, each in its own git worktree, which merge back into the session's branch, and, when you have a second company's CLI, its model reviews the workers' risky changes. It is free and open source under the MIT license, with no account and no telemetry; an optional relay, end-to-end encrypted, lets the iPhone app ([on the App Store](${links.appStore})) reach your computer.
 
 Features: ${chapters.map((c) => c.eyebrow).join(', ')}, ${workspace.map((w) => w.title).join(', ')}, ${more.map(([, t]) => t).join(', ')}.${SITE_MODE === 'full' ? ' Details in llms-full.txt.' : ''}
 

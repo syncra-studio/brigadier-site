@@ -266,7 +266,7 @@ const jsonLd = [
                 </li>
               ))}
             </ul>
-            {c.note && <p class="note">{c.note}</p>}
+            {c.note && <p class="note">{c.noteHref ? <a href={c.noteHref}>{c.note}</a> : c.note}</p>}
           </>
         );
 
@@ -277,7 +277,7 @@ const jsonLd = [
               <div class="center-head">
                 {heading}
                 {c.body.map((p) => <p class="lede">{p}</p>)}
-                {c.note && <p class="note">{c.note}</p>}
+                {c.note && <p class="note">{c.noteHref ? <a href={c.noteHref}>{c.note}</a> : c.note}</p>}
               </div>
               <ul class="fan">
                 {phoneShots.map(([label, name], i) => (

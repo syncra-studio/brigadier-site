@@ -79,13 +79,14 @@ export const links = {
   license: `${REPO}/blob/main/LICENSE`,
   issues: `${REPO}/issues/new/choose`,
   verify: `${REPO}/blob/main/README.md#verify-a-download`,
+  appStore: 'https://apps.apple.com/app/id6840001253',
 };
 
 export const requirements =
   'macOS 14 Sonoma or later, Apple silicon or Intel, signed and notarized · Windows or Linux, x64 · Computer use on Mac only · Needs a supported coding CLI';
 
 export const hero = {
-  pill: `${VERSION_LABEL} · Mac, Windows and Linux · iPhone app coming to the App Store`,
+  pill: `${VERSION_LABEL} · Mac, Windows and Linux · iPhone app on the App Store`,
   // The h1: the landing puts the mark before its last word. The sub is one string.
   title: 'Meet Brigadier',
   sub: 'Your coding agents, working as a brigade. A session splits big jobs across workers, then runs an adversarial review of their risky changes.',
@@ -132,6 +133,8 @@ type Chapter = {
   body: readonly string[];
   bullets: readonly string[];
   note?: string;
+  /** Where the note links, if anywhere. */
+  noteHref?: string;
   /** wide: a full-width scene under the words; left/right: the scene's side, the words beside it (the side-by-side run alternates, so keep it alternating); phones: the Mobile row. */
   layout: 'wide' | 'left' | 'right' | 'phones';
 };
@@ -184,7 +187,8 @@ export const chapters: readonly Chapter[] = [
       'Each phone has its own switches on the computer, for the shell, Full access, overnight, settings and paths outside projects, and every use is logged',
       'The relay is free, with 0.15 GB per computer a month while the shared free budget lasts; Wi-Fi and Tailscale don’t count',
     ],
-    note: 'The iPhone app is coming to the App Store',
+    note: 'Get the iPhone app on the App Store',
+    noteHref: links.appStore,
     layout: 'phones',
   },
   {
@@ -344,7 +348,6 @@ export const trust = [
 ] as const;
 
 export const roadmap = [
-  ['The iPhone app on the App Store', 'Your sessions on your phone, end-to-end encrypted.'],
   ['Bring in existing work', 'Open an existing CLI session as a Brigadier session.'],
   ['More agents and hosts', 'More CLIs and agents, and merge requests on GitLab.'],
   ['A code-signed Windows installer', 'So SmartScreen stops asking.'],
@@ -357,7 +360,7 @@ export const faq = [
   ['Do I need an account?', 'No. There is no Brigadier account and no telemetry.'],
   ['Does Brigadier see my code or tokens?', "No. Brigadier runs locally on your computer and runs the official CLIs under your logins; your code and logins never go to Brigadier. The optional relay that lets the phone app reach your computer passes your sessions on end-to-end encrypted and can't read them."],
   ['Does it push or merge on its own?', "Brigadier itself pushes only when you create a pull request: it pushes that branch, and a checkbox commits your uncommitted changes first. Your session runs git and gh as plain commands when the task calls for it, at the permission level you picked."],
-  ['Can I use it from my phone?', "Soon: the iPhone app is coming to the App Store. Pair it with a QR code or by typing a code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free, with 0.15 GB per computer a month while the shared free budget lasts."],
+  ['Can I use it from my phone?', "Yes: get Brigadier for iPhone on the App Store, free. Pair it with a QR code or by typing a code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free, with 0.15 GB per computer a month while the shared free budget lasts."],
   ['Does it work on Windows and Linux?', "Yes: a Windows x64 installer, and an AppImage, .deb and .rpm for Linux x64. The Windows installer isn't code-signed yet, so SmartScreen may ask: choose More info, then Run anyway. Computer use is Mac only."],
   ['Will it run other CLIs?', 'Claude Code, Codex and OpenCode today, and OpenCode can run local models through ollama, LM Studio or vLLM with no sign-in. More are coming. Each runs as itself, under your login, and can work in a brigade.'],
 ] as const;
