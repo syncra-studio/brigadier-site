@@ -342,14 +342,15 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'plugins',
-    short: 'One library of skills and MCP servers for every agent; workers pull in only what they need.',
+    short: 'One library of skills, MCP servers and plugins for every agent, served through Brigadier: add it once, sign in once, and workers pull in only what they need.',
     doc: 'plugins',
     eyebrow: 'Plugins',
     title: 'Add it once.\nEvery agent has it.',
     body: [
-      'Plugins are your skills and MCP servers, in one place for every agent. Install one once and every agent gets it in new sessions, in all your projects or the ones you choose. Browse the MCP Registry and skills.sh right from the app.',
+      'Plugins are your skills, MCP servers and plugins, in one place for every agent. Install one once and every agent gets it in new sessions, in all your projects or the ones you choose; on Claude Code and Codex, all of it is reached through brigadier. Browse the MCP Registry and skills.sh right from the app.',
     ],
     bullets: [
+      'On Claude Code and Codex, every library server, skill and plugin is reached through brigadier, with nothing to set per server',
       'Workers start lean and pull in a skill or an MCP tool through brigadier only when the job needs it',
       'Most servers that need a sign-in sign in once, in Brigadier, and every session uses it',
       "Keys stay in your system's secret store; Brigadier keeps only their names",
