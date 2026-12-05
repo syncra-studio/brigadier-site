@@ -37,7 +37,7 @@ const groups: Group[] = [
     page: 'workers',
     rows: [
       ['Workers on any of your agents, each in its own worktree', 'Up to 6 at once by default', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['Open a worker, read it live and message it', '', 'Yes', 'Yes', 'Yes', 'Message by @-mention'],
+      ['Open a worker, read it live and message it', '', 'Yes', 'Yes', 'Yes', 'Read live, pause, end; message by @-mention'],
       ['Workers’ questions go to the session, which answers or asks you', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['When you have an agent from another company set up, it reviews risky worker commits and plans', 'Adversarial review, on', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
@@ -46,7 +46,7 @@ const groups: Group[] = [
     title: 'Permissions',
     page: 'permissions',
     rows: [
-      ['Ask, Auto or Full access per session', 'Default permission level: Auto', 'Yes', 'Yes', 'Yes', 'With Face ID'],
+      ['Ask, Auto or Full access per session', 'Default permission level: Auto', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['A project you haven’t trusted asks before edits and commands', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Questions and approvals as cards', '', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
@@ -59,7 +59,8 @@ const groups: Group[] = [
       ['@-mention files, folders, sessions, workers, tabs, notes and plugins', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['/ for commands, skills and MCP prompts', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Queue messages, edit and reorder them, or steer one in now', '', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['! runs a shell command', '', 'Yes', 'Yes', 'Yes', 'With Face ID'],
+      ['! runs a shell command', '', 'Yes', 'Yes', 'Yes', 'Yes'],
+      ['Dictate with the mic, turned into text on your computer', 'Downloads a 549 MB voice model once', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
   },
   {
@@ -68,7 +69,7 @@ const groups: Group[] = [
     rows: [
       ['Fork a chat from any answer, on the same agent or another', '', 'Yes', 'Yes', 'Yes', 'Any answer, same agent'],
       ['Rewind to an earlier message and undo the file changes since', 'Changes Brigadier recorded', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['Move a chat to another agent mid-way', '', 'Yes', 'Yes', 'Yes', 'With Face ID'],
+      ['Move a chat to another agent mid-way', '', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
   },
   {
@@ -89,7 +90,7 @@ const groups: Group[] = [
     rows: [
       ['Changes card and Review, with the last turn’s own diff', 'No Revert button', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Comment on lines and send the comments to the session', '', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['Create a pull request, which pushes its branch; a checkbox commits your changes first', 'GitHub, needs gh', 'Yes', 'Yes', 'Yes', 'With Face ID'],
+      ['Create a pull request, which pushes its branch; a checkbox commits your changes first', 'GitHub, needs gh', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Pull request inbox: review, merge, Fix for comments, checks or conflicts', 'GitHub', 'Yes', 'Yes', 'Yes', 'Approve, comment, squash-merge, ask in chat'],
       ['Attach a pull request to a session', '', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
@@ -111,7 +112,7 @@ const groups: Group[] = [
       ['Built-in browser your agents drive; paying, sending and signing in ask first, except at Full access', '', 'Yes', 'Yes', 'Yes', 'Drive its open tabs'],
       ['Browser profiles, DevTools and device sizes', '', 'Yes', 'Yes', 'Yes', 'Pick a project’s profile'],
       ['Import cookies and site data from your browser', 'Safari on Mac only', 'Yes', 'Chromium browsers; few cookies from current Chrome', 'Chromium browsers', 'No'],
-      ['Terminal tabs your agents can list, read and open', '', 'Yes', 'Yes', 'Yes', 'Open, read and type, with Face ID'],
+      ['Terminal tabs your agents can list, read and open', '', 'Yes', 'Yes', 'Yes', 'Open, read and type'],
       ['File tree and file viewer', '', 'Yes', 'Yes', 'Yes', 'Read only'],
       ['Markdown notes per project, read by agents when mentioned', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Mockups: a few versions as live pages, notes, pick one', '', 'Yes', 'Yes', 'Yes', 'Yes'],
@@ -121,8 +122,8 @@ const groups: Group[] = [
     title: 'Computer use',
     page: 'computer-use',
     rows: [
-      ['Agents use your apps through the accessibility tree; your mouse and keyboard stay yours', 'Off until you turn it on', 'Yes', 'No', 'No', 'Switch for a Mac'],
-      ['Menu bar shows Using your computer, with Stop', '', 'Yes', 'No', 'No', 'No'],
+      ['Agents use your apps through the accessibility tree; your mouse and keyboard stay yours', 'Off until you turn it on', 'Yes', 'Yes, not apps run as administrator', 'No', 'Switch'],
+      ['A live row above the message box, and the menu bar or tray, show Using your computer, with Stop', '', 'Yes', 'Yes', 'No', 'No'],
     ],
   },
   {
@@ -130,7 +131,7 @@ const groups: Group[] = [
     page: 'plugins',
     rows: [
       ['Install a skill or MCP server once for every agent', '', 'Yes', 'Yes', 'Yes', 'Use installed ones'],
-      ['One sign-in to an MCP server, served to every session, where the server allows it', '', 'Yes', 'Yes', 'Yes', 'Some sign-ins'],
+      ['One sign-in to an MCP server, served to every session, where the server allows it', '', 'Yes', 'Yes', 'Yes', 'No'],
       ['Browse the MCP Registry and skills.sh', '', 'Yes', 'Yes', 'Yes', 'No'],
     ],
   },
@@ -138,7 +139,7 @@ const groups: Group[] = [
     title: 'Simulators',
     page: 'simulators',
     rows: [
-      ['Agents boot, drive and check iOS simulators and Android emulators', 'Claude Code, Codex and OpenCode; Android setup downloads several GB', 'Yes; iOS needs Apple silicon', 'Android', 'Android', 'No'],
+      ['Agents boot, drive and check iOS simulators and Android emulators', 'Claude Code, Codex and OpenCode; Android setup downloads about 7 GB', 'Yes; iOS needs Apple silicon', 'Android', 'Android', 'No'],
       ['Watch a device live, take over with a click, then hand it back', '', 'Yes; iOS needs Apple silicon', 'Android', 'Android', 'No'],
     ],
   },
@@ -146,9 +147,9 @@ const groups: Group[] = [
     title: 'Overnight',
     page: 'overnight',
     rows: [
-      ['Overnight: questions up front, the night at Full access, a Good morning card', 'Trusted projects', 'Yes', 'Yes', 'Yes', 'With Face ID'],
+      ['Overnight: questions up front, the night at Full access, a Good morning card', 'Trusted projects', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Keep the computer awake while agents work', 'On by default', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['Keep going with the lid closed', 'Off until you turn it on', 'Yes, sleeps at 10% battery', 'No', 'Where the system allows', 'Switch'],
+      ['Keep going with the lid closed', 'Off until you turn it on', 'Yes, sleeps at 10% battery', 'Where the system allows', 'Where the system allows', 'Switch'],
     ],
   },
   {
@@ -156,7 +157,7 @@ const groups: Group[] = [
     page: 'mobile',
     rows: [
       ['Pair the phone app; reach the computer on Wi-Fi, by the relay or Tailscale', 'Off until you allow connections', 'Yes', 'Yes', 'Linux 6.7 or later', 'Yes'],
-      ['End-to-end encrypted, with Face ID for risky steps', '', 'Yes', 'Yes', 'Yes', 'Yes'],
+      ['End-to-end encrypted, each step signed by the phone’s own key; optional Face ID lock', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Desktop notifications when a session needs you or finishes', 'On', 'Yes', 'Yes', 'While the window is open', '—'],
       ['Phone notifications: Needs you, Done, Stopped with an error', 'Off until you turn them on; sent once you’ve been away from the computer 2 minutes', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
