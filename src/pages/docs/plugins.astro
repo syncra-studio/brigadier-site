@@ -51,7 +51,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>For a remote MCP server that lets it, Brigadier signs in once itself and serves that sign-in to every session. Only Brigadier's background service holds the grant, and it refreshes it before it expires. Sign in or out on the server's page. Some servers only let each agent sign in on its own; Brigadier doesn't sign in to those.</p>
 
   <h2>Workers use it on demand</h2>
-  <p>A worker's CLI starts without the library's skills and servers, so they take no room in its context. When it needs one, it reaches the same library, and your agents' own skills and servers, through two commands:</p>
+  <p>A worker's CLI starts lean, without the library's skills and servers. When it needs one, it reaches the same library, and your agents' own skills and servers, through two commands:</p>
   <ul>
     <li><code>brigadier mcp list</code>, <code>tools</code> and <code>call</code>: the MCP servers, their tools, and a call to one, the same on every agent. A library server uses Brigadier's one sign-in where it has one.</li>
     <li><code>brigadier skill</code>: the skills, or one skill's instructions whole.</li>

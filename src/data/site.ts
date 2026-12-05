@@ -230,7 +230,7 @@ export const chapters: readonly Chapter[] = [
     bullets: [
       'It won’t run a night in a folder you haven’t trusted',
       'Review the night’s changes in one click',
-      'Keeps your Mac or Linux laptop working with the lid closed, when you turn that on',
+      'Keeps your laptop working with the lid closed, on Mac, Windows or Linux, when you turn that on',
     ],
     layout: 'right',
   },
@@ -330,7 +330,7 @@ export const chapters: readonly Chapter[] = [
     ],
     bullets: [
       'Falls through to the next model, on any agent, the moment one is out of quota',
-      'Several accounts with every 5-hour and weekly window at a glance; turn on automatic switching and a chat at its limit moves to your next account with room',
+      'Several accounts with every 5-hour and weekly window at a glance; a chat at its limit moves to your next account with room',
       'Reviews always go to a different company than every model that wrote the work',
       'Your results: per job and per model, how much work was merged and kept, read from git so it never goes stale',
       'Rules every launch obeys: never use a model, never go above an effort',

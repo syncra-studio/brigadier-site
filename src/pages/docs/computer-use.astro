@@ -45,7 +45,7 @@ import Systems from '../../components/docs/Systems.astro';
     <li>An agent can run up to 32 steps (click, type, key, scroll, menu, drag, pick, wait) in one command.</li>
     <li>8 clicks and a read of the result, in one command, take 1.3 s. A read is a list of about 370 tokens, where a screenshot costs 1.9k to 4.2k.</li>
     <li>On Windows it works in the background too, through UI Automation and window messages; Codex's own docs say it can't work in the background there.</li>
-    <li>One session uses the computer at a time; others wait their turn, first come, first served.</li>
+    <li>One session drives the computer at a time, first come, first served, so agents never fight over your apps.</li>
   </ul>
 
   <h2>It waits while you use the app</h2>
