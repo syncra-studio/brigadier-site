@@ -117,6 +117,56 @@ export const steps = [
   },
 ] as const;
 
+/** The app's showcase: numbered callouts on scene-app.png, at x/y % of the picture. The steps above are folded in; they stay whole for /index.md. */
+export const spots = [
+  { x: 42.5, y: 69, title: 'Say it', body: 'Type or dictate the task. Pick the agent, the project and where it works: a new worktree, your checkout or an existing one.' },
+  { x: 52.5, y: 34.6, title: 'A brigade on it', body: 'Big jobs split into workers on any of your agents, each in its own worktree. Workers can start workers, four levels deep.' },
+  { x: 61, y: 47.6, title: 'Real commands', body: 'Every command is a row with its real output: your tests, git, the agent’s own tools. Questions and approvals come as cards.' },
+  { x: 56, y: 43.6, title: 'Checked by another company', body: 'Risky changes go to a reviewer on another company’s model, told to break them.' },
+  { x: 49.5, y: 61, title: 'Back in your branch', body: 'Workers merge into the session’s branch with plain git. Each result is read from git, not taken on the worker’s word.' },
+  { x: 79.5, y: 37.6, title: 'Workers and Changes', body: 'Workers live in the session’s rail, never your sidebar. Review the diff, comment on lines, open the pull request.' },
+  { x: 52.5, y: 72.6, title: 'Full access, or the night', body: 'Ask, Auto or Full access per session. Turn on Overnight and it works till morning.' },
+  { x: 73, y: 55.4, title: 'The same session, on iPhone', body: 'Follow it live and answer it from your phone, wherever you are.' },
+] as const;
+
+/** The iPhone band: its huge line and every chip, all from the app as it is (Brigadier for iPhone). */
+export const phoneBand = {
+  title: 'Everything on your desk.\nNow in your pocket.',
+  chips: [
+    ['message-square-plus', 'New chats on any project'],
+    ['sliders-horizontal', 'Any agent, model and effort'],
+    ['mic', 'Dictate'],
+    ['paperclip', 'Photos, files, @ and /'],
+    ['list-ordered', 'Queue messages'],
+    ['users', 'Every worker, live'],
+    ['hand', 'Questions and approvals'],
+    ['file-diff', 'Diffs with line comments'],
+    ['git-fork', 'Fork and rewind'],
+    ['git-pull-request', 'Review and merge PRs'],
+    ['globe', 'Drive the browser'],
+    ['square-terminal', 'Type in the terminal'],
+    ['folder-open', 'Read files'],
+    ['layout-template', 'Pick a mockup'],
+    ['scan-face', 'Face ID on risky steps'],
+    ['bell', 'Notifications'],
+    ['monitor-smartphone', 'Several computers'],
+  ],
+} as const;
+
+/** What the first users (the team's colleagues and friends) told us they love. Their words, made short; no quotes, names or numbers. `href` opens the matching tab or doc. */
+export const loved = [
+  ['smartphone', 'The iPhone app. All of it, in your pocket.', '#mobile', ''],
+  ['globe', 'A browser the agents drive, already signed in with your imported profiles.', '#browser', ''],
+  ['layout-template', 'Mockups you click through, then build.', '#mockups', ''],
+  ['repeat', 'Hit a usage limit and the chat moves to your next account or agent with room.', '/docs/agents#at-a-usage-limit-switch-accounts-or-agents', ''],
+  ['route', 'The right model for every job, falling through the moment one runs out.', '#routing', ''],
+  ['mouse-pointer-2', 'Computer use in the background. Your pointer and your focus stay yours.', '#computer', ''],
+  ['tablet-smartphone', 'Simulators, driven by your agents.', '#simulators', 'Requested, and shipped'],
+  ['mic', 'Talk instead of typing.', '/docs/voice', 'Requested, and shipped'],
+  ['infinity', 'No context wall. Your goal and every result carry on.', '#endless', ''],
+  ['puzzle', 'One library of plugins, MCP servers and skills for every agent. Workers pull in only what they need.', '#plugins', ''],
+] as const;
+
 type Chapter = {
   id: string;
   eyebrow: string;
@@ -178,15 +228,15 @@ export const chapters: readonly Chapter[] = [
     eyebrow: 'Brigadier for iPhone',
     title: 'Everything you need from your desk.\nNow in your pocket.',
     body: [
-      'Brigadier for iPhone is not a remote control. Start a session in a new worktree, your checkout or an existing one, type or dictate the task, and follow its workers as they go. Review the last turn’s diff and comment on its lines, drive the agent’s browser tab, type into its terminal, pin notes on a mockup and pick one, then open the pull request and merge it. Pair it by scanning a QR code or typing the code your computer shows: on your Wi-Fi it connects directly; away from home, through the free relay or Tailscale.',
+      'Brigadier for iPhone is not a remote control. Start a session in a new worktree, your checkout or an existing one, type or dictate the task, and follow its workers as they go. Review the last turn’s diff and comment on its lines, drive the agent’s browser tab, type into its terminal, pick a mockup, then open the pull request and merge it. Pair it by scanning a QR code or typing the code your computer shows: on your Wi-Fi it connects directly; away from home, through the free relay or Tailscale.',
     ],
     bullets: [
       'Start, queue, steer, fork and rewind sessions, and dictate a message instead of typing it',
-      'The last turn’s diff with comments on lines, files, notes, the terminal and the pull request inbox, with approve and merge',
-      'Drive the agent’s own browser tab and answer its page’s dialogs; pin notes on a mockup and use the one you like',
+      'The last turn’s diff, file by file, with comments on lines sent back to the session; the pull request inbox: review, approve, comment, squash-merge, or create one from a session',
+      'Drive the agent’s own browser tab, type into its terminal, read files and pick the mockup you like',
       'Turn on notifications and the phone hears when a session needs you, is done, or stopped with an error, once you’ve been away from the computer two minutes, sealed so Apple and the relay never read them',
       'Face ID before the risky steps; each phone has its own switches on the computer, for the shell, Full access, overnight, settings and paths outside projects, and every use is logged',
-      'End-to-end encrypted: the relay passes sealed traffic and holds no session keys. And it’s free',
+      'Pair several computers and switch between them; end-to-end encrypted, the relay passes sealed traffic and holds no session keys. And it’s free',
     ],
     note: 'Get the iPhone app on the App Store',
     noteHref: links.appStore,
@@ -315,12 +365,12 @@ export const chapters: readonly Chapter[] = [
     ],
     bullets: [
       'Falls through to the next model, on any agent, the moment one is out of quota',
+      'Several accounts with every 5-hour and weekly window at a glance; turn on automatic switching and a chat at its limit moves to your next account with room',
       'Reviews always go to a different company than every model that wrote the work',
       'Your results: per job and per model, how much work was merged and kept, read from git so it never goes stale',
       'Rules every launch obeys: never use a model, never go above an effort',
       'A wrong result retries smart: one effort up, then the job’s next model, at most two steps before you decide',
       'Images go only to models that make images, in your order',
-      'Several accounts with every 5-hour and weekly window at a glance; turn on automatic switching and a chat at its limit moves to your next account with room',
       'Switch a running chat to another agent or model and it carries on from a hand-off',
     ],
     layout: 'left',
@@ -335,6 +385,7 @@ export const chapters: readonly Chapter[] = [
       'Plugins are your skills and MCP servers, in one place for every agent. Install one once and every agent gets it in new sessions, in all your projects or the ones you choose. Browse the MCP Registry and skills.sh right from the app.',
     ],
     bullets: [
+      'Workers start lean and pull in a skill or an MCP tool through brigadier only when the job needs it',
       'Most servers that need a sign-in sign in once, in Brigadier, and every session uses it',
       "Keys stay in your system's secret store; Brigadier keeps only their names",
       'It brings in the skills and MCP servers your agents already have',
@@ -362,12 +413,14 @@ export const more = [
   ['bell', 'Notifications', 'A question for you, an approval, a mockup to pick, done, an error or a usage limit, with a badge for the sessions that need you. Click one to open its session.'],
   ['search', 'Search every session', '⌘K (Ctrl+K on Windows and Linux) searches the titles and messages of every session, archived ones too, plus commands.'],
   ['list-ordered', 'Queue and Steer', 'Queue messages while it works: edit, drag to reorder, delete, or Steer one into the running turn.'],
+  ['mic', 'Dictate', 'Press the mic and talk. The voice model runs on your computer, offline, in 25 languages.'],
   ['at-sign', '@mentions', 'Files, folders, sessions, workers, tabs, notes and plugins.'],
   ['slash', 'The / menu', 'Commands, skills, MCP prompts and tools.'],
   ['square-terminal', '! runs a command', 'Start a message with ! to run it in the shell.'],
   ['paperclip', 'Attachments', 'Images, files and long pastes.'],
   ['layers', 'Background sessions', 'Start a task in the background with ⌘⌥Enter (Ctrl+Alt+Enter) and stay where you are.'],
   ['pin', 'Pin, archive, restore', 'Pin the sessions you need, archive the rest, and undo an archive.'],
+  ['gauge', 'Usage at a glance', 'Your agents’ tightest limits and when they reset, from Usage at the foot of the sidebar; every account’s 5-hour and weekly windows on its agent’s page.'],
   ['folder-git-2', 'Ready to run', 'New worktrees get the env files you pick, and in a trusted project your setup script runs before the first turn.'],
   ['shield-check', 'Ask, Auto or Full access', "Per session, mapped to the CLI's own modes. A project you haven't trusted stays at Ask."],
   ['download', 'Sets up your agents', "Setup installs a missing coding agent with its vendor's own installer and signs it in with its own login."],
