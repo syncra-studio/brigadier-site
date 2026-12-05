@@ -8,30 +8,30 @@ import Systems from '../../components/docs/Systems.astro';
 <Docs slug="connections">
   <p>Your phone talks to your computer directly when they're on the same Wi-Fi. Away from home it goes through Brigadier's relay or your own Tailscale, whichever you choose. Every way is end-to-end encrypted, and all of it is set in Settings › Connections on the computer.</p>
 
-  <h2>Allow phones to connect</h2>
-  <p><strong>Allow phones to connect</strong>, the switch on the card at the top, is off until you turn it on; with no phone paired yet, <strong>Connect a phone</strong> turns it on. Off, no phone can reach the computer and no notification goes to one. On, the card's headline says how your phones can reach it now, for example <strong>Your phones can reach this Mac on this Wi-Fi</strong> or <strong>Your phones can reach this Mac from anywhere</strong>.</p>
+  <h2>Allow connections</h2>
+  <p><strong>Allow connections</strong>, under <strong>iPhones that can control this Mac</strong>, is off until you turn it on; <strong>Add iPhone</strong> turns it on. Off, no phone can reach the computer and no notification goes to one. On, the line under it says so, such as <strong>Your iPhones can connect to this Mac</strong>, or what's in the way, with its fix.</p>
+  <p>Each paired phone has a row: <strong>Connected now</strong> or when it last connected, how (<strong>Connected on Wi-Fi</strong>, <strong>through Tailscale</strong>, <strong>through Brigadier relay</strong>), and <strong>Works away from home</strong> or <strong>Home only</strong>. <strong>Revoke access</strong> takes the phone's access away at once. <strong>Refresh</strong>, by the page's title, reads it all again.</p>
 
   <h2>On the same Wi-Fi</h2>
   <p>On the same network the phone finds the computer by itself: the computer announces itself on the local network (Bonjour) while connections are allowed. On a Mac nothing else needs turning on. Linux announces it through Avahi, where Avahi runs. Windows needs its firewall rule once (below).</p>
 
   <h2>Away from home</h2>
-  <p>While connections are allowed, <strong>Reach</strong> on the same card has three choices:</p>
+  <p>Turn on <strong>Use your iPhone away from home</strong>: "Control this Mac from anywhere, not just on this Wi-Fi." Then pick how:</p>
   <ul>
-    <li><strong>This Wi-Fi only</strong> (the default): your phone reaches the computer only on the same Wi-Fi.</li>
-    <li><strong>Anywhere</strong>: the phone reaches it through Brigadier's hosted relay.</li>
-    <li><strong>Anywhere, with Tailscale</strong>: the phone reaches it on your own tailnet. Install Tailscale on both and sign in to the same tailnet; the line shows the computer's tailnet address. Over Tailscale, pair with the QR code: a typed code works only on the same Wi-Fi or through the relay.</li>
+    <li><strong>Brigadier relay</strong> (<strong>Recommended</strong>): "Easiest. Nothing to set up." The phone reaches the computer through Brigadier's hosted relay.</li>
+    <li><strong>Tailscale</strong>: "Use your own Tailscale network." Install Tailscale on both and sign in to the same tailnet (<strong>Get Tailscale</strong> if it isn't installed); the row then shows <strong>Signed in as</strong> your address. Over Tailscale, pair with the QR code: a typed code works only on the same Wi-Fi or through the relay.</li>
   </ul>
-  <p>If a phone's tile asks you to open Brigadier on it once on this Wi-Fi, do that before you leave, so the phone learns the way in from away.</p>
+  <p>The section's line reads <strong>Your iPhones work at home and away</strong> or <strong>Your iPhones only work on this Wi-Fi</strong>. If a phone's row says <strong>Open Brigadier once on this Wi-Fi</strong>, do that before you leave, so the phone learns the way in from away.</p>
 
   <h2>Encryption</h2>
-  <p>Each connection is encrypted end to end between the phone and the computer with Noise (<code>Noise_IKpsk2_25519_ChaChaPoly_SHA256</code>), and the phone then signs in with a Face ID signature over the handshake. The keys stay on the phone and the computer. The relay only passes the encrypted bytes along; it holds no session keys and can't read your sessions.</p>
+  <p>Each connection is encrypted end to end between the phone and the computer with Noise (<code>Noise_IKpsk2_25519_ChaChaPoly_SHA256</code>), and the phone then signs in with a signature from its own device key over the handshake. The keys stay on the phone and the computer. The relay only passes the encrypted bytes along; it holds no session keys and can't read your sessions.</p>
   <p>What the relay does see: the IP addresses of open connections, how many bytes each computer's connections carried this month, and, for notifications, your phone's push token on its way to Apple. What it keeps, and for how long, is in the <a href="/privacy">privacy policy</a>.</p>
 
   <h2>What the relay costs</h2>
   <p>The relay is free. Each computer gets 0.15 GB through it a month (UTC). Traffic on the same Wi-Fi or over Tailscale doesn't count.</p>
   <ul>
-    <li>With <strong>Anywhere</strong> chosen, <strong>Relay use this month</strong> in Settings › Connections shows <strong>Used … of 150 MB this month</strong>.</li>
-    <li>From 80%, it warns: <strong>Away-from-home connections pause at 150 MB until</strong> the first of next month.</li>
+    <li>With <strong>Brigadier relay</strong> chosen, <strong>Relay use this month</strong> in Settings › Connections shows <strong>Used … of 150 MB this month</strong>.</li>
+    <li>From 80%, it warns: <strong>Away-from-home connections pause at 150 MB until</strong> the first of next month, with the date.</li>
     <li>At 100%, the relay pauses that computer's phones until the next month: <strong>Away-from-home connections are paused until</strong> that date. <strong>On the same Wi-Fi it still works.</strong></li>
   </ul>
 
@@ -39,12 +39,15 @@ import Systems from '../../components/docs/Systems.astro';
     <p>Besides each computer's 0.15 GB, the whole relay has one shared monthly budget. Once it's spent, relay traffic pauses for every computer until the next month, and the line reads <strong>Away-from-home connections are paused for everyone.</strong> Same Wi-Fi and Tailscale keep working, and so do notifications.</p>
   </Callout>
 
-  <h2>Keep the computer awake</h2>
-  <p>A sleeping computer can't answer. Under <strong>More</strong>, shown once a phone is paired, <strong>Keep this Mac awake</strong> (<strong>Keep this computer awake</strong> on Windows and Linux) prevents sleep while the computer is plugged in and Allow phones to connect is on. It's off until you turn it on.</p>
+  <h2>Other settings</h2>
+  <ul>
+    <li><strong>Keep this Mac awake</strong> (<strong>Keep this computer awake</strong> on Windows and Linux): "While it's plugged in, so your phone can always reach it." A sleeping computer can't answer. It's off until you turn it on.</li>
+    <li><strong>Notifications on your phone</strong>: "When an agent needs you or finishes." See <DocLink to="notifications">Notifications</DocLink>.</li>
+  </ul>
 
   <h2>Windows Firewall</h2>
   <Callout title="Windows only" tone="system">
-    <p>On Windows, phones on the same Wi-Fi or your tailnet can't reach the computer until you allow it once. A <strong>Windows Firewall</strong> row appears with <strong>Allow</strong>, which asks Windows' own administrator prompt to add a rule for the private network. Brigadier's relay works without it. Turning Allow phones to connect off removes the rule again, through the same prompt.</p>
+    <p>On Windows, phones on the same Wi-Fi or your tailnet can't reach the computer until you allow it once. The line under Allow connections says <strong>Windows Firewall keeps phones out</strong>, with <strong>Allow</strong>, which asks Windows' own administrator prompt to add a rule for the private network. Brigadier's relay works without it. Turning Allow connections off removes the rule again, through the same prompt.</p>
   </Callout>
 
   <h2>The phone gateway's sandbox</h2>
@@ -59,7 +62,7 @@ import Systems from '../../components/docs/Systems.astro';
       </tbody>
     </table>
   </div>
-  <p>To pair a phone and set its powers, see <DocLink to="mobile">Mobile</DocLink>. For phone notifications, see <DocLink to="notifications">Notifications</DocLink>.</p>
+  <p>To pair a phone and see what it may do, see <DocLink to="mobile">Mobile</DocLink>. For phone notifications, see <DocLink to="notifications">Notifications</DocLink>.</p>
 
   <Systems
     mac="The computer announces itself on the Wi-Fi through Bonjour. The gateway runs under Seatbelt."
