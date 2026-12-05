@@ -97,7 +97,7 @@ const phoneShots = [
   ['Full access', 'scene-iphone-faceid'],
 ] as const;
 
-// The two tab blocks: why Brigadier (no autoplay), then every feature (autoplay). Each chapter is a tab; its whole body stays in site.ts.
+// Why Brigadier's two columns, then the features tab block (autoplay). Each chapter is a tab; its whole body stays in site.ts.
 type Tab = { id: string; label: string; title: string; lede?: string; bullets: readonly string[]; doc: string | null; scene: string; isNew?: boolean };
 const chapter = (id: string) => chapters.find((c) => c.id === id) ?? (() => { throw new Error(`No chapter ${id} in site.ts`); })();
 const shortLabel: Record<string, string> = { browser: 'Browser', git: 'Pull requests', endless: 'Never-ending', computer: 'Computer use' };
@@ -105,8 +105,8 @@ const tabOf = (id: string): Tab => {
   const c = chapter(id);
   return { id, label: shortLabel[id] ?? c.eyebrow, title: c.title, lede: c.short ?? c.body[0], bullets: c.bullets.slice(0, 3), doc: c.doc ? docLink(c.doc) : null, scene: chapterScene[id], isNew: id === 'simulators' };
 };
+const whyCols = ['brigade', 'proof'].map(tabOf);
 const tabBlocks = [
-  { id: 'why', eyebrow: 'Why Brigadier', title: 'A brigade that checks\nits own work.', label: 'Why Brigadier', auto: false, tabs: ['brigade', 'proof'].map(tabOf) },
   {
     id: 'features',
     eyebrow: 'Everything in the box',
@@ -129,8 +129,9 @@ const mailMe = `mailto:?subject=${encodeURIComponent('Brigadier for my computer'
 const sizes = {
   wide: '(min-width: 1296px) 1200px, calc(100vw - 40px)',
   side: '(min-width: 1296px) 700px, (min-width: 960px) 56vw, calc(100vw - 40px)',
-  fanLead: '(min-width: 1296px) 420px, (min-width: 700px) 34vw, 60vw',
-  fan: '(min-width: 1296px) 300px, (min-width: 700px) 24vw, 28vw',
+  fanLead: '(min-width: 1296px) 330px, (min-width: 960px) 26vw, (min-width: 700px) 34vw, 60vw',
+  fan: '(min-width: 1296px) 240px, (min-width: 960px) 19vw, (min-width: 700px) 24vw, 28vw',
+  half: '(min-width: 1296px) 584px, (min-width: 900px) 46vw, calc(100vw - 40px)',
 };
 const heroStill = scene('hero-still');
 const heroPortrait = await getImage({ src: scene('hero-still-portrait'), widths: [720, 1080], format: 'webp' });
@@ -233,15 +234,18 @@ const jsonLd = [
     </ul>
 
     <section id="how-it-works" class="showcase wrap" aria-labelledby="how-title">
-      <div class="center-head">
-        <p class="eyebrow">The app</p>
-        <h2 id="how-title" class="h-xl">{lines(hero.howTitle).map((l) => <span class="ln">{l}</span>)}</h2>
+      <div class="split-head">
+        <div>
+          <p class="eyebrow">The app</p>
+          <h2 id="how-title" class="h-xl">{lines(hero.howTitle).map((l) => <span class="ln">{l}</span>)}</h2>
+        </div>
+        <p class="lede">{hero.howLede}</p>
       </div>
       <Picture src={scene('scene-app')} formats={['avif', 'webp']} widths={sceneWidths} sizes={sizes.wide} alt={hero.desk.alt} pictureAttributes={{ class: 'scene show-scene reveal' }} />
       <ol class="how-steps">
         {
           steps.map((s, i) => (
-            <li class="soft-card reveal">
+            <li class="reveal">
               <span class="how-n">{i + 1}</span>
               <h3>{s.title}</h3>
               <p>{s.body}</p>
@@ -252,7 +256,7 @@ const jsonLd = [
     </section>
 
     <section id="mobile" class="phones wrap" aria-labelledby="mobile-title">
-      <div class="center-head">
+      <div class="phones-text">
         <p class="eyebrow">{mobile.eyebrow}</p>
         <h2 id="mobile-title" class="h-xl">{lines(mobile.title).map((l) => <span class="ln">{l}</span>)}</h2>
         <p class="lede">{mobile.short}</p>
@@ -265,7 +269,7 @@ const jsonLd = [
         {phoneShots.map(([label, name], i) => (
           <li class={`fan-${i}`}>
             <figure>
-              <Picture src={scene(name)} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840]} sizes={i === 1 ? sizes.fanLead : sizes.fan} alt={altOf(name)} pictureAttributes={{ class: 'scene' }} />
+              <Picture src={scene(name)} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840, 1024]} sizes={i === 1 ? sizes.fanLead : sizes.fan} alt={altOf(name)} pictureAttributes={{ class: 'scene' }} />
               <figcaption>{label}</figcaption>
             </figure>
           </li>
@@ -279,6 +283,32 @@ const jsonLd = [
           </li>
         ))}
       </ul>
+    </section>
+
+    <section id="why" class="why wrap" aria-labelledby="why-title">
+      <div class="center-head">
+        <p class="eyebrow">Why Brigadier</p>
+        <h2 id="why-title" class="h-xl"><span class="ln">A brigade that checks</span><span class="ln">its own work.</span></h2>
+      </div>
+      <div class="why-cols">
+        {whyCols.map((t) => (
+          <article class="why-col reveal" id={t.id}>
+            <Picture src={scene(t.scene)} formats={['avif', 'webp']} widths={sceneWidths} sizes={sizes.half} alt={altOf(t.scene)} pictureAttributes={{ class: 'scene' }} />
+            <p class="eyebrow">{t.label}</p>
+            <h3 class="h-lg">{lines(t.title).map((l) => <span class="ln">{l}</span>)}</h3>
+            {t.lede && <p class="lede">{t.lede}</p>}
+            <ul class="checks">
+              {t.bullets.map((x) => (
+                <li>
+                  <Icon name="check" size={15} />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+            {t.doc && <a class="link tp-more" href={t.doc}>More about {t.label.toLowerCase()} →</a>}
+          </article>
+        ))}
+      </div>
     </section>
 
     {
@@ -966,6 +996,7 @@ const jsonLd = [
   }
 
   .phones,
+  .why,
   .tabs-block,
   .more,
   .privacy,
@@ -999,77 +1030,80 @@ const jsonLd = [
     font-size: 14px;
   }
 
-  .soft-card {
-    padding: 26px;
-    border-radius: 28px;
-    background: var(--card);
+  /* How it works: the four steps as a timeline, numbered on one line; down the left on phones. */
+  .how-steps {
+    position: relative;
+    display: grid;
+    gap: 28px;
+    margin-top: 48px;
   }
 
-  .soft-card h3 {
+  .how-steps > li {
+    position: relative;
+    padding-left: 52px;
+  }
+
+  .how-steps h3 {
     font-size: 19px;
     letter-spacing: -0.01em;
   }
 
-  .soft-card p {
+  .how-steps p {
     margin-top: 8px;
     color: var(--muted);
     font-size: 15px;
     line-height: 1.55;
   }
 
-  /* How it works */
-
-  .how-steps {
-    display: grid;
-    gap: 14px;
-    margin-top: 48px;
-  }
-
-  /* Phones: the steps scroll sideways, the next one peeking in. */
-  @media (max-width: 699px) {
-    .how-steps {
-      grid-auto-flow: column;
-      grid-auto-columns: 80%;
-      margin-inline: calc(var(--pad) * -1);
-      padding-inline: var(--pad);
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--pad);
-      scrollbar-width: none;
-    }
-
-    .how-steps > li {
-      scroll-snap-align: start;
-    }
-
-    .how-n {
-      margin-bottom: 20px;
-    }
-  }
-
-  @media (min-width: 700px) {
-    .how-steps {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .how-steps {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
   .how-n {
-    display: inline-grid;
+    position: absolute;
+    left: 0;
+    top: -4px;
+    z-index: 1;
+    display: grid;
     place-items: center;
     width: 32px;
     height: 32px;
-    margin-bottom: 40px;
     border-radius: 50%;
     background: var(--fg);
     color: var(--bg);
     font-size: 14px;
     font-weight: 600;
+  }
+
+  /* The line runs through the numbers' centres: down on phones, across from 900 px. */
+  .how-steps::before {
+    content: '';
+    position: absolute;
+    left: 15.5px;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  @media (min-width: 900px) {
+    .how-steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .how-steps > li {
+      padding: 52px 0 0;
+    }
+
+    .how-n {
+      top: 0;
+    }
+
+    .how-steps::before {
+      left: 16px;
+      right: 0;
+      top: 15.5px;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
   }
 
   /* Checks */
@@ -1094,14 +1128,23 @@ const jsonLd = [
     color: var(--fg);
   }
 
-  /* The app, in its own scene. */
+  /* The app: its head left-aligned, the lede under it; then the scene full width. */
   .showcase {
     margin-top: clamp(96px, 12vw, 160px);
   }
 
-  /* Its heading is two long lines of plain words; give them room. */
-  .showcase .center-head {
-    max-width: 1100px;
+  .split-head {
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  .split-head .h-xl {
+    margin-top: 12px;
+  }
+
+  .split-head .lede {
+    max-width: 640px;
+    margin-top: 16px;
   }
 
   .showcase :global(.show-scene) {
@@ -1109,10 +1152,31 @@ const jsonLd = [
     margin: 32px auto 0;
   }
 
-  /* Mobile: Sessions large in front, the other three behind it at depth, then every bullet in a compact list. */
+  /* Brigadier for iPhone: the phones on one side, the words and the bullets on the other; on phones, words, phones, bullets. */
+  .phones {
+    display: grid;
+    gap: 32px;
+  }
+
+  .phones-text .h-xl {
+    margin-top: 12px;
+  }
+
+  .phones-text .lede {
+    margin-top: 16px;
+  }
+
+  .phones-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+
   .phones-checks {
-    max-width: 1000px;
-    margin: 40px auto 0;
+    margin: 0;
   }
 
   /* Dark overlaps lighten, so no image boxes show. */
@@ -1120,8 +1184,6 @@ const jsonLd = [
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    max-width: 1120px;
-    margin: 48px auto 0;
   }
 
   .fan li {
@@ -1148,41 +1210,41 @@ const jsonLd = [
     font-size: 14px;
   }
 
-  /* A shallow arc, left to right in reading order: Sessions in front, the others smaller and dimmer behind it. */
+  /* An arc, left to right in reading order: Sessions in front, the others smaller and dimmer behind it. */
   @media (min-width: 700px) {
     .fan {
       display: block;
       position: relative;
-      aspect-ratio: 2 / 1.05;
+      aspect-ratio: 1 / 0.8;
     }
 
     .fan li {
       position: absolute;
       z-index: 2;
-      top: 12%;
-      width: 24%;
+      top: 10%;
+      width: 35%;
     }
 
     .fan .fan-0 {
-      left: 3%;
+      left: -5%;
     }
 
     .fan .fan-1 {
       z-index: 3;
-      left: 23%;
+      left: 19%;
       top: 0;
-      width: 34%;
+      width: 49%;
     }
 
     .fan .fan-2 {
-      left: 54%;
+      left: 53%;
     }
 
     .fan .fan-3 {
       z-index: 1;
-      left: 76%;
-      top: 18%;
-      width: 21%;
+      left: 72%;
+      top: 17%;
+      width: 29%;
     }
 
     .fan figure {
@@ -1200,26 +1262,61 @@ const jsonLd = [
     }
   }
 
-  @media (min-width: 700px) {
-    .phones-checks {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px 40px;
+  @media (min-width: 960px) {
+    .phones {
+      grid-template-columns: 1.3fr 1fr;
+      grid-template-areas: 'fan text' 'fan list';
+      align-items: center;
+      column-gap: 48px;
+      row-gap: 28px;
     }
 
-    .phones-checks li {
-      font-size: 14px;
+    .phones-text {
+      grid-area: text;
+      align-self: end;
+    }
+
+    /* A step smaller beside the phones, so the two-line title keeps to three. */
+    .phones-text .h-xl {
+      font-size: clamp(36px, 3.6vw, 52px);
+    }
+
+    .fan {
+      grid-area: fan;
+    }
+
+    .phones-checks {
+      grid-area: list;
+      align-self: start;
     }
   }
 
-  .phones-cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 10px 16px;
+  /* Why Brigadier: the brigade and the proof side by side, both in view. */
+  .why-cols {
+    display: grid;
+    gap: 56px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+  }
+
+  @media (min-width: 900px) {
+    .why-cols {
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+  }
+
+  .why-col :global(.scene) {
+    margin-bottom: 20px;
+  }
+
+  .why-col .h-lg {
     margin-top: 8px;
-    font-size: 14px;
+  }
+
+  .why-col .lede {
+    margin-top: 14px;
+    font-size: 16px;
   }
 
   /* Tab blocks: a row of tabs, then one panel at a time, its words beside its scene on a desktop. */
@@ -1865,15 +1962,15 @@ const jsonLd = [
   /* Reveals: every section's head rises in, then its content, a step behind each other. Scroll-driven, so no script;
      off under reduced motion and Pause; without animation-timeline everything just shows. Opacity and transform only, so nothing moves the layout.
      Each element runs on its own view() timeline, over a fixed 200px of scroll that starts --i x 40px late. */
-  :global(:is(.proof, .center-head, .how-steps, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(2)) {
+  :global(:is(.proof, .center-head, .how-steps, .split-head, .phones-text, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(2)) {
     --i: 1;
   }
 
-  :global(:is(.proof, .center-head, .how-steps, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(3)) {
+  :global(:is(.proof, .center-head, .how-steps, .phones-text, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(3)) {
     --i: 2;
   }
 
-  :global(:is(.proof, .center-head, .how-steps, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(4)) {
+  :global(:is(.proof, .center-head, .how-steps, .phones-text, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(4)) {
     --i: 3;
   }
 
@@ -1883,7 +1980,7 @@ const jsonLd = [
 
   /* Lists in columns step by column; their later rows are later on the page anyway. */
   :global(.more-list > :nth-child(3n + 2)),
-  :global(.phones-checks > :nth-child(2n)) {
+  :global(.why-cols > :nth-child(2)) {
     --i: 1;
   }
 
@@ -1905,6 +2002,8 @@ const jsonLd = [
               .reveal,
               .proof > li,
               .center-head > *,
+              .split-head > *,
+              .phones-text > *,
               .more > h2,
               .tabs,
               .more-item,

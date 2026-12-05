@@ -86,6 +86,7 @@ export const hero = {
     alt: 'The Brigadier app mid-task: the session Search results empty state split the job into two workers, Empty state UI on Claude Code and Clear filters on Codex. Its adversarial review finished, and the thread shows the real git merge of the worker’s branch, 2 files changed, Success, then Merged. Waiting on Clear filters. The rail shows the branch with 1 worker working and 2 done.',
   },
   howTitle: 'Run several coding agents at once,\neach in its own worktree.',
+  howLede: 'Say it in plain words. The session works in the open, splits big jobs across workers on any of your agents, and brings their work back to your branch with plain git.',
   workspaceTitle: 'A terminal and notes\nyour agents can read.',
 };
 
