@@ -88,7 +88,7 @@ import Systems from '../../components/docs/Systems.astro';
       <thead><tr><th>System</th><th>Stays awake</th><th>Keep going with the lid closed</th></tr></thead>
       <tbody>
         <tr><th scope="row">Mac</th><td>Yes</td><td>Asks for your administrator password once. On battery it warns at 15% and sleeps at 10%.</td></tr>
-        <tr><th scope="row">Windows</th><td>Yes</td><td>Not offered.</td></tr>
+        <tr><th scope="row">Windows</th><td>Yes</td><td>Yes: the power plan's lid action is set to Do nothing while it's wanted, and put back after, with no administrator step.</td></tr>
         <tr><th scope="row">Linux</th><td>Yes</td><td>Through logind, with no administrator step and no battery cutoff. Hidden where logind refuses.</td></tr>
       </tbody>
     </table>
@@ -99,7 +99,7 @@ import Systems from '../../components/docs/Systems.astro';
 
   <Systems
     mac="The lid switch asks for your administrator password once. On battery it warns at 15% (<strong>Plug in, or Brigadier sleeps at 10%</strong>) and lets the Mac sleep at 10%."
-    windows="The computer stays awake for the night; there's no lid switch, so closing a laptop's lid does what Windows' own lid setting says (sleep, by default)."
+    windows="The computer stays awake for the night. The lid switch sets the power plan's lid action to Do nothing while it's wanted and puts your setting back after, with no administrator step."
     linux="The lid switch uses logind, with no administrator step and no battery cutoff or warning. It's hidden where logind refuses."
     iphone="Turn Overnight on, start the night and end it from the message box."
   />
