@@ -7,7 +7,7 @@ import Systems from '../../components/docs/Systems.astro';
 ---
 
 <Docs slug="plugins">
-  <p>Brigadier keeps one library of skills and MCP servers for all your agents. Install one once on the Plugins page, opened from <strong>Plugins</strong> in the sidebar, and every agent gets it, in all your projects or only the ones you pick. Nothing is written into your CLIs' own config: each session gets the library when it starts.</p>
+  <p>Brigadier keeps one library of skills and MCP servers for all your agents. Install one once on the Plugins page, opened from <strong>Plugins</strong> in the sidebar, and every agent gets it, in all your projects or only the ones you pick. Library items aren't written into your CLIs' own config: each session gets the library when it starts, with only what's on for its project. Workers start lean and reach it only when they need it (below).</p>
 
   <Shot name="desk-09" alt="Settings, Plugins, with its Browse, MCP servers and Skills tabs." caption="The Plugins page." />
 
@@ -46,13 +46,13 @@ import Systems from '../../components/docs/Systems.astro';
   <h2>Sign in once</h2>
   <p>For a remote MCP server that lets it, Brigadier signs in once itself and serves that sign-in to every session. Only Brigadier's background service holds the grant, and it refreshes it before it expires. Sign in or out on the server's page. Some servers only let each agent sign in on its own; Brigadier doesn't sign in to those.</p>
 
-  <h2>Workers</h2>
-  <p>A worker's CLI loads no skills or MCP servers of its own. It reaches the same library, and your agents' own skills and servers, through two commands:</p>
+  <h2>Workers use it on demand</h2>
+  <p>A worker's CLI starts without the library's skills and servers, so they take no room in its context. When it needs one, it reaches the same library, and your agents' own skills and servers, through two commands:</p>
   <ul>
-    <li><code>brigadier mcp list</code>, <code>tools</code> and <code>call</code>: the MCP servers, their tools, and a call to one, the same on every agent. A library server uses Brigadier's one sign-in.</li>
+    <li><code>brigadier mcp list</code>, <code>tools</code> and <code>call</code>: the MCP servers, their tools, and a call to one, the same on every agent. A library server uses Brigadier's one sign-in where it has one.</li>
     <li><code>brigadier skill</code>: the skills, or one skill's instructions whole.</li>
   </ul>
-  <p>Both list the library's items for the project first, then each agent's own. <code>brigadier skill</code> leaves out skills you've removed or switched off for the project on the Plugins page. More on workers in <DocLink to="workers">Workers</DocLink>.</p>
+  <p>Both list the library's items for the project first, then each agent's own. <code>brigadier skill</code> leaves out skills you've removed or switched off for the project on the Plugins page. A Claude Code worker keeps the servers that only let each agent sign in, as those can't go through Brigadier's sign-in. More on workers in <DocLink to="workers">Workers</DocLink>.</p>
 
   <h2>Your own copy of the same thing</h2>
   <p>If one of your CLIs already has an MCP server that matches a library server (the same name, or the same address or command), that copy is switched off by name for the session while the library's is used. Your other servers are left as they are. Two kinds keep your copy and leave the library's out: a server that only lets each agent sign in, and one Brigadier found in your CLI's own config. In Codex, a server that came with a Codex plugin stays on beside the library's.</p>
