@@ -1,0 +1,323 @@
+---
+// How each of Brigadier's mechanisms works, against how others do it, closing with every number's method and caveats.
+// Claims and numbers: the site-scroll run's w13 brag proposal, (a) 1–8; the caveats stay in #benchmarks only.
+import Doc from '../layouts/Doc.astro';
+import Flow from '../components/Flow.astro';
+import { site } from '../data/site';
+
+const path = '/how-it-works';
+const jsonLd = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.name, item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'How it works', item: new URL(path, site.url).href },
+    ],
+  },
+];
+const toc = [
+  ['context', 'Never-ending context'],
+  ['computer-use', 'Computer use in the background'],
+  ['browser', 'Agents in your browser, signed in'],
+  ['simulators', 'Simulators'],
+  ['routing', 'Routing and account switching'],
+  ['plugins', 'One plugin library'],
+  ['benchmarks', 'Benchmarks: method and caveats'],
+];
+---
+
+<Doc
+  title="How Brigadier works: context, computer use, simulators"
+  description="How Brigadier keeps long tasks going, drives apps in the background, opens agent tabs signed in, runs simulators and switches accounts, with dated benchmarks."
+  path={path}
+  jsonLd={jsonLd}
+>
+  <h1>How Brigadier works</h1>
+  <p class="lede">Six mechanisms: what you see, what happens underneath, and how other tools handle the same job. Every number is our own measurement, with its method at the end of the page.</p>
+  <ol class="toc">
+    {toc.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}
+  </ol>
+
+  <section id="context">
+    <h2>Never-ending context</h2>
+    <p class="stat">Your exact words, kept through every hand-off. On every agent: Claude 14 of 14, Codex 6 of 6, OpenCode 10 of 10.</p>
+    <h3>What you see</h3>
+    <p>One conversation that keeps going. You never pick a moment to compact or start over, and a long task doesn’t lose its place.</p>
+    <Flow
+      label="The context cycle: a turn ends past the line, Brigadier compacts the conversation, three times; at the fourth crossing a fresh conversation starts from the hand-off note, and the cycle starts again."
+      steps={[
+        ['Turn', 'You and the agent work'],
+        ['The line', 'A turn ends with the context window past the line'],
+        ['Compact ×3', 'Brigadier compacts the conversation'],
+        ['4th crossing', 'Brigadier writes a hand-off note'],
+        ['Fresh start', 'A new conversation opens from the note'],
+      ]}
+      note="↺ Then the cycle starts again. The note holds your first message, your newest messages, and each worker’s result as a pointer."
+    />
+    <h3>What happens underneath</h3>
+    <p>Brigadier watches how full the agent’s context window is. When a turn ends past the line, it compacts the conversation. After three compactions, the fourth crossing starts a fresh conversation from a hand-off note, in seconds. Brigadier never cuts a running turn, and the agent’s own safety net catches a turn that keeps growing.</p>
+    <h3>How others do it</h3>
+    <ul>
+      <li>Claude Code compacts on its own into a summary that “may lose detailed instructions from early in the conversation” (<a href="https://code.claude.com/docs/en/how-claude-code-works">how it works</a>, <a href="https://code.claude.com/docs/en/context-window">context window</a>).</li>
+      <li>Codex’s <code>/compact</code> “replaces earlier turns with a concise summary” (<a href="https://learn.chatgpt.com/docs/developer-commands.md?surface=cli">docs</a>), and users report losing context mid-task (<a href="https://github.com/openai/codex/issues/4106">codex#4106</a>).</li>
+      <li>Amp tried handing off to a new thread, then went back to compaction (<a href="https://ampcode.com/news/handoff">hand-off</a>, <a href="https://ampcode.com/news/neo">neo</a>).</li>
+    </ul>
+    <p>Brigadier does both, in a cycle, and its note keeps pointers to the work, not summaries of summaries. <a href="/docs/never-ending">Never-ending sessions in the docs</a></p>
+  </section>
+
+  <section id="computer-use">
+    <h2>Computer use in the background</h2>
+    <p class="stat">8 clicks and a read in one call, in 1.3 s, without taking your mouse. Mac and Windows.</p>
+    <h3>What you see</h3>
+    <p>The agent works in another app while you keep working in yours. Your cursor and your front app stay where they are; the agent’s own cursor is drawn on top, so you can see what it’s doing.</p>
+    <Flow
+      label="Computer use: the agent calls brigadier computer, which reads the app as numbered accessibility rows; the agent picks a row and the action goes straight to that app's window. Your cursor and front app stay put."
+      steps={[
+        ['Agent', 'Asks for an app'],
+        ['brigadier computer', 'Reads the app’s window'],
+        ['Numbered rows', '[12] button “Save”'],
+        ['Action', 'Sent to that app’s window'],
+      ]}
+      note="Your cursor and front app stay untouched. The agent’s cursor is drawn on top."
+    />
+    <h3>What happens underneath</h3>
+    <p>The agent runs <code>brigadier computer</code> and gets the app as a list of numbered accessibility rows, about 370 tokens per read, where a screenshot costs 1.9–4.2k. It acts by number, up to 32 steps in one call, and each action goes to that app’s window, not to your screen. When you’re working in that app, the agent pauses.</p>
+    <p>On the Mac, background clicks come from the open-source <a href="https://github.com/trycua/cua">Cua</a> driver. Brigadier adds the rest: bringing your front app back, the agent’s cursor, the 32-step batch and the pauses. On Windows, Brigadier uses UI Automation and window messages, and asks you first when a control can’t be reached from the background.</p>
+    <h3>How others do it</h3>
+    <ul>
+      <li>Anthropic’s computer use tool works in a screenshot loop, at about 1–1.8k tokens per shot (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">docs</a>).</li>
+      <li>The Claude Code CLI hides your other windows while it works (<a href="https://code.claude.com/docs/en/computer-use">docs</a>).</li>
+      <li>Claude’s Cowork works in the background on macOS 15 or later (<a href="https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork">help</a>), and so does Codex on macOS. On Windows, Codex’s docs say it can’t work in the background (<a href="https://learn.chatgpt.com/docs/computer-use.md">docs</a>).</li>
+    </ul>
+    <p>Brigadier works in the background on the Mac and on Windows. <a href="/docs/computer-use">Computer use in the docs</a></p>
+  </section>
+
+  <section id="browser">
+    <h2>Agents in your browser, signed in</h2>
+    <p class="stat">Agent tabs open already signed in: cookies and site data imported from 10+ browsers.</p>
+    <h3>What you see</h3>
+    <p>Import a profile from Safari, Chrome, Arc, Dia or another browser once, and your agents’ tabs open signed in to the sites you use. You watch them work in Brigadier’s own browser. Move your mouse or type and the agent pauses; when it needs you, it hands the tab over.</p>
+    <Flow
+      label="The browser: your browsers' cookies and site data are decrypted on your computer into a Brigadier profile, and the agent's tab opens with it, already signed in."
+      steps={[
+        ['Your browsers', 'Safari, Chrome, Arc, Dia and more'],
+        ['On your computer', 'Cookies and site data, decrypted locally'],
+        ['Brigadier profile', 'Apart from your own browser'],
+        ['Agent tab', 'Opens signed in'],
+      ]}
+    />
+    <h3>What happens underneath</h3>
+    <p>Brigadier decrypts each browser’s cookies and site storage on your computer, with the system’s own key store (the Keychain on a Mac, DPAPI on Windows), into a Brigadier profile. The agent reads the page as lines like <code>[ref] button "Sign in"</code> and acts through the browser’s DevTools input. It never types into a password field, and a click that pays, sends or signs in asks you first.</p>
+    <h3>How others do it</h3>
+    <ul>
+      <li>Playwright MCP reads the accessibility tree with refs, in a profile of its own (<a href="https://playwright.dev/mcp/introduction">docs</a>).</li>
+      <li>browser-use attaches to your running Chrome through remote debugging, or uses a cloud browser (<a href="https://docs.browser-use.com/open-source/browsers.md">docs</a>).</li>
+      <li>Claude in Chrome drives your real Chrome (<a href="https://code.claude.com/docs/en/chrome">docs</a>).</li>
+    </ul>
+    <p>Brigadier gives the agent your sign-ins in an app browser that’s separate from yours, so it never touches your own Chrome. <a href="/docs/browser">The browser in the docs</a></p>
+  </section>
+
+  <section id="simulators">
+    <h2>Simulators</h2>
+    <p class="stat">38 ms to read a screen · a live view at full frame rate</p>
+    <h3>What you see</h3>
+    <p>iOS simulators and Android emulators, live in the Devices panel. Any agent taps, types and reads the screen while you watch, in the panel, in picture-in-picture or in a window of its own, and you can take over at any moment. Android is ready in about 4 minutes, with no Android Studio.</p>
+    <Flow
+      label="Simulators: the device, an on-device reader that returns the screen in 38 milliseconds, brigadier sim, and any agent; a live H.264 stream goes to the panel, picture-in-picture or a window, and you can take over."
+      steps={[
+        ['Device', 'iOS simulator or Android emulator'],
+        ['On-device reader', 'The screen’s elements in 38 ms'],
+        ['brigadier sim', 'Taps, types, swipes, reads'],
+        ['Any agent', 'Drives the device'],
+      ]}
+      note="Beside it, a live H.264 stream to the panel, picture-in-picture or a window, with Take over."
+    />
+    <h3>What happens underneath</h3>
+    <p>A reader running on the device returns the screen’s elements in 38 ms, where Google’s own <code>android layout</code> takes 1,108 ms. A tap settles in about a second instead of nearly five. On iOS, a tap shows up on screen 3× sooner than it used to. The live view streams H.264 at the device’s own frame rate: 69 fps for an iOS simulator. Android’s tools download over 8 connections at once, about 10× faster than Google’s installer.</p>
+    <h3>How others do it</h3>
+    <ul>
+      <li>Maestro MCP reads the view hierarchy with <code>inspect_screen</code> and offers a viewer URL (<a href="https://docs.maestro.dev/get-started/maestro-mcp">docs</a>).</li>
+      <li>mobile-mcp reads the accessibility tree first, with batch commands (<a href="https://github.com/mobile-next/mobile-mcp">repo</a>).</li>
+      <li>Appium’s page source is slow on iOS, by its own guide (<a href="https://appium.github.io/appium-xcuitest-driver/latest/troubleshooting/wda-slowness/">XCUITest guide</a>).</li>
+    </ul>
+    <p>None of them publishes how long a screen read takes. <a href="/docs/simulators">Simulators in the docs</a></p>
+  </section>
+
+  <section id="routing">
+    <h2>Routing and account switching</h2>
+    <p class="stat">Usage limit hit? On another account in seconds.</p>
+    <h3>What you see</h3>
+    <p>For each kind of job, like writing code, you set an ordered list of agent, model and effort. Brigadier picks the first account with room, and when a chat reaches a limit it moves on by itself and carries on, in 1.7–8 seconds. You don’t log out, switch, or paste the task again.</p>
+    <Flow
+      label="Routing: a job maps to an ordered list of agent, model and effort; Brigadier picks the first account with room; at a limit the chat moves to the next account of the same agent, or else to the next entry on another agent, starting from the hand-off note."
+      steps={[
+        ['Job', 'For example, Write code'],
+        ['Ordered list', 'Agent · model · effort'],
+        ['Account', 'The first with room; out at 90% of the short window'],
+        ['At a limit', 'The next account of the same agent, same conversation'],
+        ['Otherwise', 'The next entry, on another agent, from the hand-off note'],
+      ]}
+    />
+    <h3>What happens underneath</h3>
+    <p>An account counts as full at 90% of its short usage window. At a limit, the chat moves to the next account of the same agent and keeps its conversation, with a “carry on”. If every account of that agent is full, it moves to the next entry in the list on another agent, in a fresh conversation from the hand-off note. When you pick a model by hand at a limit, your queued message reaches it in 3–4 seconds.</p>
+    <h3>How others do it</h3>
+    <ul>
+      <li>Orca switches accounts without logging out (<a href="https://github.com/stablyai/orca">README</a>).</li>
+      <li>We found no per-job routing or automatic switching in the docs of Conductor, the Codex app or Claude’s desktop app.</li>
+      <li>Cursor’s “multiple models” runs several models on the same task and lets you pick the best (<a href="https://forum.cursor.com/t/can-someone-explain-what-this-use-multiple-models-toggle-actually-does-for-cloud-agents/146568">forum</a>).</li>
+    </ul>
+    <p><a href="/docs/routing">Routing in the docs</a></p>
+  </section>
+
+  <section id="plugins">
+    <h2>One plugin library</h2>
+    <p class="stat">Set up once. Every agent uses it.</p>
+    <h3>What you see</h3>
+    <p>One library of skills and MCP servers, with their secrets in your system keychain. Add a server once and every agent in Brigadier can use it.</p>
+    <Flow
+      label="Plugins: one library of skills and MCP servers, a kit per session, translated into each agent's own config, with tools loaded on demand."
+      steps={[
+        ['Library', 'Skills and MCP servers; secrets in the keychain'],
+        ['Session kit', 'What this session uses'],
+        ['Each agent’s config', 'Written in that agent’s own format'],
+        ['On demand', 'Tools load when the agent needs them'],
+      ]}
+    />
+    <h3>What happens underneath</h3>
+    <p>Each session gets a kit from the library, translated into the agent’s own configuration, whichever agent it is. If the agent has its own copy of the same plugin, that copy is switched off, and tools load on demand through the agent’s own loader.</p>
+    <h3>How others do it</h3>
+    <ul>
+      <li>Claude Code has skills and tool search (<a href="https://code.claude.com/docs/en/skills">skills</a>, <a href="https://code.claude.com/docs/en/mcp">MCP</a>), for Claude only.</li>
+    </ul>
+    <p>In Brigadier you set a plugin up once and it works on every agent. <a href="/docs/plugins">Plugins in the docs</a></p>
+  </section>
+
+  <section id="benchmarks">
+    <h2>Benchmarks: method and caveats</h2>
+    <p>Every number on this page and on the home page, with when it was measured, how many runs, what it’s measured against, and its limits. All of them were measured in 2026.</p>
+    <ul>
+      <li>No run put Brigadier side by side with another app on these features. Each number is Brigadier against itself before a change, against the plain agent, or against the vendor’s own tool. So we don’t claim to be faster or better than other apps on them.</li>
+      <li>Most raw logs were deleted after the runs; the written results remain, so most runs can’t be repeated exactly.</li>
+      <li>The simulator numbers come from one machine per platform, mostly debug builds, measured once.</li>
+    </ul>
+
+    <h3>Your exact words through every hand-off</h3>
+    <dl>
+      <dt>Number</dt><dd>A planted sentence of the owner’s, carried word for word through every compaction and hand-off: Claude 14 of 14, Codex 6 of 6, OpenCode 10 of 10. Each compaction brought about 260k tokens of context down to about 30k (8k on OpenCode), in 6–24 s. A fresh conversation from the note started in 3.8–4.0 s on Claude, 6.7 s on Codex and 15.7 s on OpenCode.</dd>
+      <dt>When, runs</dt><dd>December 3–4. One run per agent.</dd>
+      <dt>Against</dt><dd>Nothing: a drill at the real 250k line, with the current cycle (3 compactions, then a hand-off).</dd>
+      <dt>Caveats</dt><dd>The run logs were deleted. At the end of each run, the agent recalled 18 of 20 facts on Claude, 20 of 20 on Codex and 10 of 20 on OpenCode (after a fix), so we claim the sentence, not that everything is kept. OpenCode’s 10 of 10 is from before a fix to how its window is read; in a later, larger OpenCode run, the sentence was lost at OpenCode’s own final compaction, after Brigadier’s seams, and the run recalled 5 of 20. An earlier hand-off design, on real sessions on November 30, recalled 57 of 57 facts across 8 hand-offs with none invented and 38 of 38 traps right; the reader was Opus, and the same auditor wrote and scored the answers. On November 26 that earlier design recalled 18 of 20 facts against plain Claude’s 20 of 20, and used 1.6× the tokens, On Codex, with a lowered line, it recalled 19 of 20 against Codex’s own compaction’s 20 of 20, with 1.3× the tokens, in one run each. So we don’t claim to keep more than an agent’s own compaction.</dd>
+    </dl>
+
+    <h3>Screen reads in 38 ms</h3>
+    <dl>
+      <dt>Number</dt><dd>An Android screen’s elements read in 38.2 ms, against 1,107.8 ms with Google’s <code>android layout</code> (29×). A settled tap: 994 ms against 4,829 ms; before the change, 5 of 10 taps didn’t settle within 4 s, after it 0 of 10.</dd>
+      <dt>When, runs</dt><dd>December 4. Median of 20 reads of the same screen; 10 taps each.</dd>
+      <dt>Against</dt><dd>Google’s own tool, not a rival app.</dd>
+      <dt>Caveats</dt><dd>Android only, a debug build, one emulator. iOS read times weren’t measured.</dd>
+    </dl>
+
+    <h3>iOS taps 3× sooner</h3>
+    <dl>
+      <dt>Number</dt><dd>First tap to first frame: 199–255 ms, from 598–708 ms, with one outlier at 1,125 ms.</dd>
+      <dt>When, runs</dt><dd>December 4. Measured once.</dd>
+      <dt>Against</dt><dd>Brigadier before the change.</dd>
+    </dl>
+
+    <h3>Live device view</h3>
+    <dl>
+      <dt>Number</dt><dd>iOS: 69.4 fps drawn, with the helper at 5.9% of a core. Android: 48.3 fps, with the helper at 5.7%.</dd>
+      <dt>When, runs</dt><dd>December 4. Once each.</dd>
+      <dt>Caveats</dt><dd>One Apple silicon Mac. A visible view costs about 25% of a core in total, counting more than the helper.</dd>
+    </dl>
+
+    <h3>Android ready in about 4 minutes</h3>
+    <dl>
+      <dt>Number</dt><dd>Android’s tools downloaded at 26.9 MB/s over 8 connections, against 2.5 MB/s with Google’s tool. The install took 224 s.</dd>
+      <dt>When, runs</dt><dd>December 3. One run.</dd>
+      <dt>Against</dt><dd>Google’s own installer.</dd>
+      <dt>Caveats</dt><dd>One network.</dd>
+    </dl>
+
+    <h3>Computer use</h3>
+    <dl>
+      <dt>Number</dt><dd>8 clicks and a read of the result in one call, in 1.3 s. On today’s build, warm: a read in 149 ms, a click in 541 ms, typing in 615 ms, a five-step run in 2.4 s. A read is an accessibility list of about 370 tokens, against 1.9–4.2k tokens with screenshots.</dd>
+      <dt>When, runs</dt><dd>The 8-click batch and the token count on November 18; the warm times on December 3.</dd>
+      <dt>Against</dt><dd>Brigadier before. The token figure compares our own reads with and without a picture.</dd>
+      <dt>Caveats</dt><dd>The November numbers come from an older build. Background clicks on the Mac come from the open-source <a href="https://github.com/trycua/cua">Cua</a> driver (0.54.0); Brigadier adds bringing your front app back, the agent’s cursor, the 32-step batch and the pauses. Claude’s desktop app on macOS 15 or later and Codex on macOS also work in the background; Windows is where Brigadier differs.</dd>
+    </dl>
+
+    <h3>Switching at a usage limit</h3>
+    <dl>
+      <dt>Number</dt><dd>From the limit to the automatic switch: 1.7–8 s, against 35–98 s before. Picking a model at a limit: 3–4 s, against about 5 minutes.</dd>
+      <dt>When, runs</dt><dd>December 1–2. Three runs each, on a small project and on one with 30k changed files; the 8 s is the large one.</dd>
+      <dt>Against</dt><dd>Brigadier before the fix.</dd>
+      <dt>Caveats</dt><dd>On the owner’s Windows PC.</dd>
+    </dl>
+
+    <h3>A reviewer from another company</h3>
+    <dl>
+      <dt>Number</dt><dd>Claude and Codex reviewers each caught 24 of 24 planted bugs. Median time per review: 36 s and 53 s.</dd>
+      <dt>When, runs</dt><dd>November 26. 14 reviews each.</dd>
+      <dt>Caveats</dt><dd>The bugs were planted in small projects. On subtler hand-written bugs the reviewers found 3 of 8 and 2 of 8. They raised 9 and 12 false alarms over their 14 reviews.</dd>
+    </dl>
+
+    <h3>First reply after Send</h3>
+    <dl>
+      <dt>Number</dt><dd>The first model output after you hit Send: median 1.4 s on Claude, 1.2 s on Codex.</dd>
+      <dt>When, runs</dt><dd>December 2–4, over 138 of the owner’s real sessions.</dd>
+      <dt>Caveats</dt><dd>Includes the model’s own response time. 14 of 413 messages (3.4%) took over 10 s, all on Claude, most of them a fresh start; none took over 30 s.</dd>
+    </dl>
+  </section>
+</Doc>
+
+<style>
+  .lede {
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  .toc {
+    margin-top: 24px;
+  }
+  /* The landing's stat line under each feature tab. */
+  .stat {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+  h3 {
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    margin: 28px 0 8px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  dt {
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  @media (min-width: 640px) {
+    dl {
+      grid-template-columns: 112px 1fr;
+      column-gap: 16px;
+    }
+    dt {
+      margin-top: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    dd {
+      padding: 8px 0 2px;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>
