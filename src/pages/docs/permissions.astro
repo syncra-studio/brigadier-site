@@ -33,7 +33,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>On Claude Code at Auto, when its own check can't give a verdict, for example during an outage, the action asks you instead.</p>
 
   <Callout title="Full access" tone="careful">
-    <p>Picking <strong>Full access</strong> asks <strong>Turn on Full Access?</strong>: "Agents can use all of these without asking." It lists <strong>Files</strong>, <strong>Commands</strong> and <strong>Internet</strong>. Choose <strong>Turn on Full Access</strong> only for work you'd let run unwatched.</p>
+    <p>Picking <strong>Full access</strong> asks <strong>Turn on Full access?</strong>: "Agents can use all of these without asking." It lists <strong>Files</strong>, <strong>Commands</strong> and <strong>Internet</strong>. Choose <strong>Turn on Full access</strong> only for work you'd let run unwatched.</p>
   </Callout>
 
   <h2>Projects you haven't trusted</h2>
@@ -45,13 +45,13 @@ import Systems from '../../components/docs/Systems.astro';
   <p>In a folder you haven't trusted, the level menu says "This folder isn't trusted, so sessions here ask first. Change it in the project's settings." Turn on <strong>Trust this folder</strong> there when you're ready. See <DocLink to="git">Projects and git</DocLink>.</p>
 
   <h2>Approval cards</h2>
-  <p>An approval names what it asks, such as <strong>Terminal</strong>, <strong>Edit files</strong> or <strong>Internet access</strong>, with the agent's reason or a plain question like <strong>Allow this command?</strong>, and the command, files or site under it.</p>
+  <p>An approval names what it asks, such as <strong>Terminal</strong>, <strong>Edit files</strong>, <strong>Internet access</strong>, <strong>Browser</strong> (<strong>Go ahead in the browser?</strong>), <strong>Computer use</strong> (<strong>Allow in this chat</strong>), <strong>Simulator</strong> (<strong>Allow in this turn</strong>), <strong>Message</strong> (<strong>Send a message to ‹session›?</strong>) or <strong>Land a change</strong>, with the agent's reason or a plain question like <strong>Allow this command?</strong>, and the command, files or site under it.</p>
   <Shot name="desk-21" alt="An approval card at Ask, in place of the message box, in a project that isn't trusted, asking to allow a command." />
   <ul>
     <li><strong>Allow once</strong> lets this one through.</li>
     <li><strong>Allow for this session</strong> lets the same kind through for the rest of this chat: commands that start the same way, edits inside a folder, or connections to a site. It isn't saved across sessions.</li>
     <li><strong>Deny</strong> turns it down.</li>
-    <li>Type in its field to <strong>Tell the agent what to do instead</strong>; Allow becomes <strong>Send</strong>.</li>
+    <li>Type in its field to <strong>Tell the agent what to do instead</strong>; Allow becomes <strong>Send</strong>, or <strong>Send instead</strong>.</li>
   </ul>
   <Shot name="phone-02" phone alt="A session's thread in the phone app with an approval card waiting for an answer." caption="Cards can be answered from the phone too." />
 
@@ -71,7 +71,7 @@ import Systems from '../../components/docs/Systems.astro';
   </div>
 
   <h2>Claude's plan card</h2>
-  <p>When Claude Code proposes a plan in its plan mode, the card asks <strong>Build this plan?</strong> with <strong>Build it</strong>. To change the plan, reply to it instead. With <strong>Adversarial review</strong> on, the card first reads <strong>Reviewing this plan · ‹model›</strong> while another company's agent checks it, then shows what the review found. This card is Claude Code's alone; Brigadier has no plan mode of its own.</p>
+  <p>When Claude Code proposes a plan in its plan mode, the card asks <strong>Build this plan?</strong> with <strong>Build it</strong>. To change the plan, reply to it instead. With <strong>Adversarial review</strong> on, the card first reads <strong>Reviewing this plan · ‹model›</strong> (<strong>Revising this plan</strong> while Claude Code reworks it) while another company's agent checks it, then shows what the review found. This card is Claude Code's alone; Brigadier has no plan mode of its own.</p>
 
   <h2>Agents are told to ask instead of guessing</h2>
   <p>Brigadier gives every agent a standing rule: before it builds, changes, sends or starts anything, if your request is vague, leaves a choice, or needs a guess, it asks and waits. It must ask with its question tool, so the question comes to you as a card.</p>
