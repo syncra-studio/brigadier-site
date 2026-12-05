@@ -7,23 +7,24 @@ import Systems from '../../components/docs/Systems.astro';
 ---
 
 <Docs slug="computer-use">
-  <p>When files, the shell or an app's own command line can't do a job, an agent can use the apps on your Mac instead: read a window, click its buttons, type into its fields, pick from its menus. It does this in the background, beside you, without moving your pointer or taking your keyboard.</p>
+  <p>When files, the shell or an app's own command line can't do a job, an agent can use the apps on your computer instead: read a window, click its buttons, type into its fields, pick from its menus. It does this in the background, beside you, without moving your pointer or taking your keyboard.</p>
 
-  <Callout title="Mac only, and off until you turn it on" tone="system">
-    <p>Computer use is on the Mac only; Settings › Computer use shows only there. It's off by default. The first time you turn it on, Brigadier downloads its helper, <strong>Brigadier Computer Use</strong>; if that fails, <strong>Try again</strong> is beside the switch.</p>
+  <Callout title="Mac and Windows, off until you turn it on" tone="system">
+    <p>Computer use is on the Mac and Windows; Settings › Computer Use shows only there. It's off by default. The first time you turn it on, Brigadier downloads its helper, <strong>Brigadier Computer Use</strong>; if that fails, <strong>Try again</strong> is beside the switch.</p>
   </Callout>
 
   <Shot name="desk-11" alt="Settings › Computer use, Setup: Let sessions use apps on this Mac, off, with Computer use is off. under it, then the Accessibility and Screen Recording steps." caption="Settings › Computer use: the Setup card." />
 
   <h2>Turn it on</h2>
+  <p>On Windows, turn on <strong>Let sessions use apps on this computer</strong> in Settings › Computer Use; there's nothing to grant. Apps run as administrator can't be controlled. On a Mac:</p>
   <ol class="steps">
     <li>
-      <h3>Open Settings › Computer use</h3>
+      <h3>Open Settings › Computer Use</h3>
       <p>Turn on <strong>Let sessions use apps on this Mac</strong>: "Sessions, Chats and their workers can see and control apps in the background."</p>
     </li>
     <li>
       <h3>Answer macOS</h3>
-      <p>Turning it on raises macOS's own prompts for what's missing. Under the switch, each grant reads <strong>Allowed</strong>, or has <strong>Allow…</strong>, which becomes <strong>Open System Settings</strong> once macOS has asked:</p>
+      <p>Turning it on raises macOS's own prompts for what's missing, one at a time, Accessibility first; the line under the switch says what's next, such as <strong>Next: allow Accessibility below.</strong> Each grant reads <strong>Allowed</strong>, or has <strong>Allow…</strong>, which becomes <strong>Open System Settings</strong> once macOS has asked:</p>
       <ul>
         <li><strong>Accessibility</strong>: read what's in app windows and use their controls.</li>
         <li><strong>Screen Recording</strong>: see app windows, to check what happened.</li>
@@ -41,7 +42,8 @@ import Systems from '../../components/docs/Systems.astro';
     <li>An agent reads a window through its accessibility tree: each control as a numbered row with its role, name and value. It's told to take a screenshot only when a window reads empty or is visual, such as a canvas or a chart.</li>
     <li>Input goes to the app in the background, and apps it opens start behind yours. Your pointer and keyboard stay yours.</li>
     <li>It's the <code>brigadier computer</code> command, so it works on any of your agents. A session hands the work to a <DocLink to="workers">worker</DocLink>, on the routing job whose line covers computer use.</li>
-    <li>One session uses the computer at a time.</li>
+    <li>An agent can run up to 32 steps (click, type, key, scroll, menu, drag, pick, wait) in one command.</li>
+    <li>One session uses the computer at a time; others wait their turn, first come, first served.</li>
   </ul>
 
   <h2>It waits while you use the app</h2>
@@ -52,27 +54,28 @@ import Systems from '../../components/docs/Systems.astro';
   <ul>
     <li><strong>Passwords.</strong> It never types into a password field, and won't paste in a window that has one: "This window has a password field, so no pasting: ask the user."</li>
     <li><strong>Brigadier and security prompts.</strong> Brigadier itself, Brigadier Computer Use, and macOS's security and authentication prompts are off limits at every permission level.</li>
-    <li><strong>Keys in Chromium and Electron apps.</strong> Pressing keys, or <code>--submit</code>, is refused there, because background keys aren't proved in those apps. The agent uses a menu item or a button instead.</li>
+    <li><strong>Keys in Chromium and Electron apps.</strong> Pressing keys, or <code>--submit</code>, in those apps' windows is refused, because background keys aren't proved there; the agent uses a menu item or a button instead. Inside an Electron app's page, keys do work.</li>
     <li><strong>Web pages.</strong> While <strong>Web pages in Brigadier's browser</strong> is on, as it is by default, actions in your own browser app are refused unless you named that browser in the chat; reading it is still allowed. Web pages go to <DocLink to="browser">Brigadier's browser</DocLink>.</li>
   </ul>
 
   <h2>When it asks you</h2>
-  <p>At <strong>Ask</strong>, the first time a chat wants an app, one card asks <strong>Use &lt;app&gt; on your Mac?</strong>: "Reads, clicks and types in it for the rest of this chat." A yes holds for that app in that chat, its workers included. A no is final for that turn. At <strong>Full access</strong> it never asks. At <strong>Auto</strong> it asks only for a turn Auto's own check left without a verdict, and in a folder you haven't trusted it asks as at Ask. See <DocLink to="permissions">Permissions and questions</DocLink>.</p>
+  <p>At <strong>Ask</strong>, the first time a chat wants an app, one card asks <strong>Use &lt;app&gt; on your Mac?</strong> (<strong>on your computer?</strong> on Windows): "Reads, clicks and types in it for the rest of this chat." <strong>Allow in this chat</strong> holds for that app in that chat, its workers included. A no is final for that turn. At <strong>Full access</strong> it never asks. At <strong>Auto</strong> it asks only for a turn Auto's own check left without a verdict, and in a folder you haven't trusted it asks as at Ask. See <DocLink to="permissions">Permissions and questions</DocLink>.</p>
 
   <h2>See it and stop it</h2>
   <ul>
     <li><strong>Show cursor</strong>, on by default: "A cursor shows where an agent clicks, types and scrolls. Your own pointer stays yours."</li>
-    <li>The menu bar shows <strong>Using your computer · &lt;chat&gt;</strong> while an agent uses it, with <strong>Stop</strong> and <strong>Open chat</strong>.</li>
+    <li>Above the message box, a live row shows the app, the window, the step and how long it's taken, with <strong>Pause computer use</strong> and <strong>Stop</strong>. A chat waiting its turn reads <strong>Waiting for the computer · 1 ahead</strong>.</li>
+    <li>The menu bar (the notification area on Windows) shows <strong>Using your computer · &lt;chat&gt;</strong>, or <strong>Waiting for your computer · &lt;chat&gt;</strong>, with <strong>Stop “&lt;chat&gt;”</strong> and <strong>Open chat</strong>.</li>
     <li>Turning the setting off ends the helper and forgets every yes.</li>
   </ul>
 
   <h2>Updates wait</h2>
-  <p>The helper ends with Brigadier's background service, which an update replaces, so <strong>Restart to update</strong> waits until no agent is using the computer.</p>
+  <p>The helper ends with Brigadier's background service, which an update replaces, so the button reads <strong>Restart to update once computer use ends</strong> and waits until no agent is using your computer or waiting for it.</p>
 
   <Systems
     mac="Everything on this page."
-    windows="Not available."
+    windows="Everything on this page through UI Automation, with no grants to give and no Test screen access. Apps run as administrator can't be controlled. Cards say “on your computer”."
     linux="Not available."
-    iphone="On a paired Mac's Settings › Computer use you can switch <strong>Let sessions use apps on this Mac</strong>, <strong>Show cursor</strong> and <strong>Web pages in Brigadier's browser</strong>, and see whether each permission is granted. macOS's prompts and Test screen access stay on the Mac. You can answer an app's card from the phone."
+    iphone="On a paired Mac's Settings › Computer Use you can switch <strong>Let sessions use apps on this Mac</strong>, <strong>Show cursor</strong> and <strong>Web pages in Brigadier's browser</strong>, and see whether each permission is granted. macOS's prompts and Test screen access stay on the Mac. You can answer an app's card from the phone."
   />
 </Docs>
