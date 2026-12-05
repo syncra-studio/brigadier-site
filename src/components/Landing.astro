@@ -6,8 +6,8 @@ import Mark from '../components/Mark.astro';
 import Copy from '../components/Copy.astro';
 import Download from '../components/Download.astro';
 import artBrigade from '../assets/art/hero-brigade.png';
-import artKey from '../assets/art/key.png';
 import type { ImageMetadata } from 'astro';
+import { docLink } from '../data/docs';
 import {
   site,
   links,
@@ -23,7 +23,6 @@ import {
   chapters,
   workspace,
   more,
-  moreLead,
   trust,
   roadmap,
   faq,
@@ -53,6 +52,8 @@ const chapterScene: Record<string, string> = {
   mockups: 'scene-mockups',
   git: 'scene-git',
   computer: 'scene-computer',
+  overnight: 'scene-dawn',
+  simulators: 'scene-simulators',
   models: 'scene-models',
   plugins: 'scene-plugins',
 };
@@ -77,21 +78,17 @@ const sceneAlt: Record<string, string> = {
   'scene-models': 'Routing for Write code: Opus 5.5 at High, GPT-6.2-Sol at High, then Sonnet 5.5 at Medium, each with its 5-hour usage.',
   'scene-plugins': 'Plugins, Browse: Notion, Linear, Atlassian, Dropbox, Figma and Canva, each with its + to install, beside the MCP servers and Skills tabs.',
   'scene-terminal': 'A chat beside its Terminal tab: the agent read the dev server’s log with brigadier terminal read, and says the search page works.',
-  'scene-notes': 'The note Search launch checklist, two items ticked, and a message that mentions the note.',
-  'scene-notifications': 'Notification settings: When something needs you, on; Play a sound, on, the sound below with each notification; Sound, Funk.',
-  'scene-overnight-before': 'Before the night: the agent’s list for tonight, That’s all I need, and Start night.',
-  'scene-overnight-night': 'Through the night: 2h 14m in, 1 of 2 parts done.',
   'scene-dawn': 'The Good morning card: the night’s outcome, then Not done, Decided for you, and Done, with proof.',
   'scene-iphone-pair': 'Pairing the phone by code: Enter code manually, the 16 characters typed in, and Connect.',
   'scene-iphone-sessions': 'The phone’s sessions list on MacBook Pro: the storefront project’s sessions and a chat.',
   'scene-iphone-changes': 'The Changes sheet on the phone: the last turn’s 4 files on the session’s branch.',
   'scene-iphone-faceid': 'On the phone, Turn on Full Access?, with Confirm with Face ID.',
+  'scene-simulators': 'Brigadier’s mascot at a console taps, and an iPhone simulator, then an Android emulator beside it, each go to a passed check.',
 };
 const altOf = (name: string) => {
   if (!sceneAlt[name]) throw new Error(`No alt text for scene ${name} in sceneAlt`);
   return sceneAlt[name];
 };
-const workspaceScene = ['scene-terminal', 'scene-notes'];
 
 // The Mobile chapter's four phone scenes, each with its short label; Sessions (index 1) leads.
 const phoneShots = [
@@ -101,12 +98,34 @@ const phoneShots = [
   ['Face ID', 'scene-iphone-faceid'],
 ] as const;
 
-// Overnight, as a night in three steps: its body's three sentences, each with its scene.
-const overnight = chapters.find((c) => c.id === 'overnight')!;
-const nightScene = ['scene-overnight-before', 'scene-overnight-night', 'scene-dawn'];
-const nightLabel = ['Before you go', 'Through the night', 'In the morning'];
-const nightSteps = overnight.body[0].split(/(?<=\.) (?=[A-Z])/).map((text, i) => ({ text, scene: nightScene[i], label: nightLabel[i] }));
-if (nightSteps.length !== 3) throw new Error(`Overnight's body should be 3 sentences, got ${nightSteps.length}`);
+// The two tab blocks: why Brigadier (no autoplay), then every feature (autoplay). Each chapter is a tab; its whole body stays in site.ts.
+type Tab = { id: string; label: string; title: string; lede?: string; bullets: readonly string[]; doc: string | null; scene: string; isNew?: boolean };
+const chapter = (id: string) => chapters.find((c) => c.id === id) ?? (() => { throw new Error(`No chapter ${id} in site.ts`); })();
+const shortLabel: Record<string, string> = { browser: 'Browser', git: 'Pull requests', models: 'Models', endless: 'Never-ending', computer: 'Computer use' };
+const tabOf = (id: string): Tab => {
+  const c = chapter(id);
+  return { id, label: shortLabel[id] ?? c.eyebrow, title: c.title, lede: c.short ?? c.body[0], bullets: c.bullets.slice(0, 3), doc: c.doc ? docLink(c.doc) : null, scene: chapterScene[id], isNew: id === 'simulators' };
+};
+const tabBlocks = [
+  { id: 'why', eyebrow: 'Why Brigadier', title: 'A brigade that checks\nits own work.', label: 'Why Brigadier', auto: false, tabs: ['brigade', 'proof'].map(tabOf) },
+  {
+    id: 'features',
+    eyebrow: 'Everything in the box',
+    title: 'One app.\nEvery tool your agents need.',
+    label: 'Features',
+    auto: true,
+    tabs: [
+      ...['overnight', 'simulators', 'browser', 'mockups', 'git', 'computer', 'models', 'plugins', 'endless'].map(tabOf),
+      { id: 'workspace', label: 'Terminal and notes', title: hero.workspaceTitle, bullets: workspace.map((w) => `${w.title}: ${w.body}`), doc: docLink('terminal'), scene: 'scene-terminal' },
+    ],
+  },
+];
+const mobile = chapter('mobile');
+// The FAQ shows five; the rest open under More questions. All eight stay in the JSON-LD.
+const faqShown = [0, 1, 5, 7, 6].map((i) => faq[i]);
+const faqRest = faq.filter((f) => !faqShown.includes(f));
+const MORE_SHOWN = 8;
+const mailMe = `mailto:?subject=${encodeURIComponent('Brigadier for my computer')}&body=${encodeURIComponent(`Download Brigadier: ${site.url}/#download`)}`;
 
 const sizes = {
   wide: '(min-width: 1296px) 1200px, calc(100vw - 40px)',
@@ -114,7 +133,6 @@ const sizes = {
   fanLead: '(min-width: 1296px) 420px, (min-width: 700px) 34vw, 60vw',
   fan: '(min-width: 1296px) 300px, (min-width: 700px) 24vw, 28vw',
 };
-const artWidths = [240, 360, 480, 640, 960];
 const heroStill = scene('hero-still');
 const heroPortrait = await getImage({ src: scene('hero-still-portrait'), widths: [720, 1080], format: 'webp' });
 const screenshot = await getImage({ src: scene('scene-app'), width: 1536, format: 'webp' });
@@ -215,16 +233,12 @@ const jsonLd = [
       {proof.map(([icon, text]) => <li><Icon name={icon} size={16} />{text}</li>)}
     </ul>
 
-    <section class="showcase wrap" aria-labelledby="showcase-title">
+    <section id="how-it-works" class="showcase wrap" aria-labelledby="how-title">
       <div class="center-head">
         <p class="eyebrow">The app</p>
-        <h2 id="showcase-title" class="h-xl">The brigade,<br />on your desktop.</h2>
+        <h2 id="how-title" class="h-xl">{lines(hero.howTitle).map((l) => <span class="ln">{l}</span>)}</h2>
       </div>
       <Picture src={scene('scene-app')} formats={['avif', 'webp']} widths={sceneWidths} sizes={sizes.wide} alt={hero.desk.alt} pictureAttributes={{ class: 'scene show-scene reveal' }} />
-    </section>
-
-    <section id="how-it-works" class="how wrap" aria-labelledby="how-title">
-      <h2 id="how-title" class="h-xl center">{lines(hero.howTitle).map((l) => <span class="ln">{l}</span>)}</h2>
       <ol class="how-steps">
         {
           steps.map((s, i) => (
@@ -238,181 +252,123 @@ const jsonLd = [
       </ol>
     </section>
 
-    <nav id="features" class="index wrap" aria-label="Features">
-      <p class="eyebrow">Everything in the box</p>
-      <ul>
-        {chapters.map((c) => <li><a class="pill" href={`#${c.id}`}>{c.eyebrow}</a></li>)}
-        <li><a class="pill" href="#workspace">Terminal and notes</a></li>
-        <li><a class="pill" href="#more">And much more</a></li>
-      </ul>
-    </nav>
-
-    {
-      chapters.map((c) => {
-        const heading = (
-          <>
-            <p class="eyebrow">{c.eyebrow}</p>
-            <h2 id={`${c.id}-title`} class={c.layout === 'left' || c.layout === 'right' ? 'h-lg' : 'h-xl'}>{lines(c.title).map((l) => <span class="ln">{l}</span>)}</h2>
-          </>
-        );
-        const words = (
-          <>
-            {c.body.map((p) => <p class="lede">{p}</p>)}
-            <ul class="checks">
-              {c.bullets.map((b) => (
-                <li>
-                  <Icon name="check" size={15} />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-            {c.note && <p class="note">{c.noteHref ? <a href={c.noteHref}>{c.note}</a> : c.note}</p>}
-          </>
-        );
-
-        // Mobile: Sessions large in front, the other three around it at depth, then every bullet in a compact list.
-        if (c.layout === 'phones')
-          return (
-            <section id={c.id} class="phones wrap" aria-labelledby={`${c.id}-title`}>
-              <div class="center-head">
-                {heading}
-                {c.body.map((p) => <p class="lede">{p}</p>)}
-                {c.note && <p class="note">{c.noteHref ? <a href={c.noteHref}>{c.note}</a> : c.note}</p>}
-              </div>
-              <ul class="fan">
-                {phoneShots.map(([label, name], i) => (
-                  <li class={`fan-${i}`}>
-                    <figure>
-                      <Picture src={scene(name)} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840]} sizes={i === 1 ? sizes.fanLead : sizes.fan} alt={altOf(name)} pictureAttributes={{ class: 'scene' }} />
-                      <figcaption>{label}</figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-              <ul class="checks phones-checks">
-                {c.bullets.map((b) => (
-                  <li>
-                    <Icon name="check" size={15} />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-
-        if (c.id === 'overnight')
-          return (
-            <section id={c.id} class={`row row-side row-${c.layout} night wrap`} aria-labelledby={`${c.id}-title`} data-switch data-auto>
-              <div class="row-text reveal">
-                {heading}
-                <div class="night-play">
-                  <div class="night-steps" aria-live="off">
-                    {nightSteps.map((s, i) => (
-                      <div class="panel night-step" data-panel={i} data-on={i === 0 ? '' : undefined}>
-                        <p class="night-label">{s.label}</p>
-                        <blockquote class="bubble">{s.text}</blockquote>
-                      </div>
-                    ))}
-                  </div>
-                  <div class="scrub" role="group" aria-label="The night, step by step">
-                    <button type="button" class="scrub-arrow" data-step="-1" aria-label="Previous step"><Icon name="chevron-left" size={16} /></button>
-                    {nightSteps.map((s, i) => (
-                      <button type="button" class="scrub-stop" data-to={i} aria-pressed={i === 0 ? 'true' : 'false'}>
-                        <span class="scrub-dot" aria-hidden="true"></span>
-                        <span class="sr-only">{s.label}</span>
-                      </button>
-                    ))}
-                    <button type="button" class="scrub-arrow" data-step="1" aria-label="Next step"><Icon name="chevron-right" size={16} /></button>
-                  </div>
-                </div>
-                <ul class="checks">
-                  {c.bullets.map((b) => (
-                    <li>
-                      <Icon name="check" size={15} />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div class="scene-wrap night-scenes reveal">
-                {nightSteps.map((s, i) => (
-                  <div class="panel" data-panel={i} data-on={i === 0 ? '' : undefined}>
-                    <Picture src={scene(s.scene)} formats={['avif', 'webp']} widths={sceneWidths} sizes={sizes.side} alt={altOf(s.scene)} pictureAttributes={{ class: 'scene' }} />
-                  </div>
-                ))}
-              </div>
-            </section>
-          );
-
-        const wide = c.layout === 'wide';
-        return (
-          <section id={c.id} class:list={['row wrap', wide ? 'row-wide' : `row-side row-${c.layout}`]} aria-labelledby={`${c.id}-title`}>
-            <div class:list={['row-text', !wide && 'reveal']}>
-              {wide ? <div class="row-head">{heading}</div> : heading}
-              <div class="row-words">{words}</div>
-            </div>
-            <div class="scene-wrap reveal">
-              <Picture src={scene(chapterScene[c.id])} formats={['avif', 'webp']} widths={sceneWidths} sizes={wide ? sizes.wide : sizes.side} alt={altOf(chapterScene[c.id])} pictureAttributes={{ class: 'scene' }} />
-            </div>
-          </section>
-        );
-      })
-    }
-
-    <section id="workspace" class="workspace wrap" aria-labelledby="workspace-title">
+    <section id="mobile" class="phones wrap" aria-labelledby="mobile-title">
       <div class="center-head">
-        <p class="eyebrow">Workspace</p>
-        <h2 id="workspace-title" class="h-xl">{lines(hero.workspaceTitle).map((l) => <span class="ln">{l}</span>)}</h2>
+        <p class="eyebrow">{mobile.eyebrow}</p>
+        <h2 id="mobile-title" class="h-xl">{lines(mobile.title).map((l) => <span class="ln">{l}</span>)}</h2>
+        <p class="lede">{mobile.short}</p>
+        <p class="phones-cta">
+          <a class="btn btn-primary" href={links.appStore}><Icon name="apple-logo" size={17} />Download on the App Store</a>
+          <span class="faint">Free · No account</span>
+        </p>
       </div>
-      <ul class="ws-grid">
-        {
-          workspace.map((w, i) => (
-            <li class="ws-item reveal">
-              <Picture src={scene(workspaceScene[i])} formats={['avif', 'webp']} widths={sceneWidths} sizes="(min-width: 960px) 600px, calc(100vw - 40px)" alt={altOf(workspaceScene[i])} pictureAttributes={{ class: 'scene' }} />
-              <h3>{w.title}</h3>
-              <p>{w.body}</p>
-            </li>
-          ))
-        }
+      <ul class="fan">
+        {phoneShots.map(([label, name], i) => (
+          <li class={`fan-${i}`}>
+            <figure>
+              <Picture src={scene(name)} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840]} sizes={i === 1 ? sizes.fanLead : sizes.fan} alt={altOf(name)} pictureAttributes={{ class: 'scene' }} />
+              <figcaption>{label}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <ul class="checks phones-checks">
+        {mobile.bullets.map((b) => (
+          <li>
+            <Icon name="check" size={15} />
+            <span>{b}</span>
+          </li>
+        ))}
       </ul>
     </section>
 
+    {
+      tabBlocks.map((b) => (
+        <section id={b.id} class="tabs-block wrap" aria-labelledby={`${b.id}-title`}>
+          <div class="center-head">
+            <p class="eyebrow">{b.eyebrow}</p>
+            <h2 id={`${b.id}-title`} class="h-xl">{lines(b.title).map((l) => <span class="ln">{l}</span>)}</h2>
+          </div>
+          <div class="tabs" data-tabs data-auto={b.auto ? '' : undefined}>
+            <div class="tabbar">
+              <div class="tablist" role="tablist" aria-label={b.label}>
+                {b.tabs.map((t, i) => (
+                  <button type="button" class="tab" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                    {t.label}
+                    {t.isNew && <span class="tab-new">New</span>}
+                    <span class="tab-fill" aria-hidden="true"></span>
+                  </button>
+                ))}
+              </div>
+              {b.tabs.length > 2 && <p class="tab-count" aria-hidden="true"><span data-count>1</span> / {b.tabs.length}</p>}
+            </div>
+            <div class="tabpanels">
+              {b.tabs.map((t, i) => (
+                <div class="tabpanel" role="tabpanel" id={t.id} aria-labelledby={`tab-${t.id}`} tabindex="0" data-on={i === 0 ? '' : undefined}>
+                  <div class="tp-text">
+                    <h3 class="h-lg">{lines(t.title).map((l) => <span class="ln">{l}</span>)}</h3>
+                    {t.lede && <p class="lede">{t.lede}</p>}
+                    <ul class="checks">
+                      {t.bullets.map((x) => (
+                        <li>
+                          <Icon name="check" size={15} />
+                          <span>{x}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {t.doc && <a class="link tp-more" href={t.doc}>More about {t.label.toLowerCase()} →</a>}
+                  </div>
+                  <div class="tp-scene">
+                    {t.id === 'simulators' ? (
+                      // A 4 s loop; the script plays it only while its tab shows, never under reduced motion or Pause.
+                      <video class="scene" muted loop playsinline preload="none" poster="/scenes/simulators-tap-poster.jpg" width="960" height="640" role="img" aria-label={altOf(t.scene)} data-loop>
+                        <source src="/scenes/simulators-tap.webm" type="video/webm" />
+                        <source src="/scenes/simulators-tap.mp4" type="video/mp4" />
+                      </video>
+                    ) : (
+                      <Picture src={scene(t.scene)} formats={['avif', 'webp']} widths={sceneWidths} sizes={sizes.side} alt={altOf(t.scene)} pictureAttributes={{ class: 'scene' }} />
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+
     <section id="more" class="more wrap" aria-labelledby="more-title">
       <h2 id="more-title" class="h-xl center">And much more</h2>
-      {
-        more
-          .filter(([, title]) => title === moreLead)
-          .map(([icon, title, body]) => (
-            <div class="soft-card more-lead reveal">
+      <ul class="more-list">
+        {more.slice(0, MORE_SHOWN).map(([icon, title, body]) => (
+          <li class="more-item">
+            <span class="more-icon"><Icon name={icon} size={17} /></span>
+            <div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <details class="more-rest">
+        <summary class="pill">{more.length - MORE_SHOWN} more<Icon name="plus" size={14} /></summary>
+        <ul class="more-list">
+          {more.slice(MORE_SHOWN).map(([icon, title, body]) => (
+            <li class="more-item">
+              <span class="more-icon"><Icon name={icon} size={17} /></span>
               <div>
-                <span class="more-icon"><Icon name={icon} size={18} /></span>
                 <h3>{title}</h3>
                 <p>{body}</p>
               </div>
-              <Picture src={scene('scene-notifications')} formats={['avif', 'webp']} widths={sceneWidths} sizes="(min-width: 1000px) 640px, calc(100vw - 80px)" alt={altOf('scene-notifications')} pictureAttributes={{ class: 'scene more-shot' }} />
-            </div>
-          ))
-      }
-      <ul class="more-list">
-        {
-          more
-            .filter(([, title]) => title !== moreLead)
-            .map(([icon, title, body]) => (
-              <li class="more-item">
-                <span class="more-icon"><Icon name={icon} size={17} /></span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
-              </li>
-            ))
-        }
-      </ul>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <p class="center more-all"><a class="link" href="/docs/features">Every feature, on every system →</a></p>
     </section>
 
     <section id="privacy" class="privacy wrap" aria-labelledby="privacy-title">
       <div class="center-head">
-        <Picture src={artKey} formats={['avif', 'webp']} widths={artWidths} sizes="(min-width: 760px) 200px, 40vw" alt="" pictureAttributes={{ class: 'art privacy-art' }} />
         <p class="eyebrow">Privacy and trust</p>
         <h2 id="privacy-title" class="h-2xl">Your computer.<br />Your logins.<br />Nothing else.</h2>
         <p class="lede">
@@ -468,7 +424,7 @@ const jsonLd = [
       </div>
       <div class="faq-list">
         {
-          faq.map(([q, a], i) => (
+          faqShown.map(([q, a], i) => (
             <details class="faq-item" name="faq" open={i === 0}>
               <summary>
                 <h3>{q}</h3>
@@ -479,6 +435,21 @@ const jsonLd = [
             </details>
           ))
         }
+        <details class="faq-more">
+          <summary class="pill">More questions<Icon name="plus" size={14} /></summary>
+          {
+            faqRest.map(([q, a]) => (
+              <details class="faq-item" name="faq">
+                <summary>
+                  <h3>{q}</h3>
+                  <Icon name="plus" size={20} class="faq-plus" />
+                  <Icon name="minus" size={20} class="faq-minus" />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))
+          }
+        </details>
       </div>
     </section>
 
@@ -488,7 +459,10 @@ const jsonLd = [
         <h2 id="cta-title" class="h-xl">{lines(cta.title).map((l) => <span class="ln">{l}</span>)}</h2>
         <p class="lede cta-text">{cta.body}</p>
         <div class="cta-buttons">
-          <Download lg><a class="btn btn-secondary btn-lg" href={links.repo}><Icon name="github" size={18} />View on GitHub</a></Download>
+          <Download lg>
+            <a class="btn btn-secondary btn-lg" href={links.appStore} data-not-ios><Icon name="apple-logo" size={18} />iPhone app</a>
+            <a class="btn btn-secondary btn-lg" href={links.repo}><Icon name="github" size={18} />View on GitHub</a>
+          </Download>
         </div>
         <div class="brew cta-brew" data-os="mac">
           <span class="faint" aria-hidden="true">$</span>
@@ -498,6 +472,11 @@ const jsonLd = [
         <p class="cta-next">{cta.next} <a class="link" href="/docs/get-started">Get started</a></p>
         <p class="cta-req">{requirements}</p>
       </section>
+    </div>
+
+    <div class="dock" data-dock>
+      <a class="btn btn-primary btn-sm" href={links.appStore}><Icon name="apple-logo" size={15} />Get the iPhone app</a>
+      <a class="btn btn-secondary btn-sm" href={mailMe}>Email me the link</a>
     </div>
   </main>
 
@@ -583,29 +562,78 @@ const jsonLd = [
     });
   }
 
-  // Switchers (the night's steps): one step at a time, its words and its scene. Without script every step shows.
-  for (const box of document.querySelectorAll<HTMLElement>('[data-switch]')) {
-    const panels = [...box.querySelectorAll<HTMLElement>('[data-panel]')];
-    const stops = [...box.querySelectorAll<HTMLButtonElement>('[data-to]')];
+  // Tabs: one panel at a time, arrow keys between tabs, and a #hash opens its tab. An autoplay block moves on when the active tab's fill
+  // ends; CSS holds the fill on hover, focus, off-screen, reduced motion and Pause. A click or key takes over for good. Without script every panel shows.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // A loop plays only while its tab shows and its block is on screen, never under reduced motion or Pause.
+  const loops = () => {
+    for (const v of document.querySelectorAll<HTMLVideoElement>('video[data-loop]')) {
+      const on = v.closest('[role=tabpanel]')?.hasAttribute('data-on') && v.closest('[data-tabs]')?.hasAttribute('data-seen') && !still.matches && !root.classList.contains('paused');
+      if (on) v.play().catch(() => {});
+      else v.pause();
+    }
+  };
+  for (const box of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+    const list = box.querySelector<HTMLElement>('[role=tablist]')!;
+    const count = box.querySelector('[data-count]');
     let at = 0;
     const go = (i: number) => {
-      at = (i + stops.length) % stops.length;
-      panels.forEach((p) => p.toggleAttribute('data-on', Number(p.dataset.panel) === at));
-      stops.forEach((s, j) => s.setAttribute('aria-pressed', String(j === at)));
+      at = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, j) => {
+        t.setAttribute('aria-selected', String(j === at));
+        t.tabIndex = j === at ? 0 : -1;
+      });
+      panels.forEach((p, j) => p.toggleAttribute('data-on', j === at));
+      if (count) count.textContent = String(at + 1);
+      // Scrolls the tab row only, never the page.
+      const t = tabs[at];
+      list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: still.matches ? 'auto' : 'smooth' });
+      loops();
     };
-    // A click takes over from the autoplay for good, and from then on each step is announced.
     const take = (i: number) => {
       box.removeAttribute('data-auto');
-      box.querySelector('[aria-live]')?.setAttribute('aria-live', 'polite');
       go(i);
     };
-    stops.forEach((s) => s.addEventListener('click', () => take(Number(s.dataset.to))));
-    box.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => take(at + Number(b.dataset.step))));
-    // Autoplay: the active stop's fill is the clock. CSS holds it on hover, focus, off-screen, reduced motion and Pause; its end moves on.
-    if (box.hasAttribute('data-auto')) {
-      box.addEventListener('animationend', (e) => (e.target as Element).classList.contains('scrub-dot') && box.hasAttribute('data-auto') && go(at + 1));
-      new IntersectionObserver(([e]) => box.toggleAttribute('data-seen', e.isIntersecting), { rootMargin: '-20% 0px' }).observe(box);
-    }
+    const keys: Record<string, (n: number) => number> = { ArrowRight: (n) => n + 1, ArrowLeft: (n) => n - 1, Home: () => 0, End: () => tabs.length - 1 };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => take(i));
+      t.addEventListener('keydown', (e) => {
+        if (!keys[e.key]) return;
+        e.preventDefault();
+        take(keys[e.key](i));
+        tabs[at].focus();
+      });
+    });
+    const fromHash = () => {
+      const i = panels.findIndex((p) => `#${p.id}` === location.hash);
+      if (i >= 0) take(i);
+    };
+    fromHash();
+    addEventListener('hashchange', fromHash);
+    box.addEventListener('animationend', (e) => (e.target as Element).classList.contains('tab-fill') && box.hasAttribute('data-auto') && go(at + 1));
+    new IntersectionObserver(
+      ([e]) => {
+        box.toggleAttribute('data-seen', e.isIntersecting);
+        loops();
+      },
+      { rootMargin: '-20% 0px' },
+    ).observe(box);
+  }
+  document.addEventListener('demos:pause', loops);
+  still.addEventListener('change', loops);
+
+  // Phones: a small bar with the iPhone app and a link to email yourself, from when the hero's buttons scroll away until the last call to action.
+  const dock = document.querySelector<HTMLElement>('[data-dock]');
+  const heroCtas = document.querySelector('.hero-ctas');
+  const end = document.getElementById('download');
+  if (dock && heroCtas && end) {
+    let past = false;
+    let near = false;
+    const show = () => dock.toggleAttribute('data-show', past && !near);
+    new IntersectionObserver(([e]) => ((past = !e.isIntersecting && e.boundingClientRect.top < 0), show())).observe(heroCtas);
+    new IntersectionObserver(([e]) => ((near = e.isIntersecting || e.boundingClientRect.top < 0), show())).observe(end);
   }
 </script>
 
@@ -941,20 +969,13 @@ const jsonLd = [
     scroll-margin-top: 80px;
   }
 
-  .how,
-  .row,
   .phones,
-  .night,
-  .workspace,
+  .tabs-block,
   .more,
   .privacy,
   .roadmap,
   .faq {
     margin-top: clamp(96px, 14vw, 180px);
-  }
-
-  .row + .row {
-    margin-top: clamp(72px, 9vw, 120px);
   }
 
   .center-head {
@@ -1008,6 +1029,28 @@ const jsonLd = [
     margin-top: 48px;
   }
 
+  /* Phones: the steps scroll sideways, the next one peeking in. */
+  @media (max-width: 699px) {
+    .how-steps {
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
+      margin-inline: calc(var(--pad) * -1);
+      padding-inline: var(--pad);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--pad);
+      scrollbar-width: none;
+    }
+
+    .how-steps > li {
+      scroll-snap-align: start;
+    }
+
+    .how-n {
+      margin-bottom: 20px;
+    }
+  }
+
   @media (min-width: 700px) {
     .how-steps {
       grid-template-columns: repeat(2, 1fr);
@@ -1033,34 +1076,6 @@ const jsonLd = [
     font-weight: 600;
   }
 
-  /* Feature index */
-
-  .index {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    margin-top: 72px;
-  }
-
-  .index ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    max-width: 900px;
-  }
-
-  .index .pill {
-    font-size: 14px;
-    color: var(--fg);
-    transition: background-color 0.2s;
-  }
-
-  .index .pill:hover {
-    background: var(--card);
-  }
-
   /* Checks */
 
   .checks {
@@ -1083,28 +1098,6 @@ const jsonLd = [
     color: var(--fg);
   }
 
-  /* Chapter rows */
-
-  .row-text {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .row-words .lede + .lede {
-    margin-top: 12px;
-  }
-
-  .scene-wrap {
-    position: relative;
-    margin-top: 24px;
-  }
-
-  .row-wide .scene-wrap {
-    max-width: 1040px;
-    margin-inline: auto;
-  }
-
   /* The app, in its own scene. */
   .showcase {
     margin-top: clamp(96px, 12vw, 160px);
@@ -1113,65 +1106,6 @@ const jsonLd = [
   .showcase :global(.show-scene) {
     max-width: 1200px;
     margin: 32px auto 0;
-  }
-
-  @media (min-width: 960px) {
-    .row-wide .row-text {
-      display: grid;
-      grid-template-columns: 5fr 6fr;
-      gap: 64px;
-      align-items: start;
-    }
-
-    .row-head {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .row-wide .row-words {
-      padding-top: 30px;
-    }
-
-    .row-side {
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: clamp(40px, 5vw, 72px);
-      align-items: center;
-    }
-
-    .row-side .scene-wrap {
-      margin-top: 0;
-    }
-
-    .row-left {
-      grid-template-columns: 7fr 5fr;
-    }
-
-    .row-left > .scene-wrap {
-      order: -1;
-    }
-  }
-
-  /* The side-by-side run alternates; each half slides in from its own side (see the reveals at the end). */
-  .row-side > .row-text {
-    --from: -1;
-  }
-
-  .row-side > .scene-wrap {
-    --from: 1;
-  }
-
-  .row-left > .row-text {
-    --from: 1;
-  }
-
-  .row-left > .scene-wrap {
-    --from: -1;
-  }
-
-  :global(html:not(.js)) .scrub {
-    display: none;
   }
 
   /* Mobile: Sessions large in front, the other three behind it at depth, then every bullet in a compact list. */
@@ -1277,181 +1211,237 @@ const jsonLd = [
     }
   }
 
-  /* With script, panels show one at a time; the grid stacks them so the box keeps its height. */
-  :global(html.js) [data-switch] .panel {
-    grid-area: 1 / 1;
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 0.6s var(--ease-out),
-      visibility 0s 0.6s;
-  }
-
-  :global(html.js) [data-switch] .panel[data-on] {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.6s var(--ease-out);
-  }
-
-  /* The night: its step's words and a small scrubber on the left, the step's scene on the right. */
-  .night-play {
+  .phones-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 16px;
     margin-top: 8px;
-  }
-
-  .night-steps,
-  .night-scenes {
-    display: grid;
-  }
-
-  .night-step {
-    display: grid;
-    gap: 10px;
-    align-content: start;
-  }
-
-  :global(html:not(.js)) .night-steps,
-  :global(html:not(.js)) .night-scenes {
-    gap: 24px;
-  }
-
-  .night-label {
-    color: #ffd23f;
     font-size: 14px;
-    font-weight: 600;
   }
 
-  .bubble {
-    margin: 0;
-    padding: 18px 22px;
-    border-radius: 24px;
-    background: var(--card-2);
-    box-shadow: inset 0 0 0 1px var(--line);
-    font-size: 16px;
-    line-height: 1.5;
+  /* Tab blocks: a row of tabs, then one panel at a time, its words beside its scene on a desktop. */
+  .tabs {
+    margin-top: 40px;
   }
 
-  .scrub {
+  .tabbar {
     display: flex;
     align-items: center;
-    gap: 2px;
-    width: max-content;
-    margin-top: 16px;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .tablist {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    max-width: 100%;
     padding: 4px;
     border-radius: 999px;
     background: var(--card);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .scrub-arrow {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
+  .tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding-inline: 14px;
+    border-radius: 999px;
+    overflow: hidden;
     color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
     transition:
       color 0.2s,
       background-color 0.2s;
   }
 
-  .scrub-arrow:hover {
+  .tab:hover {
     color: var(--fg);
-    background: rgb(255 255 255 / 0.06);
   }
 
-  .scrub-stop {
+  .tab[aria-selected='true'] {
+    color: var(--bg);
+    background: var(--fg);
+  }
+
+  .tab:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 4px var(--bg);
+  }
+
+  .tab-new {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #ffd23f;
+    color: #141414;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .tab-fill {
+    position: absolute;
+    inset: auto 14px 5px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.4;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .tab-count {
+    flex: none;
+    color: var(--faint);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabpanels {
     display: grid;
-    place-items: center;
-    height: 32px;
-    padding-inline: 6px;
-    border-radius: 999px;
+    margin-top: 40px;
   }
 
-  .scrub-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: linear-gradient(#ffd23f, #ffd23f) left / 0 100% no-repeat rgb(255 255 255 / 0.22);
+  .tabpanel {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+    border-radius: 24px;
+  }
+
+  .tabpanel:focus-visible {
+    outline: 2px solid var(--line);
+    outline-offset: 8px;
+  }
+
+  .tp-text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tp-text .checks {
+    margin-top: 4px;
+  }
+
+  .tp-more {
+    width: max-content;
+    margin-top: 4px;
+    font-size: 15px;
+  }
+
+  .tp-scene video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 960px) {
+    .tabpanel {
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(40px, 5vw, 72px);
+      align-items: center;
+    }
+  }
+
+  /* With script, panels stack in one grid cell so the block keeps the tallest one's height, and show one at a time. */
+  :global(html.js) .tabpanel {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
     transition:
-      width 0.35s var(--ease-out),
-      background-color 0.2s;
+      opacity 0.5s var(--ease-out),
+      visibility 0s 0.5s;
   }
 
-  .scrub-stop:hover .scrub-dot {
-    background-color: rgb(255 255 255 / 0.4);
+  :global(html.js) .tabpanel[data-on] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s var(--ease-out);
   }
 
-  .scrub-stop[aria-pressed='true'] .scrub-dot {
-    width: 28px;
-    background-size: 100% 100%;
+  :global(html:not(.js)) .tabbar {
+    display: none;
   }
 
-  /* Autoplay: the active dot fills over the step; the switcher script moves on when it's full. */
+  :global(html:not(.js)) .tabpanels {
+    gap: 72px;
+  }
+
+  /* Autoplay: the active tab's underline fills over 7 s; the script moves on when it's full. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .night[data-auto] .scrub-stop[aria-pressed='true'] .scrub-dot {
-      animation: night-fill 4.5s linear both;
+    :global(html.js) .tabs[data-auto] .tab[aria-selected='true'] .tab-fill {
+      animation: tab-fill 7s linear both;
     }
 
-    .night:not([data-seen]) .scrub-dot,
-    .night:focus-within .scrub-dot,
-    .night-play:hover .scrub-dot,
-    :global(html.paused) .night .scrub-dot {
+    .tabs:not([data-seen]) .tab-fill,
+    .tabs:focus-within .tab-fill,
+    .tabs:hover .tab-fill,
+    :global(html.paused) .tab-fill {
       animation-play-state: paused !important;
     }
   }
 
-  @keyframes night-fill {
-    from {
-      background-size: 0 100%;
+  @keyframes tab-fill {
+    to {
+      transform: scaleX(1);
     }
   }
 
-  /* Workspace */
-
-  .ws-grid {
-    display: grid;
-    gap: 40px 20px;
-    margin-top: 48px;
+  /* The phones' bar: the iPhone app and a link to email yourself, between the hero's buttons and the last call to action. */
+  .dock {
+    position: fixed;
+    z-index: 30;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 12px;
+    display: flex;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+    box-shadow: inset 0 0 0 1px var(--line);
+    backdrop-filter: blur(16px);
+    transform: translateY(calc(100% + 24px));
+    visibility: hidden;
+    transition:
+      transform 0.35s var(--ease-out),
+      visibility 0s 0.35s;
   }
 
-  @media (min-width: 900px) {
-    .ws-grid {
-      grid-template-columns: 1fr 1fr;
+  .dock[data-show] {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .dock .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 700px) {
+    .dock {
+      display: none;
     }
   }
 
-  .ws-item h3 {
-    margin-top: 22px;
-    font-size: 22px;
-    letter-spacing: -0.015em;
-  }
-
-  .ws-item p {
-    margin-top: 8px;
-    color: var(--muted);
-    font-size: 16px;
-    max-width: 52ch;
-  }
-
-  /* And much more: the lead card, then calm icon rows, 3 across on a desktop. */
-  .more-lead {
-    display: grid;
-    gap: 24px;
-    align-items: center;
-    margin-top: 48px;
-  }
-
-  @media (min-width: 1000px) {
-    .more-lead {
-      grid-template-columns: 1fr 1fr;
-      padding: 12px 32px;
-    }
-  }
-
-  /* The one scene on a --card: its --bg shadows take the card's colour instead of showing as a darker oval. */
-  :global(.more-shot) {
-    mix-blend-mode: lighten;
-  }
-
+  /* And much more: calm icon rows, 3 across on a desktop; the rest open under a pill. */
   .more-icon {
     display: inline-grid;
     place-items: center;
@@ -1466,10 +1456,65 @@ const jsonLd = [
       color 0.2s;
   }
 
+  .more-rest > summary,
+  .faq-more > summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: max-content;
+    margin: 16px auto 0;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .more-rest > summary::-webkit-details-marker,
+  .faq-more > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .more-rest[open] > summary,
+  .faq-more[open] > summary {
+    display: none;
+  }
+
+  .more-rest .more-list {
+    margin-top: 4px;
+  }
+
+  .faq-more > summary {
+    margin: 20px 0 0;
+  }
+
+  .more-all {
+    margin-top: 24px;
+  }
+
   .more-list {
     display: grid;
     gap: 4px 14px;
     margin-top: 28px;
+  }
+
+  /* Phones: titles only, two across; every item's words are still in /index.md and the docs. */
+  @media (max-width: 639px) {
+    .more-list {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 8px;
+    }
+
+    .more-item {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .more-item h3 {
+      padding-top: 0;
+      font-size: 15px;
+    }
+
+    .more-item p {
+      display: none;
+    }
   }
 
   @media (min-width: 640px) {
@@ -1522,10 +1567,6 @@ const jsonLd = [
   }
 
   /* Privacy */
-
-  :global(.privacy-art) {
-    width: min(200px, 40vw);
-  }
 
   /* One panel, four short rows in a 2x2, hairlines between them. */
   .trust {
@@ -1824,19 +1865,19 @@ const jsonLd = [
   /* Reveals: every section's head rises in, then its content, a step behind each other. Scroll-driven, so no script;
      off under reduced motion and Pause; without animation-timeline everything just shows. Opacity and transform only, so nothing moves the layout.
      Each element runs on its own view() timeline, over a fixed 200px of scroll that starts --i x 40px late. */
-  :global(:is(.proof, .center-head, .index ul, .how-steps, .row-head, .ws-grid, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(2)) {
+  :global(:is(.proof, .center-head, .how-steps, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(2)) {
     --i: 1;
   }
 
-  :global(:is(.proof, .center-head, .index ul, .how-steps, .row-head, .ws-grid, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(3)) {
+  :global(:is(.proof, .center-head, .how-steps, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(3)) {
     --i: 2;
   }
 
-  :global(:is(.proof, .center-head, .index ul, .how-steps, .row-head, .ws-grid, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(4)) {
+  :global(:is(.proof, .center-head, .how-steps, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(4)) {
     --i: 3;
   }
 
-  :global(:is(.proof, .center-head, .index ul, .cta) > :nth-child(n + 5)) {
+  :global(:is(.proof, .center-head, .cta) > :nth-child(n + 5)) {
     --i: 4;
   }
 
@@ -1864,11 +1905,8 @@ const jsonLd = [
               .reveal,
               .proof > li,
               .center-head > *,
-              :is(.how, .more) > h2,
-              .index > .eyebrow,
-              .index li,
-              .row-wide .row-head > *,
-              .row-wide .row-words,
+              .more > h2,
+              .tabs,
               .more-item,
               .license,
               .roadmap-intro > *,
@@ -1894,21 +1932,6 @@ const jsonLd = [
       :global(html:not(.paused) footer.footer .footer-bottom) {
         animation-range: entry 0% entry 100%;
       }
-    }
-
-    /* Desktop side-by-side chapters: words and scene slide in from their own sides instead. */
-    @media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
-      :global(html:not(.paused)) .row-side > .reveal {
-        animation-name: slide-in;
-        animation-range: entry 10% cover 40%;
-      }
-    }
-  }
-
-  @keyframes slide-in {
-    from {
-      opacity: 0;
-      transform: translateX(calc(var(--from) * 72px));
     }
   }
 

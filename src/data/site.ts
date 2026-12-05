@@ -74,10 +74,10 @@ export const links = {
 };
 
 export const requirements =
-  'macOS 14 Sonoma or later, Apple silicon or Intel, signed and notarized · Windows or Linux, x64 · Computer use on Mac only · Needs a supported coding CLI';
+  'macOS 14 Sonoma or later, Apple silicon or Intel, signed and notarized · Windows or Linux, x64 · Computer use on Mac only · iOS simulators need Apple silicon · Needs a supported coding CLI';
 
 export const hero = {
-  pill: `${VERSION_LABEL} · Mac, Windows and Linux · iPhone app on the App Store`,
+  pill: `${VERSION_LABEL} · New: Simulators · iPhone app on the App Store`,
   // The h1: the landing puts the mark before its last word. The sub is one string.
   title: 'Meet Brigadier',
   sub: 'Your coding agents, working as a brigade. A session splits big jobs across workers, then runs an adversarial review of their risky changes.',
@@ -95,7 +95,7 @@ export const proof = [
   ['monitor', 'Mac · Windows · Linux'],
   ['terminal', 'The official CLIs, your logins'],
   ['cpu', 'Local models, no sign-in'],
-  ['smartphone', 'iPhone app coming, end-to-end encrypted'],
+  ['smartphone', 'iPhone app, end-to-end encrypted'],
 ] as const;
 
 export const steps = [
@@ -123,6 +123,10 @@ type Chapter = {
   title: string;
   body: readonly string[];
   bullets: readonly string[];
+  /** The one or two sentences the landing's tab shows; body stays whole for /index.md. */
+  short?: string;
+  /** Its docs page, linked from the landing's tab as Read more. */
+  doc?: string;
   note?: string;
   /** Where the note links, if anywhere. */
   noteHref?: string;
@@ -133,6 +137,8 @@ type Chapter = {
 export const chapters: readonly Chapter[] = [
   {
     id: 'brigade',
+    short: 'Big jobs split into workers on any of your CLIs, each in its own git worktree, so they never get in each other’s way.',
+    doc: 'workers',
     eyebrow: 'The brigade',
     title: 'One session.\nA whole brigade.',
     body: [
@@ -149,6 +155,8 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'proof',
+    short: 'Agents can sound sure and be wrong, so Brigadier checks: results are read from git, and risky changes go to a reviewer on another company’s model, told to break them.',
+    doc: 'review',
     eyebrow: 'Proof, not claims',
     title: 'It doesn’t take\nan agent’s word for it.',
     body: [
@@ -165,18 +173,20 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'mobile',
-    eyebrow: 'Mobile',
-    title: 'Your computer,\nin your pocket.',
+    short: 'Not a remote control. Start sessions, follow their workers, review the diff line by line, drive the agent’s browser, type in its terminal and merge the pull request, from wherever you are.',
+    doc: 'mobile',
+    eyebrow: 'Brigadier for iPhone',
+    title: 'Everything you need from your desk.\nNow in your pocket.',
     body: [
-      'Pair your iPhone by scanning a QR code or typing the code your computer shows, and your sessions come with you. Read them as they work, answer approvals, start a new chat, check the changes. On your Wi-Fi it connects directly; away from home, through the free relay or Tailscale.',
+      'Brigadier for iPhone is not a remote control. Start a session in a new worktree, your checkout or an existing one, type or dictate the task, and follow its workers as they go. Review the last turn’s diff and comment on its lines, drive the agent’s browser tab, type into its terminal, pin notes on a mockup and pick one, then open the pull request and merge it. Pair it by scanning a QR code or typing the code your computer shows: on your Wi-Fi it connects directly; away from home, through the free relay or Tailscale.',
     ],
     bullets: [
-      'End-to-end encrypted: the relay passes sealed traffic and holds no session keys',
+      'Start, queue, steer, fork and rewind sessions, and dictate a message instead of typing it',
+      'The last turn’s diff with comments on lines, files, notes, the terminal and the pull request inbox, with approve and merge',
+      'Drive the agent’s own browser tab and answer its page’s dialogs; pin notes on a mockup and use the one you like',
       'Turn on notifications and the phone hears when a session needs you, is done, or stopped with an error, once you’ve been away from the computer two minutes, sealed so Apple and the relay never read them',
-      'Changes, files, notes, terminal, pull requests, fork and rewind',
-      'Face ID before the risky steps',
-      'Each phone has its own switches on the computer, for the shell, Full access, overnight, settings and paths outside projects, and every use is logged',
-      'The relay is free, with 0.15 GB per computer a month while the shared free budget lasts; Wi-Fi and Tailscale don’t count',
+      'Face ID before the risky steps; each phone has its own switches on the computer, for the shell, Full access, overnight, settings and paths outside projects, and every use is logged',
+      'End-to-end encrypted: the relay passes sealed traffic and holds no session keys. It’s free, with 0.15 GB per computer a month while the shared free budget lasts; Wi-Fi and Tailscale don’t count',
     ],
     note: 'Get the iPhone app on the App Store',
     noteHref: links.appStore,
@@ -184,6 +194,8 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'endless',
+    short: 'Each session runs outside the app, so quitting, updating or a crash leaves it working, and a long chat carries on fresh instead of being compacted.',
+    doc: 'never-ending',
     eyebrow: 'Never-ending sessions',
     title: 'Sessions that\nnever end.',
     body: [
@@ -200,6 +212,8 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'overnight',
+    short: 'It asks every question up front, works through the night at Full access, and leaves a Good morning card: what’s done with its proof, what’s left and why.',
+    doc: 'overnight',
     eyebrow: 'Overnight',
     title: 'Give it the night.',
     body: [
@@ -214,6 +228,8 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'browser',
+    short: 'Agents open your dev server, click, type, and read the console and the network, already signed in with your imported profiles, while you watch or take over.',
+    doc: 'browser',
     eyebrow: 'Browser use',
     title: 'A browser your\nagents drive.',
     body: [
@@ -227,7 +243,23 @@ export const chapters: readonly Chapter[] = [
     layout: 'left',
   },
   {
+    id: 'simulators',
+    short: 'Your agents boot, drive and check real iOS simulators and Android emulators, while you watch live inside Brigadier and take over with a click.',
+    eyebrow: 'Simulators',
+    title: 'Real devices.\nYour agents at the wheel.',
+    body: [
+      'Your agents boot iOS simulators and Android emulators, install the app, tap, type, swipe, open links, read the screen as a list of elements and read the logs, several steps in one command. You watch at full frame rate in the Devices panel, floating over the chat, in a tab or in its own window. Take over with your mouse and keyboard whenever you like: the agent waits, then carries on.',
+    ],
+    bullets: [
+      'Works with Claude Code, Codex and OpenCode',
+      'Home, Rotate, zoom, Screenshot and Record, in a phone frame that matches the platform',
+      'iOS simulators on Apple silicon Macs; Android emulators on Mac, Windows and Linux, set up with one Install button in Settings › Simulators, no JDK or Android Studio (it downloads several GB)',
+    ],
+    layout: 'left',
+  },
+  {
     id: 'mockups',
+    doc: 'mockups',
     eyebrow: 'Mockups',
     title: 'Mockups you can\nclick through.',
     body: [
@@ -238,6 +270,8 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'git',
+    short: 'Open a pull request from the Changes card, review and merge from one inbox, and press Fix to hand comments, failed checks or conflicts to an agent.',
+    doc: 'pull-requests',
     eyebrow: 'Pull requests and git accounts',
     title: 'Pull requests,\nfrom one inbox.',
     body: [
@@ -253,6 +287,8 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'computer',
+    short: 'Agents use the apps on your Mac through each app’s accessibility tree: your pointer never moves, and the window you’re in keeps focus.',
+    doc: 'computer-use',
     eyebrow: 'Computer use',
     title: "Your Mac's apps,\nnot your focus.",
     body: [
@@ -268,6 +304,8 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'models',
+    short: 'Several Claude Code and Codex accounts with their usage at a glance, and routing that gives each kind of job its own agent, model and effort.',
+    doc: 'routing',
     eyebrow: 'Models, accounts and routing',
     title: 'Every account.\nThe right model per job.',
     body: [
@@ -283,6 +321,8 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'plugins',
+    short: 'Install a skill or MCP server once and every agent has it, in all your projects or the ones you choose.',
+    doc: 'plugins',
     eyebrow: 'Plugins',
     title: 'Add it once.\nEvery agent has it.',
     body: [
