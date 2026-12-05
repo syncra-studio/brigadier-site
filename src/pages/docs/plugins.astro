@@ -7,7 +7,7 @@ import Systems from '../../components/docs/Systems.astro';
 ---
 
 <Docs slug="plugins">
-  <p>Brigadier keeps one library of skills and MCP servers for all your agents. Install one once on the Plugins page, opened from <strong>Plugins</strong> in the sidebar, and every agent gets it, in all your projects or only the ones you pick. Library items aren't written into your CLIs' own config: each session gets the library when it starts, with only what's on for its project. Workers start lean and reach it only when they need it (below).</p>
+  <p>Brigadier keeps one library of skills and MCP servers for all your agents. Install one once on Settings › Plugins, also opened from <strong>Plugins</strong> in the sidebar, and every agent gets it, in all your projects or only the ones you pick. Library items aren't written into your CLIs' own config: each session gets the library when it starts, with only what's on for its project. Workers start lean and reach it only when they need it (below).</p>
 
   <Shot name="desk-09" alt="Settings, Plugins, with its Browse, MCP servers and Skills tabs." caption="The Plugins page." />
 
@@ -18,6 +18,7 @@ import Systems from '../../components/docs/Systems.astro';
     <li><strong>MCP servers</strong>: the servers in your library, each with where it's on, how it stands and its switch.</li>
     <li><strong>Skills</strong>: the skills in your library, the same way.</li>
   </ul>
+  <p>The lists hold your own skills and servers, including any configured in another account's CLI profile. The ones that ship inside a CLI stay with that CLI and work in its own chats, without crowding the library. Rows never show a server's secrets or the query part of its address.</p>
   <p><strong>Refresh</strong> looks for skills and MCP servers your agents already have on this computer and brings new ones into the library.</p>
 
   <h2>Install one</h2>
