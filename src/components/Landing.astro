@@ -30,8 +30,8 @@ import {
 
 const nav = [
   ['How it works', '#how-it-works'],
-  ['Features', '#features'],
   ['Mobile', '#mobile'],
+  ['Features', '#features'],
   ['Privacy', '#privacy'],
   ['Docs', '/docs'],
 ] as const;
@@ -285,33 +285,6 @@ const jsonLd = [
       </ul>
     </section>
 
-    <section id="why" class="why wrap" aria-labelledby="why-title">
-      <div class="center-head">
-        <p class="eyebrow">Why Brigadier</p>
-        <h2 id="why-title" class="h-xl"><span class="ln">A brigade that checks</span><span class="ln">its own work.</span></h2>
-      </div>
-      <div class="why-cols">
-        {whyCols.map((t) => (
-          <article class="why-col reveal" id={t.id}>
-            <Picture src={scene(t.scene)} formats={['avif', 'webp']} widths={sceneWidths} sizes={sizes.half} alt={altOf(t.scene)} pictureAttributes={{ class: 'scene' }} />
-            <p class="eyebrow">{t.label}</p>
-            <h3 class="h-lg">{lines(t.title).map((l) => <span class="ln">{l}</span>)}</h3>
-            {t.lede && <p class="lede">{t.lede}</p>}
-            {t.stat && (t.doc ? <a class="mono tp-stat" href={t.doc}>{t.stat} →</a> : <p class="mono tp-stat">{t.stat}</p>)}
-            <ul class="checks">
-              {t.bullets.map((x) => (
-                <li>
-                  <Icon name="check" size={15} />
-                  <span>{x}</span>
-                </li>
-              ))}
-            </ul>
-            {t.doc && <a class="link tp-more" href={t.doc}>More about {t.label.toLowerCase()} →</a>}
-          </article>
-        ))}
-      </div>
-    </section>
-
     {
       tabBlocks.map((b) => (
         <section id={b.id} class="tabs-block wrap" aria-labelledby={`${b.id}-title`}>
@@ -367,6 +340,33 @@ const jsonLd = [
         </section>
       ))
     }
+
+    <section id="why" class="why wrap" aria-labelledby="why-title">
+      <div class="center-head">
+        <p class="eyebrow">Why Brigadier</p>
+        <h2 id="why-title" class="h-xl"><span class="ln">A brigade that checks</span><span class="ln">its own work.</span></h2>
+      </div>
+      <div class="why-cols">
+        {whyCols.map((t) => (
+          <article class="why-col reveal" id={t.id}>
+            <Picture src={scene(t.scene)} formats={['avif', 'webp']} widths={sceneWidths} sizes={sizes.half} alt={altOf(t.scene)} pictureAttributes={{ class: 'scene' }} />
+            <p class="eyebrow">{t.label}</p>
+            <h3 class="h-lg">{lines(t.title).map((l) => <span class="ln">{l}</span>)}</h3>
+            {t.lede && <p class="lede">{t.lede}</p>}
+            {t.stat && (t.doc ? <a class="mono tp-stat" href={t.doc}>{t.stat} →</a> : <p class="mono tp-stat">{t.stat}</p>)}
+            <ul class="checks">
+              {t.bullets.map((x) => (
+                <li>
+                  <Icon name="check" size={15} />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+            {t.doc && <a class="link tp-more" href={t.doc}>More about {t.label.toLowerCase()} →</a>}
+          </article>
+        ))}
+      </div>
+    </section>
 
     <section id="more" class="more wrap" aria-labelledby="more-title">
       <h2 id="more-title" class="h-xl center">And much more</h2>
