@@ -74,7 +74,7 @@ export const links = {
 };
 
 export const requirements =
-  'macOS 14 Sonoma or later, Apple silicon or Intel, signed and notarized · Windows or Linux, x64 · Computer use on Mac only · iOS simulators need Apple silicon · Needs a supported coding CLI';
+  'macOS 14 Sonoma or later, Apple silicon or Intel, signed and notarized · Windows and Linux, x64 · Works with the coding agents you already use';
 
 export const hero = {
   pill: `${VERSION_LABEL} · New: Simulators · iPhone app on the App Store`,
@@ -101,15 +101,15 @@ export const proof = [
 export const steps = [
   {
     title: 'Say it',
-    body: 'Type the task in plain words. Pick the CLI, the project and where it works: a new worktree off the branch you choose, your local checkout, or an existing worktree.',
+    body: 'Type the task in plain words. Pick the agent, the project and where it works: a new worktree off the branch you choose, your local checkout, or an existing worktree.',
   },
   {
     title: 'It works in the open',
-    body: 'Real commands with their real output, as rows in the chat: your tests, git, the CLI’s own tools. Its questions and approvals show up as cards.',
+    body: 'Real commands with their real output, as rows in the chat: your tests, git, the agent’s own tools. Its questions and approvals show up as cards.',
   },
   {
     title: 'Big job? A brigade',
-    body: 'The session starts workers on any of your CLIs, each in its own worktree off the session’s branch. They sit in its rail, never in your sidebar.',
+    body: 'The session starts workers on any of your agents, each in its own worktree off the session’s branch. They sit in its rail, never in your sidebar.',
   },
   {
     title: 'Back to your branch',
@@ -137,18 +137,18 @@ type Chapter = {
 export const chapters: readonly Chapter[] = [
   {
     id: 'brigade',
-    short: 'Big jobs split into workers on any of your CLIs, each in its own git worktree, so they never get in each other’s way.',
+    short: 'Big jobs split into workers on any of your coding agents, each in its own git worktree, so they never get in each other’s way.',
     doc: 'workers',
     eyebrow: 'The brigade',
     title: 'One session.\nA whole brigade.',
     body: [
-      'Big jobs split into workers on any of your CLIs, each in its own git worktree, so they don’t get in each other’s way while they work. The lead is told to do small jobs itself and hand out the long or parallel parts.',
+      'Big jobs split into workers on any of your coding agents, each in its own git worktree, so they don’t get in each other’s way while they work. The lead is told to do small jobs itself and hand out the long or parallel parts.',
     ],
     bullets: [
       'Open any worker, read it live, and message it',
       'A worker’s question goes to the lead, which answers it or asks you',
       'Workers can start workers, four levels deep',
-      'Sessions message each other, across CLIs',
+      'Sessions message each other, across agents',
       'Archive a session and its finished workers go with it',
     ],
     layout: 'wide',
@@ -163,8 +163,8 @@ export const chapters: readonly Chapter[] = [
       'Agents can sound sure and be wrong, so Brigadier checks. A worker’s result carries its branch, commits and diff stat, read from git, not just what the worker says. A worker’s risky changes go to a reviewer on another company’s model, told to break it with a command and its output, or an input and the wrong result. Overnight, nothing counts as done until that reviewer has checked the commit your branch is at and found nothing, or, from a part’s third review, each finding is fixed or rejected with a reason.',
     ],
     bullets: [
-      'Adversarial review is on by default for workers’ risky changes, when you have a second company’s CLI: build or dependency files, removed tests, large changes, many tries, or a change a quick look finds sensitive',
-      'Plans from Claude’s plan mode are reviewed before they’re acted on',
+      'Adversarial review is on by default for workers’ risky changes: build or dependency files, removed tests, large changes, many tries, or a change a quick look finds sensitive',
+      'Plans from plan mode are reviewed before they’re acted on',
       'One review and one fix pass, never a loop; small, ordinary changes go through without one, and each result says why',
       'Review a turn’s exact diff with Last turn, comment on lines, and send the comments back',
       'Every command shows as a row with its real output',
@@ -186,7 +186,7 @@ export const chapters: readonly Chapter[] = [
       'Drive the agent’s own browser tab and answer its page’s dialogs; pin notes on a mockup and use the one you like',
       'Turn on notifications and the phone hears when a session needs you, is done, or stopped with an error, once you’ve been away from the computer two minutes, sealed so Apple and the relay never read them',
       'Face ID before the risky steps; each phone has its own switches on the computer, for the shell, Full access, overnight, settings and paths outside projects, and every use is logged',
-      'End-to-end encrypted: the relay passes sealed traffic and holds no session keys. It’s free, with 0.15 GB per computer a month while the shared free budget lasts; Wi-Fi and Tailscale don’t count',
+      'End-to-end encrypted: the relay passes sealed traffic and holds no session keys. And it’s free',
     ],
     note: 'Get the iPhone app on the App Store',
     noteHref: links.appStore,
@@ -194,19 +194,21 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'endless',
-    short: 'Each session runs outside the app, so quitting, updating or a crash leaves it working, and a long chat carries on fresh instead of being compacted.',
+    short: 'A chat never hits a context wall. When it fills up, Brigadier compacts the conversation’s context between turns and, every few rounds, hands the work to a fresh conversation that carries on as if nothing happened.',
     doc: 'never-ending',
     eyebrow: 'Never-ending sessions',
     title: 'Sessions that\nnever end.',
     body: [
-      'Every session runs in its own process, outside the app, so quitting it, updating it or a crash leaves your agents working. And a long chat is never compacted by the CLI: past 250k tokens, or 75% of a smaller window, Brigadier carries the session on in a fresh conversation of the same agent, account, model and effort, started from a hand-off. In the thread, that’s one line: Context optimized.',
+      'Every session runs in its own process, outside the app, so quitting, updating or a crash leaves your agents working. And a chat never hits a context wall: when it fills up, Brigadier compacts the conversation’s context right after a turn ends, never in the middle of one, and every few rounds hands the work to a fresh conversation built from a hand-off note. The note keeps your goal, your newest messages and every worker’s result, so the work carries on as if nothing happened. In the thread, that’s one line: Context optimized.',
     ],
     bullets: [
-      'If a task keeps filling its context without progress, it stops and says so',
+      'Your goal is never lost: the hand-off keeps your first message, your newest ones and a pointer to every worker’s result',
+      'It never cuts a running turn; optimizing context waits for the turn to end',
+      'The lead and every one of its workers renew the same way, and a chat whose agent lost its saved conversation renews from the hand-off',
       'Fork from any answer: into a new worktree with the files as they were then, or onto another agent',
       'Edit an earlier message to rewind: the chat goes back to just before it, and you keep your files or undo the agent’s changes, with Redo to put them back',
-      'Move a chat to another CLI mid-way; it carries on from a hand-off',
-      'Stopped at a usage limit with a reset time? It carries on by itself a minute after the reset, unless you turn that off',
+      'Move a chat to another agent mid-way; it carries on from a hand-off',
+      'Stopped at a usage limit with a reset time? It carries on by itself a minute after the reset',
     ],
     layout: 'left',
   },
@@ -222,7 +224,7 @@ export const chapters: readonly Chapter[] = [
     bullets: [
       'It won’t run a night in a folder you haven’t trusted',
       'Review the night’s changes in one click',
-      'Keep it working with the lid closed, on Mac and Linux, if you turn that on; a Mac sleeps again at 10% battery',
+      'Keeps your Mac or Linux laptop working with the lid closed, when you turn that on',
     ],
     layout: 'right',
   },
@@ -233,7 +235,7 @@ export const chapters: readonly Chapter[] = [
     eyebrow: 'Browser use',
     title: 'A browser your\nagents drive.',
     body: [
-      'Every session has a built-in browser. Agents open your dev server, click, type, read the console and the network requests, while you watch or take over. Import your profiles from Safari, Chrome, Arc, Dia, Brave, Edge and other Chromium browsers, and agent tabs open already signed in. On Windows, current Chrome’s cookies don’t come across.',
+      'Every session has a built-in browser. Agents open your dev server, click, type, read the console and the network requests, while you watch or take over. Import your profiles from Safari, Chrome, Arc, Dia, Brave, Edge and other Chromium browsers, and agent tabs open already signed in.',
     ],
     bullets: [
       'At Ask and Auto, paying, sending and signing in ask you first; password fields stay closed at every level',
@@ -251,9 +253,9 @@ export const chapters: readonly Chapter[] = [
       'Your agents boot iOS simulators and Android emulators, install the app, tap, type, swipe, open links, read the screen as a list of elements and read the logs, several steps in one command. You watch at full frame rate in the Devices panel, floating over the chat, in a tab or in its own window. Take over with your mouse and keyboard whenever you like: the agent waits, then carries on.',
     ],
     bullets: [
-      'Works with Claude Code, Codex and OpenCode',
+      'Works with every coding agent you run in Brigadier',
       'Home, Rotate, zoom, Screenshot and Record, in a phone frame that matches the platform',
-      'iOS simulators on Apple silicon Macs; Android emulators on Mac, Windows and Linux, set up with one Install button in Settings › Simulators, no JDK or Android Studio (it downloads several GB)',
+      'iOS simulators and Android emulators side by side; Android sets up with one Install button, no JDK and no Android Studio',
     ],
     layout: 'left',
   },
@@ -278,7 +280,7 @@ export const chapters: readonly Chapter[] = [
       'Open a pull request from the Changes card: the branch is pushed for you, and a checkbox commits your local changes first. Review and merge GitHub pull requests from the inbox, and press Fix to hand comments, failed checks or conflicts to an agent. Sign in to as many GitHub accounts as you have through gh, and pick the one each project uses.',
     ],
     bullets: [
-      'A GitHub account per project: its pull requests and sessions use it, and a signed-out pick is refused, never swapped',
+      'A GitHub account per project: its pull requests and sessions always use the right one',
       'Authored by me, Needs my review and Needs my team’s review; Open, Merged or Closed; squash, merge commit or rebase',
       'Attach a pull request to a session',
       'Branches you’ve published are fetched in the background',
@@ -298,24 +300,28 @@ export const chapters: readonly Chapter[] = [
       'The menu bar shows Using your computer, with the chat and Stop',
       'Brigadier itself and macOS security and sign-in prompts are off limits',
       'Pasting into a window with a password field is refused',
-      'Off until you turn it on in Settings › Computer use. Mac only',
+      'Yours to switch on, in Settings › Computer use',
     ],
     layout: 'right',
   },
   {
-    id: 'models',
-    short: 'Several Claude Code and Codex accounts with their usage at a glance, and routing that gives each kind of job its own agent, model and effort.',
+    id: 'routing',
+    short: 'Every kind of work gets its own ordered list of agent, model and effort. Brigadier runs the first one with room, falls through to the next the moment it runs out, and keeps score of whose work you kept.',
     doc: 'routing',
-    eyebrow: 'Models, accounts and routing',
-    title: 'Every account.\nThe right model per job.',
+    eyebrow: 'Routing',
+    title: 'The right model\nfor every job.',
     body: [
-      "Add several Claude Code and Codex accounts; the sidebar shows the tightest limit of the one in use, and Settings › Providers shows every account's 5-hour and weekly usage. Routing gives each kind of job its own ordered list of agent, model and effort, with rules like never above an effort you set, and Your results shows how much of each model's work you kept.",
+      'Routing is how a brigade picks its people. Write code, Look into the codebase, Research the web, Plan and orchestrate, Quick actions, Review and Images each get their own ordered list of agent, model and effort, and you can add jobs of your own. A worker takes the first entry with an account that has room, and falls through to the next, even on another agent, when one runs out. Rules keep every launch in line, and Your results show, per job, how much of each model’s work was merged and kept, read straight from git.',
     ],
     bullets: [
-      'Turn on automatic switching and a chat at its limit moves to your next account with room, in the same conversation; Brigadier tells you first this may breach the vendor’s terms',
-      'Image work goes to an image model',
-      'Offers suggest newer models from your results and change nothing without your yes',
-      'A model picker with search, favourites, efforts and the Fast tier',
+      'Falls through to the next model, on any agent, the moment one is out of quota',
+      'Reviews always go to a different company than every model that wrote the work',
+      'Your results: per job and per model, how much work was merged and kept, read from git so it never goes stale',
+      'Rules every launch obeys: never use a model, never go above an effort',
+      'A wrong result retries smart: one effort up, then the job’s next model, at most two steps before you decide',
+      'Images go only to models that make images, in your order',
+      'Several accounts with every 5-hour and weekly window at a glance; turn on automatic switching and a chat at its limit moves to your next account with room',
+      'Switch a running chat to another agent or model and it carries on from a hand-off',
     ],
     layout: 'left',
   },
@@ -364,7 +370,7 @@ export const more = [
   ['pin', 'Pin, archive, restore', 'Pin the sessions you need, archive the rest, and undo an archive.'],
   ['folder-git-2', 'Ready to run', 'New worktrees get the env files you pick, and in a trusted project your setup script runs before the first turn.'],
   ['shield-check', 'Ask, Auto or Full access', "Per session, mapped to the CLI's own modes. A project you haven't trusted stays at Ask."],
-  ['download', 'Sets up your CLIs', "Setup installs a missing CLI with the vendor's own installer and signs it in with the CLI's own login."],
+  ['download', 'Sets up your agents', "Setup installs a missing coding agent with its vendor's own installer and signs it in with its own login."],
   ['refresh-cw', 'Auto-update', 'It checks for a new release and offers Restart to update; sessions keep running.'],
   ['file-check-2', 'Verifiable downloads', 'Every release ships GPG-signed SHA256SUMS.'],
   ['message-circle-warning', 'Feedback in one place', 'Send feedback as a GitHub issue, under your own account.'],
@@ -380,20 +386,19 @@ export const trust = [
 
 export const roadmap = [
   ['Bring in existing work', 'Open an existing CLI session as a Brigadier session.'],
-  ['More agents and hosts', 'More CLIs and agents, and merge requests on GitLab.'],
-  ['A code-signed Windows installer', 'So SmartScreen stops asking.'],
+  ['More agents and hosts', 'More coding agents, and merge requests on GitLab.'],
   ['Published benchmarks', 'Bench reports, linked from this page.'],
 ] as const;
 
 export const faq = [
-  ['What do I need?', 'A Mac running macOS 14 Sonoma or later, on Apple silicon or Intel, or a Windows or Linux PC on x64, plus at least one supported coding CLI installed (signed in, unless it runs local models). Computer use is Mac-only for now. Brigadier uses the subscriptions you already have.'],
-  ['Is it free?', 'Yes. Brigadier is MIT-licensed open source. You pay only for the CLI subscriptions you already have.'],
+  ['What do I need?', 'A Mac running macOS 14 Sonoma or later, on Apple silicon or Intel, or a Windows or Linux PC on x64, and a coding agent: sign in with the subscription you already have, or run local models with no sign-in at all. Setup installs the agent for you if it’s missing.'],
+  ['Is it free?', 'Yes. Brigadier is MIT-licensed open source. You pay only for the agent subscriptions you already have.'],
   ['Do I need an account?', 'No. There is no Brigadier account and no telemetry.'],
   ['Does Brigadier see my code or tokens?', "No. Brigadier runs locally on your computer and runs the official CLIs under your logins; your code and logins never go to Brigadier. The optional relay that lets the phone app reach your computer passes your sessions on end-to-end encrypted and can't read them."],
   ['Does it push or merge on its own?', "Brigadier itself pushes only when you create a pull request: it pushes that branch, and a checkbox commits your uncommitted changes first. Your session runs git and gh as plain commands when the task calls for it, at the permission level you picked."],
-  ['Can I use it from my phone?', "Yes: get Brigadier for iPhone on the App Store, free. Pair it with a QR code or by typing a code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free, with 0.15 GB per computer a month while the shared free budget lasts."],
-  ['Does it work on Windows and Linux?', "Yes: a Windows x64 installer, and an AppImage, .deb and .rpm for Linux x64. The Windows installer isn't code-signed yet, so SmartScreen may ask: choose More info, then Run anyway. Computer use is Mac only."],
-  ['Will it run other CLIs?', 'Claude Code, Codex and OpenCode today, and OpenCode can run local models through ollama, LM Studio or vLLM with no sign-in. More are coming. Each runs as itself, under your login, and can work in a brigade.'],
+  ['Can I use it from my phone?', "Yes: get Brigadier for iPhone on the App Store, free. Pair it with a QR code or by typing a code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free."],
+  ['Does it work on Windows and Linux?', 'Yes: a Windows x64 installer, and an AppImage, .deb and .rpm for Linux x64, with the same sessions, workers and browser as on a Mac.'],
+  ['Which coding agents does it run?', 'The coding agents you already use, each running as itself under your own login: bring your Claude or ChatGPT subscription, or run local models through ollama, LM Studio or vLLM with no sign-in. More agents are on the way, and every one of them can work in a brigade.'],
 ] as const;
 
 export const cta = {

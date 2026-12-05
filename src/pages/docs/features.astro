@@ -29,7 +29,7 @@ const groups: Group[] = [
       ['Search every session’s titles and messages, archived ones too', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Pin, archive and undo an archive', '', 'Yes', 'Yes', 'Yes', 'Archive, restore, delete'],
       ['Sessions message each other, across agents', '', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['Long chats renewed from a hand-off instead of compacted', 'At 250k tokens or 75% of a smaller window', 'Yes', 'Yes', 'Yes', 'Yes'],
+      ['Long chats never hit a context wall: context compacted between turns, renewed from a hand-off every fourth round', 'Never in the middle of a turn', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
   },
   {
@@ -79,7 +79,7 @@ const groups: Group[] = [
       ['Switch accounts automatically at a limit', 'Off; may breach the vendor’s terms', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Switch to another agent automatically at a limit', 'Off', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Routing: each job’s ordered agent, model and effort list, and rules', '', 'Yes', 'Yes', 'Yes', 'Agent and model switches'],
-      ['Your results, and offers of newer models', 'Nothing changes without your yes', 'Yes', 'Yes', 'Yes', 'Yes'],
+      ['Your results: how much of each model’s work was merged and kept, per job', '', 'Yes', 'Yes', 'Yes', 'No'],
       ['Model picker with search, favourites, effort and Fast', '', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
   },

@@ -25,23 +25,19 @@ import Systems from '../../components/docs/Systems.astro';
     <li>Send a new message in the session to carry on.</li>
   </ul>
 
-  <h2>Long conversations start fresh</h2>
-  <p>Brigadier turns off each CLI's own compaction where the CLI allows it. Instead, once a conversation's context passes 250k tokens, or 75% of the model's window if that is smaller, whichever comes first, the session goes on in a fresh conversation. It keeps the same agent, account, model and effort.</p>
-  <p>The fresh conversation starts from a hand-off that Brigadier builds from the session's records: the whole conversation, oldest first, with references the agent can follow to read anything in full. It carries the agent's to-do list too.</p>
+  <h2>Long conversations never hit a wall</h2>
+  <p>When a conversation gets full, Brigadier deals with it between turns, never in the middle of one: optimizing context starts right after a turn ends past the line. It works in rounds. Three times, the agent's own compaction makes room in the conversation's context. On the fourth, the session goes on in a fresh conversation of the same agent, account, model and effort, built from a hand-off note. The lead and every worker renew the same way.</p>
+  <p>The hand-off note keeps pointers to everything, not summaries of summaries:</p>
   <ul>
-    <li>A turn that ended past the line goes on fresh with your next message.</li>
-    <li>A running turn is stopped once no tool is running, then goes on fresh.</li>
-    <li>A turn whose window filled goes on fresh at once.</li>
+    <li>your first message, the session's goal, always;</li>
+    <li>your newest messages;</li>
+    <li>each worker's result as one line, with a pointer the agent reads when it needs the rest.</li>
   </ul>
+  <p>If compacting frees too little room, the fresh conversation comes early, and a turn that keeps growing on its own is still caught. If an agent loses its saved conversation, the chat renews from the hand-off instead of carrying on in an empty one.</p>
 
   <h2>How it shows in the thread</h2>
   <p>The thread shows one line where it happened: <strong>Optimizing context…</strong> while it runs, then <strong>Context optimized</strong>. If it fails, the line reads <strong>Couldn’t optimize context · Nothing changed</strong>. Your thread stays whole either way.</p>
   <Shot name="desk-17" alt="A long session's thread: two requests and their answers, the Context optimized line, then the next request answered in the fresh conversation." />
-  <p>If fresh conversations keep filling up without getting anywhere, Brigadier stops the turn with <strong>Stopped: this task keeps filling its context without making progress</strong>.</p>
-
-  <Callout title="Codex keeps its own compaction" tone="system">
-    <p>Codex can't turn its compaction off, so Brigadier sets it as late as Codex allows. Brigadier's fresh start normally comes first.</p>
-  </Callout>
 
   <h2>Usage limits</h2>
   <p>When an account hits a usage limit, the session stops and its thread says <strong>Usage limit on …</strong>, with when to try again, such as <strong>· try again at 14:10</strong>. The sidebar's foot shows each agent's usage and when it resets; see <DocLink to="agents">Agents and accounts</DocLink>.</p>

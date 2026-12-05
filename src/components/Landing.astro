@@ -14,7 +14,6 @@ import {
   downloads,
   BREW,
   VERSION,
-  VERSION_LABEL,
   REPO_LABEL,
   requirements,
   hero,
@@ -54,7 +53,7 @@ const chapterScene: Record<string, string> = {
   computer: 'scene-computer',
   overnight: 'scene-dawn',
   simulators: 'scene-simulators',
-  models: 'scene-models',
+  routing: 'scene-models',
   plugins: 'scene-plugins',
 };
 // The rendered scenes (src/assets/scenes, made for this page): their edges are --bg, so they melt into it.
@@ -101,7 +100,7 @@ const phoneShots = [
 // The two tab blocks: why Brigadier (no autoplay), then every feature (autoplay). Each chapter is a tab; its whole body stays in site.ts.
 type Tab = { id: string; label: string; title: string; lede?: string; bullets: readonly string[]; doc: string | null; scene: string; isNew?: boolean };
 const chapter = (id: string) => chapters.find((c) => c.id === id) ?? (() => { throw new Error(`No chapter ${id} in site.ts`); })();
-const shortLabel: Record<string, string> = { browser: 'Browser', git: 'Pull requests', models: 'Models', endless: 'Never-ending', computer: 'Computer use' };
+const shortLabel: Record<string, string> = { browser: 'Browser', git: 'Pull requests', endless: 'Never-ending', computer: 'Computer use' };
 const tabOf = (id: string): Tab => {
   const c = chapter(id);
   return { id, label: shortLabel[id] ?? c.eyebrow, title: c.title, lede: c.short ?? c.body[0], bullets: c.bullets.slice(0, 3), doc: c.doc ? docLink(c.doc) : null, scene: chapterScene[id], isNew: id === 'simulators' };
@@ -115,7 +114,7 @@ const tabBlocks = [
     label: 'Features',
     auto: true,
     tabs: [
-      ...['overnight', 'simulators', 'browser', 'mockups', 'git', 'computer', 'models', 'plugins', 'endless'].map(tabOf),
+      ...['overnight', 'simulators', 'browser', 'mockups', 'git', 'computer', 'routing', 'plugins', 'endless'].map(tabOf),
       { id: 'workspace', label: 'Terminal and notes', title: hero.workspaceTitle, bullets: workspace.map((w) => `${w.title}: ${w.body}`), doc: docLink('terminal'), scene: 'scene-terminal' },
     ],
   },
@@ -124,7 +123,7 @@ const mobile = chapter('mobile');
 // The FAQ shows five; the rest open under More questions. All eight stay in the JSON-LD.
 const faqShown = [0, 1, 5, 7, 6].map((i) => faq[i]);
 const faqRest = faq.filter((f) => !faqShown.includes(f));
-const MORE_SHOWN = 8;
+const MORE_SHOWN = 9;
 const mailMe = `mailto:?subject=${encodeURIComponent('Brigadier for my computer')}&body=${encodeURIComponent(`Download Brigadier: ${site.url}/#download`)}`;
 
 const sizes = {
@@ -343,23 +342,19 @@ const jsonLd = [
         {more.slice(0, MORE_SHOWN).map(([icon, title, body]) => (
           <li class="more-item">
             <span class="more-icon"><Icon name={icon} size={17} /></span>
-            <div>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
+            <h3>{title}</h3>
+            <p>{body}</p>
           </li>
         ))}
       </ul>
       <details class="more-rest">
-        <summary class="pill">{more.length - MORE_SHOWN} more<Icon name="plus" size={14} /></summary>
+        <summary class="pill">+{more.length - MORE_SHOWN} more</summary>
         <ul class="more-list">
           {more.slice(MORE_SHOWN).map(([icon, title, body]) => (
             <li class="more-item">
               <span class="more-icon"><Icon name={icon} size={17} /></span>
-              <div>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </div>
+              <h3>{title}</h3>
+              <p>{body}</p>
             </li>
           ))}
         </ul>
@@ -398,9 +393,8 @@ const jsonLd = [
     <section id="roadmap" class="roadmap wrap" aria-labelledby="roadmap-title">
       <div class="roadmap-intro">
         <p class="eyebrow">Roadmap</p>
-        <h2 id="roadmap-title" class="h-xl">What's next.<br />No dates.</h2>
-        <p class="lede">Brigadier is young. Expect rough edges. This is what we're working toward, without promising when.</p>
-        <p class="roadmap-pills"><span class="pill">{VERSION_LABEL}</span><span class="pill">No dates</span></p>
+        <h2 id="roadmap-title" class="h-xl">What's next.</h2>
+        <p class="lede">Brigadier moves fast. This is what we're building next.</p>
       </div>
       <ol class="roadmap-list">
         {
@@ -607,7 +601,9 @@ const jsonLd = [
       });
     });
     const fromHash = () => {
-      const i = panels.findIndex((p) => `#${p.id}` === location.hash);
+      // Old links: Routing was Models.
+      const hash = location.hash === '#models' ? '#routing' : location.hash;
+      const i = panels.findIndex((p) => `#${p.id}` === hash);
       if (i >= 0) take(i);
     };
     fromHash();
@@ -1509,26 +1505,27 @@ const jsonLd = [
 
   @media (min-width: 640px) {
     .more-list {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 1000px) {
-    .more-list {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 
+  /* The icon sits on the title's row and is centred on it; the words run under the title. */
   .more-item {
     display: grid;
     grid-template-columns: 36px 1fr;
-    gap: 14px;
+    grid-template-areas:
+      'icon title'
+      '. body';
+    align-content: start;
+    align-items: center;
+    gap: 6px 14px;
     padding: clamp(10px, 1.4vw, 16px);
     border-radius: 20px;
     transition: background-color 0.2s;
   }
 
   .more-item .more-icon {
+    grid-area: icon;
     margin: 0;
     background: var(--card);
     color: var(--muted);
@@ -1544,34 +1541,23 @@ const jsonLd = [
   }
 
   .more-item h3 {
-    padding-top: 7px;
+    grid-area: title;
     font-size: 16px;
     letter-spacing: -0.01em;
   }
 
   .more-item p {
-    margin-top: 4px;
+    grid-area: body;
+    align-self: start;
     color: var(--muted);
     font-size: 14px;
     line-height: 1.55;
   }
 
-  /* Phones: titles only, two across (after the base rules, so it wins); every item's words are still in /index.md and the docs. */
+  /* Phones: one column, icon and title only; every item's words are still in /index.md and the docs. */
   @media (max-width: 639px) {
-    .more-list {
-      grid-template-columns: 1fr 1fr;
-      gap: 0 8px;
-    }
-
     .more-item {
-      grid-template-columns: 1fr;
-      align-content: start;
-      gap: 8px;
-    }
-
-    .more-item h3 {
-      padding-top: 0;
-      font-size: 15px;
+      padding-block: 8px;
     }
 
     .more-item p {
@@ -1667,10 +1653,6 @@ const jsonLd = [
     align-items: flex-start;
   }
 
-  .roadmap-pills {
-    display: flex;
-    gap: 8px;
-  }
 
   .roadmap-list li {
     display: grid;

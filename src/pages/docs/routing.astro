@@ -61,15 +61,6 @@ import Systems from '../../components/docs/Systems.astro';
   </ul>
   <Shot name="desk-27" alt="Rules with one rule, Never go above High effort, and Your results for the Write code and Review jobs." />
 
-  <h2>Offers</h2>
-  <p>Brigadier may offer a change on a job, such as a newer model your agents now list, or one your results favour. It works only from your CLIs' own model lists and your own results, and changes nothing until you answer:</p>
-  <ul>
-    <li><strong>Use it</strong> changes the job, with <strong>Undo</strong> while the page is open.</li>
-    <li><strong>Not now</strong> hides the offer for 7 days.</li>
-    <li><strong>Don't offer again</strong> ends it.</li>
-  </ul>
-  <p>Your agents never see offers.</p>
-
   <h2>Adversarial review</h2>
   <p>On by default. When your <strong>Review</strong> job has an agent from another company with room, it tries to break work that needs it before you get it; with none, the result says the review didn't run. That's a worker's changes that touch build or dependency files, remove tests, are large, took many tries, are flagged by their author, or that a quick look by a small model finds sensitive (sign-in, secrets, permissions, money, user data). It also reviews a Claude Code plan before it's built.</p>
   <p>Small, ordinary changes, docs, lockfiles and generated files go through without one, and each result says why. One review, one fix pass, then the session reports what is left; it never loops. The line under the switch says which agents' plans can be reviewed.</p>
@@ -97,6 +88,6 @@ import Systems from '../../components/docs/Systems.astro';
     mac="Everything on this page."
     windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
     linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
-    iphone="Settings › Routing shows each job with its models in order and what it runs now. You can answer offers (Use it, Not now, Don't offer again), switch Adversarial review, remove rules and read Your results. Reordering, adding a job, a model or a rule, and renaming a job are on the computer. The phone's model picker has search, favorites, effort and Fast."
+    iphone="Routing lives on the computer. The phone's Settings › Providers turns agents and models on or off and sets what a chat does at a usage limit. The phone's model picker has search, favorites, effort and Fast."
   />
 </Docs>
