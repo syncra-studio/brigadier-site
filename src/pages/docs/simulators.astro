@@ -12,6 +12,9 @@ import Systems from '../../components/docs/Systems.astro';
     <p>iOS Simulators need an Apple silicon Mac with Xcode 27.2. Android emulators run on Mac (Apple silicon and Intel), Windows and Linux; their setup downloads about 7 GB.</p>
   </Callout>
 
+  <h2>How it works</h2>
+  <p>A reader running on the device returns the screen's elements in 38 ms, 29× faster than Google's own <code>android layout</code>, and a tap settles in about a second. On iOS, a tap shows on screen 3× sooner than it used to. The live view streams H.264 at the device's own frame rate, around 60 fps. Android's tools download over 8 connections at once, about 10× faster than Google's installer, so Android is ready in about 4 minutes, with no Android Studio.</p>
+
   <h2>Set it up</h2>
   <p>Open Settings › Simulators: "iOS Simulators and Android emulators in a session's Device tab, for you and its agents."</p>
   <ul>

@@ -12,6 +12,9 @@ import Systems from '../../components/docs/Systems.astro';
 
   <Shot name="desk-06" alt="The agent's browser tab in a session, in its Brigadier tab group, showing the project's storefront served by its dev server." caption="A browser tab on the dev server, in the session's tabs." />
 
+  <h2>How it works</h2>
+  <p>Brigadier decrypts each browser's cookies and site storage on your computer, with the system's own key store (the Keychain on a Mac, DPAPI on Windows), into a Brigadier profile, so agent tabs open already signed in. It imports from 10+ browsers: Safari, Chrome, Arc, Dia, Brave, Edge, Vivaldi, Opera, Helium and Chromium. Agents read a page as lines like <code>[ref] button "Sign in"</code> and act through the browser's DevTools input, in Brigadier's own browser, so they never touch the Chrome you browse in.</p>
+
   <h2>What agents can do in it</h2>
   <p>An agent works the browser through <code>brigadier browser</code>, in a tab of its own that opens behind yours. It goes from page to page in that one tab, and opens a second only to compare two pages side by side. It can:</p>
   <ul>
