@@ -645,6 +645,8 @@ const jsonLd = [
       const hash = location.hash === '#models' ? '#routing' : location.hash;
       const i = panels.findIndex((p) => `#${p.id}` === hash);
       if (i >= 0) take(i);
+      // No #models element left for the browser to scroll to, so scroll as it would for #routing.
+      if (i >= 0 && hash !== location.hash) panels[i].scrollIntoView();
     };
     fromHash();
     addEventListener('hashchange', fromHash);
@@ -1443,6 +1445,12 @@ const jsonLd = [
   .why-col .tp-stat {
     display: block;
     margin-top: 12px;
+  }
+
+  /* The tabs' flex gap spaces their link; here the column is block flow, so the link takes the same 18px itself. */
+  .why-col .tp-more {
+    display: block;
+    margin-top: 18px;
   }
 
   .tp-more {
