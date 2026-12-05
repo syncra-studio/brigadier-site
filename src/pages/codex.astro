@@ -1,0 +1,53 @@
+---
+import AgentPage from '../components/AgentPage.astro';
+---
+
+<AgentPage
+  title="Codex desktop app for Mac, Windows and Linux"
+  description="Run Codex sessions in parallel in a free, open-source app for Mac, Windows and Linux, with git worktrees, several ChatGPT accounts and an iPhone app."
+  path="/codex"
+  crumb="Codex"
+  h1="Codex, in parallel, on Mac, Windows and Linux"
+  lede="Brigadier is a free, open-source desktop app that runs the official Codex CLI, unmodified, under your own ChatGPT sign-in or API key. Run several sessions at once, each in its own git worktree, and let each one hand parts of the job to workers."
+  scene="scene-models"
+  sceneAlt="Routing for Write code: Opus 5.5 at High, GPT-6.2-Sol at High, then Sonnet 5.5 at Medium, each with its 5-hour usage."
+  other="Codex in the ChatGPT app"
+  cells={{
+    platforms: 'Mac, Windows and Linux',
+    agents: 'Codex',
+    parallel: 'Yes, a worktree per chat',
+    source: 'The Codex CLI is, under Apache-2.0; the app isn’t listed as open source',
+    phone: 'Yes: the ChatGPT app on iPhone and Android',
+    accounts: 'Not in its docs',
+    browser: 'Yes',
+    simulators: 'No simulator pane; computer use can test an iOS simulator flow',
+    price: 'Free app; usage from your ChatGPT plan, Free included, or an API key',
+  }}
+  sources={[
+    ['ChatGPT desktop app', 'https://learn.chatgpt.com/docs/app'],
+    ['Linux app', 'https://learn.chatgpt.com/docs/linux/linux-app'],
+    ['worktrees', 'https://learn.chatgpt.com/docs/environments/git-worktrees'],
+    ['mobile', 'https://learn.chatgpt.com/docs/mobile'],
+    ['browser', 'https://learn.chatgpt.com/docs/browser'],
+    ['Codex manual', 'https://learn.chatgpt.com/docs/codex-manual.md'],
+    ['open source', 'https://learn.chatgpt.com/docs/open-source'],
+    ['pricing', 'https://learn.chatgpt.com/docs/pricing'],
+  ]}
+  docs={[
+    ['Supported agents and several accounts', '/docs/agents'],
+    ['Workers, each in its own worktree', '/docs/workers'],
+    ['Routing, models and adversarial review', '/docs/routing'],
+    ['Brigadier for iPhone', '/docs/mobile'],
+    ['Install', '/docs/install'],
+  ]}
+>
+  <h2>What Brigadier adds to Codex</h2>
+  <ul>
+    <li><strong>Sessions side by side.</strong> A chat per task, in a new worktree, your checkout or an existing worktree. A session hands independent parts of a job to workers, up to 6 at once by default, and merges their branches back. <a href="/docs/workers">Workers</a></li>
+    <li><strong>Several Codex accounts.</strong> Add a work and a personal account and see each one’s 5-hour and weekly usage. When one reaches its limit, the chat moves to another with room. <a href="/docs/agents#several-accounts">Several accounts</a></li>
+    <li><strong>A second opinion.</strong> With an agent from another company set up too, such as Claude Code, it tries to break the workers’ risky changes before you get them. <a href="/docs/routing#adversarial-review">Adversarial review</a></li>
+    <li><strong>A model for each job.</strong> Routing gives each job an ordered list of agents, models and efforts, and shows how much of each model’s work was merged and kept. <a href="/docs/routing">Routing</a></li>
+    <li><strong>A browser, a terminal and devices.</strong> Codex drives Brigadier’s built-in browser to check your web app, reads your terminal tabs, and boots iOS simulators and Android emulators. <a href="/docs/browser">Browser</a> · <a href="/docs/simulators">Simulators</a></li>
+    <li><strong>Your iPhone.</strong> Brigadier for iPhone is free: start a session, follow it live, answer its questions and review its diff, end-to-end encrypted. <a href="/docs/mobile">Mobile</a></li>
+  </ul>
+</AgentPage>

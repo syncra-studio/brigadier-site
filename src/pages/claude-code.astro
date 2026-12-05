@@ -1,0 +1,51 @@
+---
+import AgentPage from '../components/AgentPage.astro';
+---
+
+<AgentPage
+  title="Claude Code desktop app for Mac, Windows and Linux"
+  description="Run Claude Code sessions in parallel in a free, open-source app for Mac, Windows and Linux, with git worktrees, several accounts and an iPhone app."
+  path="/claude-code"
+  crumb="Claude Code"
+  h1="Claude Code, in parallel, on Mac, Windows and Linux"
+  lede="Brigadier is a free, open-source desktop app that runs the official Claude Code CLI, unmodified, under your own Claude sign-in. Run several sessions at once, each in its own git worktree, and let each one hand parts of the job to workers."
+  scene="scene-brigade"
+  sceneAlt="A lead hands work to its workers: Empty state UI and Clear filters, each with an adversarial review of its own."
+  other="Claude desktop app"
+  cells={{
+    platforms: 'Mac and Windows; Linux in beta',
+    agents: 'Claude Code',
+    parallel: 'Yes, with a worktree per session if you turn it on',
+    source: 'No',
+    phone: 'Yes: the Claude app on iPhone and Android, through Remote Control',
+    accounts: 'Not in its docs',
+    browser: 'Yes, the Browser pane',
+    simulators: 'iOS Simulator pane on Mac, in beta',
+    price: 'Free app; Claude Code needs a paid Claude plan, from $20 a month',
+  }}
+  sources={[
+    ['Claude Code desktop docs', 'https://code.claude.com/docs/en/desktop'],
+    ['iOS Simulator pane', 'https://code.claude.com/docs/en/desktop-ios-simulator'],
+    ['Claude Code on mobile', 'https://code.claude.com/docs/en/mobile'],
+    ['Remote Control', 'https://code.claude.com/docs/en/remote-control'],
+    ['Claude Code license', 'https://github.com/anthropics/claude-code/blob/main/LICENSE.md'],
+    ['Claude pricing', 'https://claude.com/pricing'],
+  ]}
+  docs={[
+    ['Supported agents and several accounts', '/docs/agents'],
+    ['Workers, each in its own worktree', '/docs/workers'],
+    ['Routing, models and adversarial review', '/docs/routing'],
+    ['Brigadier for iPhone', '/docs/mobile'],
+    ['Install', '/docs/install'],
+  ]}
+>
+  <h2>What Brigadier adds to Claude Code</h2>
+  <ul>
+    <li><strong>Sessions side by side.</strong> A chat per task, in a new worktree, your checkout or an existing worktree. A session hands independent parts of a job to workers, up to 6 at once by default, and merges their branches back. <a href="/docs/workers">Workers</a></li>
+    <li><strong>Several Claude Code accounts.</strong> Add a work and a personal account and see each one’s 5-hour and weekly usage. When one reaches its limit, the chat moves to another with room. <a href="/docs/agents#several-accounts">Several accounts</a></li>
+    <li><strong>A second opinion.</strong> With an agent from another company set up too, such as Codex, it tries to break the workers’ risky changes and reviews Claude Code’s plans before they’re built. <a href="/docs/routing#adversarial-review">Adversarial review</a></li>
+    <li><strong>A browser, a terminal and devices.</strong> Claude Code drives Brigadier’s built-in browser to check your web app, reads your terminal tabs, and boots iOS simulators and Android emulators. <a href="/docs/browser">Browser</a> · <a href="/docs/simulators">Simulators</a></li>
+    <li><strong>Your iPhone.</strong> Brigadier for iPhone is free: start a session, follow it live, answer its questions and review its diff, end-to-end encrypted. <a href="/docs/mobile">Mobile</a></li>
+    <li><strong>Your own Claude Code.</strong> Brigadier installs it with the CLI’s own installer and signs it in with its own sign-in, so no credential is copied. Sessions start with your settings, skills and MCP servers. <a href="/docs/agents">Agents</a></li>
+  </ul>
+</AgentPage>

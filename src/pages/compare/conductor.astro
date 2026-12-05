@@ -1,0 +1,53 @@
+---
+import AgentPage from '../../components/AgentPage.astro';
+---
+
+<AgentPage
+  title="Brigadier vs Conductor, an open-source alternative"
+  description="Brigadier and Conductor both run coding agents in parallel git worktrees. A dated, sourced comparison: platforms, open source, phone app, accounts, price."
+  path="/compare/conductor"
+  crumb="Brigadier vs Conductor"
+  h1="Brigadier and Conductor, compared"
+  lede="Both are free apps that run coding agents in parallel, each in its own git worktree, under your own agent subscriptions. Brigadier is open source, runs on Mac, Windows and Linux, and comes with a free iPhone app."
+  scene="scene-app"
+  sceneAlt="The Brigadier app mid-task: the session Search results empty state split the job into two workers, Empty state UI on Claude Code and Clear filters on Codex. Its adversarial review finished, and the thread shows the real git merge of the worker’s branch, 2 files changed, Success, then Merged. Waiting on Clear filters."
+  other="Conductor"
+  cells={{
+    platforms: 'Mac only',
+    agents: 'Claude Code, Codex, Cursor, OpenCode and more',
+    parallel: 'Yes',
+    source: 'No',
+    phone: 'Yes: iPhone; remote control of your Mac is experimental',
+    accounts: 'Not in its docs',
+    browser: 'An experimental preview of your running app',
+    simulators: 'Not in its docs',
+    price: 'Free; you use your agent subscriptions or keys',
+  }}
+  sources={[
+    ['Conductor docs', 'https://www.conductor.build/llms-full.txt'],
+    ['changelog', 'https://www.conductor.build/changelog'],
+    ['Conductor for iOS', 'https://www.conductor.build/changelog/0.90.0-conductor-for-ios'],
+    ['remote control', 'https://www.conductor.build/changelog/0.92.0-remote-control'],
+    ['browser preview', 'https://www.conductor.build/changelog/0.62.0-repo-settings-browser-preview'],
+  ]}
+  docs={[
+    ['Workers, each in its own worktree', '/docs/workers'],
+    ['Supported agents and several accounts', '/docs/agents'],
+    ['Routing, models and adversarial review', '/docs/routing'],
+    ['Brigadier for iPhone', '/docs/mobile'],
+    ['Every feature, per system', '/docs/features'],
+  ]}
+>
+  <h2>Where Brigadier stands out</h2>
+  <ul>
+    <li><strong>Mac, Windows and Linux.</strong> The same app on each, with a signed and notarized Mac download, Homebrew, a Windows installer and an AppImage, .deb or .rpm. <a href="/docs/install">Install</a></li>
+    <li><strong>Open source, no account.</strong> MIT-licensed, with no Brigadier account and no telemetry. <a href="/docs/privacy">Privacy</a></li>
+    <li><strong>A free iPhone app.</strong> Start a session, follow its workers, review the diff and merge the pull request from your phone: directly on your Wi-Fi, or away through the free relay or your own Tailscale, end-to-end encrypted. <a href="/docs/mobile">Mobile</a></li>
+    <li><strong>Several accounts per agent.</strong> Claude Code and Codex can each have several accounts; when one reaches its limit, the chat moves to another with room. <a href="/docs/agents#several-accounts">Several accounts</a></li>
+    <li><strong>A review from another company’s model.</strong> With agents from two companies set up, one tries to break the other’s risky changes before you get them. <a href="/docs/routing#adversarial-review">Adversarial review</a></li>
+    <li><strong>A browser and devices your agents drive.</strong> The built-in browser, iOS simulators and Android emulators, each device with a live view you can take over. <a href="/docs/browser">Browser</a> · <a href="/docs/simulators">Simulators</a></li>
+  </ul>
+
+  <h2>Where Conductor stands out</h2>
+  <p>Conductor runs more agents than Brigadier does, Cursor among them, and has cloud workspaces. If you work only on a Mac and use one of those agents, it’s worth a look.</p>
+</AgentPage>
