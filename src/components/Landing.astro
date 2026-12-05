@@ -266,14 +266,25 @@ const jsonLd = [
         </p>
       </div>
       <ul class="fan">
-        {phoneShots.map(([label, name], i) => (
-          <li class={`fan-${i}`}>
-            <figure>
-              <Picture src={scene(name)} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840, 1024]} sizes={i === 1 ? sizes.fanLead : sizes.fan} alt={altOf(name)} pictureAttributes={{ class: 'scene' }} />
-              <figcaption>{label}</figcaption>
-            </figure>
-          </li>
-        ))}
+        <li class="fan-1">
+          <figure>
+            <Picture src={scene(phoneShots[1][1])} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840, 1024]} sizes={sizes.fanLead} alt={altOf(phoneShots[1][1])} pictureAttributes={{ class: 'scene' }} />
+            <figcaption>{phoneShots[1][0]}</figcaption>
+          </figure>
+        </li>
+        <li class="fan-rest">
+          {/* Phones on top (now) is the arc on desktop (D36, unchanged); under 700px it's one swipeable row, Sessions kept out above. */}
+          <ul class="fan-rest-row">
+            {phoneShots.map(([label, name], i) => i !== 1 && (
+              <li class={`fan-${i}`} tabindex="0">
+                <figure>
+                  <Picture src={scene(name)} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840, 1024]} sizes={sizes.fan} alt={altOf(name)} pictureAttributes={{ class: 'scene' }} />
+                  <figcaption>{label}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </li>
       </ul>
       <ul class="checks phones-checks">
         {mobile.bullets.map((b) => (
@@ -1183,10 +1194,9 @@ const jsonLd = [
   /* Dark overlaps lighten, so no image boxes show. */
   .fan {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
     padding: 0;
     list-style: none;
-    gap: 8px;
+    gap: 16px;
     max-width: 1120px;
     margin: 48px auto 0;
   }
@@ -1196,10 +1206,8 @@ const jsonLd = [
   }
 
   .fan .fan-1 {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    justify-self: center;
     width: 64%;
+    margin-inline: auto;
   }
 
   .fan figcaption {
@@ -1215,12 +1223,44 @@ const jsonLd = [
     font-size: 14px;
   }
 
+  /* Under 700px, Pair, Pull requests and Workers are one swipeable row (scroll-snap, the next phone peeking in); reuses w14's row from commit 1a9b746. */
+  .fan-rest-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 68%;
+    gap: 12px;
+    margin: 0;
+    margin-inline: calc(-1 * var(--pad));
+    padding: 0;
+    padding-inline: var(--pad);
+    scroll-padding-inline: var(--pad);
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .fan-rest-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fan-rest-row > li {
+    scroll-snap-align: start;
+  }
+
   /* A shallow arc, left to right in reading order: Sessions in front, the others smaller behind it. */
   @media (min-width: 700px) {
     .fan {
       display: block;
       position: relative;
       aspect-ratio: 2 / 1.05;
+    }
+
+    /* The swipe-row wrapper only exists under 700px; desktop keeps the arc's flat li children. */
+    .fan-rest,
+    .fan-rest-row {
+      display: contents;
     }
 
     .fan li {
