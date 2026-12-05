@@ -1,0 +1,62 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="simulators">
+  <p>Your agents can boot real iOS Simulators and Android emulators, install the app they're building, tap and type through it, and check what happened. You watch each device live inside Brigadier, take it over with a click, and give it back.</p>
+
+  <Callout title="What it needs" tone="system">
+    <p>iOS Simulators need an Apple silicon Mac with Xcode 27.2. Android emulators run on Mac (Apple silicon and Intel), Windows and Linux; their setup downloads about 7 GB.</p>
+  </Callout>
+
+  <h2>Set it up</h2>
+  <p>Open Settings › Simulators: "iOS Simulators and Android emulators in a session's Device tab, for you and its agents."</p>
+  <ul>
+    <li><strong>Brigadier Simulator</strong> is the part that shows and drives devices. It downloads on first use, or press <strong>Download</strong>. <strong>Remove…</strong> stops its devices and deletes the download; Xcode, its iOS runtimes and the Android SDK stay.</li>
+    <li><strong>iOS</strong>, on a Mac: <strong>Xcode</strong> comes from the App Store (<strong>Open App Store</strong>). Then <strong>iOS runtime</strong> › <strong>Install</strong> runs Xcode's own download from Apple.</li>
+    <li><strong>Android</strong>: <strong>Android SDK</strong> › <strong>Install · about 7 GB</strong> shows Google's licence, then <strong>Accept and install</strong> gets the platform tools, the emulator, one Google APIs image and a phone to run it, in the standard SDK folder. No Android Studio or Java needed.</li>
+  </ul>
+
+  <h2>Agents drive devices</h2>
+  <p>It's the <code>brigadier sim</code> command, so your agents use it like any other command. An agent can:</p>
+  <ul>
+    <li>boot a device, install an app build or an APK, launch it, and open a link or a deep link;</li>
+    <li>read the screen as a list of elements, each with its words and state, so it rarely needs a screenshot;</li>
+    <li>tap, type, press keys, swipe and answer system alerts, with each action reporting what changed;</li>
+    <li>run up to 32 steps in one command, checked one by one;</li>
+    <li>read the app's logs, set the location, send a push notification (iOS) and switch light or dark.</li>
+  </ul>
+  <p>A device belongs to one session at a time, from its agent's first action until its turn ends. Another session wanting it sees <strong>“…” is using this device</strong>, with <strong>Open session</strong>.</p>
+
+  <h2>Watch a device</h2>
+  <p>The <strong>Devices</strong> button at the right of the toolbar, beside Files, opens the Devices panel. Each device is a tab; <strong>+</strong> (<strong>Add a device</strong>) lists what's <strong>Booted</strong> and what's <strong>Available (will boot)</strong> by iPhone, iPad and Android, plus <strong>Add simulator…</strong> (Mac) and <strong>Add emulator…</strong>. With none open, the panel says <strong>No devices here yet</strong>.</p>
+  <p>The view runs at the device's own frame rate. <strong>Open in</strong> moves a device to the <strong>Devices panel</strong>, a <strong>Tab</strong> in the session, <strong>Picture in picture</strong> over the chat, or a <strong>New window</strong>. Opened as a tab, a device shows its <strong>Logs</strong> beside the screen.</p>
+
+  <h2>Controls</h2>
+  <ul>
+    <li><strong>Back</strong> (Android), <strong>Home</strong> <kbd>⌘</kbd><kbd>⇧</kbd><kbd>H</kbd>, <strong>Rotate right</strong> <kbd>⌘</kbd><kbd>→</kbd>, <strong>Save screenshot</strong> <kbd>⌘</kbd><kbd>S</kbd>, <strong>Record video</strong> <kbd>⌘</kbd><kbd>R</kbd>. A screenshot or recording floats as a thumbnail: click to open it, drag it out, or right-click for Copy, Save As… and Delete.</li>
+    <li>Zoom: <strong>Zoom in</strong> <kbd>⌘</kbd><kbd>=</kbd>, <strong>Zoom out</strong> <kbd>⌘</kbd><kbd>-</kbd>, <strong>Fit</strong> <kbd>⌘</kbd><kbd>0</kbd>, <strong>Physical size</strong> <kbd>⌘</kbd><kbd>1</kbd>.</li>
+    <li>The <strong>Device</strong> menu: Appearance, Keyboard, <strong>Add photos, videos or files…</strong>, Slow animations, Status bar, and <strong>App</strong> to launch an app a session installed.</li>
+    <li>The <strong>Edit</strong> menu copies and pastes between your computer and the device.</li>
+    <li>The device picker shuts a booted device down with <strong>Shut down …</strong>.</li>
+  </ul>
+
+  <h2>Take over and give back</h2>
+  <p>While an agent drives, the screen reads <strong>… is working here</strong>, with <strong>Stop</strong>. Touch the screen or press a key and the agent pauses: <strong>You're using this device, so … is waiting.</strong> Press <strong>Continue</strong> to give it back. The agent waits up to 50 seconds for you, then hears the device is yours.</p>
+
+  <Callout title="Limits" tone="system">
+    <p>Each live view you can see takes some of a processor core; a hidden one is paused. Android types plain ASCII for now. iOS has no <strong>Get clipboard</strong>, as Xcode already shares your Mac's.</p>
+  </Callout>
+
+  <p>To check a web page instead, agents use the <DocLink to="browser">built-in browser</DocLink>; for desktop apps, <DocLink to="computer-use">computer use</DocLink>.</p>
+
+  <Systems
+    mac="iOS Simulators on Apple silicon with Xcode 27.2, and Android emulators. An Intel Mac gets Android only."
+    windows="Android emulators. Live views use PNG; <strong>Use H.264 for Android live views</strong> in Settings › Simulators sends a tenth of the data."
+    linux="Android emulators. Live views use PNG unless OpenH264 is installed: use your system's, or <strong>Install</strong> Cisco's (about 620 KB) in Settings › Simulators, then turn on <strong>Use H.264 for Android live views</strong>."
+    iphone="Not on the phone."
+  />
+</Docs>

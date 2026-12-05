@@ -54,6 +54,7 @@ const TREE: DocGroup[] = [
       { slug: 'notes', title: 'Notes', lead: 'Markdown notes per project that your agents read.' },
       { slug: 'mockups', title: 'Mockups', lead: 'See a few versions of a screen as live pages before anything is built.' },
       { slug: 'computer-use', title: 'Computer use', lead: 'Agents that use the apps on your Mac without taking your mouse.' },
+      { slug: 'simulators', title: 'Simulators', lead: 'Agents that boot, drive and check iOS Simulators and Android emulators while you watch.' },
       { slug: 'plugins', title: 'Plugins', lead: 'Skills and MCP servers, installed once for every agent.' },
     ],
   },
