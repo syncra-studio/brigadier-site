@@ -1509,16 +1509,16 @@ const jsonLd = [
     }
   }
 
-  /* The icon sits on the title's row and is centred on it; the words run under the title. */
+  /* The icon's top is level with the title's; it spans both rows, so its height never pushes the words down. */
   .more-item {
     display: grid;
     grid-template-columns: 36px 1fr;
     grid-template-areas:
       'icon title'
-      '. body';
+      'icon body';
     align-content: start;
-    align-items: center;
-    gap: 6px 14px;
+    align-items: start;
+    gap: 4px 14px;
     padding: clamp(10px, 1.4vw, 16px);
     border-radius: 20px;
     transition: background-color 0.2s;
