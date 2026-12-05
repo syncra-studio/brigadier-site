@@ -28,7 +28,7 @@ import { links } from '../../data/site';
   <p><a href="/docs/features">Every feature, per system</a> lists what each system has.</p>
 
   <h2>The phone can't reach the computer</h2>
-  <p>Phones can't connect until you turn on <strong>Allow phones to connect</strong> in Settings › Connections on the computer (<strong>Connect a phone</strong> turns it on for you), and the relay stays off until you pick <strong>Anywhere</strong> under <strong>Reach</strong> there too. Without the relay, the phone reaches the computer only on the same Wi-Fi or over Tailscale. On Windows, the same Wi-Fi and Tailscale also need the firewall rule Brigadier asks to add once; the relay doesn't. <DocLink to="connections">Connections and relay</DocLink> has the details.</p>
+  <p>Phones can't connect until you turn on <strong>Allow connections</strong> in Settings › Connections on the computer (<strong>Add iPhone</strong> turns it on for you), and the relay stays off until you turn on <strong>Use your iPhone away from home</strong> with <strong>Brigadier relay</strong> there too. Without the relay, the phone reaches the computer only on the same Wi-Fi or over Tailscale. On Windows, the same Wi-Fi and Tailscale also need the firewall rule Brigadier asks to add once; the relay doesn't. <DocLink to="connections">Connections and relay</DocLink> has the details.</p>
 
   <h2>A turn says "Interrupted"</h2>
   <p><strong>Interrupted · the run stopped before it finished</strong> means the agent's process ended mid-turn, most often because the computer restarted. Nothing starts Brigadier at login, so running agents stop with the computer. The session, its chat and its worktree are kept: open Brigadier and send a new message to carry on.</p>
