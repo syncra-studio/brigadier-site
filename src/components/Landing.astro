@@ -1435,6 +1435,18 @@ const jsonLd = [
     white-space: nowrap;
   }
 
+  /* The narrowest phones: both buttons still fit, without their icon. */
+  @media (max-width: 359px) {
+    .dock .btn {
+      padding-inline: 10px;
+      font-size: 13px;
+    }
+
+    .dock .btn :global(svg) {
+      display: none;
+    }
+  }
+
   @media (min-width: 700px) {
     .dock {
       display: none;
@@ -1495,28 +1507,6 @@ const jsonLd = [
     margin-top: 28px;
   }
 
-  /* Phones: titles only, two across; every item's words are still in /index.md and the docs. */
-  @media (max-width: 639px) {
-    .more-list {
-      grid-template-columns: 1fr 1fr;
-      gap: 0 8px;
-    }
-
-    .more-item {
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .more-item h3 {
-      padding-top: 0;
-      font-size: 15px;
-    }
-
-    .more-item p {
-      display: none;
-    }
-  }
-
   @media (min-width: 640px) {
     .more-list {
       grid-template-columns: repeat(2, 1fr);
@@ -1564,6 +1554,29 @@ const jsonLd = [
     color: var(--muted);
     font-size: 14px;
     line-height: 1.55;
+  }
+
+  /* Phones: titles only, two across (after the base rules, so it wins); every item's words are still in /index.md and the docs. */
+  @media (max-width: 639px) {
+    .more-list {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 8px;
+    }
+
+    .more-item {
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .more-item h3 {
+      padding-top: 0;
+      font-size: 15px;
+    }
+
+    .more-item p {
+      display: none;
+    }
   }
 
   /* Privacy */
