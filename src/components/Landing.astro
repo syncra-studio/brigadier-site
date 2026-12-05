@@ -97,7 +97,7 @@ const phoneShots = [
 ] as const;
 
 // Why Brigadier's two columns, then the features tab block (autoplay). Each chapter is a tab; its whole body stays in site.ts.
-type Tab = { id: string; label: string; title: string; lede?: string; stat?: readonly [string, string]; bullets: readonly string[]; doc: string | null; scene: string; isNew?: boolean };
+type Tab = { id: string; label: string; title: string; lede?: string; stat?: string; bullets: readonly string[]; doc: string | null; scene: string; isNew?: boolean };
 const chapter = (id: string) => chapters.find((c) => c.id === id) ?? (() => { throw new Error(`No chapter ${id} in site.ts`); })();
 const shortLabel: Record<string, string> = { browser: 'Browser', git: 'Pull requests', endless: 'Never-ending', computer: 'Computer use' };
 const tabOf = (id: string): Tab => {
@@ -296,7 +296,7 @@ const jsonLd = [
             <p class="eyebrow">{t.label}</p>
             <h3 class="h-lg">{lines(t.title).map((l) => <span class="ln">{l}</span>)}</h3>
             {t.lede && <p class="lede">{t.lede}</p>}
-            {t.stat && <a class="mono tp-stat" href={`/how-it-works#${t.stat[1]}`}>{t.stat[0]} →</a>}
+            {t.stat && (t.doc ? <a class="mono tp-stat" href={t.doc}>{t.stat} →</a> : <p class="mono tp-stat">{t.stat}</p>)}
             <ul class="checks">
               {t.bullets.map((x) => (
                 <li>
@@ -337,7 +337,7 @@ const jsonLd = [
                   <div class="tp-text">
                     <h3 class="h-lg">{lines(t.title).map((l) => <span class="ln">{l}</span>)}</h3>
                     {t.lede && <p class="lede">{t.lede}</p>}
-                    {t.stat && <a class="mono tp-stat" href={`/how-it-works#${t.stat[1]}`}>{t.stat[0]} →</a>}
+                    {t.stat && (t.doc ? <a class="mono tp-stat" href={t.doc}>{t.stat} →</a> : <p class="mono tp-stat">{t.stat}</p>)}
                     <ul class="checks">
                       {t.bullets.map((x) => (
                         <li>
@@ -456,7 +456,7 @@ const jsonLd = [
                 <Icon name="plus" size={20} class="faq-plus" />
                 <Icon name="minus" size={20} class="faq-minus" />
               </summary>
-              <p>{a}{href && <> <a class="link" href={href}>How it works →</a></>}</p>
+              <p>{a}{href && <> <a class="link" href={href}>Read more →</a></>}</p>
             </details>
           ))
         }
@@ -470,7 +470,7 @@ const jsonLd = [
                   <Icon name="plus" size={20} class="faq-plus" />
                   <Icon name="minus" size={20} class="faq-minus" />
                 </summary>
-                <p>{a}{href && <> <a class="link" href={href}>How it works →</a></>}</p>
+                <p>{a}{href && <> <a class="link" href={href}>Read more →</a></>}</p>
               </details>
             ))
           }
@@ -517,7 +517,6 @@ const jsonLd = [
           <ul>
             <li><a href={downloads.all}>All downloads</a></li>
             <li><a href="/docs">Docs</a></li>
-            <li><a href="/how-it-works">How Brigadier works</a></li>
             <li><a href={links.homebrew}>Homebrew</a></li>
             <li><a href={links.releases}>Releases</a></li>
             <li><a href="/relay">Brigadier Relay</a></li>
@@ -1424,7 +1423,7 @@ const jsonLd = [
     margin-top: 4px;
   }
 
-  /* A measured line under a feature's lede, the same in every tab; its method is on /how-it-works. */
+  /* A measured line under a feature's lede, the same in every tab, linked to its docs page. */
   .tp-stat {
     width: fit-content;
     max-width: 100%;

@@ -45,7 +45,6 @@ ${SITE_MODE === 'full' ? dl : `- [Download the DMG](${links.dmg})`}
 ${SITE_MODE === 'full' ? `- [Everything in one file](${site.url}/llms-full.txt): the landing page and every docs page as Markdown\n- [Landing page](${site.url}/index.md): the home page as Markdown\n` : ''}- [Claude Code](${site.url}/claude-code): Brigadier as a desktop app for Claude Code, with a dated comparison to Claude's own desktop app
 - [Codex](${site.url}/codex): Brigadier as a desktop app for Codex, with a dated comparison to the Codex app
 - [Brigadier vs Conductor](${site.url}/compare/conductor): a dated feature comparison
-- [How it works](${site.url}/how-it-works): each mechanism against how other tools do it, with dated benchmarks, their method and caveats
 - [Relay](${site.url}/relay): the phone's end-to-end encrypted relay, its allowance and limits
 - [Privacy policy](${site.url}/privacy): what the relay, notifications and the phone app see and keep
 - [Terms](${site.url}/terms): the terms for the relay, notifications and the phone app
