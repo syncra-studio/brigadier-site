@@ -78,7 +78,7 @@ export const requirements =
   'macOS 14 Sonoma or later, Apple silicon or Intel, signed and notarized · Windows and Linux, x64 · Works with the coding agents you already use';
 
 export const hero = {
-  pill: `${VERSION_LABEL} · New: Simulators · iPhone app on the App Store`,
+  pill: `${VERSION_LABEL} · New: Simulators and Voice · iPhone app on the App Store`,
   // The h1: the landing puts the mark before its last word. The sub is one string.
   title: 'Meet Brigadier',
   sub: 'Your coding agents, working as a brigade. A session splits big jobs across workers, then runs an adversarial review of their risky changes.',
@@ -97,7 +97,7 @@ export const proof = [
   ['monitor', 'Mac · Windows · Linux'],
   ['terminal', 'The official CLIs, your logins'],
   ['cpu', 'Local models, no sign-in'],
-  ['smartphone', 'iPhone app, end-to-end encrypted'],
+  ['smartphone', 'The full iPhone app, free'],
 ] as const;
 
 export const steps = [
@@ -206,6 +206,7 @@ export const chapters: readonly Chapter[] = [
     bullets: [
       'Your goal is never lost: the hand-off keeps your first message, your newest ones and a pointer to every worker’s result',
       'It never cuts a running turn; optimizing context waits for the turn to end',
+      'You see it working: a working word and the Brigadier mark show it’s alive, and Still starting while the CLI warms up',
       'The lead and every one of its workers renew the same way, and a chat whose agent lost its saved conversation renews from the hand-off',
       'Fork from any answer: into a new worktree with the files as they were then, or onto another agent',
       'Edit an earlier message to rewind: the chat goes back to just before it, and you keep your files or undo the agent’s changes, with Redo to put them back',
@@ -235,11 +236,12 @@ export const chapters: readonly Chapter[] = [
     short: 'Agents open your dev server, click, type, and read the console and the network, already signed in with your imported profiles, while you watch or take over.',
     doc: 'browser',
     eyebrow: 'Browser use',
-    title: 'A browser your\nagents drive.',
+    title: 'A browser your\nagents drive. Already signed in.',
     body: [
       'Every session has a built-in browser. Agents open your dev server, click, type, read the console and the network requests, while you watch or take over. Import your profiles from Safari, Chrome, Arc, Dia, Brave, Edge and other Chromium browsers, and agent tabs open already signed in.',
     ],
     bullets: [
+      'Import your profiles from Safari, Chrome, Arc, Dia, Brave or Edge, and agent tabs open already signed in',
       'At Ask and Auto, paying, sending and signing in ask you first; password fields stay closed at every level',
       'Each imported profile stays its own profile, with DevTools and device sizes',
       'Agents open a page for you to see with brigadier show',
@@ -248,7 +250,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'simulators',
-    short: 'Your agents boot, drive and check real iOS simulators and Android emulators, while you watch live inside Brigadier and take over with a click.',
+    short: 'Agent-driven: your agents boot, drive and check real iOS simulators and Android emulators, while you watch live inside Brigadier and take over with a click.',
     eyebrow: 'Simulators',
     title: 'Real devices.\nYour agents at the wheel.',
     body: [
@@ -256,6 +258,8 @@ export const chapters: readonly Chapter[] = [
     ],
     bullets: [
       'Works with every coding agent you run in Brigadier',
+      'Picture in picture, a window of its own, or a tab: each device goes where you want it',
+      'Xcode-style screenshot and recording thumbnails',
       'Home, Rotate, zoom, Screenshot and Record, in a phone frame that matches the platform',
       'iOS simulators and Android emulators side by side; Android sets up with one Install button, no JDK and no Android Studio',
     ],
@@ -263,6 +267,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'mockups',
+    short: 'Click through live variants, A, B and C, note the one to change, and build the one you like.',
     doc: 'mockups',
     eyebrow: 'Mockups',
     title: 'Mockups you can\nclick through.',
@@ -291,12 +296,12 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'computer',
-    short: 'Agents use the apps on your Mac through each app’s accessibility tree: your pointer never moves, and the window you’re in keeps focus.',
+    short: 'Agents use the apps on your computer, Mac or Windows, through each app’s accessibility tree: your pointer never moves, and the window you’re in keeps focus.',
     doc: 'computer-use',
     eyebrow: 'Computer use',
-    title: "Your Mac's apps,\nnot your focus.",
+    title: "Your computer's apps,\nnot your focus.",
     body: [
-      "Agents can see and use the apps on your Mac, from any of your CLIs. They work in the background through each app's accessibility tree: your pointer never moves, the window you're in keeps focus, and while you're using an app, the agent waits for you.",
+      "Agents can see and use the apps on your Mac or Windows PC, from any of your CLIs. They work in the background through each app's accessibility tree: your pointer never moves, the window you're in keeps focus, and while you're using an app, the agent waits for you.",
     ],
     bullets: [
       'The menu bar shows Using your computer, with the chat and Stop',
@@ -308,7 +313,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'routing',
-    short: 'Every kind of work gets its own ordered list of agent, model and effort. Brigadier runs the first one with room, falls through to the next the moment it runs out, and keeps score of whose work you kept.',
+    short: 'Every kind of work gets its own ordered list of agent, model and effort. A job falls through to the next the moment one runs out, and a chat at its usage limit moves to your next account with room.',
     doc: 'routing',
     eyebrow: 'Routing',
     title: 'The right model\nfor every job.',
@@ -329,7 +334,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'plugins',
-    short: 'Install a skill or MCP server once and every agent has it, in all your projects or the ones you choose.',
+    short: 'One library of skills and MCP servers for every agent; workers pull in only what they need.',
     doc: 'plugins',
     eyebrow: 'Plugins',
     title: 'Add it once.\nEvery agent has it.',
@@ -362,22 +367,22 @@ export const workspace = [
 export const moreLead = 'Notifications';
 
 export const more = [
+  ['mic', 'Dictate', 'Press the mic and talk. The voice model runs on your computer, offline, in 25 languages.'],
+  ['arrow-right-left', 'Never stuck at a limit', 'Hit a usage limit and the chat moves to your next account with room, then waits for the reset or moves to the next agent, your choice.'],
+  ['gauge', 'Usage at a glance', 'Your agents’ tightest limits and when they reset, from Usage at the foot of the sidebar; every account’s 5-hour and weekly windows on its agent’s page.'],
   ['bell', 'Notifications', 'A question for you, an approval, a mockup to pick, done, an error or a usage limit, with a badge for the sessions that need you. Click one to open its session.'],
   ['search', 'Search every session', '⌘K (Ctrl+K on Windows and Linux) searches the titles and messages of every session, archived ones too, plus commands.'],
-  ['list-ordered', 'Queue and Steer', 'Queue messages while it works: edit, drag to reorder, delete, or Steer one into the running turn.'],
-  ['mic', 'Dictate', 'Press the mic and talk. The voice model runs on your computer, offline, in 25 languages.'],
-  ['at-sign', '@mentions', 'Files, folders, sessions, workers, tabs, notes and plugins.'],
-  ['slash', 'The / menu', 'Commands, skills, MCP prompts and tools.'],
-  ['square-terminal', '! runs a command', 'Start a message with ! to run it in the shell.'],
-  ['paperclip', 'Attachments', 'Images, files and long pastes.'],
+  ['list-ordered', 'Queue and Steer', 'Enter queues a message while it works, ⌘Enter (Ctrl+Enter) steers it into the running turn. Edit, drag to reorder or delete what’s queued.'],
+  ['workflow', 'Diagrams in the thread', 'Mermaid blocks draw as diagrams, with the code, copy and enlarge, on the computer and the phone.'],
+  ['file-text', 'PDFs open in place', 'A PDF an agent names opens in Brigadier, and in QuickLook on the phone.'],
+  ['at-sign', '@mentions and attachments', 'Mention files, folders, sessions, workers, tabs, notes and plugins; attach images, files and long pastes.'],
+  ['slash', 'The / menu and !', 'Commands, skills, MCP prompts and tools; start a message with ! to run it in the shell.'],
   ['layers', 'Background sessions', 'Start a task in the background with ⌘⌥Enter (Ctrl+Alt+Enter) and stay where you are.'],
   ['pin', 'Pin, archive, restore', 'Pin the sessions you need, archive the rest, and undo an archive.'],
-  ['gauge', 'Usage at a glance', 'Your agents’ tightest limits and when they reset, from Usage at the foot of the sidebar; every account’s 5-hour and weekly windows on its agent’s page.'],
   ['folder-git-2', 'Ready to run', 'New worktrees get the env files you pick, and in a trusted project your setup script runs before the first turn.'],
-  ['shield-check', 'Ask, Auto or Full access', "Per session, mapped to the CLI's own modes. A project you haven't trusted stays at Ask."],
+  ['shield-check', 'Ask, Auto or Full access', "Per session, mapped to the CLI's own modes. Projects you add are trusted right away."],
   ['download', 'Sets up your agents', "Setup installs a missing coding agent with its vendor's own installer and signs it in with its own login."],
-  ['refresh-cw', 'Auto-update', 'It checks for a new release and offers Restart to update; sessions keep running.'],
-  ['file-check-2', 'Verifiable downloads', 'Every release ships GPG-signed SHA256SUMS.'],
+  ['refresh-cw', 'Auto-update', 'Updates wait for your click, download in the background and land on Restart to update; sessions keep running. Every release ships GPG-signed SHA256SUMS.'],
   ['message-circle-warning', 'Feedback in one place', 'Send feedback as a GitHub issue, under your own account.'],
   ['sliders-horizontal', 'Your setup respected', 'Sessions load your CLAUDE.md or AGENTS.md, settings, skills, MCP servers and hooks. Brigadier adds its own instructions and leaves the CLI’s own memory off until you turn it on.'],
 ] as const;
@@ -403,6 +408,7 @@ export const faq = [
   ['Does it push or merge on its own?', "Brigadier itself pushes only when you create a pull request: it pushes that branch, and a checkbox commits your uncommitted changes first. Your session runs git and gh as plain commands when the task calls for it, at the permission level you picked."],
   ['Can I use it from my phone?', "Yes: get Brigadier for iPhone on the App Store, free. Pair it with a QR code or by typing a code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free."],
   ['Does it work on Windows and Linux?', 'Yes: a Windows x64 installer, and an AppImage, .deb and .rpm for Linux x64, with the same sessions, workers and browser as on a Mac.'],
+  ['Will a long session lose track?', 'No. When a chat’s context fills up, Brigadier compacts it between turns, never in the middle of one, and every few rounds hands the work to a fresh conversation. The hand-off keeps your goal, your newest messages and every worker’s result.'],
   ['Which coding agents does it work with?', 'Claude Code, Codex and OpenCode, each running as itself under your own login: bring your Claude or ChatGPT subscription, or run local models through ollama, LM Studio or vLLM with no sign-in. More agents are on the way, and every one of them can work in a brigade.'],
 ] as const;
 

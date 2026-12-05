@@ -103,7 +103,7 @@ const chapter = (id: string) => chapters.find((c) => c.id === id) ?? (() => { th
 const shortLabel: Record<string, string> = { browser: 'Browser', git: 'Pull requests', endless: 'Never-ending', computer: 'Computer use' };
 const tabOf = (id: string): Tab => {
   const c = chapter(id);
-  return { id, label: shortLabel[id] ?? c.eyebrow, title: c.title, lede: c.short ?? c.body[0], bullets: c.bullets.slice(0, 3), doc: c.doc ? docLink(c.doc) : null, scene: chapterScene[id], isNew: id === 'simulators' };
+  return { id, label: shortLabel[id] ?? c.eyebrow, title: c.title, lede: c.short ?? c.body[0], bullets: c.bullets.slice(0, 3), doc: c.doc ? docLink(c.doc) : null, scene: chapterScene[id], isNew: id === 'simulators' || id === 'mockups' };
 };
 const whyCols = ['brigade', 'proof'].map(tabOf);
 const tabBlocks = [
@@ -114,14 +114,14 @@ const tabBlocks = [
     label: 'Features',
     auto: true,
     tabs: [
-      ...['overnight', 'simulators', 'browser', 'mockups', 'git', 'computer', 'routing', 'plugins', 'endless'].map(tabOf),
+      ...['browser', 'mockups', 'simulators', 'routing', 'computer', 'endless', 'plugins', 'overnight', 'git'].map(tabOf),
       { id: 'workspace', label: 'Terminal and notes', title: hero.workspaceTitle, bullets: workspace.map((w) => `${w.title}: ${w.body}`), doc: docLink('terminal'), scene: 'scene-terminal' },
     ],
   },
 ];
 const mobile = chapter('mobile');
-// The FAQ shows five; the rest open under More questions. All eight stay in the JSON-LD.
-const faqShown = [0, 1, 5, 7, 6].map((i) => faq[i]);
+// The FAQ shows six; the rest open under More questions. All nine stay in the JSON-LD.
+const faqShown = [0, 1, 5, 8, 7, 6].map((i) => faq[i]);
 const faqRest = faq.filter((f) => !faqShown.includes(f));
 const MORE_SHOWN = 9;
 const mailMe = `mailto:?subject=${encodeURIComponent('Brigadier for my computer')}&body=${encodeURIComponent(`Download Brigadier: ${site.url}/#download`)}`;
@@ -530,6 +530,14 @@ const jsonLd = [
             <li><a href={links.issues}>Report an issue</a></li>
             <li><a href="/privacy">Privacy</a></li>
             <li><a href="/terms">Terms</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Compare</h2>
+          <ul>
+            <li><a href="/claude-code">Claude Code desktop app</a></li>
+            <li><a href="/codex">Codex desktop app</a></li>
+            <li><a href="/compare/conductor">Brigadier vs Conductor</a></li>
           </ul>
         </div>
       </nav>
@@ -1317,6 +1325,13 @@ const jsonLd = [
   .why-col .lede {
     margin-top: 14px;
     font-size: 16px;
+  }
+
+  /* Phones stack the two columns, so each keeps its first two bullets; the rest are a link away. */
+  @media (max-width: 699px) {
+    .why-col .checks > li:nth-child(n + 3) {
+      display: none;
+    }
   }
 
   /* Tab blocks: a row of tabs, then one panel at a time, its words beside its scene on a desktop. */
