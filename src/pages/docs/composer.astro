@@ -39,7 +39,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>Skills and MCP servers come from <DocLink to="plugins">Plugins</DocLink>.</p>
 
   <h2>Messages you send while it works</h2>
-  <p>With <strong>Follow-up behaviour</strong> on <strong>Queue</strong> (the default, in Settings › General), a message sent while the agent works waits in a queue above the message box. It goes when the turn ends. Each queued message has:</p>
+  <p>A message you send while the agent works waits in the queue above the message box, and goes in the way the agent's own CLI takes it. Where the agent takes messages between its steps, the row reads <strong>Handed to the agent · goes in at its next step</strong> once it's handed over; otherwise it goes when the turn ends. One of the agent's own <code>/</code> commands reads <strong>Runs when this turn ends</strong>. Each waiting message has:</p>
   <ul>
     <li><strong>Steer</strong> (Submit without interrupting the model): sends it into the running turn now, where the agent can take it. Where steering isn't offered, it's <strong>Send now</strong>, as the next turn.</li>
     <li>Delete.</li>
@@ -48,14 +48,14 @@ import Systems from '../../components/docs/Systems.astro';
   </ul>
   <p>A queued message is never lost, sent twice or reordered. If Brigadier can't tell whether one reached the session, it says <strong>May not have been added</strong>, with <strong>Add again</strong>.</p>
   <p>In an empty message box, <kbd>↑</kbd> takes back the last queued message to edit.</p>
-  <p>Set <strong>Follow-up behaviour</strong> to <strong>Steer</strong> and sending steers instead. Either way, <kbd>⌘</kbd><kbd>Enter</kbd> (or <kbd>⌥</kbd><kbd>Enter</kbd>) does the other for one message.</p>
+  <p><kbd>⌘</kbd><kbd>Enter</kbd> (or <kbd>⌥</kbd><kbd>Enter</kbd>) steers instead, where the agent can take it; in an empty message box it steers the first queued message.</p>
   <p>If you stop a reply, the queue pauses (<strong>Queue paused because you interrupted</strong>) until you resume it.</p>
 
   <h2>Dictate</h2>
   <p>Press the mic (<strong>Dictate</strong>, <kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd>) and talk: your computer turns it into text, offline. ■ or <kbd>Esc</kbd> puts the words in the message; ↑ sends them. See <DocLink to="voice">Voice</DocLink>.</p>
 
   <h2>Notices</h2>
-  <p>Errors and other notices, such as a full disk, show in the strip above the message box, never inside it. With several, <strong>Previous notice</strong> and <strong>Next notice</strong> page through them, and the ✕ dismisses one.</p>
+  <p>Errors and other notices show in the strip above the message box, never inside it. A message that couldn't go out says so there, such as <strong>Couldn't start this conversation.</strong>, with <strong>Try again</strong>. Errors from the system read as plain sentences, like <strong>Your disk is full, so Brigadier couldn’t save this. Free some space and try again.</strong>, and the chevron shows the original text. With several, <strong>Previous notice</strong> and <strong>Next notice</strong> page through them, and the ✕ dismisses one. <DocLink to="troubleshooting">Troubleshooting</DocLink> lists what each one means.</p>
 
   <h2>Run a shell command with !</h2>
   <p>Start a message with <code>!</code> and the box becomes a <strong>Shell command</strong> field (<strong>Run a command</strong>). The command runs in the session's folder, with no time limit. It runs at once when the agent is between turns; otherwise it waits in the queue for the turn to end. However it ends, the agent gets its output as a turn of its own.</p>

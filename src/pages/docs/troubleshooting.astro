@@ -30,6 +30,18 @@ import { links } from '../../data/site';
   <h2>The phone can't reach the computer</h2>
   <p>Phones can't connect until you turn on <strong>Allow connections</strong> in Settings › Connections on the computer (<strong>Add iPhone</strong> turns it on for you), and the relay stays off until you turn on <strong>Use your iPhone away from home</strong> with <strong>Brigadier relay</strong> there too. Without the relay, the phone reaches the computer only on the same Wi-Fi or over Tailscale. On Windows, the same Wi-Fi and Tailscale also need the firewall rule Brigadier asks to add once; the relay doesn't. <DocLink to="connections">Connections and relay</DocLink> has the details.</p>
 
+  <h2>An error above the message box</h2>
+  <p>Errors show in the notice strip above the message box, in plain words, with <strong>Try again</strong> where trying again can help. The chevron shows the system's own text, to copy into a bug report.</p>
+  <ul>
+    <li><strong>Your disk is full, so Brigadier couldn’t save this.</strong> Free some space and try again.</li>
+    <li><strong>Brigadier isn't allowed to write there.</strong> Check the folder's permissions.</li>
+    <li><strong>That file or folder is gone.</strong> It was moved or deleted outside Brigadier.</li>
+    <li><strong>That disk is read-only, so Brigadier can't save there.</strong></li>
+    <li><strong>Too many files are open at once.</strong> Close some sessions or devices and try again.</li>
+    <li><strong>A Brigadier helper isn't answering.</strong> Try again; if it keeps happening, restart Brigadier.</li>
+    <li><strong>That took too long.</strong> Try again.</li>
+  </ul>
+
   <h2>A turn says "Interrupted"</h2>
   <p><strong>Interrupted · the run stopped before it finished</strong> means the agent's process ended mid-turn, most often because the computer restarted. Nothing starts Brigadier at login, so running agents stop with the computer. The session, its chat and its worktree are kept: open Brigadier and send a new message to carry on.</p>
 
