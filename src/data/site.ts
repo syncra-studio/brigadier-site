@@ -92,8 +92,8 @@ export const hero = {
 
 export const proof = [
   ['scale', 'Free and MIT'],
-  ['user-x', 'No account'],
-  ['eye-off', 'No telemetry'],
+  ['user-x', 'No account, no telemetry'],
+  ['bug', '24/24 planted bugs caught'],
   ['monitor', 'Mac · Windows · Linux'],
   ['terminal', 'The official CLIs, your logins'],
   ['cpu', 'Local models, no sign-in'],
@@ -159,7 +159,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'proof',
-    stat: 'Planted bugs caught: 24 of 24.',
+    stat: '24 of 24 planted bugs caught.',
     short: 'Agents can sound sure and be wrong, so Brigadier checks: results are read from git, and risky changes go to a reviewer on another company’s model, told to break them.',
     doc: 'review',
     eyebrow: 'Proof, not claims',
@@ -199,7 +199,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'endless',
-    stat: 'Your exact words, kept through every hand-off. On every agent.',
+    stat: 'Your exact words survive every hand-off, on every agent.',
     short: 'A chat never hits a context wall. When it fills up, Brigadier compacts the conversation’s context between turns and, every few rounds, hands the work to a fresh conversation that carries on as if nothing happened.',
     doc: 'never-ending',
     eyebrow: 'Never-ending sessions',
@@ -237,7 +237,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'browser',
-    stat: 'Agent tabs open already signed in: cookies and site data imported from 10+ browsers.',
+    stat: 'Already signed in: cookies and site data imported from 10+ browsers.',
     short: 'Agents open your dev server, click, type, and read the console and the network, already signed in with your imported profiles, while you watch or take over.',
     doc: 'browser',
     eyebrow: 'Browser use',
@@ -256,8 +256,8 @@ export const chapters: readonly Chapter[] = [
   {
     id: 'simulators',
     doc: 'simulators',
-    stat: '38 ms to read a screen · ~60 fps live',
-    short: 'Agent-driven: your agents boot, drive and check real iOS simulators and Android emulators, while you watch live inside Brigadier and take over with a click.',
+    stat: '38 ms screen reads, 29× faster than Google’s own tool · ~60 fps live',
+    short: 'Agent-driven: your agents boot, tap and read real iOS simulators and Android emulators through a reader on the device, while you watch live and take over with a click.',
     eyebrow: 'Simulators',
     title: 'Real devices.\nYour agents at the wheel.',
     body: [
@@ -303,8 +303,8 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'computer',
-    stat: '8 clicks and a read in 1.3 s, without taking your mouse. Mac and Windows.',
-    short: 'Agents use the apps on your computer, Mac or Windows, through each app’s accessibility tree: your pointer never moves, and the window you’re in keeps focus.',
+    stat: '8 clicks and a read in 1.3 s, without taking your mouse.',
+    short: 'Agents use your computer’s apps in the background, on Mac and Windows. They read each app as text, not screenshots: your pointer never moves, and your window keeps focus.',
     doc: 'computer-use',
     eyebrow: 'Computer use',
     title: "Your computer's apps,\nnot your focus.",
@@ -321,7 +321,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'routing',
-    stat: 'Usage limit hit? On another account in seconds.',
+    stat: 'Off a usage limit and onto your next account in seconds.',
     short: 'Every kind of work gets its own ordered list of agent, model and effort. A job falls through to the next the moment one runs out, and a chat at its usage limit moves to your next account with room.',
     doc: 'routing',
     eyebrow: 'Routing',
@@ -343,6 +343,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'plugins',
+    stat: 'Through the brigadier relay, agents found the right tool 24 of 24 times.',
     short: 'One library of skills, MCP servers and plugins for every agent, served through Brigadier: add it once, sign in once, and workers pull in only what they need.',
     doc: 'plugins',
     eyebrow: 'Plugins',
@@ -351,7 +352,7 @@ export const chapters: readonly Chapter[] = [
       'Plugins are your skills, MCP servers and plugins, in one place for every agent. Install one once and every agent gets it in new sessions, in all your projects or the ones you choose; on Claude Code and Codex, all of it is reached through brigadier. Browse the MCP Registry and skills.sh right from the app.',
     ],
     bullets: [
-      'On Claude Code and Codex, every library server, skill and plugin is reached through brigadier, with nothing to set per server',
+      'On Claude Code and Codex, every library server, skill and plugin goes through the brigadier relay: one way in, nothing to set per server',
       'Workers start lean and pull in a skill or an MCP tool through brigadier only when the job needs it',
       'Most servers that need a sign-in sign in once, in Brigadier, and every session uses it',
       "Keys stay in your system's secret store; Brigadier keeps only their names",
@@ -381,14 +382,14 @@ export const more = [
   ['arrow-right-left', 'Never stuck at a limit', 'Hit a usage limit and the chat moves to your next account with room, then waits for the reset or moves to the next agent, your choice.'],
   ['gauge', 'Usage at a glance', 'Your agents’ tightest limits and when they reset, from Usage at the foot of the sidebar; every account’s 5-hour and weekly windows on its agent’s page.'],
   ['bell', 'Notifications', 'A question for you, an approval, a mockup to pick, done, an error or a usage limit, with a badge for the sessions that need you. Click one to open its session.'],
-  ['search', 'Search every session', '⌘K (Ctrl+K on Windows and Linux) searches the titles and messages of every session, archived ones too, plus commands.'],
+  ['search', 'Search, pin, archive', '⌘K (Ctrl+K) searches the titles and messages of every session, archived ones too. Pin the ones you need, archive the rest, and undo an archive.'],
   ['list-ordered', 'Queue and Steer', 'Enter queues a message while it works, ⌘Enter (Ctrl+Enter) steers it into the running turn. Edit, drag to reorder or delete what’s queued.'],
   ['workflow', 'Diagrams in the thread', 'Mermaid blocks draw as diagrams, with the code, copy and enlarge, on the computer and the phone.'],
+  ['zap', 'Android in about 4 minutes', 'One Install button fetches Android’s tools over 8 connections at once, about 10× faster than Google’s installer. No Android Studio, no JDK.'],
   ['file-text', 'PDFs open in place', 'A PDF an agent names opens in Brigadier, and in QuickLook on the phone.'],
   ['at-sign', '@mentions and attachments', 'Mention files, folders, sessions, workers, tabs, notes and plugins; attach images, files and long pastes.'],
   ['slash', 'The / menu and !', 'Commands, skills, MCP prompts and tools; start a message with ! to run it in the shell.'],
   ['layers', 'Background sessions', 'Start a task in the background with ⌘⌥Enter (Ctrl+Alt+Enter) and stay where you are.'],
-  ['pin', 'Pin, archive, restore', 'Pin the sessions you need, archive the rest, and undo an archive.'],
   ['folder-git-2', 'Ready to run', 'New worktrees get the env files you pick, and in a trusted project your setup script runs before the first turn.'],
   ['shield-check', 'Ask, Auto or Full access', "Per session, mapped to the CLI's own modes. Projects you add are trusted right away."],
   ['download', 'Sets up your agents', "Setup installs a missing coding agent with its vendor's own installer and signs it in with its own login."],
@@ -407,7 +408,6 @@ export const trust = [
 export const roadmap = [
   ['Bring in existing work', 'Open an existing CLI session as a Brigadier session.'],
   ['More agents and hosts', 'More coding agents, and merge requests on GitLab.'],
-  ['Published benchmarks', 'Bench reports, linked from this page.'],
 ] as const;
 
 /** Question, answer, and an optional link shown after the answer on the landing. */
