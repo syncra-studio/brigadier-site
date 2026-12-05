@@ -44,7 +44,6 @@ import Systems from '../../components/docs/Systems.astro';
   </ul>
 
   <h2>Several accounts</h2>
-  <Shot name="desk-23" alt="Claude Code's Accounts in Settings › Providers: Switch accounts automatically, off; the account in use, on this computer's login, with its 5-hour and weekly usage; a Work account on a Team plan with Use; and Add another Claude Code account." />
   <p>Claude Code and Codex can each have several accounts, such as a work one and a personal one. On the agent's page:</p>
   <ul>
     <li><strong>Add a Claude Code account</strong> (<strong>Add another Claude Code account</strong> once one is signed in, and likewise for Codex) runs the CLI's own sign-in for a new account.</li>
@@ -71,21 +70,16 @@ import Systems from '../../components/docs/Systems.astro';
   <p>On an agent's page, each account shows every limit it has (<strong>5-hour</strong>, <strong>Weekly</strong>, and for Claude Code <strong>Weekly · Opus</strong> and the like) with when it resets. Usage refreshes every few minutes while the page is open.</p>
 
   <h2>At a usage limit: switch accounts or agents</h2>
-  <p>When an account runs out, Brigadier can carry the work on by itself: on another of your accounts of the same agent, on another agent, or on the same account once it resets. Two settings decide what happens. <strong>At a usage limit</strong> is at the top of Providers; <strong>Switch accounts automatically</strong> is on each agent's page.</p>
-  <div class="dtable"><table>
-    <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
-    <tbody>
-      <tr><td><strong>At a usage limit</strong></td><td>Wait, then carry on</td><td>What work does once every account of an agent is at its limit. <strong>Wait, then carry on</strong>: a chat stopped at a limit carries on by itself a minute after it resets. <strong>Wait for me</strong>: it stays stopped until you carry on. <strong>Switch to another agent</strong>: work carries on with another agent.</td></tr>
-      <tr><td><strong>Switch accounts automatically</strong></td><td>Off, per agent</td><td>At a usage limit, work moves on to the next signed-in account of the agent with room. Off, you pick each time.</td></tr>
-    </tbody>
-  </table></div>
-  <p>Carrying on needs <strong>Wait, then carry on</strong> and a reset time from the agent. It doesn't apply to workers or to a night's work.</p>
-  <p>With switching off, the limit shows as a row in the chat with <strong>Switch to</strong> each other signed-in account of that agent, so moving on is one click you choose. With no other account it offers <strong>Add an account</strong>, and a chat that can't be resumed elsewhere offers <strong>Start a new conversation</strong>.</p>
-  <p>An automatic switch skips accounts and agents whose usage window for that model is already full, so it doesn't land on one that would stop at once.</p>
+  <p>When an account runs out, Brigadier carries the work on by itself. A chat moves to another of the agent's signed-in accounts with room first, told not to redo what it already did. Once every account of that agent is at its limit, <strong>At a usage limit</strong>, under <strong>Fallback</strong> at the top of Settings › Providers, decides what happens:</p>
+  <ul>
+    <li><strong>Wait for the reset</strong> (the default): "Carries on by itself a minute after the limit resets". The limit's line ends <strong>· carries on at 14:10</strong>.</li>
+    <li><strong>Move to the next agent</strong>: "Carries on with the next agent in Routing, in a new conversation", starting from a hand-off note of the work so far.</li>
+  </ul>
+  <p>A move skips accounts and agents whose usage window for that model is already full, so it doesn't land on one that would stop at once. The thread marks it with a divider, such as <strong>Switched automatically to ste•••••@•••••.com (Claude Code)</strong>.</p>
+  <p>You can always move on yourself: the limit's row in the chat has <strong>Switch to</strong> each other signed-in account of that agent. With no other account it offers <strong>Add an account</strong>, and a chat that can't be resumed elsewhere offers <strong>Start a new conversation</strong>.</p>
 
-  <Callout title="Switching at a limit may breach a vendor's terms" tone="careful">
-    <p>Turning on <strong>Switch accounts automatically</strong> asks first: "Switching Claude Code accounts automatically to keep working past a usage limit may breach Anthropic's terms. You turn it on at your own risk." (The agent and company are named for each.)</p>
-    <p>Picking <strong>Switch to another agent</strong> in <strong>At a usage limit</strong> warns that "the conversation goes to another vendor's agent", naming the agents it could go to, "and that agent sees the whole thread, including what it read. You turn it on at your own risk."</p>
+  <Callout title="Moving to another agent asks first" tone="careful">
+    <p>Picking <strong>Move to the next agent</strong> asks <strong>Switch to another agent automatically?</strong>: "When an agent's accounts are all at their limit, the conversation goes to another vendor's agent", naming the agents it could go to, "and that agent sees the whole thread, including what it read. You turn it on at your own risk."</p>
   </Callout>
 
   <p>Which agent and model each job gets is set in <DocLink to="routing">Routing and models</DocLink>.</p>
@@ -94,6 +88,6 @@ import Systems from '../../components/docs/Systems.astro';
     mac="Everything on this page. Added accounts live under <code>~/Library/Application Support/Brigadier/accounts</code>."
     windows="Everything on this page. Added accounts live under <code>%LOCALAPPDATA%\Brigadier\accounts</code>."
     linux="Everything on this page. Added accounts live under <code>~/.local/share/Brigadier/accounts</code>, or under <code>$XDG_DATA_HOME/Brigadier/accounts</code> where that's set."
-    iphone="Settings › Providers shows each agent, its accounts and their usage, the <strong>At a usage limit</strong> choice, and each agent's <strong>Switch accounts automatically</strong>. You can pick the account in use, rename, remove and add one. A sign-in opens on the computer; where it gives a code, the phone shows it."
+    iphone="Settings › Providers shows each agent, its accounts and their usage, and the <strong>At a usage limit</strong> choice. You can pick the account in use, rename, remove and add one. A sign-in opens on the computer; where it gives a code, the phone shows it."
   />
 </Docs>

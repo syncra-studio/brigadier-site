@@ -41,10 +41,10 @@ import Systems from '../../components/docs/Systems.astro';
 
   <h2>Usage limits</h2>
   <p>When an account hits a usage limit, the session stops and its thread says <strong>Usage limit on …</strong>, with when to try again, such as <strong>· try again at 14:10</strong>. The sidebar's foot shows each agent's usage and when it resets; see <DocLink to="agents">Agents and accounts</DocLink>.</p>
-  <Shot name="desk-04" alt="The sidebar's Usage menu, Codex at limit and 100% used, and a divider in the thread that reads Switched automatically to Personal (Codex)." caption="With Switch accounts automatically turned on, a session moves to the next account and says so." />
+  <Shot name="desk-04" alt="The sidebar's Usage menu, Codex at limit and 100% used, and a divider in the thread that reads Switched automatically to Personal (Codex)." caption="At a limit, a session moves to the agent's next account with room and says so." />
 
   <h2>Carry on when a limit resets</h2>
-  <p><strong>At a usage limit</strong> in Settings › Providers is <strong>Wait, then carry on</strong> unless you change it. Then, when the agent said when the limit resets, a chat stopped at the limit carries on by itself a minute after the reset. The limit's line then ends <strong>· carries on at 14:10</strong>. With <strong>Wait for me</strong>, it waits for you.</p>
+  <p>When every account of an agent is at its limit, <strong>At a usage limit</strong> in Settings › Providers is <strong>Wait for the reset</strong> unless you change it. Then, when the agent said when the limit resets, a chat stopped at the limit carries on by itself a minute after the reset. The limit's line then ends <strong>· carries on at 14:10</strong>.</p>
   <p>It doesn't apply:</p>
   <ul>
     <li>to workers, which their job's routing holds instead,</li>
@@ -54,15 +54,13 @@ import Systems from '../../components/docs/Systems.astro';
   </ul>
 
   <h2>Switch accounts or agents at a limit</h2>
-  <p>Both are off unless you turn them on.</p>
   <ul>
-    <li><strong>Switch accounts automatically</strong>, on each agent's page in Settings › Providers: "At a usage limit, work moves on to the next signed-in account of the agent with room." The session carries on there, told not to redo what it already did. Claude Code and Codex can have several accounts; OpenCode keeps one login.</li>
-    <li><strong>Switch to another agent</strong>, a choice of <strong>At a usage limit</strong> in Settings › Providers, for all agents: when every account of an agent is at its limit, work carries on with another agent.</li>
+    <li><strong>Accounts first.</strong> At a usage limit, a chat moves to the agent's next signed-in account with room and carries on there, told not to redo what it already did. Claude Code and Codex can have several accounts; OpenCode keeps one login.</li>
+    <li><strong>Then another agent, if you choose.</strong> <strong>Move to the next agent</strong>, a choice of <strong>At a usage limit</strong> in Settings › Providers: once every account of an agent is at its limit, work carries on with the next agent in Routing, in a new conversation started from a hand-off note.</li>
   </ul>
-  <p>The thread marks the move with a divider, such as <strong>Switched automatically to Personal (Claude Code)</strong>.</p>
-  <Callout title="These can breach a vendor's terms" tone="careful">
-    <p>Turning on <strong>Switch accounts automatically</strong> asks first: "Switching ‹agent› accounts automatically to keep working past a usage limit may breach ‹vendor›'s terms. You turn it on at your own risk."</p>
-    <p>Picking <strong>Switch to another agent</strong> asks: "When an agent's accounts are all at their limit, the conversation goes to another vendor's agent (‹agents›), and that agent sees the whole thread, including what it read. You turn it on at your own risk."</p>
+  <p>The thread marks the move with a divider, such as <strong>Switched automatically to ste•••••@•••••.com (Claude Code)</strong>.</p>
+  <Callout title="Moving to another agent asks first" tone="careful">
+    <p>Picking <strong>Move to the next agent</strong> asks: "When an agent's accounts are all at their limit, the conversation goes to another vendor's agent (‹agents›), and that agent sees the whole thread, including what it read. You turn it on at your own risk."</p>
   </Callout>
 
   <h2>Keep the computer awake</h2>

@@ -44,7 +44,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>When a worker's work is wrong, the session can retry it: the same model one effort up (or once more where there is no higher effort), then the job's next model. That's at most two steps, then you decide.</p>
 
   <h2>Which account a worker runs on</h2>
-  <p>With <strong>Switch accounts automatically</strong> off, a worker runs on the account the agent's new work starts on, if it has room. With it on, it goes to the account with room whose shortest limit resets soonest. Both are set per agent in <DocLink to="agents">Agents and accounts</DocLink>.</p>
+  <p>A worker runs on a signed-in account of its agent that has room for its model, never one already at its limit. Accounts are added per agent in <DocLink to="agents">Agents and accounts</DocLink>.</p>
 
   <h2>Rules</h2>
   <p><strong>Add rule</strong> offers two kinds:</p>
