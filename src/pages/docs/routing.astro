@@ -38,6 +38,8 @@ import Systems from '../../components/docs/Systems.astro';
     <li>When every model of the job is out of quota, the worker is held for you.</li>
     <li>A named model runs where your rules allow it, and is never replaced.</li>
     <li>If you tell the session who should do a job, that wins.</li>
+    <li>When an agent renames or replaces a model, your jobs, rules and Images follow it to the new one.</li>
+    <li>A move to the next model or account skips any whose usage window for that model is already full.</li>
   </ul>
   <p>When a worker's work is wrong, the session can retry it: the same model one effort up (or once more where there is no higher effort), then the job's next model. That's at most two steps, then you decide.</p>
 

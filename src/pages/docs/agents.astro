@@ -70,8 +70,8 @@ import Systems from '../../components/docs/Systems.astro';
   <p>Claude Code and Codex report their usage limits; OpenCode doesn't. The <strong>Usage</strong> button at the foot of the sidebar shows one row per agent: the tightest limit of the account in use, such as <strong>5-hour · resets in 2h 14m</strong>, and how much is used. A full one reads <strong>At limit</strong>. The icon is marked from 80% used, and more strongly from 90%.</p>
   <p>On an agent's page, each account shows every limit it has (<strong>5-hour</strong>, <strong>Weekly</strong>, and for Claude Code <strong>Weekly · Opus</strong> and the like) with when it resets. Usage refreshes every few minutes while the page is open.</p>
 
-  <h2>At a usage limit</h2>
-  <p>Two settings decide what happens. <strong>At a usage limit</strong> is at the top of Providers; <strong>Switch accounts automatically</strong> is on each agent's page.</p>
+  <h2>At a usage limit: switch accounts or agents</h2>
+  <p>When an account runs out, Brigadier can carry the work on by itself: on another of your accounts of the same agent, on another agent, or on the same account once it resets. Two settings decide what happens. <strong>At a usage limit</strong> is at the top of Providers; <strong>Switch accounts automatically</strong> is on each agent's page.</p>
   <div class="dtable"><table>
     <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
     <tbody>
@@ -80,7 +80,8 @@ import Systems from '../../components/docs/Systems.astro';
     </tbody>
   </table></div>
   <p>Carrying on needs <strong>Wait, then carry on</strong> and a reset time from the agent. It doesn't apply to workers or to a night's work.</p>
-  <p>With switching off, the limit shows as a row in the chat with <strong>Switch to</strong> each other signed-in account of that agent, so moving on is one click you choose.</p>
+  <p>With switching off, the limit shows as a row in the chat with <strong>Switch to</strong> each other signed-in account of that agent, so moving on is one click you choose. With no other account it offers <strong>Add an account</strong>, and a chat that can't be resumed elsewhere offers <strong>Start a new conversation</strong>.</p>
+  <p>An automatic switch skips accounts and agents whose usage window for that model is already full, so it doesn't land on one that would stop at once.</p>
 
   <Callout title="Switching at a limit may breach a vendor's terms" tone="careful">
     <p>Turning on <strong>Switch accounts automatically</strong> asks first: "Switching Claude Code accounts automatically to keep working past a usage limit may breach Anthropic's terms. You turn it on at your own risk." (The agent and company are named for each.)</p>
@@ -93,6 +94,6 @@ import Systems from '../../components/docs/Systems.astro';
     mac="Everything on this page. Added accounts live under <code>~/Library/Application Support/Brigadier/accounts</code>."
     windows="Everything on this page. Added accounts live under <code>%LOCALAPPDATA%\Brigadier\accounts</code>."
     linux="Everything on this page. Added accounts live under <code>~/.local/share/Brigadier/accounts</code>, or under <code>$XDG_DATA_HOME/Brigadier/accounts</code> where that's set."
-    iphone="Settings › Providers shows each agent, its accounts and their usage, and the three limit switches. You can pick the account in use, rename, remove and add one. A sign-in opens on the computer; where it gives a code, the phone shows it."
+    iphone="Settings › Providers shows each agent, its accounts and their usage, the <strong>At a usage limit</strong> choice, and each agent's <strong>Switch accounts automatically</strong>. You can pick the account in use, rename, remove and add one. A sign-in opens on the computer; where it gives a code, the phone shows it."
   />
 </Docs>
