@@ -15,8 +15,8 @@ export default defineConfig({
   prefetch: false,
   integrations: [
     sitemap({
-      // /p (the pairing link) and the 404 are noindex.
-      filter: (page) => !['/p', '/404'].includes(new URL(page).pathname),
+      // /p (the pairing link), the 404 and the /lab prototypes are noindex.
+      filter: (page) => !['/p', '/404'].includes(new URL(page).pathname) && !new URL(page).pathname.startsWith('/lab/'),
       serialize: (item) => ({ ...item, lastmod: lastModified(sourceOf(new URL(item.url).pathname)).toISOString() }),
     }),
     {

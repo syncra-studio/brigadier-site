@@ -1,0 +1,251 @@
+---
+// A · Brigadier for iPhone: three big phones (real screenshots of the iPhone app) that fan out of one another as the
+// section scrolls in, the live session in front; then what the phone does, in a grid. Not pinned.
+import Phone from './Phone.astro';
+import Icon from '../Icon.astro';
+import { chapters, links } from '../../data/site';
+import search from '../../assets/lab/phone-search.png';
+import checkout from '../../assets/lab/phone-checkout.png';
+import prs from '../../assets/lab/phone-prs.png';
+
+const mobile = chapters.find((c) => c.id === 'mobile')!;
+const lines = (t: string) => t.split('\n');
+const icons = ['message-square-plus', 'git-pull-request', 'globe', 'bell-ring', 'scan-face', 'lock-keyhole'];
+const side = '(min-width: 960px) 300px, 74vw';
+---
+
+<section id="mobile" class="pocket" aria-labelledby="mobile-title">
+  <div class="head wrap">
+    <div>
+      <p class="eyebrow">{mobile.eyebrow}</p>
+      <h2 id="mobile-title" class="h-xl">{lines(mobile.title).map((l) => <span class="ln">{l}</span>)}</h2>
+    </div>
+    <div class="aside">
+      <p class="lede">{mobile.short}</p>
+      <p class="cta">
+        <a class="btn btn-primary" href={links.appStore}><Icon name="apple-logo" size={17} />Download on the App Store</a>
+        <span class="faint">Free · No account</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="stage">
+    <span class="glow" aria-hidden="true"></span>
+    <ul class="trio">
+      <li class="l">
+        <Phone screens={[{ src: prs, alt: 'The phone’s Pull requests page: two pull requests that need your review and three of yours on storefront.' }]} sizes={side} />
+        <p>Review and merge</p>
+      </li>
+      <li class="c">
+        <Phone screens={[{ src: search, alt: 'The storefront session Search results empty state on the phone, live: both workers started, the review finished, the branch merged, and Clear filters still working.' }]} sizes="(min-width: 960px) 360px, 80vw" />
+        <p>Follow it live</p>
+      </li>
+      <li class="r">
+        <Phone screens={[{ src: checkout, alt: 'Another live session on the phone, Checkout totals rounding: Bug hunt found the rounding bug, and Cart tests is still working.' }]} sizes={side} />
+        <p>Steer the workers</p>
+      </li>
+    </ul>
+  </div>
+
+  <ul class="feats wrap">
+    {
+      mobile.bullets.map((b, i) => (
+        <li class="reveal" style={`--i:${i % 3}`}>
+          <Icon name={icons[i]} size={20} />
+          <p>{b}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .pocket {
+    margin-top: clamp(96px, 14vw, 180px);
+    position: relative;
+  }
+  .head {
+    display: grid;
+    gap: 24px;
+    align-items: end;
+  }
+  @media (min-width: 960px) {
+    .head {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+    }
+  }
+  .head .h-xl {
+    margin-top: 12px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 22px;
+  }
+  .faint {
+    color: var(--faint);
+    font-size: 15px;
+  }
+
+  .stage {
+    position: relative;
+    margin-top: clamp(48px, 6vw, 88px);
+    perspective: 1800px;
+  }
+  .glow {
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    width: min(1100px, 120vw);
+    height: 80%;
+    translate: -50% 0;
+    background:
+      radial-gradient(40% 50% at 50% 45%, rgb(255 160 80 / 0.18), transparent 70%),
+      radial-gradient(30% 40% at 25% 60%, rgb(130 160 255 / 0.08), transparent 70%),
+      radial-gradient(30% 40% at 75% 60%, rgb(120 220 160 / 0.07), transparent 70%);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+  .trio {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(24px, 4vw, 64px);
+    transform-style: preserve-3d;
+  }
+  .trio li {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+  }
+  .trio .c {
+    width: 360px;
+    z-index: 2;
+  }
+  .trio .l,
+  .trio .r {
+    width: 300px;
+    margin-bottom: 40px;
+  }
+  .trio p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
+      :global(html:not(.paused)) .trio > li {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 50%;
+      }
+      :global(html:not(.paused)) .trio .l {
+        animation-name: fan-l;
+      }
+      :global(html:not(.paused)) .trio .r {
+        animation-name: fan-r;
+      }
+      :global(html:not(.paused)) .trio .c {
+        animation-name: rise;
+      }
+    }
+  }
+  /* The side phones start tucked behind the middle one, turned toward it, and swing out to their places. */
+  @keyframes fan-l {
+    from {
+      transform: translate3d(calc(100% + 40px), 60px, -220px) rotateY(28deg);
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes fan-r {
+    from {
+      transform: translate3d(calc(-100% - 40px), 60px, -220px) rotateY(-28deg);
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(120px) scale(0.94);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  .feats {
+    display: grid;
+    gap: 28px 40px;
+    margin-top: clamp(56px, 7vw, 96px);
+  }
+  @media (min-width: 760px) {
+    .feats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .feats {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .feats li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .feats :global(svg) {
+    margin-top: 2px;
+    color: var(--fg);
+  }
+  .feats p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  /* Phones: the three swipe sideways, the live session first. */
+  @media (max-width: 959px) {
+    .trio {
+      justify-content: flex-start;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 8px var(--pad) 24px;
+      scrollbar-width: none;
+      align-items: start;
+    }
+    .trio::-webkit-scrollbar {
+      display: none;
+    }
+    .trio li {
+      flex: none;
+      scroll-snap-align: center;
+    }
+    .trio .c,
+    .trio .l,
+    .trio .r {
+      width: min(74vw, 320px);
+      margin: 0;
+    }
+    .trio .c {
+      order: -1;
+    }
+  }
+</style>

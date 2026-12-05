@@ -1,0 +1,759 @@
+---
+// The Brigadier window, drawn live in HTML from the app's own theme (app/ui/src/theme.css), worker glyphs
+// (icons/worker-glyphs.tsx) and wording, so it stays sharp at any size and can change step by step.
+// Every part with data-at shows while the section's beat is in that list (see beats.ts). The same storefront
+// session as scene-app and the iPhone screenshots.
+//   story:  0 Home (What should we build in storefront?) · 1 it works in the open · 2 two workers · 3 merged
+//   mirror: 0 Search results empty state, merged · 1 Checkout totals rounding · 2 Pull requests
+import Mark from '../Mark.astro';
+import Icon from '../Icon.astro';
+
+interface Props {
+  mode: 'story' | 'mirror';
+  /** The beat drawn before script runs, and kept under reduced motion. */
+  initial: number;
+  class?: string;
+}
+const { mode, initial, class: cls } = Astro.props;
+const on = (at: string) => (at.split(' ').includes(String(initial)) ? '' : undefined);
+const story = mode === 'story';
+// The glyphs the iPhone app draws for these workers (same ids, same hash): Master pink, Medal green, Starred chevron yellow.
+const G = {
+  master: { c: 'oklch(0.72 0.17 350)', base: 'M2 12L14 12L14 14.5L2 14.5Z', mark: 'M1.2 5.54L7.2 0.54L8.8 2.46L2.8 7.46ZM8.8 0.54L14.8 5.54L13.2 7.46L7.2 2.46ZM8 1.5L7.2 0.54L8 -0.13L8.8 0.54ZM1.2 10.04L7.2 5.04L8.8 6.96L2.8 11.96ZM8.8 5.04L14.8 10.04L13.2 11.96L7.2 6.96ZM8 6L7.2 5.04L8 4.37L8.8 5.04Z' },
+  medal: { c: 'oklch(0.76 0.16 145)', base: 'M3 1.5H6.5L8 5.5L9.5 1.5H13L10 7.5H6Z', mark: 'M8 6.25a4.25 4.25 0 1 1 0 8.5a4.25 4.25 0 1 1 0-8.5Z' },
+  chevron: { c: 'oklch(0.8 0.15 80)', base: 'M1.12 12.44L7.12 7.44L8.88 9.56L2.88 14.56ZM8.88 7.44L14.88 12.44L13.12 14.56L7.12 9.56ZM8 8.5L7.12 7.44L8 6.71L8.88 7.44Z', mark: 'M8 1.3L9 4.12L11.99 4.2L9.62 6.03L10.47 8.9L8 7.2L5.53 8.9L6.38 6.03L4.01 4.2L7 4.12Z' },
+};
+type GK = keyof typeof G;
+const glyph = (k: GK) => `<svg class="g" viewBox="0 0 16 16" fill="${G[k].c}" aria-hidden="true"><path d="${G[k].base}" opacity=".45"/><path d="${G[k].mark}"/></svg>`;
+---
+
+<div class:list={['desk', cls]} data-mode={mode}>
+  <div class="win" role="img" aria-label={story ? 'The Brigadier window: a storefront session asks for an empty state with a Clear filters button, runs the tests in the open, starts two workers and merges their work back to its branch.' : 'The Brigadier window on your computer showing the same session, session list and pull requests as the phone beside it.'}>
+    <aside class="side">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <ul class="nav">
+        <li><Icon name="square-pen" size={14} />New chat</li>
+        <li><Icon name="blocks" size={14} />Plugins</li>
+        <li data-pick={story ? undefined : '2'} data-picked={story ? undefined : on('2')}><Icon name="git-pull-request" size={14} />Pull Requests</li>
+        <li><Icon name="sticky-note" size={14} />Notes</li>
+      </ul>
+      <p class="label">Projects</p>
+      <p class="proj"><span class="tile">ST</span>storefront</p>
+      <ul class="rows">
+        <li><span class="tx">Product page image zoom</span><span class="dot"></span></li>
+        <li data-at={story ? '1 2 3' : undefined} data-on={story ? on('1 2 3') : undefined} data-pick={story ? '1 2 3' : '0'} data-picked={on(story ? '1 2 3' : '0')}><span class="tx">Search results empty state</span><span class="spin"></span></li>
+        <li data-pick={story ? undefined : '1'} data-picked={story ? undefined : on('1')}><span class="tx">Checkout totals rounding</span>{story ? <span class="dot"></span> : <span class="spin"></span>}</li>
+      </ul>
+      <p class="label">Chats</p>
+      <ul class="rows"><li><span class="tx">Release notes for search</span><span class="dot"></span></li></ul>
+    </aside>
+
+    <div class="main">
+      <header class="bar">
+        <span class="tile" data-at={story ? undefined : '0 1'} data-on={story ? undefined : on('0 1')}>ST</span>
+        {story && <b data-at="0" data-on={on('0')}>New chat</b>}
+        <b data-at={story ? '1 2 3' : '0'} data-on={on(story ? '1 2 3' : '0')}>Search results empty state</b>
+        {!story && <b data-at="1" data-on={on('1')}>Checkout totals rounding</b>}
+        {!story && <b data-at="2" data-on={on('2')}>Pull requests</b>}
+        <span class="spin" data-at={story ? '1 2 3' : '0 1'} data-on={on(story ? '1 2 3' : '0 1')}></span>
+      </header>
+
+      {story && (
+        <div class="home" data-at="0" data-on={on('0')}>
+          <Mark size={40} class="home-mark" />
+          <p>What should we build in <u>storefront</u>?</p>
+        </div>
+      )}
+
+      <div class="thread">
+        {story ? (
+          <>
+            <p class="you" data-at="1 2 3" data-on={on('1 2 3')}>When a search finds nothing, show an empty state with a Clear filters button.<small>9:38 AM</small></p>
+            <p class="row" data-at="1 2 3" data-on={on('1 2 3')}><Icon name="file-search" size={14} />Read SearchResults.tsx, searched for “No results”</p>
+            <div class="card shell" data-at="1" data-on={on('1')}>
+              <p class="cap">Shell</p>
+              <p class="mono cmd"><span>$</span> pnpm test search</p>
+              <p class="mono out">Test Files  1 passed (1)<br />Tests  12 passed (12)</p>
+              <p class="ok"><Icon name="check" size={12} />Success</p>
+            </div>
+            <p class="row" data-at="2 3" data-on={on('2 3')}><Icon name="square-terminal" size={14} />Ran pnpm test search</p>
+            <p class="live" data-at="1" data-on={on('1')}>Thinking</p>
+            <p class="row team" data-at="2 3" data-on={on('2 3')}><Fragment set:html={glyph('master') + glyph('medal')} />Empty state UI and Clear filters started working</p>
+            <p class="say" data-at="2 3" data-on={on('2 3')}>Both workers are on it. I’ll merge each branch as it reports back, then run the whole suite.</p>
+            <p class="row team" data-at="3" data-on={on('3')}><Fragment set:html={glyph('chevron')} />Adversarial review of Empty state UI finished</p>
+            <div class="card shell" data-at="3" data-on={on('3')}>
+              <p class="cap">Shell</p>
+              <p class="mono cmd"><span>$</span> git merge --no-edit brigadier/empty-state-ui</p>
+              <p class="mono out">Fast-forward<br />2 files changed, 16 insertions(+)</p>
+              <p class="ok"><Icon name="check" size={12} />Success</p>
+            </div>
+            <p class="say" data-at="3" data-on={on('3')}>Merged. Waiting on Clear filters.</p>
+          </>
+        ) : (
+          <>
+            <p class="you" data-at="0" data-on={on('0')}>When a search finds nothing, show an empty state with a Clear filters button.<small>9:38 AM</small></p>
+            <p class="row team" data-at="0" data-on={on('0')}><Fragment set:html={glyph('master') + glyph('medal')} />Empty state UI and Clear filters started working</p>
+            <p class="say" data-at="0" data-on={on('0')}>Both workers are on it. I’ll merge each branch as it reports back, then run the whole suite.</p>
+            <p class="row team" data-at="0" data-on={on('0')}><Fragment set:html={glyph('chevron')} />Adversarial review of Empty state UI finished</p>
+            <p class="row" data-at="0" data-on={on('0')}><Icon name="square-terminal" size={14} />Ran git merge --no-edit brigadier/empty-state-ui</p>
+            <p class="say" data-at="0" data-on={on('0')}>Merged. Waiting on Clear filters.</p>
+
+            <p class="you" data-at="1" data-on={on('1')}>Some cart totals are a cent off. Find why and fix it, with tests.<small>9:32 AM</small></p>
+            <p class="row team" data-at="1" data-on={on('1')}><Fragment set:html={glyph('master') + glyph('medal')} />Bug hunt and Cart tests started working</p>
+            <p class="row team" data-at="1" data-on={on('1')}><Fragment set:html={glyph('master')} />Bug hunt finished</p>
+            <p class="say" data-at="1" data-on={on('1')}>Found it: each line was rounded after the discount. Fixed in totals.ts, and the tests are on their way.</p>
+
+            <div class="prs" data-at="2" data-on={on('2')}>
+              <p class="tabs"><b>Open</b><span>Closed</span></p>
+              <p class="label">Needs your review</p>
+              <ul>
+                <li><Icon name="git-pull-request" size={14} /><b>Free shipping over £100</b><span>storefront #44 · maya</span></li>
+                <li><Icon name="git-pull-request" size={14} /><b>Faster product image loading</b><span>storefront #42 · theo</span></li>
+              </ul>
+              <p class="label">Yours</p>
+              <ul>
+                <li><Icon name="git-pull-request" size={14} /><b>Empty search results</b><span>storefront #41 · ada</span></li>
+                <li><Icon name="git-pull-request" size={14} /><b>Round the cart totals</b><span>storefront #43 · ada</span></li>
+                <li><Icon name="git-pull-request" size={14} /><b>Address autocomplete</b><span>storefront #40 · ada</span></li>
+              </ul>
+            </div>
+          </>
+        )}
+      </div>
+
+      <div class="foot" data-at={story ? '0 1 2 3' : '0 1'} data-on={on(story ? '0 1 2 3' : '0 1')}>
+        {story ? (
+          <>
+            <p class="wbar" data-at="2" data-on={on('2')}><Fragment set:html={glyph('medal')} />Clear filters<span>· Working</span><em>9s</em></p>
+            <p class="wbar" data-at="3" data-on={on('3')}><Fragment set:html={glyph('medal')} />Clear filters<span>· Working</span><em>22s</em></p>
+          </>
+        ) : (
+          <>
+            <p class="wbar" data-at="0" data-on={on('0')}><Fragment set:html={glyph('medal')} />Clear filters<span>· Working</span><em>22s</em></p>
+            <p class="wbar" data-at="1" data-on={on('1')}><Fragment set:html={glyph('medal')} />Cart tests<span>· Working</span><em>47s</em></p>
+          </>
+        )}
+        <div class="composer">
+          {story && (
+            <div class="draft" data-at="0" data-on={on('0')}>
+              <p class="typed"><span data-type="When a search finds nothing, show an empty state with a Clear filters button.">When a search finds nothing, show an empty state with a Clear filters button.</span><i class="caret"></i></p>
+              <p class="pills"><span><span class="tile sm">ST</span>storefront</span><span><Icon name="git-branch" size={12} />New worktree</span><span>from main</span><b class="send"><Icon name="arrow-up" size={13} /></b></p>
+            </div>
+          )}
+          <div class="ready" data-at={story ? '1 2 3' : '0 1'} data-on={on(story ? '1 2 3' : '0 1')}>
+            <p class="ph">Do anything</p>
+            <p class="pills"><Icon name="plus" size={13} /><span class="full"><Icon name="circle-alert" size={12} />Full access</span><i></i><span><Icon name="moon" size={12} />Overnight</span><b class="stop"><i></i></b></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="rail" data-at={story ? '2 3' : '0 1'} data-on={on(story ? '2 3' : '0 1')}>
+      <div class="sum">
+        <p class="cap">Changes</p>
+        <p class="branch" data-at={story ? '2 3' : '0'} data-on={on(story ? '2 3' : '0')}><Icon name="git-branch" size={12} /><span class="tx">storefront · brigadier/search-empty-state</span></p>
+        {!story && <p class="branch" data-at="1" data-on={on('1')}><Icon name="git-branch" size={12} /><span class="tx">storefront · brigadier/checkout-rounding</span></p>}
+        <p class="files" data-at={story ? '3' : '0'} data-on={on(story ? '3' : '0')}><span>2 files</span><span class="add">+16</span><span class="del">−0</span></p>
+        {!story && <p class="files" data-at="1" data-on={on('1')}><span>1 file</span><span class="add">+3</span><span class="del">−2</span></p>}
+        <p class="pr" data-at={story ? '3' : '0'} data-on={on(story ? '3' : '0')}>Create PR</p>
+      </div>
+      <div class="sum">
+        <p class="cap">Workers</p>
+        {story ? (
+          <ul class="ws">
+            <li><Fragment set:html={glyph('master')} />Empty state UI<span data-at="2" data-on={on('2')}>Working</span><span class="done" data-at="3" data-on={on('3')}>Merged</span></li>
+            <li><Fragment set:html={glyph('medal')} />Clear filters<span>Working</span></li>
+            <li data-at="3" data-on={on('3')}><Fragment set:html={glyph('chevron')} />Adversarial review<span class="done">Done</span></li>
+          </ul>
+        ) : (
+          <>
+            <ul class="ws" data-at="0" data-on={on('0')}>
+              <li><Fragment set:html={glyph('master')} />Empty state UI<span class="done">Merged</span></li>
+              <li><Fragment set:html={glyph('medal')} />Clear filters<span>Working</span></li>
+              <li><Fragment set:html={glyph('chevron')} />Adversarial review<span class="done">Done</span></li>
+            </ul>
+            <ul class="ws" data-at="1" data-on={on('1')}>
+              <li><Fragment set:html={glyph('master')} />Bug hunt<span class="done">Done</span></li>
+              <li><Fragment set:html={glyph('medal')} />Cart tests<span>Working</span></li>
+            </ul>
+          </>
+        )}
+      </div>
+    </aside>
+  </div>
+</div>
+
+<style>
+  .desk {
+    container-type: inline-size;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+  .win {
+    /* Sized by its own width so every line keeps the app's proportions; never under 11px. */
+    --bg: #181818;
+    --card: #262626;
+    --fg: #dfdfdf;
+    --mut: color-mix(in srgb, #dfdfdf 65%, transparent);
+    --line: rgb(255 255 255 / 8.4%);
+    --ok: oklch(0.765 0.15 155);
+    --warn: #e25507;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    font-size: clamp(11px, calc(100cqw / 68), 15px);
+    line-height: 1.45;
+    color: var(--fg);
+    display: grid;
+    grid-template-columns: 13.5em 1fr auto;
+    grid-template-rows: minmax(0, 1fr);
+    height: 40em;
+    border-radius: 1em;
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      0 0 0 1px rgb(0 0 0 / 0.8),
+      0 2.5em 6em -1em rgb(0 0 0 / 0.8);
+    text-align: left;
+    letter-spacing: 0;
+  }
+  .win :global(svg) {
+    flex: none;
+  }
+  /* Hidden until its beat. Entering parts fade and rise; leaving ones just go. */
+  .win [data-at]:not([data-on]) {
+    display: none !important;
+  }
+  .win [data-at][data-on] {
+    transition:
+      opacity 0.45s var(--ease-out),
+      translate 0.45s var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      translate: 0 0.6em;
+    }
+  }
+  .side {
+    border-right: 1px solid var(--line);
+    padding: 0.9em 0.6em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15em;
+    min-width: 0;
+  }
+  .lights {
+    display: flex;
+    gap: 0.5em;
+    padding: 0 0.4em 0.9em;
+  }
+  .lights i {
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 50%;
+    background: #4a4a4a;
+  }
+  .nav li,
+  .rows li,
+  .proj {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.36em 0.55em;
+    border-radius: 0.5em;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .nav :global(svg) {
+    width: 1.05em;
+    height: 1.05em;
+    color: var(--mut);
+  }
+  .label {
+    color: var(--mut);
+    font-size: 0.86em;
+    padding: 1.1em 0.65em 0.3em;
+  }
+  .tile {
+    display: inline-grid;
+    place-items: center;
+    width: 1.35em;
+    height: 1.35em;
+    border-radius: 0.3em;
+    background: #ff8cd9;
+    color: #2b0b20;
+    font-size: 0.72em;
+    font-weight: 600;
+    flex: none;
+  }
+  .proj .tile {
+    font-size: 0.8em;
+  }
+  .rows li {
+    padding-left: 1.9em;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .tx {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .side [data-picked] {
+    background: rgb(255 255 255 / 7.8%);
+    color: #fff;
+  }
+  .dot {
+    width: 0.4em;
+    height: 0.4em;
+    border-radius: 50%;
+    background: #91c1fa;
+    flex: none;
+  }
+  .spin {
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 50%;
+    border: 1.5px solid rgb(255 255 255 / 0.22);
+    border-top-color: rgb(255 255 255 / 0.8);
+    flex: none;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    height: 3.2em;
+    padding: 0 1.4em;
+    flex: none;
+  }
+  .bar b {
+    font-weight: 500;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .home {
+    position: absolute;
+    inset: 3.2em 0 9em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1em;
+    text-align: center;
+  }
+  .home :global(.home-mark) {
+    width: 3.4em;
+    height: 3.4em;
+    opacity: 0.6;
+  }
+  .home p {
+    font-size: 1.9em;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .home u {
+    text-decoration: none;
+    border-bottom: 1px dashed rgb(255 255 255 / 0.35);
+  }
+  .thread {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.8em;
+    padding: 0.4em 2.2em 1em;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 2.4em);
+  }
+  /* Older rows scroll off the top; none ever squeezes. */
+  .thread > * {
+    flex-shrink: 0;
+  }
+  .you {
+    align-self: flex-end;
+    max-width: 78%;
+    padding: 0.65em 0.95em;
+    border-radius: 1.2em;
+    background: #2f2f2f;
+    color: #fff;
+    position: relative;
+    margin-bottom: 0.9em;
+  }
+  .you small {
+    position: absolute;
+    right: 0.3em;
+    bottom: -1.55em;
+    font-size: 0.78em;
+    color: var(--mut);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--mut);
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row :global(svg) {
+    width: 1.05em;
+    height: 1.05em;
+  }
+  .row :global(.g) {
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .say {
+    color: var(--fg);
+  }
+  .live {
+    color: transparent;
+    background: linear-gradient(90deg, rgb(223 223 223 / 0.38) 30%, rgb(223 223 223 / 0.85) 50%, rgb(223 223 223 / 0.38) 70%) 0 0 / 200% 100%;
+    background-clip: text;
+    animation: shimmer 1.6s linear infinite;
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  .card {
+    border-radius: 0.9em;
+    background: color-mix(in oklab, #dfdfdf 4%, #181818);
+    box-shadow: inset 0 0 0 1px var(--line);
+    padding: 0.8em 1em;
+    display: grid;
+    gap: 0.35em;
+  }
+  .cap {
+    color: var(--mut);
+    font-size: 0.86em;
+  }
+  .mono {
+    font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
+  }
+  .cmd {
+    color: #fff;
+    font-size: 0.95em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cmd span {
+    color: var(--mut);
+  }
+  .out {
+    color: var(--mut);
+    font-size: 0.86em;
+  }
+  .ok {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    color: var(--mut);
+    font-size: 0.8em;
+  }
+  .ok :global(svg) {
+    color: var(--ok);
+  }
+
+  .foot {
+    padding: 0 1.4em 1.2em;
+    flex: none;
+  }
+  .wbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0 1.1em -0.6em;
+    padding: 0.55em 1em 1.15em;
+    border-radius: 1em 1em 0 0;
+    background: #1f1f1f;
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: #fff;
+  }
+  .wbar :global(.g) {
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .wbar span {
+    color: var(--mut);
+  }
+  .wbar em {
+    margin-left: auto;
+    font-style: normal;
+    color: var(--mut);
+    font-variant-numeric: tabular-nums;
+  }
+  .composer {
+    position: relative;
+    border-radius: 1.3em;
+    background: #262626;
+    box-shadow: inset 0 0 0 1px var(--line);
+    padding: 0.9em 1.1em 0.75em;
+  }
+  .typed {
+    color: #fff;
+    min-height: 2.9em;
+  }
+  .caret {
+    display: inline-block;
+    width: 1.5px;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: -0.18em;
+    background: #fff;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .ph {
+    color: #676767;
+    min-height: 1.45em;
+  }
+  .pills {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    margin-top: 0.75em;
+    color: var(--mut);
+    font-size: 0.92em;
+    white-space: nowrap;
+  }
+  .pills > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  .draft .pills > span {
+    color: var(--fg);
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 5.2%);
+  }
+  .tile.sm {
+    width: 1.2em;
+    height: 1.2em;
+    font-size: 0.66em;
+  }
+  .pills .full {
+    color: #ff8a3d;
+  }
+  .pills > i {
+    width: 1px;
+    height: 1em;
+    background: var(--line);
+  }
+  .send,
+  .stop {
+    margin-left: auto;
+    width: 2em;
+    height: 2em;
+    border-radius: 50%;
+    background: #fff;
+    color: #0d0d0d;
+    display: grid;
+    place-items: center;
+  }
+  .stop i {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 0.12em;
+    background: #0d0d0d;
+  }
+
+  .rail {
+    width: 16em;
+    border-left: 1px solid var(--line);
+    padding: 3.2em 0.9em 1em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+  }
+  .sum {
+    border-radius: 0.9em;
+    background: #262626;
+    box-shadow: inset 0 0 0 1px var(--line);
+    padding: 0.8em 0.95em;
+    display: grid;
+    gap: 0.45em;
+  }
+  .branch {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.92em;
+  }
+  .files {
+    display: flex;
+    gap: 0.6em;
+    color: var(--mut);
+    font-size: 0.9em;
+  }
+  .add {
+    color: var(--ok);
+  }
+  .del {
+    color: #ff6764;
+  }
+  .pr {
+    justify-self: start;
+    margin-top: 0.2em;
+    padding: 0.3em 0.85em;
+    border-radius: 999px;
+    background: #fff;
+    color: #0d0d0d;
+    font-weight: 500;
+    font-size: 0.88em;
+  }
+  .ws {
+    display: grid;
+    gap: 0.45em;
+  }
+  .ws li {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 0.92em;
+    white-space: nowrap;
+  }
+  .ws :global(.g) {
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .ws span {
+    margin-left: auto;
+    color: var(--mut);
+    font-size: 0.92em;
+  }
+  .ws .done {
+    color: var(--ok);
+  }
+
+  .prs {
+    align-self: stretch;
+    margin-bottom: auto;
+    padding-top: 0.6em;
+  }
+  .prs .tabs {
+    display: inline-flex;
+    gap: 0.3em;
+    padding: 0.2em;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 5.2%);
+  }
+  .prs .tabs > * {
+    padding: 0.3em 1.1em;
+    border-radius: 999px;
+    font-weight: 400;
+    color: var(--mut);
+  }
+  .prs .tabs b {
+    background: rgb(255 255 255 / 8%);
+    color: #fff;
+  }
+  .prs .label {
+    padding-left: 0.2em;
+  }
+  .prs ul {
+    border-radius: 0.9em;
+    background: #222;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .prs li {
+    display: grid;
+    grid-template-columns: 1.6em 1fr;
+    column-gap: 0.4em;
+    padding: 0.6em 1em;
+  }
+  .prs li + li {
+    border-top: 1px solid var(--line);
+  }
+  .prs li :global(svg) {
+    grid-row: span 2;
+    align-self: center;
+    color: var(--ok);
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .prs li b {
+    font-weight: 500;
+    color: #fff;
+  }
+  .prs li span {
+    color: var(--mut);
+    font-size: 0.9em;
+  }
+  .thread:has(.prs[data-on]) {
+    justify-content: flex-start;
+  }
+
+  /* Narrow: the rail goes first, then the sidebar; the thread keeps a readable size. */
+  @container (max-width: 820px) {
+    .win {
+      grid-template-columns: 13.5em 1fr;
+    }
+    .rail {
+      display: none !important;
+    }
+  }
+  @container (max-width: 560px) {
+    .win {
+      grid-template-columns: 1fr;
+      font-size: 12px;
+      height: 36em;
+    }
+    .side {
+      display: none;
+    }
+    .thread {
+      padding-inline: 1.2em;
+    }
+    .foot {
+      padding-inline: 0.8em;
+    }
+    .home p {
+      font-size: 1.5em;
+      padding-inline: 1em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spin,
+    .live,
+    .caret {
+      animation: none;
+    }
+    .win [data-at][data-on] {
+      transition: none;
+    }
+  }
+  :global(html.paused) .spin,
+  :global(html.paused) .live,
+  :global(html.paused) .caret {
+    animation: none;
+  }
+</style>

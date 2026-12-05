@@ -1,0 +1,126 @@
+---
+// An iPhone drawn in CSS around real screenshots of the iPhone app (simulator, text size accessibility-extra-large),
+// so the screen stays sharp at any size. Several screens stack; the one whose data-at holds the section's beat shows.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  screens: { src: ImageMetadata; alt: string; at?: string }[];
+  sizes: string;
+  class?: string;
+  eager?: boolean;
+}
+const { screens, sizes, class: cls, eager = false } = Astro.props;
+// webp at q90: text edges stay clean; 1206 is the screenshot's own width.
+const imgs = await Promise.all(screens.map((s) => getImage({ src: s.src, widths: [420, 640, 860, 1206], format: 'webp', quality: 90 })));
+---
+
+<div class:list={['phone', cls]}>
+  <div class="glass">
+    {
+      imgs.map((img, i) => (
+        <img
+          class="screen"
+          src={img.src}
+          srcset={img.srcSet.attribute}
+          sizes={sizes}
+          width="1206"
+          height="2622"
+          alt={screens[i].alt}
+          data-at={screens[i].at}
+          data-on={screens[i].at === undefined || screens[i].at!.split(' ').includes('0') ? '' : undefined}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      ))
+    }
+    <span class="island" aria-hidden="true"></span>
+  </div>
+</div>
+
+<style>
+  .phone {
+    --w: 100%;
+    position: relative;
+    width: var(--w);
+    aspect-ratio: 1206 / 2622;
+    padding: 3.1%;
+    border-radius: 15.5% / 7.2%;
+    /* Titanium: a light rim, a dark band, the glass. */
+    background:
+      linear-gradient(145deg, #6d6a66 0%, #2b2a29 22%, #1a1a1a 50%, #2e2d2b 78%, #77736d 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.18),
+      inset 0 0 0 2.5px #0d0d0d,
+      0 40px 80px -20px rgb(0 0 0 / 0.75),
+      0 0 0 1px rgb(0 0 0 / 0.6);
+  }
+  /* The side buttons. */
+  .phone::before,
+  .phone::after {
+    content: '';
+    position: absolute;
+    width: 1.1%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #2a2927, #6b6762);
+  }
+  .phone::before {
+    left: -0.9%;
+    top: 17%;
+    height: 11%;
+  }
+  .phone::after {
+    right: -0.9%;
+    top: 24%;
+    height: 15%;
+    background: linear-gradient(90deg, #6b6762, #2a2927);
+  }
+  .glass {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 13% / 6%;
+    overflow: hidden;
+    background: #181818;
+    box-shadow: 0 0 0 2px #050505;
+    isolation: isolate;
+  }
+  .screen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out), scale 0.6s var(--ease-out);
+    scale: 1.02;
+  }
+  .screen[data-on] {
+    opacity: 1;
+    scale: 1;
+  }
+  .island {
+    position: absolute;
+    top: 1.6%;
+    left: 50%;
+    width: 30%;
+    height: 3.4%;
+    translate: -50% 0;
+    border-radius: 999px;
+    background: #000;
+    z-index: 2;
+  }
+  /* A soft sheen over the glass. */
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.07) 0%, rgb(255 255 255 / 0) 34%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .screen {
+      transition: none;
+    }
+  }
+</style>
