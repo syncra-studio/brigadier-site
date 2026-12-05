@@ -4,6 +4,11 @@ import { execFileSync } from 'node:child_process';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 
+// Cloudflare builds from a shallow clone, where every file's last commit is the one commit there: fetch the history once.
+try {
+  if (git('rev-parse', '--is-shallow-repository') === 'true') git('fetch', '--unshallow', '--quiet');
+} catch {}
+
 /** @param {string[]} files paths from the site's root */
 export function lastModified(files) {
   try {
