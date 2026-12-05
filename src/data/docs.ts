@@ -2,7 +2,8 @@
 // search index. A page shows only once its file exists under src/pages/docs, so the map can list
 // pages before they're written without a dead link.
 
-export type DocPage = { slug: string; title: string; lead: string };
+/** `seo`: the page's search title and description, where they should differ from its title and lead. */
+export type DocPage = { slug: string; title: string; lead: string; seo?: { title: string; description: string } };
 export type DocGroup = { title: string; pages: DocPage[] };
 
 const TREE: DocGroup[] = [
@@ -10,8 +11,8 @@ const TREE: DocGroup[] = [
     title: 'Start here',
     pages: [
       { slug: '', title: 'Brigadier in one minute', lead: 'What Brigadier is, what it does for you, and what it is not.' },
-      { slug: 'install', title: 'Install', lead: 'Download Brigadier for Mac, Windows or Linux, check the file, update and uninstall.' },
-      { slug: 'get-started', title: 'Get started', lead: 'Setup, your first project and your first session, step by step.' },
+      { slug: 'install', title: 'Install', lead: 'Download Brigadier for Mac, Windows or Linux, check the file, update and uninstall.', seo: { title: "Install Brigadier on Mac, Windows or Linux · Brigadier Docs", description: "Download Brigadier for macOS, Windows or Linux (AppImage, .deb, .rpm), check the file's signature, and update or uninstall it." } },
+      { slug: 'get-started', title: 'Get started', lead: 'Setup, your first project and your first session, step by step.', seo: { title: "Get started with Brigadier: your first agent session · Brigadier Docs", description: "Set up Brigadier in four short screens, add a project, and run your first coding agent session, step by step, until its change is in your branch." } },
       { slug: 'features', title: 'Every feature, per system', lead: 'One table of everything Brigadier does, on Mac, Windows, Linux and your phone.' },
     ],
   },
@@ -19,8 +20,8 @@ const TREE: DocGroup[] = [
     title: 'How Brigadier works',
     pages: [
       { slug: 'sessions', title: 'Sessions', lead: 'Where a session works, how to find the one that needs you, and how to keep the list tidy.' },
-      { slug: 'workers', title: 'Workers', lead: 'How a session hands parts of a job to workers, and how their work comes back.' },
-      { slug: 'never-ending', title: 'Sessions that keep going', lead: 'Quitting, updating, a full context or a usage limit doesn’t end a session.' },
+      { slug: 'workers', title: 'Workers', lead: 'How a session hands parts of a job to workers, and how their work comes back.', seo: { title: "Parallel coding agents: workers that split the job · Brigadier Docs", description: "How a Brigadier session splits a job across parallel worker agents, each in its own worktree, and how their reviewed commits come back to your branch." } },
+      { slug: 'never-ending', title: 'Sessions that keep going', lead: 'Quitting, updating, a full context or a usage limit doesn’t end a session.', seo: { title: "Coding agent sessions that never end · Brigadier Docs", description: "Quitting, updates, a full context or a usage limit don't end a Brigadier session: it compacts, starts fresh from a hand-off note and carries on." } },
       { slug: 'permissions', title: 'Permissions and questions', lead: 'How much an agent may do on its own, and how it asks you.' },
     ],
   },
@@ -28,14 +29,14 @@ const TREE: DocGroup[] = [
     title: 'Chat',
     pages: [
       { slug: 'composer', title: 'The message box', lead: 'Attach, mention, queue, steer and run commands from where you type.' },
-      { slug: 'voice', title: 'Voice', lead: 'Dictate a message; your computer turns speech into text, offline.' },
+      { slug: 'voice', title: 'Voice', lead: 'Dictate a message; your computer turns speech into text, offline.', seo: { title: "Dictate to your coding agent, offline · Brigadier Docs", description: "Talk instead of typing: Brigadier's mic turns speech into text on your own computer with an offline voice model, from the desktop or your iPhone." } },
       { slug: 'fork-rewind', title: 'Fork, rewind and switch', lead: 'Branch a chat, go back to an earlier message, or move it to another agent.' },
     ],
   },
   {
     title: 'Agents and routing',
     pages: [
-      { slug: 'agents', title: 'Agents and accounts', lead: 'The coding CLIs Brigadier runs, your accounts on them, and their usage.' },
+      { slug: 'agents', title: 'Agents and accounts', lead: 'The coding CLIs Brigadier runs, your accounts on them, and their usage.', seo: { title: "Claude Code, Codex and OpenCode accounts · Brigadier Docs", description: "Set up the coding CLIs Brigadier runs, add several accounts per agent, watch their usage, and switch accounts or agents automatically at a limit." } },
       { slug: 'routing', title: 'Routing and models', lead: 'Which agent, model and effort each kind of work gets.' },
     ],
   },
@@ -50,12 +51,12 @@ const TREE: DocGroup[] = [
   {
     title: 'Workspace',
     pages: [
-      { slug: 'browser', title: 'Browser', lead: 'The built-in browser your agents drive, and bringing in your own browser’s data.' },
+      { slug: 'browser', title: 'Browser', lead: 'The built-in browser your agents drive, and bringing in your own browser’s data.', seo: { title: "Browser for coding agents: let agents test your web app · Brigadier", description: "A built-in browser your coding agents drive to test your web app, signed in with profiles imported from Chrome, Safari, Arc or Edge, while you watch." } },
       { slug: 'terminal', title: 'Terminal and files', lead: 'Terminal tabs your agents can read, and the session’s files.' },
       { slug: 'notes', title: 'Notes', lead: 'Markdown notes per project that your agents read.' },
       { slug: 'mockups', title: 'Mockups', lead: 'See a few versions of a screen as live pages before anything is built.' },
-      { slug: 'computer-use', title: 'Computer use', lead: 'Agents that use the apps on your Mac without taking your mouse.' },
-      { slug: 'simulators', title: 'Simulators', lead: 'Agents that boot, drive and check iOS Simulators and Android emulators while you watch.' },
+      { slug: 'computer-use', title: 'Computer use', lead: 'Agents that use the apps on your Mac or Windows PC without taking your mouse.', seo: { title: "Computer use for coding agents on Mac and Windows · Brigadier Docs", description: "Let coding agents open, read, click and type in the apps on your Mac or Windows PC in the background, while your own pointer and focus stay yours." } },
+      { slug: 'simulators', title: 'Simulators', lead: 'Agents that boot, drive and check iOS Simulators and Android emulators while you watch.', seo: { title: "iOS Simulator and Android emulator for coding agents · Brigadier", description: "Let coding agents boot, tap through and check your app on iOS Simulators and Android emulators, with a live view you can take over at any time." } },
       { slug: 'plugins', title: 'Plugins', lead: 'Skills and MCP servers, installed once for every agent.' },
     ],
   },
@@ -63,7 +64,7 @@ const TREE: DocGroup[] = [
   {
     title: 'Mobile',
     pages: [
-      { slug: 'mobile', title: 'Mobile', lead: 'Your sessions in your pocket: pair a phone, then chat, answer and review from it.' },
+      { slug: 'mobile', title: 'Mobile', lead: 'Your sessions in your pocket: pair a phone, then chat, answer and review from it.', seo: { title: "Coding agents on your iPhone: the Brigadier app · Brigadier Docs", description: "Pair your iPhone with Brigadier to chat with your coding agents, answer their questions, review changes and merge pull requests from anywhere." } },
       { slug: 'connections', title: 'Connections and relay', lead: 'How the phone reaches your computer, and what the relay can see.' },
       { slug: 'notifications', title: 'Notifications', lead: 'When Brigadier tells you a session needs you or is done.' },
     ],

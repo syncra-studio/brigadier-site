@@ -47,7 +47,8 @@ const body = (await Astro.slots.render('default')).replace(/<h2([^>]*)>([\s\S]*?
   toc.push({ id, text: strip(inner) });
   return `<h2${attrs}>${inner}</h2>`;
 });
-const title = slug ? `${page.title} · Brigadier Docs` : 'Brigadier Docs';
+const title = slug ? (page.seo?.title ?? `${page.title} · Brigadier Docs`) : 'Brigadier Docs';
+const description = page.seo?.description ?? page.lead;
 
 const url = new URL(path, site.url).href;
 // The page's first shot, else the site's card.
@@ -66,7 +67,7 @@ const jsonLd = [
     '@type': 'TechArticle',
     '@id': `${url}#article`,
     headline: page.title,
-    description: page.lead,
+    description,
     url,
     mainEntityOfPage: url,
     image,
@@ -88,7 +89,7 @@ const quick = ['get-started', 'install']
 const groups = docGroups.map((g) => ({ title: g.title, url: docHref(g.pages[0].slug), pageTitle: g.pages[0].title }));
 ---
 
-<Base title={title} description={page.lead} path={path} jsonLd={jsonLd} markdown={`${path}.md`}>
+<Base title={title} description={description} path={path} jsonLd={jsonLd} markdown={`${path}.md`}>
   <a class="skip" href="#doc">Skip to the page</a>
   <header class="dtop">
     <div class="dbar glass-bar">
