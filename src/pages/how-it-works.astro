@@ -173,18 +173,18 @@ const toc = [
     <h2>One plugin library</h2>
     <p class="stat">Set up once. Every agent uses it.</p>
     <h3>What you see</h3>
-    <p>One library of skills and MCP servers, with their secrets in your system keychain. Add a server once and every agent in Brigadier can use it.</p>
+    <p>One library of skills, MCP servers and plugins in Settings › Plugins, with their secrets in your system keychain. Add one once and every agent in Brigadier can use it, with nothing to set per agent.</p>
     <Flow
-      label="Plugins: one library of skills and MCP servers, a kit per session, translated into each agent's own config, with tools loaded on demand."
+      label="Plugins: one library of skills, MCP servers and plugins; the brigadier relay; each agent reaches the library through it and calls a server when it needs one."
       steps={[
-        ['Library', 'Skills and MCP servers; secrets in the keychain'],
-        ['Session kit', 'What this session uses'],
-        ['Each agent’s config', 'Written in that agent’s own format'],
-        ['On demand', 'Tools load when the agent needs them'],
+        ['Library', 'Skills, MCP servers and plugins; secrets in the keychain'],
+        ['brigadier relay', 'One way in to the whole library'],
+        ['Each agent', 'Reaches every server, skill and plugin through the relay'],
+        ['On demand', 'Calls a server when it needs one'],
       ]}
     />
     <h3>What happens underneath</h3>
-    <p>Each session gets a kit from the library, translated into the agent’s own configuration, whichever agent it is. If the agent has its own copy of the same plugin, that copy is switched off, and tools load on demand through the agent’s own loader.</p>
+    <p>On Claude and Codex, every server, skill and plugin in the library is reached through the <code>brigadier</code> relay. The agent connects to one relay instead of to each server, so a server you add is there for every chat on every agent, and its secrets stay in your keychain. OpenCode gets the session’s kit written into its own configuration.</p>
     <h3>How others do it</h3>
     <ul>
       <li>Claude Code has skills and tool search (<a href="https://code.claude.com/docs/en/skills">skills</a>, <a href="https://code.claude.com/docs/en/mcp">MCP</a>), for Claude only.</li>
@@ -253,6 +253,14 @@ const toc = [
       <dt>When, runs</dt><dd>December 1–2. Three runs each, on a small project and on one with 30k changed files; the 8 s is the large one.</dd>
       <dt>Against</dt><dd>Brigadier before the fix.</dd>
       <dt>Caveats</dt><dd>On the owner’s Windows PC.</dd>
+    </dl>
+
+    <h3>Plugins through the relay</h3>
+    <dl>
+      <dt>Number</dt><dd>Through the <code>brigadier</code> relay, agents reached the right server’s tool in all 24 server tasks on Claude and all 24 on Codex, the same as with each agent’s own loading.</dd>
+      <dt>When, runs</dt><dd>December 4. 36 runs per agent each way, 144 in all.</dd>
+      <dt>Against</dt><dd>Each agent loading the same servers itself.</dd>
+      <dt>Caveats</dt><dd>The raw logs were deleted. Some tasks couldn’t tell the two ways apart, because one connector goes through Brigadier either way; on the tasks that could, both ways got 12 of 12.</dd>
     </dl>
 
     <h3>A reviewer from another company</h3>
