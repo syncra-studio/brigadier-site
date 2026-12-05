@@ -44,7 +44,7 @@ const pages: Page[] = [
   },
   {
     title: 'Configuration',
-    line: 'Choose how Brigadier works on your tasks. A project you haven’t trusted still starts on Ask.',
+    line: 'Choose how Brigadier works on your tasks. A project marked untrusted still starts on Ask.',
     more: ['permissions', 'Permissions and questions'],
     rows: [
       ['Default permission level', 'Choose how much new sessions may do without asking: <strong>Ask</strong> (asks before edits and commands), <strong>Auto</strong> (works on its own, asks before risky actions) or <strong>Full access</strong> (unrestricted access to the internet and all your files; confirmed first).', 'Auto'],
@@ -166,7 +166,7 @@ const project: Row[] = [
   ['Repositories', 'For a folder that holds several repositories: the repositories in it. A session works on its own copies of the ones it needs.', '—'],
   ['GitHub account', 'For a GitHub project: the account its pull requests and sessions use. Each of your <code>gh</code> logins says whether it can see the repository. Pushes over SSH use your SSH key.', '—'],
   ['Browser profile', 'Its sessions’ browser tabs open signed in as this profile; a tab can still switch.', 'The default profile'],
-  ['Trust this folder', 'Agents work here, asking only as your permission level says; off, every session here asks first.', 'Asked the first time'],
+  ['Trust this folder', 'Agents work here, asking only as your permission level says; off, every session here asks first.', 'On'],
   ['Branch prefix', 'Starts each new session’s branch name; leave it empty for none.', 'Settings › Configuration’s, <code>brigadier/</code> unless you change it'],
   ['Secret files', 'Git-ignored files, such as <code>.env.local</code>, copied into every new session’s worktree and never shown.', 'None'],
   ['Setup script', 'Runs in each new worktree before its first turn, only while the folder is trusted; saved when you click away.', 'None'],

@@ -36,13 +36,8 @@ import Systems from '../../components/docs/Systems.astro';
     <p>Picking <strong>Full access</strong> asks <strong>Turn on Full access?</strong>: "Agents can use all of these without asking." It lists <strong>Files</strong>, <strong>Commands</strong> and <strong>Internet</strong>. Choose <strong>Turn on Full access</strong> only for work you'd let run unwatched.</p>
   </Callout>
 
-  <h2>Projects you haven't trusted</h2>
-  <p>The first time you work in a project, Brigadier asks <strong>Trust this folder?</strong>: "Agents can edit files and run commands here, asking as your permission level says, and the folder's own settings can run code."</p>
-  <ul>
-    <li><strong>Trust folder</strong>: each session runs at its own level.</li>
-    <li><strong>Let agents ask</strong>: every session there runs at Ask, whatever its level.</li>
-  </ul>
-  <p>In a folder you haven't trusted, the level menu says "This folder isn't trusted, so sessions here ask first. Change it in the project's settings." Turn on <strong>Trust this folder</strong> there when you're ready. See <DocLink to="git">Projects and git</DocLink>.</p>
+  <h2>Trusted and untrusted projects</h2>
+  <p>A project you add is trusted, so each session runs at its own level. Turn off <strong>Trust this folder</strong> in the project's settings and every session there runs at Ask, whatever its level: the level menu says "This folder isn't trusted, so sessions here ask first. Change it in the project's settings." Full access there is refused with "This folder isn't trusted. Trust it in Project settings before using Full access." Turn <strong>Trust this folder</strong> back on when you're ready. See <DocLink to="git">Projects and git</DocLink>.</p>
 
   <h2>Approval cards</h2>
   <p>An approval names what it asks, such as <strong>Terminal</strong>, <strong>Edit files</strong>, <strong>Internet access</strong>, <strong>Browser</strong> (<strong>Go ahead in the browser?</strong>), <strong>Computer use</strong> (<strong>Allow in this chat</strong>), <strong>Simulator</strong> (<strong>Allow in this turn</strong>), <strong>Message</strong> (<strong>Send a message to ‹session›?</strong>) or <strong>Land a change</strong>, with the agent's reason or a plain question like <strong>Allow this command?</strong>, and the command, files or site under it.</p>
