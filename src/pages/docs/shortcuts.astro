@@ -3,7 +3,7 @@ import Docs from '../../layouts/Docs.astro';
 import DocLink from '../../components/docs/DocLink.astro';
 import Systems from '../../components/docs/Systems.astro';
 
-// Copied from the app's app/ui/src/shortcuts.json, in its order and groups: [name, line, where, keys].
+// Copied from the app's app/ui/src/shortcuts.json, in its order and groups, and a device's keys from app/ui/src/device/menus.tsx: [name, line, where, keys].
 // Keys are the app's accelerators: CmdOrCtrl is ⌘ on Mac and Ctrl elsewhere; Ctrl is Control everywhere.
 type Shortcut = [string, string, string, string[]];
 const groups: { title: string; rows: Shortcut[] }[] = [
@@ -40,6 +40,8 @@ const groups: { title: string; rows: Shortcut[] }[] = [
       ['Close tab', 'Close the tab in front; from Chat, leave the session', '', ['CmdOrCtrl+W']],
       ['Close other tabs', 'Close every tab but Chat and the one in front', '', ['CmdOrCtrl+Alt+W']],
       ['Close focused tab', 'Close the tab that has the keyboard in the tab strip', '', ['Backspace']],
+      ['Move group left', 'Move the focused tab group, its chip and its tabs, one place left', '', ['CmdOrCtrl+Left']],
+      ['Move group right', 'Move the focused tab group, its chip and its tabs, one place right', '', ['CmdOrCtrl+Right']],
       ['Reopen closed tab', 'Bring back the last tab closed', '', ['CmdOrCtrl+Shift+T']],
       ['Previous tab', 'Show the tab to the left', '', ['CmdOrCtrl+Shift+[', 'CmdOrCtrl+Alt+Left', 'Ctrl+Shift+Tab']],
       ['Next tab', 'Show the tab to the right', '', ['CmdOrCtrl+Shift+]', 'CmdOrCtrl+Alt+Right', 'Ctrl+Tab']],
@@ -59,6 +61,7 @@ const groups: { title: string; rows: Shortcut[] }[] = [
       ['Start as a new session', 'Send the message as a new session in the background, and stay here', '', ['CmdOrCtrl+Alt+Enter']],
       ['Edit queued message', 'In an empty field, take back the last queued message', '', ['Up']],
       ['Model', 'Open or close the model picker', 'In the composer', ['CmdOrCtrl+.']],
+      ['Dictate', 'Start dictating, or stop and put the words in the message (Esc stops too)', 'In the composer', ['CmdOrCtrl+Shift+D']],
       ['Commands', 'Open the commands menu', '', ['/']],
       ['Stop', 'Stop the reply that is running', '', ['Esc Esc']],
     ],
@@ -79,6 +82,24 @@ const groups: { title: string; rows: Shortcut[] }[] = [
       ['Find previous', 'Go to the previous match in the chat', '', ['CmdOrCtrl+Shift+G']],
       ['Go to line', 'Jump to a line of the file in front', '', ['Ctrl+G']],
       ['Comment', 'Add the comment on the picked lines', 'In a comment on a file', ['CmdOrCtrl+Enter']],
+      ['Send notes', 'Send the notes on the mockup, or build the variant you picked', "In a mockup's tab", ['CmdOrCtrl+Enter']],
+    ],
+  },
+  {
+    title: 'Devices',
+    rows: [
+      ['Home', 'Go to the home screen', "In a device's view", ['CmdOrCtrl+Shift+H']],
+      ['Back', 'Android’s Back', "In a device's view", ['CmdOrCtrl+Alt+B']],
+      ['Rotate right', 'Turn the device', "In a device's view", ['CmdOrCtrl+Right']],
+      ['Save screenshot', 'Save a picture of the screen', "In a device's view", ['CmdOrCtrl+S']],
+      ['Record video', 'Start or stop recording the screen', "In a device's view", ['CmdOrCtrl+R']],
+      ['Zoom in', 'Show the device larger', "In a device's view", ['CmdOrCtrl+=']],
+      ['Zoom out', 'Show the device smaller', "In a device's view", ['CmdOrCtrl+-']],
+      ['Zoom to fit', 'Fit the device in its view', "In a device's view", ['CmdOrCtrl+0']],
+      ['Physical size', 'Show the device at its real size', "In a device's view", ['CmdOrCtrl+1']],
+      ['Software keyboard', 'Show or hide the on-screen keyboard', "In a device's view", ['CmdOrCtrl+K']],
+      ['Picture in picture', 'Float the device over the chat', "In a device's view", ['CmdOrCtrl+Alt+P']],
+      ['New window', 'Open the device in a window of its own', "In a device's view", ['CmdOrCtrl+Alt+N']],
     ],
   },
 ];
@@ -99,7 +120,7 @@ function keysOf(press: string, mac: boolean): string[] {
 ---
 
 <Docs slug="shortcuts">
-  <p>The same list is in the app: open Settings › <strong>Keyboard shortcuts</strong>, or press <kbd>⌘</kbd><kbd>/</kbd>. Its search finds a shortcut by the words of its name, its line or where it applies, or, with the keyboard button (<strong>Search by keystrokes</strong>), by the keys you press next; <kbd>Esc</kbd> cancels. Shortcuts can't be changed. Some keys do different things in different places; the <em>where</em> under a shortcut says where it applies.</p>
+  <p>The same list is in the app: open Settings › <strong>Keyboard shortcuts</strong>, or press <kbd>⌘</kbd><kbd>/</kbd>. Its search finds a shortcut by the words of its name, its line or where it applies, or, with the keyboard button (<strong>Search by keystrokes</strong>), by the keys you press next; <kbd>Esc</kbd> cancels. Shortcuts can't be changed. Some keys do different things in different places; the <em>where</em> under a shortcut says where it applies. A device's keys show in its own menus rather than in that list.</p>
   <p>Where a shortcut has more than one set of keys, any of them works. <kbd>⌃</kbd> is the Control key on a Mac.</p>
 
   {
