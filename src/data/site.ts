@@ -52,9 +52,10 @@ console.log(`[release] Latest release: ${VERSION_LABEL}`);
 export const site = {
   url: 'https://brigadier.sh',
   name: 'Brigadier',
-  title: 'Brigadier: your coding agents, working as a brigade',
+  title: 'Brigadier: run coding agents in parallel, on desktop and phone',
+  // The one place the landing names the agents (meta, og, llms.txt, JSON-LD); the visible copy stays agent-neutral, bar the FAQ.
   description:
-    'A free, open-source app for Mac, Windows and Linux that runs the official coding CLIs under your own logins, with a brigade of workers behind every session.',
+    'Free, open-source app for Mac, Windows and Linux that runs Claude Code, Codex and OpenCode in parallel, each in its own git worktree, plus an iPhone app.',
   tagline: 'Your coding CLIs, under your own logins. A brigade behind every session.',
   publisher: 'Syncra Studio',
 };
@@ -84,7 +85,7 @@ export const hero = {
   desk: {
     alt: 'The Brigadier app mid-task: the session Search results empty state split the job into two workers, Empty state UI on Claude Code and Clear filters on Codex. Its adversarial review finished, and the thread shows the real git merge of the worker’s branch, 2 files changed, Success, then Merged. Waiting on Clear filters. The rail shows the branch with 1 worker working and 2 done.',
   },
-  howTitle: 'Say it. Watch it work.\nGet it back in your branch.',
+  howTitle: 'Run several coding agents at once,\neach in its own worktree.',
   workspaceTitle: 'A terminal and notes\nyour agents can read.',
 };
 
@@ -451,7 +452,7 @@ export const faq = [
   ['Does it push or merge on its own?', "Brigadier itself pushes only when you create a pull request: it pushes that branch, and a checkbox commits your uncommitted changes first. Your session runs git and gh as plain commands when the task calls for it, at the permission level you picked."],
   ['Can I use it from my phone?', "Yes: get Brigadier for iPhone on the App Store, free. Pair it with a QR code or by typing a code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free."],
   ['Does it work on Windows and Linux?', 'Yes: a Windows x64 installer, and an AppImage, .deb and .rpm for Linux x64, with the same sessions, workers and browser as on a Mac.'],
-  ['Which coding agents does it run?', 'The coding agents you already use, each running as itself under your own login: bring your Claude or ChatGPT subscription, or run local models through ollama, LM Studio or vLLM with no sign-in. More agents are on the way, and every one of them can work in a brigade.'],
+  ['Which coding agents does it work with?', 'Claude Code, Codex and OpenCode, each running as itself under your own login: bring your Claude or ChatGPT subscription, or run local models through ollama, LM Studio or vLLM with no sign-in. More agents are on the way, and every one of them can work in a brigade.'],
 ] as const;
 
 export const cta = {
