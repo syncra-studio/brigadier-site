@@ -129,6 +129,8 @@ type Chapter = {
   short?: string;
   /** Its docs page, linked from the landing's tab as Read more. */
   doc?: string;
+  /** A measured line the landing shows under the tab's lede, and its section on /how-it-works (claims and their method live there). */
+  stat?: readonly [text: string, anchor: string];
   note?: string;
   /** Where the note links, if anywhere. */
   noteHref?: string;
@@ -157,6 +159,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'proof',
+    stat: ['Planted bugs caught: 24 of 24.', 'benchmarks'],
     short: 'Agents can sound sure and be wrong, so Brigadier checks: results are read from git, and risky changes go to a reviewer on another company’s model, told to break them.',
     doc: 'review',
     eyebrow: 'Proof, not claims',
@@ -196,6 +199,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'endless',
+    stat: ['Your exact words, kept through every hand-off. On every agent.', 'context'],
     short: 'A chat never hits a context wall. When it fills up, Brigadier compacts the conversation’s context between turns and, every few rounds, hands the work to a fresh conversation that carries on as if nothing happened.',
     doc: 'never-ending',
     eyebrow: 'Never-ending sessions',
@@ -233,6 +237,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'browser',
+    stat: ['Agent tabs open already signed in: cookies and site data imported from 10+ browsers.', 'browser'],
     short: 'Agents open your dev server, click, type, and read the console and the network, already signed in with your imported profiles, while you watch or take over.',
     doc: 'browser',
     eyebrow: 'Browser use',
@@ -250,6 +255,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'simulators',
+    stat: ['38 ms to read a screen · ~60 fps live', 'simulators'],
     short: 'Agent-driven: your agents boot, drive and check real iOS simulators and Android emulators, while you watch live inside Brigadier and take over with a click.',
     eyebrow: 'Simulators',
     title: 'Real devices.\nYour agents at the wheel.',
@@ -296,6 +302,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'computer',
+    stat: ['8 clicks and a read in 1.3 s, without taking your mouse. Mac and Windows.', 'computer-use'],
     short: 'Agents use the apps on your computer, Mac or Windows, through each app’s accessibility tree: your pointer never moves, and the window you’re in keeps focus.',
     doc: 'computer-use',
     eyebrow: 'Computer use',
@@ -313,6 +320,7 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'routing',
+    stat: ['Usage limit hit? On another account in seconds.', 'routing'],
     short: 'Every kind of work gets its own ordered list of agent, model and effort. A job falls through to the next the moment one runs out, and a chat at its usage limit moves to your next account with room.',
     doc: 'routing',
     eyebrow: 'Routing',
@@ -400,7 +408,8 @@ export const roadmap = [
   ['Published benchmarks', 'Bench reports, linked from this page.'],
 ] as const;
 
-export const faq = [
+/** Question, answer, and an optional link shown after the answer on the landing. */
+export const faq: readonly (readonly [q: string, a: string, href?: string])[] = [
   ['What do I need?', 'A Mac running macOS 14 Sonoma or later, on Apple silicon or Intel, or a Windows or Linux PC on x64, and a coding agent: sign in with the subscription you already have, or run local models with no sign-in at all. Setup installs the agent for you if it’s missing.'],
   ['Is it free?', 'Yes. Brigadier is MIT-licensed open source. You pay only for the agent subscriptions you already have.'],
   ['Do I need an account?', 'No. There is no Brigadier account and no telemetry.'],
@@ -408,9 +417,9 @@ export const faq = [
   ['Does it push or merge on its own?', "Brigadier itself pushes only when you create a pull request: it pushes that branch, and a checkbox commits your uncommitted changes first. Your session runs git and gh as plain commands when the task calls for it, at the permission level you picked."],
   ['Can I use it from my phone?', "Yes: get Brigadier for iPhone on the App Store, free. Pair it with a QR code or by typing a code; it connects directly on your Wi-Fi, or from anywhere through Brigadier's relay or Tailscale, end-to-end encrypted. The relay is free."],
   ['Does it work on Windows and Linux?', 'Yes: a Windows x64 installer, and an AppImage, .deb and .rpm for Linux x64, with the same sessions, workers and browser as on a Mac.'],
-  ['Will a long session lose track?', 'No. When a chat’s context fills up, Brigadier compacts it between turns, never in the middle of one, and every few rounds hands the work to a fresh conversation. The hand-off keeps your goal, your newest messages and every worker’s result.'],
+  ['Will a long task lose track?', 'No. When a chat’s context fills up, Brigadier compacts it right after a turn ends, never in the middle of one, and every fourth time hands the work to a fresh conversation built from a hand-off note. The note keeps your first message, your newest ones and every worker’s result, so your exact words come through every hand-off, on every agent.', '/how-it-works#context'],
   ['Which coding agents does it work with?', 'Claude Code, Codex and OpenCode, each running as itself under your own login: bring your Claude or ChatGPT subscription, or run local models through ollama, LM Studio or vLLM with no sign-in. More agents are on the way, and every one of them can work in a brigade.'],
-] as const;
+];
 
 export const cta = {
   title: 'Give it a task tonight.\nFind it in your branch by morning.',

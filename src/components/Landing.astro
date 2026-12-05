@@ -98,12 +98,12 @@ const phoneShots = [
 ] as const;
 
 // Why Brigadier's two columns, then the features tab block (autoplay). Each chapter is a tab; its whole body stays in site.ts.
-type Tab = { id: string; label: string; title: string; lede?: string; bullets: readonly string[]; doc: string | null; scene: string; isNew?: boolean };
+type Tab = { id: string; label: string; title: string; lede?: string; stat?: readonly [string, string]; bullets: readonly string[]; doc: string | null; scene: string; isNew?: boolean };
 const chapter = (id: string) => chapters.find((c) => c.id === id) ?? (() => { throw new Error(`No chapter ${id} in site.ts`); })();
 const shortLabel: Record<string, string> = { browser: 'Browser', git: 'Pull requests', endless: 'Never-ending', computer: 'Computer use' };
 const tabOf = (id: string): Tab => {
   const c = chapter(id);
-  return { id, label: shortLabel[id] ?? c.eyebrow, title: c.title, lede: c.short ?? c.body[0], bullets: c.bullets.slice(0, 3), doc: c.doc ? docLink(c.doc) : null, scene: chapterScene[id], isNew: id === 'simulators' || id === 'mockups' };
+  return { id, label: shortLabel[id] ?? c.eyebrow, title: c.title, lede: c.short ?? c.body[0], stat: c.stat, bullets: c.bullets.slice(0, 3), doc: c.doc ? docLink(c.doc) : null, scene: chapterScene[id], isNew: id === 'simulators' || id === 'mockups' };
 };
 const whyCols = ['brigade', 'proof'].map(tabOf);
 const tabBlocks = [
@@ -297,6 +297,7 @@ const jsonLd = [
             <p class="eyebrow">{t.label}</p>
             <h3 class="h-lg">{lines(t.title).map((l) => <span class="ln">{l}</span>)}</h3>
             {t.lede && <p class="lede">{t.lede}</p>}
+            {t.stat && <a class="mono tp-stat" href={`/how-it-works#${t.stat[1]}`}>{t.stat[0]} →</a>}
             <ul class="checks">
               {t.bullets.map((x) => (
                 <li>
@@ -337,6 +338,7 @@ const jsonLd = [
                   <div class="tp-text">
                     <h3 class="h-lg">{lines(t.title).map((l) => <span class="ln">{l}</span>)}</h3>
                     {t.lede && <p class="lede">{t.lede}</p>}
+                    {t.stat && <a class="mono tp-stat" href={`/how-it-works#${t.stat[1]}`}>{t.stat[0]} →</a>}
                     <ul class="checks">
                       {t.bullets.map((x) => (
                         <li>
@@ -448,28 +450,28 @@ const jsonLd = [
       </div>
       <div class="faq-list">
         {
-          faqShown.map(([q, a], i) => (
+          faqShown.map(([q, a, href], i) => (
             <details class="faq-item" name="faq" open={i === 0}>
               <summary>
                 <h3>{q}</h3>
                 <Icon name="plus" size={20} class="faq-plus" />
                 <Icon name="minus" size={20} class="faq-minus" />
               </summary>
-              <p>{a}</p>
+              <p>{a}{href && <> <a class="link" href={href}>How it works →</a></>}</p>
             </details>
           ))
         }
         <details class="faq-more">
           <summary class="pill">More questions<Icon name="plus" size={14} /></summary>
           {
-            faqRest.map(([q, a]) => (
+            faqRest.map(([q, a, href]) => (
               <details class="faq-item" name="faq">
                 <summary>
                   <h3>{q}</h3>
                   <Icon name="plus" size={20} class="faq-plus" />
                   <Icon name="minus" size={20} class="faq-minus" />
                 </summary>
-                <p>{a}</p>
+                <p>{a}{href && <> <a class="link" href={href}>How it works →</a></>}</p>
               </details>
             ))
           }
@@ -516,6 +518,7 @@ const jsonLd = [
           <ul>
             <li><a href={downloads.all}>All downloads</a></li>
             <li><a href="/docs">Docs</a></li>
+            <li><a href="/how-it-works">How Brigadier works</a></li>
             <li><a href={links.homebrew}>Homebrew</a></li>
             <li><a href={links.releases}>Releases</a></li>
             <li><a href="/relay">Brigadier Relay</a></li>
@@ -1450,6 +1453,27 @@ const jsonLd = [
     margin-top: 4px;
   }
 
+  /* A measured line under a feature's lede, the same in every tab; its method is on /how-it-works. */
+  .tp-stat {
+    width: fit-content;
+    max-width: 100%;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    text-wrap: balance;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .tp-stat:hover {
+    color: var(--fg);
+  }
+
+  .why-col .tp-stat {
+    display: block;
+    margin-top: 12px;
+  }
+
   .tp-more {
     width: max-content;
     margin-top: 4px;
@@ -1470,20 +1494,30 @@ const jsonLd = [
     }
   }
 
-  /* With script, panels stack in one grid cell so the block keeps the tallest one's height, and show one at a time. */
+  /* With script, panels stack in one grid cell so the block keeps the tallest one's height, and show one at a time:
+     the old panel is gone (0.15 s) before the new one starts to fade in, so two panels' words never overlap. */
   :global(html.js) .tabpanel {
     grid-area: 1 / 1;
     opacity: 0;
     visibility: hidden;
     transition:
-      opacity 0.5s var(--ease-out),
-      visibility 0s 0.5s;
+      opacity 0.15s linear,
+      visibility 0s 0.15s;
   }
 
   :global(html.js) .tabpanel[data-on] {
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.5s var(--ease-out);
+    transition:
+      opacity 0.4s var(--ease-out) 0.15s,
+      visibility 0s 0.15s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .tabpanel,
+    :global(html.js) .tabpanel[data-on] {
+      transition: none;
+    }
   }
 
   :global(html:not(.js)) .tabbar {
