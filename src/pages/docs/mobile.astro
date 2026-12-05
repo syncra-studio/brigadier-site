@@ -1,111 +1,99 @@
 ---
 import Docs from '../../layouts/Docs.astro';
-import Shot from '../../components/docs/Shot.astro';
 import Callout from '../../components/docs/Callout.astro';
 import DocLink from '../../components/docs/DocLink.astro';
 import Systems from '../../components/docs/Systems.astro';
 ---
 
 <Docs slug="mobile">
-  <p>The Brigadier phone app is a remote for the sessions on your computer. Your agents keep running on the computer; the phone shows their threads, sends your messages and answers their cards. You pair it once, and it opens behind Face ID.</p>
+  <p>The Brigadier phone app is a remote for the sessions on your computer. Your agents keep running on the computer; the phone shows their threads live, sends your messages and answers their cards. You pair it once, and you can pair several computers and switch between them.</p>
 
   <Callout title="Get it on the App Store">
-    <p>The phone app is for iPhone: <a href="https://apps.apple.com/app/id6840001253">get Brigadier on the App Store</a>. It needs iOS 16.4 or later. The desktop side, Settings › Connections, is in every Brigadier download.</p>
+    <p>The phone app is for iPhone and iPad: <a href="https://apps.apple.com/app/id6840001253">get Brigadier on the App Store</a>. It needs iOS 16.4 or later. On iPad it runs full screen, in portrait. The desktop side, Settings › Connections, is in every Brigadier download.</p>
   </Callout>
 
   <h2>Pair your phone</h2>
-  <Shot name="phone-04" phone alt="The phone app's Enter code manually screen: a line asking for the 16 characters your Mac shows, a code field, and Back and Connect." />
   <ol class="steps">
     <li>
       <h3>Start on the computer</h3>
-      <p>Open Settings › Connections and press <strong>Connect a phone</strong>. If <strong>Allow phones to connect</strong> is off, this turns it on.</p>
+      <p>Open Settings › Connections and press <strong>Add iPhone</strong>. If <strong>Allow connections</strong> is off, this turns it on. The dialog shows a QR code under <strong>Connect your iPhone</strong>; <strong>New code</strong> makes a fresh one.</p>
     </li>
     <li>
-      <h3>Scan the QR code</h3>
-      <p>The computer shows a QR code. Scan it with the phone's Camera, which opens the Brigadier app, or open the app and tap <strong>Scan QR code</strong>. A fresh code is made before the shown one expires.</p>
+      <h3>Scan the code</h3>
+      <p>Scan it with the phone's Camera, which opens the Brigadier app, or open the app and tap <strong>Scan code</strong>.</p>
     </li>
     <li>
       <h3>Or type the code</h3>
-      <p>Press <strong>Enter code manually</strong> on the computer to see a 16-character code. In the app, tap <strong>Enter code manually</strong>, type it and tap <strong>Connect</strong>. Dashes and spaces don't matter. The code takes the QR code's place: the app uses it to find the computer and to secure the connection. It finds the computer on the same Wi-Fi, or through Brigadier's relay when the computer's <strong>Reach</strong> is <strong>Anywhere</strong>; not over Tailscale: there, scan the QR code.</p>
+      <p>On the computer, press <strong>Can't scan? Enter a code</strong> to see a 16-character code. In the app, tap <strong>Enter code instead</strong>, type it and tap <strong>Connect</strong>. Dashes and spaces don't matter. A typed code finds the computer on the same Wi-Fi or through Brigadier's relay; over Tailscale, scan the QR code.</p>
     </li>
     <li>
-      <h3>Check the 6 digits</h3>
-      <p>The next screen reads <strong>Finishing secure setup…</strong>. After Face ID it shows 6 digits. They're a check, not a code to type: the computer asks whether to allow your phone and shows the same 6 digits. If they match, press <strong>Allow</strong> on the computer; otherwise press <strong>Deny</strong>.</p>
+      <h3>Check the six digits</h3>
+      <p>The phone reads <strong>Connecting securely…</strong>, then <strong>Allow it on your computer</strong> with six digits. They're a check, not a code to type: the computer shows <strong>Check the six digits</strong> with the same ones. If they match, press <strong>Allow</strong> on the computer; otherwise press <strong>Deny</strong>.</p>
     </li>
     <li>
       <h3>You're connected</h3>
-      <p>The phone says <strong>You’re connected</strong>, and the computer says your phone <strong>is connected</strong>. The first time it signs in, the app asks whether it may send notifications.</p>
+      <p>The phone says <strong>Connected</strong>, and the computer <strong>iPhone connected</strong>. The computer then asks <strong>Use it away from home too?</strong>: <strong>Turn on away from home</strong>, or <strong>Only at home</strong>. The first time it signs in, the app asks whether it may send notifications.</p>
     </li>
   </ol>
-  <Shot name="phone-06" phone alt="The phone app's You're connected screen: the computer's name is ready on this iPhone, with Done." />
-  <p>To reach the computer away from home, set <strong>Reach</strong> in Settings › Connections to <strong>Anywhere</strong> or <strong>Anywhere, with Tailscale</strong>. See <DocLink to="connections">Connections and relay</DocLink>.</p>
+  <p>Away from home goes through Brigadier's relay or your own Tailscale. See <DocLink to="connections">Connections and relay</DocLink>.</p>
 
   <h2>What you can do from the phone</h2>
-  <Shot name="phone-02" phone alt="A session's thread on the phone with a Terminal approval card to run the tests: a field to tell the agent what to do instead, and Deny, Allow for this session and Allow once." />
   <ul>
-    <li><strong>Chat.</strong> Send, queue (edit, move up or down, delete), steer, stop and resume. Pick the model. Attach photos, files, or a file from the computer.</li>
+    <li><strong>See every session</strong> by project, on one computer or <strong>All computers</strong>, and search them, archived ones too. The drawer lists your computers: tap one to switch, hold it to <strong>Rename</strong> it on this phone or <strong>Forget this computer</strong>.</li>
+    <li><strong>Chat.</strong> Send, queue (edit, move, delete or steer from a queued message's ⋯), steer, stop and resume. Pick the model and effort. <strong>Dictate</strong> with the mic: the computer turns what you say into text. Attach photos and files, <code>@</code>-mention and use <code>/</code> commands.</li>
     <li><strong>Answer cards.</strong> Questions and approvals come as the same cards as on the computer.</li>
-    <li><strong>Start a chat.</strong> New chat in a project, with its model and base branch. The computer picks where it works.</li>
-    <li><strong>Look at the work.</strong> Sheets for Changes, Files, Notes, Terminal, Pull requests, Sources, Background, the plan and mockups (read only, as screenshots).</li>
-    <li><strong>Review.</strong> In Changes, pick a scope (last turn, uncommitted or the branch), open a file's diff, and tap lines to comment. Comments go to the agent as chips above the message box.</li>
-    <li><strong>Pull requests.</strong> Create one, attach one, open one.</li>
-    <li><strong>Fork and rewind.</strong> Fork from the latest answer, on the same agent (forking to another agent is the computer's), or rewind to an earlier message, keeping the files or undoing the agent's changes.</li>
+    <li><strong>Start a chat</strong> in any project, with its agent, model, where it works and its branch.</li>
+    <li><strong>Look at the work.</strong> A session's sheets: Changes, Files, Notes, Terminal, Background, <strong>Tabs</strong> (its browser tabs on the computer, live), Plan, Pull requests, Sources, <strong>Workers</strong> and Find in chat.</li>
+    <li><strong>Workers.</strong> Open a worker to read its thread live, and pause or end it.</li>
+    <li><strong>Review.</strong> In Changes, pick <strong>Last turn</strong>, <strong>Uncommitted</strong> or <strong>Whole branch</strong>, open a file's diff, and tap lines to comment. Comments go to the agent as chips above the message box.</li>
+    <li><strong>Pull requests.</strong> A list of what needs you and where yours stand, with <strong>Open</strong> and <strong>Closed</strong>: review, approve, comment, merge, or ask about one in a chat. Create one from a session, or attach one.</li>
+    <li><strong>Mockups.</strong> Drive the computer's mockup: Gallery, Single and Review, pinned notes, Send, Use. See <DocLink to="mockups">Mockups</DocLink>.</li>
+    <li><strong>Terminal.</strong> Open a terminal tab on the computer, read it and type into it.</li>
+    <li><strong>Fork and rewind.</strong> Fork from any answer, on the same agent (forking to another agent is the computer's), or rewind to an earlier message, keeping the files or undoing the agent's changes.</li>
     <li><strong>Move a chat to another agent</strong> from the model picker.</li>
-    <li><strong>Settings.</strong> Switch, add, rename and remove accounts; turn plugins on or off, sign in or out of them, or remove them; change Routing's switches and offers; change a project's name, trust, branch prefix, GitHub account and pin.</li>
-    <li><strong>Keep the list tidy.</strong> Search sessions, archived ones too; rename, archive, restore and delete.</li>
+    <li><strong>Settings.</strong> The computer's General, Providers and accounts, Projects (name, icon, trust, browser profile, GitHub account, Remove), Configuration, Git, Browser and, on a Mac, Computer use.</li>
   </ul>
-  <Shot name="phone-03" phone alt="The Changes sheet on the phone: the session's branch, the Last turn scope picker, and its changed files with lines added and removed." />
+  <p>A step that the computer would confirm, such as Full access, Overnight, deleting a session or creating a pull request, asks on the phone too, on a sheet that shows exactly what will happen.</p>
 
   <h2>What stays on the computer</h2>
   <ul>
-    <li>Settings › Connections itself: pairing, routes and each phone's powers.</li>
+    <li>Settings › Connections itself: pairing and revoking phones.</li>
+    <li>Routing, Plugins, Storage and Simulators.</li>
     <li>First-run setup, keyboard shortcuts and Import Browser Data.</li>
-    <li>The built-in browser and the pull request inbox.</li>
-    <li>A mockup's notes and <strong>Use</strong>.</li>
-    <li>Browsing and adding plugins.</li>
-    <li>A project's folder, secret files and setup script.</li>
+    <li>A project's folder, branch prefix, secret files and setup script.</li>
     <li>macOS's own permission prompts, such as computer use's.</li>
   </ul>
 
-  <h2>Face ID</h2>
-  <p>The app opens on <strong>Brigadier is locked</strong> until Face ID unlocks it. After that, riskier steps each ask for a fresh Face ID, on a sheet that shows exactly what will run. Among them:</p>
-  <ul>
-    <li><strong>Allow for this session</strong> on an approval card.</li>
-    <li>Starting a new chat.</li>
-    <li>Deleting a session, which removes its worktree.</li>
-    <li>Changing an account or a project setting.</li>
-    <li>Creating a pull request.</li>
-    <li>Each use of a power, below.</li>
-  </ul>
-
-  <h2>Powers</h2>
-  <p>Five riskier things a phone can do each have a switch per phone, on the computer. Click the phone's tile in Settings › Connections to see them, under <strong>Also allow, with Face ID each time</strong>. Each is on for a paired phone until you turn it off.</p>
+  <h2>What a paired phone may do</h2>
+  <p>Every paired phone can do these six riskier things; there's no switch per phone. Each use is signed by that phone's own key over the exact command, so nothing else can send it in the phone's name. To take them away, revoke the phone.</p>
   <div class="dtable">
     <table>
       <thead><tr><th>Power</th><th>What it allows</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Shell</th><td>One Face ID runs any command on this Mac as you.</td></tr>
-        <tr><th scope="row">Permission level</th><td>One Face ID sets a session to Full access, so its agent then acts without asking.</td></tr>
-        <tr><th scope="row">Overnight</th><td>One Face ID hands a session to its agent to run alone until someone turns it off.</td></tr>
-        <tr><th scope="row">Settings and accounts</th><td>One Face ID can change which program Brigadier runs for an agent, or which account it uses.</td></tr>
-        <tr><th scope="row">Paths outside projects</th><td>One Face ID can hand any file you can read on this Mac to an agent.</td></tr>
+        <tr><th scope="row">Shell</th><td>Run any command on the computer as you, such as a <code>!</code> command or typing into a terminal tab.</td></tr>
+        <tr><th scope="row">Permission level</th><td>Set a session to Full access, so its agent then acts without asking.</td></tr>
+        <tr><th scope="row">Overnight</th><td>Hand a session to its agent to run alone until someone turns it off.</td></tr>
+        <tr><th scope="row">Settings and accounts</th><td>Change the computer's settings, which program Brigadier runs for an agent, or which account it uses.</td></tr>
+        <tr><th scope="row">Paths outside projects</th><td>Hand any file you can read on the computer to an agent.</td></tr>
+        <tr><th scope="row">Live tabs</th><td>Watch and open the computer's browser tabs for a session.</td></tr>
       </tbody>
     </table>
   </div>
-  <p>On Windows and Linux the descriptions say “this computer”. With a power off, the phone hears <strong>Turned off for this iPhone on your Mac</strong> (“on your computer” elsewhere). With <strong>Settings and accounts</strong> off, the phone reads no settings, apart from the Follow-up behaviour its message box needs.</p>
-  <p>Under the switches, <strong>Activity</strong> lists each use of a power from that phone, with the time and the exact command.</p>
+
+  <h2>Lock with Face ID</h2>
+  <p><strong>Require Face ID</strong> (<strong>Require Touch ID</strong> on a phone with Touch ID), in the phone's Settings under <strong>This iPhone</strong>, covers the app whenever it opens or comes back from the background until Face ID or your passcode unlocks it. It's off until you turn it on.</p>
 
   <h2>Unpair</h2>
   <ul>
-    <li>On the computer: open the phone's tile in Settings › Connections and press <strong>Remove phone</strong>.</li>
-    <li>On the phone: press <strong>Forget this Mac</strong> (<strong>Forget this computer</strong> for Windows or Linux) in the list of computers.</li>
+    <li>On the computer: press <strong>Revoke access</strong> on the phone's row in Settings › Connections. The phone loses its access at once and must pair again to connect.</li>
+    <li>On the phone: hold the computer in the drawer and tap <strong>Forget this computer</strong>.</li>
   </ul>
-  <p>To pair again, start from <strong>Connect a phone</strong>.</p>
+  <p>To pair again, start from <strong>Add iPhone</strong>.</p>
 
   <Systems
     mac="Pairs over the same Wi-Fi, the relay or Tailscale. The phone's words say “Mac”."
     windows="Same Wi-Fi and Tailscale need a one-time Windows Firewall rule; the relay doesn't. The phone's words say “computer”."
     linux="The phone gateway needs Linux 6.7 or later. Without Avahi, the Wi-Fi isn't told the computer is there: pair with the QR code, or a typed code through the relay."
-    iphone="iOS 16.4 or later, with Face ID. Free on the App Store."
+    iphone="iPhone and iPad, iOS 16.4 or later. On the App Store."
   />
 </Docs>
