@@ -4,7 +4,7 @@ import DocLink from '../../../components/docs/DocLink.astro';
 ---
 
 <Docs slug="recipes/fix-from-your-phone">
-  <p>You're away from your desk and a session stops to ask you something. With the phone app paired, you can answer it, ask for a fix and check the result without going back. Set it up once on the computer: in Settings › Connections pair the phone with <strong>Connect a phone</strong> (that turns on <strong>Allow phones to connect</strong>), then under <strong>More</strong> turn on <strong>Notifications</strong>. Set <strong>Reach</strong> to <strong>Anywhere</strong> or <strong>Anywhere, with Tailscale</strong> too if the phone won't be on the same Wi-Fi; notifications come either way.</p>
+  <p>You're away from your desk and a session stops to ask you something. With the phone app paired, you can answer it, ask for a fix and check the result without going back. Set it up once on the computer: in Settings › Connections pair the phone with <strong>Add iPhone</strong> (that turns on <strong>Allow connections</strong>), then under <strong>Other settings</strong> turn on <strong>Notifications on your phone</strong>. Turn on <strong>Use your iPhone away from home</strong> too if the phone won't be on the same Wi-Fi; notifications come either way.</p>
 
   <h2>Steps</h2>
   <ol class="steps">
@@ -18,7 +18,7 @@ import DocLink from '../../../components/docs/DocLink.astro';
     </li>
     <li>
       <h3>Answer the card</h3>
-      <p>The card waiting for you is in the chat. On an approval, <strong>Allow once</strong> goes straight through; <strong>Allow for this session</strong> asks for Face ID first. <strong>Deny</strong> turns it down, or type what to do instead and <strong>Send</strong>. On a question, pick an answer or type your own, then <strong>Submit</strong>.</p>
+      <p>The card waiting for you is in the chat. On an approval, press <strong>Allow once</strong> or <strong>Allow for this session</strong>. <strong>Deny</strong> turns it down, or type what to do instead and <strong>Send</strong>. On a question, pick an answer or type your own, then <strong>Submit</strong>.</p>
     </li>
     <li>
       <h3>Send a follow-up</h3>
@@ -34,7 +34,7 @@ import DocLink from '../../../components/docs/DocLink.astro';
   <ul>
     <li>The session runs on your computer; the phone only talks to it, end to end encrypted.</li>
     <li>Notifications come only once the computer has had no input for two minutes, where it can tell; where it can't, they always come.</li>
-    <li>Answers that last, and the phone's powers such as Shell or setting a session to Full access, each need a fresh Face ID.</li>
+    <li>Everything the phone sends is signed by its own key, which never leaves it, so nothing else can act in its name.</li>
   </ul>
 
   <p>More in <DocLink to="mobile">Mobile</DocLink>, <DocLink to="notifications">Notifications</DocLink> and <DocLink to="permissions">Permissions and questions</DocLink>.</p>
