@@ -23,7 +23,7 @@ const groups: Group[] = [
     page: 'sessions',
     rows: [
       ['A chat per task, with a row for every real command and its output', '', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['Work in a new worktree, the local checkout or an existing worktree', '', 'Yes', 'Yes', 'Yes', 'Base branch only'],
+      ['Work in a new worktree, the local checkout or an existing worktree', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Start a session in the background and stay where you are', '', 'Yes', 'Yes', 'Yes', 'No'],
       ['Sessions keep running when the app quits, crashes or updates', 'Not through a computer restart', 'Yes', 'Yes', 'Yes', '—'],
       ['Search every session’s titles and messages, archived ones too', '', 'Yes', 'Yes', 'Yes', 'Yes'],
@@ -66,7 +66,7 @@ const groups: Group[] = [
     title: 'Fork, rewind, switch',
     page: 'fork-rewind',
     rows: [
-      ['Fork a chat from any answer, on the same agent or another', '', 'Yes', 'Yes', 'Yes', 'Latest answer, same agent'],
+      ['Fork a chat from any answer, on the same agent or another', '', 'Yes', 'Yes', 'Yes', 'Any answer, same agent'],
       ['Rewind to an earlier message and undo the file changes since', 'Changes Brigadier recorded', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Move a chat to another agent mid-way', '', 'Yes', 'Yes', 'Yes', 'With Face ID'],
     ],
@@ -78,7 +78,7 @@ const groups: Group[] = [
       ['Carry on when a limit resets', 'On; not for workers or at night', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Switch accounts automatically at a limit', 'Off; may breach the vendor’s terms', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Switch to another agent automatically at a limit', 'Off', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['Routing: each job’s ordered agent, model and effort list, and rules', '', 'Yes', 'Yes', 'Yes', 'View and switches'],
+      ['Routing: each job’s ordered agent, model and effort list, and rules', '', 'Yes', 'Yes', 'Yes', 'Agent and model switches'],
       ['Your results, and offers of newer models', 'Nothing changes without your yes', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Model picker with search, favourites, effort and Fast', '', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
@@ -90,7 +90,7 @@ const groups: Group[] = [
       ['Changes card and Review, with the last turn’s own diff', 'No Revert button', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Comment on lines and send the comments to the session', '', 'Yes', 'Yes', 'Yes', 'Yes'],
       ['Create a pull request, which pushes its branch; a checkbox commits your changes first', 'GitHub, needs gh', 'Yes', 'Yes', 'Yes', 'With Face ID'],
-      ['Pull request inbox: review, merge, Fix for comments, checks or conflicts', 'GitHub', 'Yes', 'Yes', 'Yes', 'No'],
+      ['Pull request inbox: review, merge, Fix for comments, checks or conflicts', 'GitHub', 'Yes', 'Yes', 'Yes', 'Approve, comment, squash-merge, ask in chat'],
       ['Attach a pull request to a session', '', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
   },
@@ -108,13 +108,13 @@ const groups: Group[] = [
     title: 'Workspace',
     page: 'browser',
     rows: [
-      ['Built-in browser your agents drive; paying, sending and signing in ask first, except at Full access', '', 'Yes', 'Yes', 'Yes', 'No'],
-      ['Browser profiles, DevTools and device sizes', '', 'Yes', 'Yes', 'Yes', 'No'],
+      ['Built-in browser your agents drive; paying, sending and signing in ask first, except at Full access', '', 'Yes', 'Yes', 'Yes', 'Drive its open tabs'],
+      ['Browser profiles, DevTools and device sizes', '', 'Yes', 'Yes', 'Yes', 'Pick a project’s profile'],
       ['Import cookies and site data from your browser', 'Safari on Mac only', 'Yes', 'Chromium browsers; few cookies from current Chrome', 'Chromium browsers', 'No'],
-      ['Terminal tabs your agents can list, read and open', '', 'Yes', 'Yes', 'Yes', 'With Face ID'],
+      ['Terminal tabs your agents can list, read and open', '', 'Yes', 'Yes', 'Yes', 'Open, read and type, with Face ID'],
       ['File tree and file viewer', '', 'Yes', 'Yes', 'Yes', 'Read only'],
       ['Markdown notes per project, read by agents when mentioned', '', 'Yes', 'Yes', 'Yes', 'Yes'],
-      ['Mockups: a few versions as live pages, notes, pick one', '', 'Yes', 'Yes', 'Yes', 'View only'],
+      ['Mockups: a few versions as live pages, notes, pick one', '', 'Yes', 'Yes', 'Yes', 'Yes'],
     ],
   },
   {
@@ -129,9 +129,16 @@ const groups: Group[] = [
     title: 'Plugins',
     page: 'plugins',
     rows: [
-      ['Install a skill or MCP server once for every agent', '', 'Yes', 'Yes', 'Yes', 'Manage, no adding'],
+      ['Install a skill or MCP server once for every agent', '', 'Yes', 'Yes', 'Yes', 'Use installed ones'],
       ['One sign-in to an MCP server, served to every session, where the server allows it', '', 'Yes', 'Yes', 'Yes', 'Some sign-ins'],
       ['Browse the MCP Registry and skills.sh', '', 'Yes', 'Yes', 'Yes', 'No'],
+    ],
+  },
+  {
+    title: 'Simulators',
+    rows: [
+      ['Agents boot, drive and check iOS simulators and Android emulators', 'Claude Code, Codex and OpenCode; Android setup downloads several GB', 'Yes; iOS needs Apple silicon', 'Android', 'Android', 'No'],
+      ['Watch a device live, take over with a click, then hand it back', '', 'Yes; iOS needs Apple silicon', 'Android', 'Android', 'No'],
     ],
   },
   {
