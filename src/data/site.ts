@@ -186,7 +186,7 @@ export const chapters: readonly Chapter[] = [
       'The last turn’s diff, file by file, with comments on lines sent back to the session; the pull request inbox: review, approve, comment, squash-merge, or create one from a session',
       'Drive the agent’s own browser tab, type into its terminal, read files and pick the mockup you like',
       'Turn on notifications and the phone hears when a session needs you, is done, or stopped with an error, once you’ve been away from the computer two minutes, sealed so Apple and the relay never read them',
-      'Face ID before the risky steps; each phone has its own switches on the computer, for the shell, Full access, overnight, settings and paths outside projects, and every use is logged',
+      'Turn on Require Face ID to lock the app; every action is signed by the phone’s own key, and revoking the phone takes it all away',
       'Pair several computers and switch between them; end-to-end encrypted, the relay passes sealed traffic and holds no session keys. And it’s free',
     ],
     note: 'Get the iPhone app on the App Store',
