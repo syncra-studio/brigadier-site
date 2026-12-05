@@ -28,7 +28,7 @@ import Systems from '../../components/docs/Systems.astro';
       <tr><td><strong>Repositories</strong></td><td>Shown for a folder of several repositories: the ones in it. A session works on its own copies of the ones it needs.</td></tr>
       <tr><td><strong>Browser profile</strong></td><td>Its sessions' browser tabs open signed in as this profile; a tab can still switch. See <DocLink to="browser">Browser</DocLink>.</td></tr>
       <tr><td><strong>Trust this folder</strong></td><td>Agents work here, asking only as your permission level says; off, every session here asks first.</td></tr>
-      <tr><td><strong>Branch prefix</strong></td><td>Starts each new session's branch name. Until you change it, it's the one in Settings › Git (<code>brigadier/</code> by default); leave it empty for none.</td></tr>
+      <tr><td><strong>Branch prefix</strong></td><td>Starts each new session's branch name. Until you change it, it's the one in Settings › Configuration (<code>brigadier/</code> by default); leave it empty for none.</td></tr>
       <tr><td><strong>Secret files</strong></td><td>Git-ignored files, such as <code>.env.local</code>, copied into every new session's worktree and never shown.</td></tr>
       <tr><td><strong>Setup script</strong></td><td>Runs in each new worktree before its first turn, only while the folder is trusted.</td></tr>
       <tr><td><strong>Time limit</strong></td><td>How long the setup script may run, 15 minutes by default. Past it the script is stopped, and the agent starts.</td></tr>
@@ -54,14 +54,14 @@ import Systems from '../../components/docs/Systems.astro';
   </ol>
 
   <h2>Connect GitHub or GitLab</h2>
-  <p>Setup's <strong>Connect GitHub or GitLab</strong> step signs in through each host's own CLI, <code>gh</code> or <code>glab</code>, in your browser. <strong>Add account</strong> there signs in another one.</p>
+  <p>Setup's <strong>Connect GitHub or GitLab</strong> step signs in through each host's own CLI, <code>gh</code> or <code>glab</code>, in your browser. <strong>Add another account</strong> there signs in another one.</p>
   <ul>
     <li><strong>GitHub</strong> gives the most: <DocLink to="pull-requests">pull requests</DocLink>, their inbox, checks, Compare and the Actions tab.</li>
     <li><strong>GitLab</strong>: nothing in Brigadier uses the connection yet. Your agents can push branches there with plain git, and there are no merge requests in Brigadier.</li>
     <li>Other hosts, such as Bitbucket, Gitea, Forgejo or a self-hosted GitLab, are recognised by their URL only; your agents can push to them with plain git.</li>
   </ul>
   <Callout title="GitLab connects only during setup" tone="system">
-    <p>No Settings page connects GitLab later; Settings › Git only sets how commit messages and pull requests are written, and the branch prefix. For GitHub, Brigadier reads every login <code>gh</code> keeps, so an account you sign in to with <code>gh</code> itself shows up too.</p>
+    <p>No Settings page connects GitLab later; Settings › Configuration's Git section only sets how commit messages and pull requests are written, and the branch prefix. For GitHub, Brigadier reads every login <code>gh</code> keeps, so an account you sign in to with <code>gh</code> itself shows up too.</p>
   </Callout>
 
   <h2>Several GitHub accounts</h2>
@@ -74,8 +74,8 @@ import Systems from '../../components/docs/Systems.astro';
 
   <h2>Commit and pull request text</h2>
   <ul>
-    <li>Settings › Git › <strong>Write with</strong> picks the model that writes a pull request's title and message, and its commit's, when you leave them empty. If that model isn't available, the session's own agent writes them on its light model.</li>
-    <li>Agents are told to write commit messages the way the repository's recent commits are written, else an imperative subject of at most 72 characters and a body wrapped at 72, with no trailers or attribution in commits or pull requests. In Settings › Git, <strong>Commit messages</strong> and <strong>Pull requests</strong> can follow <strong>Conventional Commits</strong> or your <strong>Custom instructions</strong> instead, and turning off <strong>Leave out AI co-author lines</strong> lets those lines in.</li>
+    <li>Settings › Configuration › <strong>Write with</strong> picks the model that writes a pull request's title and message, and its commit's, when you leave them empty. If that model isn't available, the session's own agent writes them on its light model.</li>
+    <li>Agents are told to write commit messages the way the repository's recent commits are written, else an imperative subject of at most 72 characters and a body wrapped at 72, with no trailers or attribution in commits or pull requests. In Settings › Configuration, <strong>Commit messages</strong> and <strong>Pull requests</strong> can follow <strong>Conventional Commits</strong> or your <strong>Custom instructions</strong> instead, and turning off <strong>Leave out AI co-author lines</strong> lets those lines in.</li>
   </ul>
 
   <h2>Remove a project</h2>

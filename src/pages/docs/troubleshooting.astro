@@ -21,8 +21,9 @@ import { links } from '../../data/site';
 
   <h2>A setting is missing</h2>
   <ul>
-    <li><strong>Computer use</strong> is on Mac only, so Settings › Computer use shows only there.</li>
-    <li><strong>Keep going with the lid closed</strong> is on Mac and Linux, not Windows, and on Linux it shows only where the system allows it.</li>
+    <li><strong>Computer use</strong> is on Mac and Windows, so Settings › Computer Use shows only there.</li>
+    <li><strong>Keep going with the lid closed</strong> shows only where the system allows it.</li>
+    <li><strong>Plugins</strong> isn't in the Settings list: open it from <strong>Plugins</strong> in the sidebar.</li>
   </ul>
   <p><a href="/docs/features">Every feature, per system</a> lists what each system has.</p>
 
@@ -39,7 +40,7 @@ import { links } from '../../data/site';
   </ul>
 
   <h2>Logs</h2>
-  <p>On Mac, and on Linux with systemd, the background service writes <code>daemon.log</code> in Brigadier's data folder (see <a href="/docs/install#data">Where your data lives</a>). On Windows it doesn't write one.</p>
+  <p>The background service writes <code>daemon.log</code> in Brigadier's data folder (see <a href="/docs/install#data">Where your data lives</a>), on Linux when it runs under systemd.</p>
 
   <h2>Still stuck</h2>
   <p>Use <strong>Send Feedback</strong> in the sidebar: your first ready agent writes up your note, and it is filed as an issue on Brigadier's GitHub repository under your own account. Or <a href={links.issues}>open an issue</a> yourself.</p>

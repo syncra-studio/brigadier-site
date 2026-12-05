@@ -7,12 +7,12 @@ import Systems from '../../components/docs/Systems.astro';
 ---
 
 <Docs slug="plugins">
-  <p>Brigadier keeps one library of skills and MCP servers for all your agents. Install one once in Settings › Plugins and every agent gets it, in all your projects or only the ones you pick. Nothing is written into your CLIs' own config: each session gets the library when it starts.</p>
+  <p>Brigadier keeps one library of skills and MCP servers for all your agents. Install one once on the Plugins page, opened from <strong>Plugins</strong> in the sidebar, and every agent gets it, in all your projects or only the ones you pick. Nothing is written into your CLIs' own config: each session gets the library when it starts.</p>
 
-  <Shot name="desk-09" alt="Settings, Plugins, with its Browse, MCP servers and Skills tabs." caption="Settings › Plugins." />
+  <Shot name="desk-09" alt="Settings, Plugins, with its Browse, MCP servers and Skills tabs." caption="The Plugins page." />
 
   <h2>The Plugins page</h2>
-  <p>Settings › Plugins has three tabs:</p>
+  <p>The Plugins page has three tabs:</p>
   <ul>
     <li><strong>Browse</strong>: MCP servers and skills to install, by category.</li>
     <li><strong>MCP servers</strong>: the servers in your library, each with where it's on, how it stands and its switch.</li>
@@ -52,7 +52,7 @@ import Systems from '../../components/docs/Systems.astro';
     <li><code>brigadier mcp list</code>, <code>tools</code> and <code>call</code>: the MCP servers, their tools, and a call to one, the same on every agent. A library server uses Brigadier's one sign-in.</li>
     <li><code>brigadier skill</code>: the skills, or one skill's instructions whole.</li>
   </ul>
-  <p>Both list the library's items for the project first, then each agent's own. <code>brigadier skill</code> leaves out skills you've removed or switched off for the project in Settings › Plugins. More on workers in <DocLink to="workers">Workers</DocLink>.</p>
+  <p>Both list the library's items for the project first, then each agent's own. <code>brigadier skill</code> leaves out skills you've removed or switched off for the project on the Plugins page. More on workers in <DocLink to="workers">Workers</DocLink>.</p>
 
   <h2>Your own copy of the same thing</h2>
   <p>If one of your CLIs already has an MCP server that matches a library server (the same name, or the same address or command), that copy is switched off by name for the session while the library's is used. Your other servers are left as they are. Two kinds keep your copy and leave the library's out: a server that only lets each agent sign in, and one Brigadier found in your CLI's own config. In Codex, a server that came with a Codex plugin stays on beside the library's.</p>
@@ -73,6 +73,6 @@ import Systems from '../../components/docs/Systems.astro';
     mac="Keys in one Keychain item."
     windows="Keys in a DPAPI-sealed file in the data folder, not in Credential Manager."
     linux="Keys in GNOME Keyring or KWallet. Start one before you add a server that needs keys."
-    iphone="Settings › Plugins on the phone lists the library's servers and skills, with where each is on, how it stands and its switch. A tap offers View, Sign in or out, and Remove. A sign-in finishes on the phone only where the server gives a one-time code; otherwise it's left to the computer's browser. Browse and Add are on the computer only."
+    iphone="Plugins are managed on the computer only. Sessions you start or follow from the phone use the library like any other, and the <code>/</code> menu lists its skills and MCP prompts."
   />
 </Docs>
