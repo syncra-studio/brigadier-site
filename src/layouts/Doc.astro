@@ -11,12 +11,13 @@ interface Props {
   description?: string;
   path: string;
   noindex?: boolean;
+  jsonLd?: object[];
 }
 
-const { title, description, path, noindex } = Astro.props;
+const { title, description, path, noindex, jsonLd } = Astro.props;
 ---
 
-<Base title={`${title} · Brigadier`} description={description} path={path} noindex={noindex}>
+<Base title={`${title} · Brigadier`} description={description} path={path} noindex={noindex} jsonLd={jsonLd}>
   <header class="top">
     <div class="bar glass-bar">
       <a class="brand" href="/" aria-label="Brigadier home"><Mark size={22} /><span>Brigadier</span></a>
