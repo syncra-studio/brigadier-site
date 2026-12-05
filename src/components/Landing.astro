@@ -91,10 +91,9 @@ const altOf = (name: string) => {
 
 // The Mobile chapter's four phone scenes, each with its short label; Sessions (index 1) leads.
 const phoneShots = [
-  ['Pair', 'scene-iphone-pair'],
   ['Sessions', 'scene-iphone-sessions'],
-  ['Changes', 'scene-iphone-changes'],
-  ['Full access', 'scene-iphone-faceid'],
+  ['Pull requests', 'scene-iphone-changes'],
+  ['Workers', 'scene-iphone-faceid'],
 ] as const;
 
 // Why Brigadier's two columns, then the features tab block (autoplay). Each chapter is a tab; its whole body stays in site.ts.
@@ -130,7 +129,7 @@ const sizes = {
   wide: '(min-width: 1296px) 1200px, calc(100vw - 40px)',
   side: '(min-width: 1296px) 700px, (min-width: 960px) 56vw, calc(100vw - 40px)',
   fanLead: '(min-width: 1296px) 330px, (min-width: 960px) 26vw, (min-width: 700px) 34vw, 60vw',
-  fan: '(min-width: 1296px) 240px, (min-width: 960px) 19vw, (min-width: 700px) 24vw, 28vw',
+  fan: '(min-width: 1296px) 384px, (min-width: 700px) 30vw, min(100vw - 40px, 420px)',
   half: '(min-width: 1296px) 584px, (min-width: 900px) 46vw, calc(100vw - 40px)',
 };
 const heroStill = scene('hero-still');
@@ -269,7 +268,7 @@ const jsonLd = [
         {phoneShots.map(([label, name], i) => (
           <li class={`fan-${i}`}>
             <figure>
-              <Picture src={scene(name)} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840, 1024]} sizes={i === 1 ? sizes.fanLead : sizes.fan} alt={altOf(name)} pictureAttributes={{ class: 'scene' }} />
+              <Picture src={scene(name)} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840, 1024]} sizes={sizes.fan} alt={altOf(name)} pictureAttributes={{ class: 'scene' }} />
               <figcaption>{label}</figcaption>
             </figure>
           </li>
@@ -1190,93 +1189,65 @@ const jsonLd = [
     margin: 0;
   }
 
-  /* Dark overlaps lighten, so no image boxes show. */
+  /* The phones side by side, one size, nothing over another; one under another on phones. */
   .fan {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 24px;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
   }
 
-  .fan li {
+  /* Each scene's backdrop is darker than the page; lighten paints anything darker than the page as the page, so no box shows round a phone. */
+  .fan > li {
     mix-blend-mode: lighten;
   }
 
-  .fan .fan-1 {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    justify-self: center;
-    width: 64%;
+  /* Phones: one swipeable row with the next phone peeking in, not three scenes stacked. */
+  @media (max-width: 699px) {
+    .fan {
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
+      gap: 12px;
+      max-width: none;
+      margin-inline: calc(-1 * var(--pad));
+      padding-inline: var(--pad);
+      scroll-padding-inline: var(--pad);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .fan::-webkit-scrollbar {
+      display: none;
+    }
+
+    .fan > li {
+      scroll-snap-align: start;
+    }
   }
 
   .fan figcaption {
-    margin-top: 2px;
-    color: var(--faint);
-    font-size: 13px;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 14px;
     font-weight: 500;
     text-align: center;
   }
 
-  .fan .fan-1 figcaption {
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  /* An arc, left to right in reading order: Sessions in front, the others smaller and dimmer behind it. */
   @media (min-width: 700px) {
     .fan {
-      display: block;
-      position: relative;
-      aspect-ratio: 1 / 0.8;
-    }
-
-    .fan li {
-      position: absolute;
-      z-index: 2;
-      top: 10%;
-      width: 35%;
-    }
-
-    .fan .fan-0 {
-      left: -5%;
-    }
-
-    .fan .fan-1 {
-      z-index: 3;
-      left: 19%;
-      top: 0;
-      width: 49%;
-    }
-
-    .fan .fan-2 {
-      left: 53%;
-    }
-
-    .fan .fan-3 {
-      z-index: 1;
-      left: 72%;
-      top: 17%;
-      width: 29%;
-    }
-
-    .fan figure {
-      position: relative;
-    }
-
-    /* The captions sit on the scene's floor, so the gap under each phone doesn't depend on the picture. */
-    .fan figcaption {
-      position: absolute;
-      inset: auto 0 10%;
-    }
-
-    .fan li:not(.fan-1) :global(.scene) {
-      filter: brightness(0.75);
+      grid-template-columns: repeat(3, 1fr);
+      max-width: none;
     }
   }
 
   @media (min-width: 960px) {
     .phones {
-      grid-template-columns: 1.3fr 1fr;
-      grid-template-areas: 'fan text' 'fan list';
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: 'text list' 'fan fan';
       align-items: center;
       column-gap: 48px;
       row-gap: 28px;
