@@ -36,7 +36,7 @@ import Systems from '../../components/docs/Systems.astro';
     <li><code>/new</code>: send the message as a new session, and stay here.</li>
     <li><code>/overnight</code>: finish the job while you're away (see <DocLink to="overnight">Overnight</DocLink>).</li>
   </ul>
-  <p>Skills and MCP servers come from <DocLink to="plugins">Plugins</DocLink>.</p>
+  <p>Each chat has one <kbd>/</kbd> list: its own agent's built-in commands, plus the skills and MCP servers every agent shares, which come from <DocLink to="plugins">Plugins</DocLink>. Another agent's built-in command isn't sent; a note says, for example, "/remote-control is Claude Code's own command: it runs only in Claude Code chats."</p>
 
   <h2>Messages you send while it works</h2>
   <p>A message you send while the agent works waits in the queue above the message box, and goes in the way the agent's own CLI takes it. Where the agent takes messages between its steps, the row reads <strong>Handed to the agent · goes in at its next step</strong> once it's handed over; otherwise it goes when the turn ends. One of the agent's own <code>/</code> commands reads <strong>Runs when this turn ends</strong>. Each waiting message has:</p>
@@ -62,7 +62,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p><kbd>Ctrl</kbd><kbd>C</kbd> in an empty message box stops the newest running command, on every system.</p>
 
   <h2>Pick the model</h2>
-  <p><kbd>⌘</kbd><kbd>.</kbd> opens the model picker: your agents' models, <strong>Search all models</strong>, <strong>Favorites</strong> (star a model and it shows there), each model's <strong>Effort</strong>, and <strong>Fast</strong> where a model has it. Each agent's older models fold under <strong>Older models</strong>, and a strip at the foot shows what your accounts have left. Picking another agent's model mid-chat moves the chat to that agent; see <DocLink to="fork-rewind">Fork, rewind and switch</DocLink>.</p>
+  <p><kbd>⌘</kbd><kbd>.</kbd> opens the model picker: your agents' models, <strong>Search all models</strong>, <strong>Favorites</strong> (star a model and it shows there), each model's <strong>Effort</strong>, and <strong>Fast</strong> where a model has it. Each agent's older models fold under <strong>Older models</strong>, and a strip at the foot shows what your accounts have left. The picker opens on the chat's own agent, model and effort, and names the account in use inside the menu. Changing the model or effort never stops a running turn. Picking another agent's model mid-chat moves the chat to that agent once the turn ends; see <DocLink to="fork-rewind">Fork, rewind and switch</DocLink>.</p>
 
   <h2>Keys</h2>
   <div class="dtable">
