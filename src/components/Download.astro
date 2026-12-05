@@ -1,6 +1,7 @@
 ---
 // The Download button for the visitor's system, picked in the browser, plus All downloads.
-// Without the script, or on a system with no build (phones, tablets, ChromeOS), it shows both Mac choices.
+// On an iPhone or iPad it leads with the App Store and hides [data-not-ios] in its slot. Without the script, or on a system
+// with no build (Android, ChromeOS), it shows both Mac choices.
 // Only Chromium browsers say whether a Mac is Apple silicon (client hints); Safari and Firefox report
 // "Intel" on every Mac, so there both Mac choices stay. Its buttons sit in the parent's row (the slot after them).
 import Icon from './Icon.astro';
@@ -17,6 +18,10 @@ const icon = Astro.props.lg ? 18 : 17;
 <span class="dl" data-os="mac">
   <a class={btn} href={downloads.macArm} data-arch="arm"><Icon name="apple-logo" size={icon} />Download for Mac · Apple silicon</a>
   <a class={btn} href={downloads.macIntel} data-arch="x86"><Icon name="apple-logo" size={icon} />Download for Mac · Intel</a>
+</span>
+<span class="dl" data-os="ios" hidden>
+  <a class={btn} href={links.appStore}><Icon name="apple-logo" size={icon} />Download on the App Store</a>
+  <a class={`btn btn-secondary${Astro.props.lg ? ' btn-lg' : ''}`} href={downloads.all}><Icon name="download" size={icon} />Get it for your computer</a>
 </span>
 <span class="dl" data-os="windows" hidden>
   <a class={btn} href={downloads.windows}><Icon name="download" size={icon} />Download for Windows</a>
@@ -40,13 +45,16 @@ const icon = Astro.props.lg ? 18 : 17;
   const ua = navigator.userAgent;
   const platform = hints?.platform || navigator.platform;
   const ipad = /mac/i.test(platform) && navigator.maxTouchPoints > 1;
-  const os = /android|iphone|ipad|cros/i.test(ua) || ipad
+  const os = /iphone|ipad/i.test(ua) || ipad
+    ? 'ios'
+    : /android|cros/i.test(ua)
     ? null
     : /mac/i.test(platform) ? 'mac' : /win/i.test(platform) ? 'windows' : /linux/i.test(platform) ? 'linux' : null;
   const show = (attr: 'os' | 'arch', value: string) => {
     for (const el of document.querySelectorAll<HTMLElement>(`[data-${attr}]`)) el.hidden = el.dataset[attr] !== value;
   };
   if (os) show('os', os);
+  if (os === 'ios') for (const el of document.querySelectorAll<HTMLElement>('[data-not-ios]')) el.hidden = true;
   if (os === 'mac')
     hints
       ?.getHighEntropyValues(['architecture'])
