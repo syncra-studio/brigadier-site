@@ -78,10 +78,10 @@ const sceneAlt: Record<string, string> = {
   'scene-plugins': 'Plugins, Browse: Notion, Linear, Atlassian, Dropbox, Figma and Canva, each with its + to install, beside the MCP servers and Skills tabs.',
   'scene-terminal': 'A chat beside its Terminal tab: the agent read the dev server’s log with brigadier terminal read, and says the search page works.',
   'scene-dawn': 'The Good morning card: the night’s outcome, then Not done, Decided for you, and Done, with proof.',
-  'scene-iphone-pair': 'Pairing the phone by code: Enter code manually, the 16 characters typed in, and Connect.',
+  'scene-iphone-pair': 'Pairing the phone: Connect your computer, then Allow it on your computer with the code 042 917, the same code the computer shows.',
   'scene-iphone-sessions': 'The phone’s sessions list on MacBook Pro: the storefront project’s sessions and a chat.',
-  'scene-iphone-changes': 'The Changes sheet on the phone: the last turn’s 4 files on the session’s branch.',
-  'scene-iphone-faceid': 'On the phone, Turn on Full access?: Change and delete files, Run any command and Use the internet, with Turn on Full access.',
+  'scene-iphone-changes': 'The phone’s Pull requests inbox: Free shipping over £100 and Faster product image loading need your review, then your own three storefront pull requests.',
+  'scene-iphone-faceid': 'A live session on the phone, Checkout totals rounding: the Bug hunt worker finished and found the rounding bug, while the Cart tests worker is still running.',
   'scene-simulators': 'Brigadier’s Devices panel: an agent drives the iPhone 17 simulator, with Checkout test is working here and Stop over it, tapping Linen shirt, then Add to bag, which turns to Added to bag, while the mascot steers from a desk; a fresh screenshot and an Android emulator stand beside it.',
 };
 const altOf = (name: string) => {
@@ -91,6 +91,7 @@ const altOf = (name: string) => {
 
 // The Mobile chapter's four phone scenes, each with its short label; Sessions (index 1) leads.
 const phoneShots = [
+  ['Pair', 'scene-iphone-pair'],
   ['Sessions', 'scene-iphone-sessions'],
   ['Pull requests', 'scene-iphone-changes'],
   ['Workers', 'scene-iphone-faceid'],
@@ -128,8 +129,8 @@ const mailMe = `mailto:?subject=${encodeURIComponent('Brigadier for my computer'
 const sizes = {
   wide: '(min-width: 1296px) 1200px, calc(100vw - 40px)',
   side: '(min-width: 1296px) 700px, (min-width: 960px) 56vw, calc(100vw - 40px)',
-  fanLead: '(min-width: 1296px) 330px, (min-width: 960px) 26vw, (min-width: 700px) 34vw, 60vw',
-  fan: '(min-width: 1296px) 384px, (min-width: 700px) 30vw, min(100vw - 40px, 420px)',
+  fanLead: '(min-width: 1296px) 420px, (min-width: 700px) 34vw, 60vw',
+  fan: '(min-width: 1296px) 300px, (min-width: 700px) 24vw, 28vw',
   half: '(min-width: 1296px) 584px, (min-width: 900px) 46vw, calc(100vw - 40px)',
 };
 const heroStill = scene('hero-still');
@@ -255,7 +256,7 @@ const jsonLd = [
     </section>
 
     <section id="mobile" class="phones wrap" aria-labelledby="mobile-title">
-      <div class="phones-text">
+      <div class="center-head">
         <p class="eyebrow">{mobile.eyebrow}</p>
         <h2 id="mobile-title" class="h-xl">{lines(mobile.title).map((l) => <span class="ln">{l}</span>)}</h2>
         <p class="lede">{mobile.short}</p>
@@ -268,7 +269,7 @@ const jsonLd = [
         {phoneShots.map(([label, name], i) => (
           <li class={`fan-${i}`}>
             <figure>
-              <Picture src={scene(name)} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840, 1024]} sizes={sizes.fan} alt={altOf(name)} pictureAttributes={{ class: 'scene' }} />
+              <Picture src={scene(name)} formats={['avif', 'webp']} widths={[240, 360, 480, 640, 840, 1024]} sizes={i === 1 ? sizes.fanLead : sizes.fan} alt={altOf(name)} pictureAttributes={{ class: 'scene' }} />
               <figcaption>{label}</figcaption>
             </figure>
           </li>
@@ -1161,114 +1162,114 @@ const jsonLd = [
     margin: 32px auto 0;
   }
 
-  /* Brigadier for iPhone: the phones on one side, the words and the bullets on the other; on phones, words, phones, bullets. */
-  .phones {
-    display: grid;
-    gap: 32px;
-  }
-
-  .phones-text .h-xl {
-    margin-top: 12px;
-  }
-
-  .phones-text .lede {
-    margin-top: 16px;
-  }
-
   .phones-cta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 10px 16px;
-    margin-top: 24px;
+    margin-top: 8px;
     font-size: 14px;
   }
 
+  /* Mobile: Sessions large in front, the other three behind it at depth, then every bullet in a compact list. */
   .phones-checks {
-    margin: 0;
+    max-width: 1000px;
+    margin: 40px auto 0;
   }
 
-  /* The phones side by side, one size, nothing over another; one under another on phones. */
+  /* Dark overlaps lighten, so no image boxes show. */
   .fan {
     display: grid;
-    gap: 24px;
-    max-width: 420px;
-    margin: 0 auto;
+    grid-template-columns: repeat(3, 1fr);
     padding: 0;
     list-style: none;
+    gap: 8px;
+    max-width: 1120px;
+    margin: 48px auto 0;
   }
 
-  /* Each scene's backdrop is darker than the page; lighten paints anything darker than the page as the page, so no box shows round a phone. */
-  .fan > li {
+  .fan li {
     mix-blend-mode: lighten;
   }
 
-  /* Phones: one swipeable row with the next phone peeking in, not three scenes stacked. */
-  @media (max-width: 699px) {
-    .fan {
-      grid-auto-flow: column;
-      grid-auto-columns: 80%;
-      gap: 12px;
-      max-width: none;
-      margin-inline: calc(-1 * var(--pad));
-      padding-inline: var(--pad);
-      scroll-padding-inline: var(--pad);
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-
-    .fan::-webkit-scrollbar {
-      display: none;
-    }
-
-    .fan > li {
-      scroll-snap-align: start;
-    }
+  .fan .fan-1 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    width: 64%;
   }
 
   .fan figcaption {
-    margin-top: 4px;
-    color: var(--muted);
-    font-size: 14px;
+    margin-top: 2px;
+    color: var(--faint);
+    font-size: 13px;
     font-weight: 500;
     text-align: center;
   }
 
+  .fan .fan-1 figcaption {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* A shallow arc, left to right in reading order: Sessions in front, the others smaller behind it. */
   @media (min-width: 700px) {
     .fan {
-      grid-template-columns: repeat(3, 1fr);
-      max-width: none;
+      display: block;
+      position: relative;
+      aspect-ratio: 2 / 1.05;
+    }
+
+    .fan li {
+      position: absolute;
+      z-index: 2;
+      top: 12%;
+      width: 24%;
+    }
+
+    .fan .fan-0 {
+      left: 3%;
+    }
+
+    .fan .fan-1 {
+      z-index: 3;
+      left: 23%;
+      top: 0;
+      width: 34%;
+    }
+
+    .fan .fan-2 {
+      left: 54%;
+    }
+
+    .fan .fan-3 {
+      z-index: 1;
+      left: 76%;
+      top: 18%;
+      width: 21%;
+    }
+
+    .fan figure {
+      position: relative;
+    }
+
+    /* The captions sit just under each scene's podium (its rim glows at ~88% of the picture), not on it. */
+    .fan figcaption {
+      position: absolute;
+      inset: auto 0 0;
     }
   }
 
-  @media (min-width: 960px) {
-    .phones {
-      grid-template-columns: 1fr 1fr;
-      grid-template-areas: 'text list' 'fan fan';
-      align-items: center;
-      column-gap: 48px;
-      row-gap: 28px;
-    }
-
-    .phones-text {
-      grid-area: text;
-      align-self: end;
-    }
-
-    /* A step smaller beside the phones, so the two-line title keeps to three. */
-    .phones-text .h-xl {
-      font-size: clamp(36px, 3.6vw, 52px);
-    }
-
-    .fan {
-      grid-area: fan;
-    }
-
+  @media (min-width: 700px) {
     .phones-checks {
-      grid-area: list;
-      align-self: start;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 40px;
+    }
+
+    .phones-checks li {
+      font-size: 14px;
     }
   }
 
@@ -1981,15 +1982,15 @@ const jsonLd = [
   /* Reveals: every section's head rises in, then its content, a step behind each other. Scroll-driven, so no script;
      off under reduced motion and Pause; without animation-timeline everything just shows. Opacity and transform only, so nothing moves the layout.
      Each element runs on its own view() timeline, over a fixed 200px of scroll that starts --i x 40px late. */
-  :global(:is(.proof, .center-head, .how-steps, .split-head, .phones-text, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(2)) {
+  :global(:is(.proof, .center-head, .how-steps, .split-head, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(2)) {
     --i: 1;
   }
 
-  :global(:is(.proof, .center-head, .how-steps, .phones-text, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(3)) {
+  :global(:is(.proof, .center-head, .how-steps, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(3)) {
     --i: 2;
   }
 
-  :global(:is(.proof, .center-head, .how-steps, .phones-text, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(4)) {
+  :global(:is(.proof, .center-head, .how-steps, .roadmap-intro, .faq-intro, .cta, .footer-top, .fan) > :nth-child(4)) {
     --i: 3;
   }
 
@@ -1999,7 +2000,8 @@ const jsonLd = [
 
   /* Lists in columns step by column; their later rows are later on the page anyway. */
   :global(.more-list > :nth-child(3n + 2)),
-  :global(.why-cols > :nth-child(2)) {
+  :global(.why-cols > :nth-child(2)),
+  :global(.phones-checks > :nth-child(2n)) {
     --i: 1;
   }
 
@@ -2022,7 +2024,6 @@ const jsonLd = [
               .proof > li,
               .center-head > *,
               .split-head > *,
-              .phones-text > *,
               .more > h2,
               .tabs,
               .more-item,
