@@ -1,36 +1,52 @@
 ---
 import Docs from '../../layouts/Docs.astro';
-import Shot from '../../components/docs/Shot.astro';
 import DocLink from '../../components/docs/DocLink.astro';
 import Systems from '../../components/docs/Systems.astro';
 ---
 
 <Docs slug="mockups">
-  <p>Before a big change to a screen, a session can draw a few versions of it first. Each version is a live page built from your project's own components, so you click through real UI, leave notes on it, and pick one before anything goes into the app.</p>
-
-  <Shot name="desk-10" alt="Variant A of the Product page mockup in its own browser tab, in the mockup's tab group beside B and C. Over the page, its bar: Ready · use it, or leave a note, the field A note on A: what to change, Send and Use A." caption="Each variant in its own tab, with its bar over the page." />
+  <p>Before a big change to a screen, a session can draw a few versions of it first. Each version is a live page built from your project's own components, so you click through real UI, pin notes on it, and pick one before anything goes into the app.</p>
 
   <h2>How a mockup starts</h2>
   <ul>
-    <li><strong>You ask for one.</strong> Pick <strong>/mockup</strong>, "Draw 3 looks to pick from before building", from the <code>/</code> or <strong>+</strong> menu of the message box.</li>
+    <li><strong>You ask for one.</strong> Pick <strong>Mockup</strong>, "Draw 3 looks to pick from before building", under Tools in the <code>/</code> or <strong>+</strong> menu of the message box, or just ask in the chat.</li>
     <li><strong>The agent offers one.</strong> Before a new screen, a redesign or a layout across screens, agents are told to offer a mockup, never for a small fix.</li>
   </ul>
-  <p>Either way a card asks <strong>Want a mockup first?</strong>: <strong>Yes, 3 variants</strong>, <strong>Yes, just 1</strong> or <strong>Skip, build it</strong>. On a yes, one <DocLink to="workers">worker</DocLink> per variant draws it, and the chat shows a row such as <strong>Plan card mockup · drawing 3 variants · Open</strong>. <strong>Open</strong> brings its tab group to the front.</p>
+  <p>Either way a card asks <strong>Want a mockup first?</strong>, with <strong>3 variants</strong>, <strong>2 variants</strong> or <strong>1 variant</strong>, and a field open from the start: "Or say how many, or skip it and just build". If another of your sessions already drew one for the same thing, <strong>Reuse the other build</strong> opens that one.</p>
+  <p>On a yes, a <DocLink to="workers">worker</DocLink> draws the variants and the chat shows <strong>Started a mockup · 3 variants</strong>. Each step after gets its own row, such as <strong>Round 2 drawn</strong>, <strong>You picked B</strong> or <strong>B built</strong>, each with <strong>Open</strong>. While it works, a <strong>Mockups</strong> row sits above the message box: click it to open the tab, or pause or end it from there.</p>
 
-  <h2>Look at the variants</h2>
-  <p>The mockup gets a tab group named after it, with one browser tab per variant, named by its letter and name, such as <strong>A · Photo first</strong>. Each variant's agent draws it live there. The bar over the page says what its agent does now, then <strong>Ready · use it, or leave a note</strong>.</p>
+  <h2>The Mockup tab</h2>
+  <p>The mockup opens in its own tab, a canvas with a switch at the top:</p>
+  <ul>
+    <li><strong>Gallery</strong>: every variant side by side, each a live page drawn at 1280 × 800 and shrunk to fit. The header says what's happening, such as <strong>Drawing B and C…</strong>, then <strong>Ready · pick one with Use, or leave a note</strong>.</li>
+    <li><strong>Single</strong>: one variant at full size.</li>
+    <li><strong>Review</strong>: shows once a picked variant is built, with its reviewer's page and findings.</li>
+  </ul>
+  <p>The zoom menu shows <strong>Fit</strong> or a percentage, from 30% to 200%. A floating bar you can drag holds <strong>Annotate</strong> and, in Single, <strong>Try</strong>: with Try on, the page is yours to click through.</p>
 
-  <h2>Leave a note</h2>
-  <p>Type in the bar's <strong>A note on A: what to change</strong> and press <strong>Send</strong> or <kbd>Enter</kbd>. The note goes to that variant's agent, which draws only that variant again.</p>
+  <h2>Leave notes</h2>
+  <p>Turn on <strong>Annotate</strong> and click anywhere on a variant: a numbered pin drops there with <strong>Add a comment…</strong>. Press <strong>Save</strong>, or <kbd>⌘</kbd><kbd>Enter</kbd>. Pins stay on their element as the page changes. The bar counts your notes, such as <strong>3 notes on A and B</strong>, and opens a field for a note with no pin.</p>
+  <p><strong>Send</strong> (<kbd>⌘</kbd><kbd>Enter</kbd>) passes the notes to the worker, which draws the next round. The ✕ beside it discards them. A note you type in the chat goes to the worker too.</p>
+
+  <h2>Pick, ask again, dismiss</h2>
+  <ul>
+    <li><strong>More like B</strong> asks for a new round based on B.</li>
+    <li>A variant's ✕ dismisses it, or stops drawing it if it's still being drawn. Dismissing the last one asks to end the mockup.</li>
+    <li>A variant that couldn't be drawn, after two tries at fixing it, has <strong>Ask again</strong>; one not drawn yet has <strong>Ask for B</strong>. A stopped mockup has <strong>Ask again</strong> in its header.</li>
+    <li><strong>End mockup…</strong> in the tab's menu stops its worker and closes the tab.</li>
+  </ul>
 
   <h2>Use one</h2>
-  <p>Once a variant is drawn, its bar has <strong>Use A</strong>. The bar then asks <strong>Build A for real?</strong>: its code is wired into the app, the other variants aren't built, and a note you haven't sent goes with it. <strong>Build A</strong> starts it. You can also name your pick in the chat.</p>
-  <p>Once it's built, the bar says <strong>A built into the app</strong>, with <strong>Open in Review</strong> for the change and <strong>Open the real screen</strong>.</p>
+  <p><strong>Use B</strong> asks <strong>Build B into the app?</strong>: the other variants are dismissed and any unsent notes go with it. <strong>Build B</strong> starts it, and the header reads <strong>Building B into the app…</strong>. You can also name your pick in the chat.</p>
+  <p>Once it's built, the header says <strong>Built into the app</strong> and <strong>Try</strong> shows the real screen. Brigadier has the build reviewed; <strong>Review</strong> shows each finding as <strong>Fixed</strong> or <strong>Rejected</strong>, and the chat gets a row such as <strong>Reviewed by …: 2 findings, 2 fixed</strong>. Notes after the build go to the worker as fixes on the real screen.</p>
+
+  <h2>With or without a dev server</h2>
+  <p>If your project has a dev server, Brigadier starts it for the mockup, restarts it if it stops, and stops it if it doesn't answer in 10 minutes. Without one, each variant is a single HTML page that Brigadier keeps and shows in a sealed frame with no network.</p>
 
   <Systems
     mac="Everything on this page."
-    windows="Everything on this page."
-    linux="Everything on this page."
-    iphone="A mockup opens read only on the phone: each variant's name, where it stands, what it tries and its screenshot. The live pages run on your computer's dev server, so the phone shows screenshots. Notes, Send and Use stay on the computer."
+    windows="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    linux="Everything on this page, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd>."
+    iphone="The phone drives the computer's mockup: Gallery, Single and Review, Annotate and Try, pinned notes and <strong>Note for all variants</strong>, <strong>Send</strong>, <strong>More like B</strong>, <strong>Use B</strong>, <strong>Ask again</strong>, dismiss and <strong>End mockup</strong>. Pages show at the computer's 1280 width, shrunk to fit."
   />
 </Docs>
