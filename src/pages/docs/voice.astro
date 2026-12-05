@@ -1,0 +1,50 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Callout from '../../components/docs/Callout.astro';
+import DocLink from '../../components/docs/DocLink.astro';
+import Systems from '../../components/docs/Systems.astro';
+---
+
+<Docs slug="voice">
+  <p>Talk instead of typing. The mic in the message box turns what you say into text on your own computer, offline, and puts it in your message for you to check or send.</p>
+
+  <h2>Dictate a message</h2>
+  <ol class="steps">
+    <li>
+      <h3>Press the mic</h3>
+      <p>The mic, <strong>Dictate</strong>, sits in the message box's footer beside Send, in a session and in a new chat. <kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd> starts it from the keyboard.</p>
+    </li>
+    <li>
+      <h3>Talk</h3>
+      <p>The footer becomes a bar with a waveform. <strong>✕</strong> (<strong>Cancel dictation</strong>) drops what you said.</p>
+    </li>
+    <li>
+      <h3>Stop, or send</h3>
+      <p><strong>■</strong> (<strong>Stop dictation</strong>), <kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd> again, or <kbd>Esc</kbd> puts the words in the message at the caret, so you can read and edit them first. <strong>↑</strong> sends them at once. While the words come, the bar reads <strong>Turning speech into text…</strong>.</p>
+    </li>
+  </ol>
+  <p>If it can't make out the clip, the bar says <strong>Couldn't turn that into text</strong>, with <strong>Retry</strong> and <strong>Discard</strong>. A clip can be up to 5 minutes long.</p>
+
+  <h2>The voice model</h2>
+  <p>The first time you press the mic, Brigadier asks <strong>Download the voice model?</strong>: "Voice needs a 549 MB speech model on your computer. It stays on your computer and works offline." <strong>Download</strong> gets it once (<strong>Getting the voice model… 40%</strong>); <strong>Not now</strong> leaves it.</p>
+  <ul>
+    <li>It understands 25 European languages and picks the language by itself.</li>
+    <li>What you say never leaves your computer; nothing is sent to a speech service.</li>
+    <li>Settings › General › <strong>Voice model</strong> shows its size, and <strong>Remove…</strong> deletes it. The mic offers to download it again next time.</li>
+  </ul>
+
+  <Callout title="The microphone" tone="system">
+    <p>Your system asks once whether Brigadier may use the microphone. If it's refused, Brigadier says <strong>Brigadier can't use the microphone</strong>, with <strong>Open Settings</strong> to allow it.</p>
+  </Callout>
+
+  <h2>From your phone</h2>
+  <p>The phone's message box has the same mic, in a session and on the new chat page, while the box is empty. The phone records the clip and your computer turns it into text with its own voice model, so the words are the same as on the desktop, and the clip is deleted from the phone once it's done. If the computer is still downloading the model, the phone says <strong>Your computer is getting the voice model…</strong>. With no connection to the computer, the phone says <strong>Voice needs your computer. The keyboard's mic still works.</strong></p>
+  <p>More on the message box in <DocLink to="composer">The message box</DocLink>, and on the phone in <DocLink to="mobile">Mobile</DocLink>.</p>
+
+  <Systems
+    mac="Everything on this page."
+    windows="Everything on this page, with <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd>."
+    linux="Everything on this page, with <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd>."
+    iphone="The mic in the message box; your computer turns the clip into text."
+  />
+</Docs>

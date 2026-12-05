@@ -28,6 +28,7 @@ const TREE: DocGroup[] = [
     title: 'Chat',
     pages: [
       { slug: 'composer', title: 'The message box', lead: 'Attach, mention, queue, steer and run commands from where you type.' },
+      { slug: 'voice', title: 'Voice', lead: 'Dictate a message; your computer turns speech into text, offline.' },
       { slug: 'fork-rewind', title: 'Fork, rewind and switch', lead: 'Branch a chat, go back to an earlier message, or move it to another agent.' },
     ],
   },
