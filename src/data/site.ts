@@ -93,7 +93,6 @@ export const hero = {
 export const proof = [
   ['scale', 'Free and MIT'],
   ['user-x', 'No account, no telemetry'],
-  ['bug', '24/24 planted bugs caught'],
   ['monitor', 'Mac · Windows · Linux'],
   ['terminal', 'The official CLIs, your logins'],
   ['cpu', 'Local models, no sign-in'],
