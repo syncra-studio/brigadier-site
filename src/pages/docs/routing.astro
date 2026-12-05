@@ -64,7 +64,7 @@ import Systems from '../../components/docs/Systems.astro';
   <Shot name="desk-27" alt="Rules with one rule, Never go above High effort, and Your results for the Write code and Review jobs." />
 
   <h2>Adversarial review</h2>
-  <p>On by default. When your <strong>Review</strong> job has an agent from another company with room, it tries to break work that needs it before you get it; with none, the result says the review didn't run. That's a worker's changes that touch build or dependency files, remove tests, are large, took many tries, are flagged by their author, or that a quick look by a small model finds sensitive (sign-in, secrets, permissions, money, user data). It also reviews a Claude Code plan before it's built.</p>
+  <p>On by default. When your <strong>Review</strong> job has an agent from another company with room, it tries to break work that needs it before you get it; with none, the result says the review didn't run. That's a worker's changes that touch build or dependency files, remove tests, are large, took many tries, are flagged by their author, or that a quick look by a small model finds sensitive (sign-in, secrets, permissions, money, user data). It also reviews a Claude Code plan before it's built. Each change is reviewed once: the reviewer runs its own CLI's review, a fresh verifier checks each finding, and only the findings that hold come back, as one batch.</p>
   <p>Small, ordinary changes, docs, lockfiles and generated files go through without one, and each result says why. One review, one fix pass, then the session reports what is left; it never loops. The line under the switch says which agents' plans can be reviewed.</p>
 
   <h2>Images</h2>
