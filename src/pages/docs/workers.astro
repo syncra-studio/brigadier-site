@@ -31,12 +31,13 @@ import Systems from '../../components/docs/Systems.astro';
   <p><strong>Workers at once</strong> in Settings › Configuration sets how many workers a session and its workers may run at the same time: 1 to 12, 6 unless you change it.</p>
 
   <h2>Watch them work</h2>
-  <p>While workers run or wait, a strip above the message box lists them, with how long each has worked. From it you can pause, resume or end one, or use <strong>Pause all</strong> and <strong>End all</strong>. Ending a worker keeps its work on its branch. Stopping the lead's reply doesn't stop its workers; the thread says how many are still running.</p>
+  <p>While workers work, wait or are paused, a strip above the message box lists them, with how long each has worked, and a summary such as <strong>2 workers working · 1 waiting</strong>; finished ones leave it. Each row has <strong>Pause worker</strong> (or <strong>Resume worker</strong>) and an ✕ to end it, and the strip has <strong>Pause all</strong> and <strong>End all workers</strong>. Ending a worker keeps its work on its branch. A worker at a usage limit can't be paused. An agent's own subagents show in the strip too, without controls, and a mockup's worker gets a row of its own (see <DocLink to="mockups">Mockups</DocLink>).</p>
+  <p>Stopping the lead's reply doesn't stop its workers: the thread says <strong>2 workers still running</strong>, with <strong>Stop them</strong>.</p>
   <p>The session's <strong>Workers</strong> tab lists every worker under <strong>Active</strong> and <strong>Done</strong>, each with its time, and the active ones with what they're doing now.</p>
   <Shot name="desk-18" alt="The Workers tab, with workers listed under Active and Done; the active ones say Working." />
 
   <h2>Open one and message it</h2>
-  <p>Click a worker to open it in the tab. Its header shows its name and model; its brief is the first message, then its thread, live.</p>
+  <p>Click a worker to open it in the tab. Its header shows its name and model, and how long it's worked, such as <strong>Working for</strong> or <strong>Ended after</strong>; click the name for <strong>Details</strong>: its status, why it got its model, its review and its instructions. Its brief is the first message, then its thread, live.</p>
   <Shot name="desk-02" alt="A worker open in the session's Workers tab, which covers the thread: its brief at the top, the model and login it was routed to, its commands and test run, and its own message box below." />
   <p>Message it from its own message box, or from the lead's: type <code>@</code> and pick it under <strong>Message directly</strong>. A message queued for a worker that has ended can go to the session instead.</p>
 
@@ -45,7 +46,7 @@ import Systems from '../../components/docs/Systems.astro';
   <p>Approvals go to the lead too, at <strong>Auto</strong> and <strong>Full access</strong>. These still come to you as cards:</p>
   <ul>
     <li>every approval when the worker runs at <strong>Ask</strong>,</li>
-    <li>a request to use an app on your Mac,</li>
+    <li>a request to use an app on your computer,</li>
     <li>anything a worker asks in a turn you started by messaging it yourself.</li>
   </ul>
   <p>See <DocLink to="permissions">Permissions and questions</DocLink>.</p>
@@ -71,8 +72,8 @@ import Systems from '../../components/docs/Systems.astro';
 
   <Systems
     mac="Everything on this page."
-    windows="Everything on this page but computer use, which is Mac only."
-    linux="Everything on this page but computer use, which is Mac only."
-    iphone="Workers show in the session's thread. Message one by mentioning it with <code>@</code>; there is no worker view of its own. <strong>Workers at once</strong> and <strong>Adversarial review</strong> are in the phone's Settings."
+    windows="Everything on this page."
+    linux="Everything on this page but computer use, which is on Mac and Windows."
+    iphone="A session's <strong>Workers</strong> sheet lists its workers: open one to read its thread live, and pause or end it. Message one by mentioning it with <code>@</code>. <strong>Workers at once</strong> is in the phone's Settings › Configuration; Adversarial review stays on the computer."
   />
 </Docs>
