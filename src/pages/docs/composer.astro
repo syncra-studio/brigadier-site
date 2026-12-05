@@ -6,7 +6,7 @@ import Systems from '../../components/docs/Systems.astro';
 ---
 
 <Docs slug="composer">
-  <p>The message box under every thread is where you talk to the agent. Its footer holds <strong>+</strong>, the permission level, the model and Send.</p>
+  <p>The message box under every thread is where you talk to the agent. Its footer holds <strong>+</strong>, the permission level, the model, the mic and Send. Above it, a strip holds what's live: notices, the queue, cards waiting on you, and running workers.</p>
   <Shot name="desk-22" alt="The message box with the @ menu open on @search, listing a note, the worker Search tag links (working, and Message directly), files and a folder." />
 
   <h2>Attach files and images</h2>
@@ -31,7 +31,7 @@ import Systems from '../../components/docs/Systems.astro';
 
   <h2>Commands with /</h2>
   <p><kbd>/</kbd> opens the commands menu: the agent's own commands, then <strong>Tools</strong>, <strong>Skills</strong>, <strong>MCP servers</strong> and <strong>MCP prompts</strong>, filtered as you type. <strong>+</strong> lists the same tools, skills and servers.</p>
-  <p>Brigadier's own tools include <strong>Use the apps on your Mac</strong>, <strong>Open pages, click and type in Brigadier's browser</strong>, <strong>Draw 3 looks to pick from before building</strong>, <strong>Make or edit a picture</strong>, <strong>Search and read the web, with sources</strong> and <strong>Split the job across workers in parallel</strong>. Two commands are Brigadier's too:</p>
+  <p>Brigadier's own tools include <strong>Use the apps on your Mac</strong> (<strong>on this computer</strong> on Windows), <strong>Open pages, click and type in Brigadier's browser</strong>, <strong>Draw 3 looks to pick from before building</strong>, <strong>Make or edit a picture</strong>, <strong>Search and read the web, with sources</strong> and <strong>Split the job across workers in parallel</strong>. Two commands are Brigadier's too:</p>
   <ul>
     <li><code>/new</code>: send the message as a new session, and stay here.</li>
     <li><code>/overnight</code>: finish the job while you're away (see <DocLink to="overnight">Overnight</DocLink>).</li>
@@ -41,14 +41,22 @@ import Systems from '../../components/docs/Systems.astro';
   <h2>Messages you send while it works</h2>
   <p>With <strong>Follow-up behaviour</strong> on <strong>Queue</strong> (the default, in Settings › General), a message sent while the agent works waits in a queue above the message box. It goes when the turn ends. Each queued message has:</p>
   <ul>
-    <li><strong>Steer</strong> (Submit without interrupting the model): sends it into the running turn now, where the agent can take it.</li>
+    <li><strong>Steer</strong> (Submit without interrupting the model): sends it into the running turn now, where the agent can take it. Where steering isn't offered, it's <strong>Send now</strong>, as the next turn.</li>
     <li>Delete.</li>
     <li><strong>…</strong> › <strong>Edit</strong>: takes it back into an empty message box.</li>
     <li>A grip, on hover, to drag it to another place in the queue.</li>
   </ul>
+  <p>A queued message is never lost, sent twice or reordered. If Brigadier can't tell whether one reached the session, it says <strong>May not have been added</strong>, with <strong>Add again</strong>.</p>
   <p>In an empty message box, <kbd>↑</kbd> takes back the last queued message to edit.</p>
   <p>Set <strong>Follow-up behaviour</strong> to <strong>Steer</strong> and sending steers instead. Either way, <kbd>⌘</kbd><kbd>Enter</kbd> (or <kbd>⌥</kbd><kbd>Enter</kbd>) does the other for one message.</p>
   <p>If you stop a reply, the queue pauses (<strong>Queue paused because you interrupted</strong>) until you resume it.</p>
+
+  <h2>Dictate</h2>
+  <p>Press the mic (<strong>Dictate</strong>, <kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd>) and talk. The footer becomes a bar with <strong>✕</strong> (<strong>Cancel dictation</strong>), a waveform, <strong>■</strong> (<strong>Stop dictation</strong>) and <strong>↑</strong> (<strong>Send</strong>). ■, <kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd> again, or <kbd>Esc</kbd> puts the words in the message at the caret for you to check; ↑ sends them at once.</p>
+  <p>Speech becomes text on your computer, offline, in 25 European languages. The first time, Brigadier asks <strong>Download the voice model?</strong>: a 549 MB model that stays on your computer. Settings › General › <strong>Voice model</strong> removes it again.</p>
+
+  <h2>Notices</h2>
+  <p>Errors and other notices, such as a full disk, show in the strip above the message box, never inside it. With several, <strong>Previous notice</strong> and <strong>Next notice</strong> page through them, and the ✕ dismisses one.</p>
 
   <h2>Run a shell command with !</h2>
   <p>Start a message with <code>!</code> and the box becomes a <strong>Shell command</strong> field (<strong>Run a command</strong>). The command runs in the session's folder, with no time limit. It runs at once when the agent is between turns; otherwise it waits in the queue for the turn to end. However it ends, the agent gets its output as a turn of its own.</p>
@@ -68,17 +76,18 @@ import Systems from '../../components/docs/Systems.astro';
         <tr><td><kbd>⌘</kbd><kbd>⌥</kbd><kbd>Enter</kbd></td><td>In a session in a project, send the message as a new session in the background, and stay here</td></tr>
         <tr><td><kbd>↑</kbd></td><td>In an empty field, take back the last queued message</td></tr>
         <tr><td><kbd>⌘</kbd><kbd>.</kbd></td><td>Open or close the model picker</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd></td><td>Start dictating, or stop and put the words in the message (<kbd>Esc</kbd> stops too)</td></tr>
         <tr><td><kbd>/</kbd></td><td>Open the commands menu</td></tr>
         <tr><td><kbd>Esc</kbd> <kbd>Esc</kbd></td><td>Stop the reply that is running</td></tr>
       </tbody>
     </table>
   </div>
-  <p>The first <kbd>Esc</kbd> leaves the field, keeping your text; a second within two seconds stops the reply.</p>
+  <p>The first <kbd>Esc</kbd> leaves the field, keeping your text; a second within two seconds stops the reply. While you dictate, <kbd>Esc</kbd> stops the dictation first.</p>
 
   <Systems
     mac="Everything on this page."
-    windows="Everything on this page but <strong>Use the apps on your Mac</strong>, which is Mac only, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd> and <kbd>Alt</kbd> for <kbd>⌥</kbd>."
-    linux="Everything on this page but <strong>Use the apps on your Mac</strong>, which is Mac only, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd> and <kbd>Alt</kbd> for <kbd>⌥</kbd>."
+    windows="Everything on this page, with <strong>Use the apps on this computer</strong> for computer use, and with <kbd>Ctrl</kbd> for <kbd>⌘</kbd> and <kbd>Alt</kbd> for <kbd>⌥</kbd>."
+    linux="Everything on this page but computer use, which is on Mac and Windows, with <kbd>Ctrl</kbd> for <kbd>⌘</kbd> and <kbd>Alt</kbd> for <kbd>⌥</kbd>."
     iphone="Attach photos, files, or a file from the computer. <code>@</code>, <code>/</code> and <strong>+</strong> work as on the desktop. A queued message's ⋯ holds Steer, Edit, the moves and Delete, instead of dragging. The mic dictates, with the computer turning your words into text. <code>!</code> commands run as on the computer."
   />
 </Docs>
